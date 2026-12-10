@@ -1,0 +1,58 @@
+{
+  "worldmonitor_operation_id": "GetBisCredit",
+  "source_name": "BIS Stats API WS_TC",
+  "source_url": "https://stats.bis.org/api-doc/v2/",
+  "retrieved_at": "2026-12-10T16:06:29Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "No API key; BIS attribution and any series-level restrictions as documented by BIS.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "bis_ws_tc",
+      "requested_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0?format=csv&lastNObservations=1",
+      "final_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0?format=csv&lastNObservations=1",
+      "status": 200,
+      "content_type": "text/csv",
+      "bytes": 180000,
+      "truncated": true,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:29Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "BIS WS_TC 2.0, last observation slice. Version 2.0 is the published dataflow version.",
+      "sample": {
+        "lines": [
+          "FREQ,BORROWERS_CTY,TC_BORROWERS,TC_LENDERS,VALUATION,UNIT_TYPE,TC_ADJUST,COLLECTION,DECIMALS,UNIT_MULT,UNIT_MEASURE,TITLE_TS,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_PRE_BREAK,OBS_CONF",
+          "Q,CO,C,A,M,USD,A,E,3,9,USD,Colombia - Credit to Non financial sector from All sectors at Market value - US dollar - Adjusted for breaks,2026-Q2,660.221,A,,F",
+          "Q,ID,H,A,M,USD,A,E,3,9,USD,Indonesia - Credit to Households and NPISHs from All sectors at Market value - US dollar - Adjusted for breaks,2026-Q2,270.235,A,,F",
+          "Q,IN,G,A,N,770,A,E,1,0,367,India - Credit to General government from All sectors at Nominal value - Percentage of GDP - Adjusted for breaks,2026-Q2,83.5,A,,F",
+          "Q,IN,P,A,M,770,A,E,1,0,367,India - Credit to Private non-financial sector from All sectors at Market value - Percentage of GDP - Adjusted for breaks,2026-Q2,105.3,A,,F",
+          "Q,FI,C,A,M,XDC,A,E,3,9,EUR,Finland - Credit to Non financial sector from All sectors at Market value - domestic currency - Adjusted for breaks,2026-Q2,748.141,A,,F",
+          "Q,US,C,A,M,770,A,E,1,0,367,United States - Credit to Non financial sector from All sectors at Market value - Percentage of GDP - Adjusted for breaks,2026-Q2,251.6,A,,F",
+          "Q,GR,P,B,M,XDC,U,E,3,9,EUR,\"Greece - Credit to Private non-financial sector from Banks, total at Market value - domestic currency - Unadjusted\",2026-Q2,122.452,A,,F",
+          "Q,IE,G,A,M,USD,A,E,3,9,USD,Ireland - Credit to General government from All sectors at Market value - US dollar - Adjusted for breaks,2026-Q2,217.344,A,,F",
+          "Q,JP,H,A,M,XDC,A,E,3,9,JPY,Japan - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Adjusted for breaks,2026-Q2,413349.1,A,,F",
+          "Q,JP,P,A,M,XDC,U,E,3,9,JPY,Japan - Credit to Private non-financial sector from All sectors at Market value - domestic currency - Unadjusted,2026-Q2,1177144.1,A,,F",
+          "Q,PL,H,A,M,XDC,U,E,3,9,PLN,Poland - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Unadjusted,2026-Q2,894.551,A,,F"
+        ],
+        "tail": [
+          "Q,TH,P,B,M,XDC,A,E,3,9,THB,\"Thailand - Credit to Private non-financial sector from Banks, total at Market value - domestic currency - Adjusted for breaks\",2026-Q2,22050.37,A,,F",
+          "Q,CO,C,A,M,XDC,A,E,3,9,COP,Colombia - Credit to Non financial sector from All sectors at Market value - domestic currency - Adjusted for breaks,2026-Q2,2273530.921,A,,F",
+          "Q,SG,C,A,M,USD,A,E,3,9,USD,Singapore - Credit to Non financial sector from All sectors at Market value - US dollar - Adjusted for breaks,2026-Q2,2096.836,A,,F",
+          "Q,CN,P,A,M,USD,A,E,3,9,USD,China - Credit to Private non-financial sector from All sectors at Market value - US dollar - Adjusted for breaks,2026-Q2,42829.14,A,,F",
+          "Q,AT,P,B,M,USD,A,E,3,9,USD,\"Austria - Credit to Private non-financial sector from Banks, total at Market value - US dollar - Adjusted for breaks\",2026-Q2,463.338,A,,F",
+          "Q,SA,H,A,M,770,A,E,1,0,367,Saudi Arabia - Credit to Households and NPISHs from All sectors at Market"
+        ],
+        "line_count_in_sample": 1077
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "worldmonitor_operation_id": "GetCo2Monitoring",
+  "source_name": "NOAA GML carbon-cycle trends data",
+  "source_url": "https://gml.noaa.gov/ccgg/trends/data.html",
+  "retrieved_at": "2026-12-10T16:06:27Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "US government / NOAA public data; attribution requested. No key.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "mauna_loa_co2_monthly",
+      "requested_url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+      "final_url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+      "status": 200,
+      "content_type": "text/csv",
+      "bytes": 38821,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:27Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NOAA GML monthly Mauna Loa CO2. Trends are not recomputed here.",
+      "sample": {
+        "lines": [
+          "# --------------------------------------------------------------------",
+          "# USE OF NOAA GML DATA",
+          "#",
+          "# These data are made freely available to the public and the scientific",
+          "# community in the belief that their wide dissemination will lead to",
+          "# greater understanding and new scientific insights. To ensure that GML",
+          "# receives fair credit for their work please include relevant citation",
+          "# text in publications. We encourage users to contact the data providers,",
+          "# who can provide detailed information about the measurements and",
+          "# scientific insight.  In cases where the data are central to a",
+          "# publication, coauthorship for data providers may be appropriate.",
+          "#"
+        ],
+        "tail": [
+          "2026,5,2026.3750,432.34,429.04,19,0.64,0.28",
+          "2026,6,2026.4583,431.43,428.99,19,0.27,0.12",
+          "2026,7,2026.5417,429.13,428.76,21,0.61,0.26",
+          "2026,8,2026.6250,427.55,429.45,17,0.38,0.18",
+          "2026,9,2026.7083,426.07,429.51,18,0.51,0.23",
+          "2026,10,2026.7917,426.69,429.98,26,0.35,0.13"
+        ],
+        "line_count_in_sample": 865
+      }
+    }
+  ]
+}

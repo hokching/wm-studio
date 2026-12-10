@@ -1,0 +1,42 @@
+{
+  "worldmonitor_operation_id": "ListGroceryBasketPrices",
+  "source_name": "FAO GIEWS FPMA staple prices (not a 10-item USD basket)",
+  "source_url": "https://www.fao.org/giews/data-tools/en/",
+  "retrieved_at": "2026-12-10T16:06:34Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "FAO GIEWS/FPMA official data; confirm FAO reuse terms. No equivalent openly licensed weekly 10-item comparable grocery basket for 24 countries was found.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "fao_fpma_staples",
+      "requested_url": "https://fpma.fao.org/giews/fpmat4/",
+      "final_url": "https://fpma.fao.org:443/giews/fpmat4/global/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 5622,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:34Z",
+      "robots": "checked",
+      "shared_retrieval": true,
+      "note": "FAO staple-price tool. This is not a 10-item USD grocery basket.",
+      "sample": {
+        "title": "FPMA Tool",
+        "text": "FPMA Tool Loading . . .",
+        "hrefs": [
+          "/giews/fpmat4/global/",
+          "styles.b89c7d93cd118939.css",
+          "styles.b89c7d93cd118939.css"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "worldmonitor_operation_id": "ListMilitaryBases",
+  "source_name": "OpenStreetMap and US HIFLD military-installation data",
+  "source_url": "https://hifld-geoplatform.opendata.arcgis.com/",
+  "retrieved_at": "2026-12-10T16:16:28Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "OSM is ODbL with attribution. HIFLD US homeland-infrastructure datasets are US government public data (coverage is primarily US). Global completeness in OSM varies and classifications may differ from WorldMonitor.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: hifld_search: http_401; overpass_military_airfield: http_502",
+  "calls": [
+    {
+      "label": "hifld_portal",
+      "requested_url": "https://hifld-geoplatform.opendata.arcgis.com/",
+      "final_url": "https://hifld-geoplatform.opendata.arcgis.com/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 5421,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:16:28Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "HIFLD open-data portal. The catalog search API rejected this client.",
+      "sample": {
+        "title": "ArcGIS Hub",
+        "text": "ArcGIS Hub --> -->",
+        "hrefs": [
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/vendor-9e3b869413c8ca5dca96a541db80b8f0.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/chunk.63222.c7dc5926dbcef1662ed5.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/chunk.33524.4909cf4422c829e16ce2.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/opendata-ui-e88870a1342c1fe4d81df751077f8ff2.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/opendata-rtl-70804ce4169ca8100522de9ee43d9c2b.css",
+          "//cdn.rawgit.com/morteza/bootstrap-rtl/v3.3.4/dist/css/bootstrap-rtl.min.css"
+        ]
+      }
+    },
+    {
+      "label": "hifld_search",
+      "requested_url": "https://hifld-geoplatform.opendata.arcgis.com/api/search/v1/collections/dataset/items?q=military+installations&limit=2",
+      "final_url": "https://hifld-geoplatform.opendata.arcgis.com/api/search/v1/collections/dataset/items?q=military+installations&limit=2",
+      "status": 401,
+      "content_type": "application/geo+json",
+      "bytes": 128,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_401",
+      "retrieved_at": "2026-12-10T16:16:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "HIFLD open-data catalog search.",
+      "sample": {
+        "excerpt": "{\"message\":\"private org id for hifld-geoplatform.opendata.arcgis.com is not accessible\",\"error\":\"Unauthorized\",\"statusCode\":401}"
+      }
+    },
+    {
+      "label": "overpass_military_airfield",
+      "requested_url": "https://overpass-api.de/api/interpreter",
+      "final_url": "https://overpass-api.de/api/interpreter",
+      "status": 502,
+      "content_type": "text/plain",
+      "bytes": 534,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_502",
+      "retrieved_at": "2026-12-10T16:16:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Small Overpass sample of military airfields near Washington. Not a global base registry.",
+      "sample": {
+        "excerpt": "# 502 Gateway Timeout\n\nThis Overpass API server is currently at capacity. All query workers are busy\nand the request queue is full.\n\n## What to do\n\nRetry your request using exponential backoff: wait a short interval, then retry.\nIf the request fails again, double the wait time and retry again.\n\n## For heavy or automated use\n\nThis public endpoint is intended for browser-based and human-operated too"
+      }
+    }
+  ]
+}

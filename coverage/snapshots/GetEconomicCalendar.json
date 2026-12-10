@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "GetEconomicCalendar",
+  "source_name": "Official FOMC, BLS, BEA, ECB and Eurostat release calendars",
+  "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "retrieved_at": "2026-12-10T16:06:33Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Official public calendars; no key. Each institution's terms apply. There is no single official unified global economic calendar API; commercial calendars (TradingEconomics, etc.) are paid.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "fomc_calendar",
+      "requested_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "final_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 167170,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:33Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "FOMC calendar. Not a merged global release calendar.",
+      "sample": {
+        "title": "The Fed - Meeting calendars and information",
+        "text": "\ufeff The Fed - Meeting calendars and information Skip to main content An official website of the United States Government Here&#x27;s how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock Locked padlock icon ) or https:// means you&#x27;ve safely connected to the .gov website. Share sensitive information only on official, secure websites. Back to Home Board of Governors of the Federal Reserve System Stay Connected Federal Reserve Facebook Page Federal Reserve Instagram Page Federal Reserve YouTube Page Federal Reserve Flickr Page Federal Reserve LinkedIn Page Federal Reserve Threads Page Federal Reserve X Page Federal Reserve Bluesky Page Subscribe to RSS Subscribe to Email Recent Postings Calendar Publications Site Map A-Z index Careers FAQs Videos Contact Search Submit Search Button Advanced Toggle Dropdown Menu Board of Governors of the Federal Reserve System The Federal Reserve, the central bank of the United States, provides the nation with a safe, flexible, and stable monetary and financial system. Main Menu Toggle Button Sections Search Toggle Button Search Search ",
+        "hrefs": [
+          "/css/bootstrap.css",
+          "/css/bluesteel-theme.css",
+          "/assets/main.css",
+          "/css/icons.data.svg.css",
+          "#content",
+          "/images/icon-us-flag.svg",
+          "/images/expand_more.svg",
+          "https://designsystem.digital.gov/assets/img/icon-dot-gov.svg",
+          "https://designsystem.digital.gov/assets/img/icon-https.svg",
+          "/default.htm",
+          "/default.htm",
+          "https://www.facebook.com/federalreserve"
+        ]
+      }
+    }
+  ]
+}

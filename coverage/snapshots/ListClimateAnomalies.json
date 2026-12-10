@@ -1,0 +1,73 @@
+{
+  "worldmonitor_operation_id": "ListClimateAnomalies",
+  "source_name": "Open-Meteo Historical Weather API (ERA5)",
+  "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "retrieved_at": "2026-12-10T16:06:27Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Open-Meteo documents free non-commercial use of the public API; commercial use may require a license. Underlying ERA5 data is from Copernicus/ECMWF with Copernicus licence terms. Confirm both before redistribution.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "open_meteo_era5",
+      "requested_url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.41&start_date=2024-06-01&end_date=2024-06-07&daily=temperature_2m_mean%2Cprecipitation_sum&models=era5",
+      "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.41&start_date=2024-06-01&end_date=2024-06-07&daily=temperature_2m_mean%2Cprecipitation_sum&models=era5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 473,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:27Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Open-Meteo ERA5 daily sample. 1991-2020 departures are not computed. Non-commercial API terms apply.",
+      "sample": {
+        "latitude": 52.5,
+        "longitude": 13.5,
+        "generationtime_ms": 0.11348724365234375,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 38.0,
+        "daily_units": {
+          "time": "iso8601",
+          "temperature_2m_mean": "\u00b0C",
+          "precipitation_sum": "mm"
+        },
+        "daily": {
+          "time": {
+            "preview": [
+              "2024-06-01",
+              "2024-06-02"
+            ],
+            "omitted": 5,
+            "length": 7
+          },
+          "temperature_2m_mean": {
+            "preview": [
+              20.1,
+              19.0
+            ],
+            "omitted": 5,
+            "length": 7
+          },
+          "precipitation_sum": {
+            "preview": [
+              3.6,
+              6.6
+            ],
+            "omitted": 5,
+            "length": 7
+          }
+        }
+      }
+    }
+  ]
+}

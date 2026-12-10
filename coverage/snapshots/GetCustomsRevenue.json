@@ -1,0 +1,173 @@
+{
+  "worldmonitor_operation_id": "GetCustomsRevenue",
+  "source_name": "US Treasury Fiscal Data Monthly Treasury Statement",
+  "source_url": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+  "retrieved_at": "2026-12-10T16:09:45Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official US Treasury Fiscal Data API; no key. US government public data. API docs: https://fiscaldata.treasury.gov/api-documentation/.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "treasury_mts_customs",
+      "requested_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=classification_desc%3Aeq%3ACustoms+Duties&sort=-record_date&page%5Bsize%5D=5",
+      "final_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=classification_desc%3Aeq%3ACustoms+Duties&sort=-record_date&page%5Bsize%5D=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 5505,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:45Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Monthly Treasury Statement receipts filtered to Customs Duties.",
+      "sample": {
+        "data": {
+          "preview": [
+            {
+              "record_date": "2026-10-31",
+              "parent_id": "59760603",
+              "classification_id": "59760612",
+              "classification_desc": "Customs Duties",
+              "current_month_rcpt_outly_amt": "19217228460.18",
+              "current_fytd_rcpt_outly_amt": "19217228460.18",
+              "prior_fytd_rcpt_outly_amt": "31353501081.11",
+              "table_nbr": "9",
+              "src_line_nbr": "10",
+              "print_order_nbr": "10",
+              "line_code_nbr": "100",
+              "data_type_cd": "D",
+              "_omitted_keys": [
+                "record_type_cd",
+                "sequence_level_nbr",
+                "sequence_number_cd",
+                "record_fiscal_year",
+                "record_fiscal_quarter",
+                "record_calendar_year",
+                "record_calendar_quarter",
+                "record_calendar_month"
+              ]
+            },
+            {
+              "record_date": "2026-09-30",
+              "parent_id": "59498933",
+              "classification_id": "59498942",
+              "classification_desc": "Customs Duties",
+              "current_month_rcpt_outly_amt": "5910402249.78",
+              "current_fytd_rcpt_outly_amt": "173218614643.40",
+              "prior_fytd_rcpt_outly_amt": "194865739872.82",
+              "table_nbr": "9",
+              "src_line_nbr": "10",
+              "print_order_nbr": "10",
+              "line_code_nbr": "100",
+              "data_type_cd": "D",
+              "_omitted_keys": [
+                "record_type_cd",
+                "sequence_level_nbr",
+                "sequence_number_cd",
+                "record_fiscal_year",
+                "record_fiscal_quarter",
+                "record_calendar_year",
+                "record_calendar_quarter",
+                "record_calendar_month"
+              ]
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        },
+        "meta": {
+          "count": 5,
+          "labels": {
+            "record_date": "Record Date",
+            "parent_id": "Parent ID",
+            "classification_id": "Classification ID",
+            "classification_desc": "Classification Description",
+            "current_month_rcpt_outly_amt": "Current Month Receipt or Outlay Amount",
+            "current_fytd_rcpt_outly_amt": "Current FYTD Receipt or Outlay Amount",
+            "prior_fytd_rcpt_outly_amt": "Prior FYTD Receipt or Outlay Amount",
+            "table_nbr": "Table Number",
+            "src_line_nbr": "Source Line Number",
+            "print_order_nbr": "Print Order Sequence Number",
+            "line_code_nbr": "Line Code Number",
+            "data_type_cd": "Data Type Code",
+            "_omitted_keys": [
+              "record_type_cd",
+              "sequence_level_nbr",
+              "sequence_number_cd",
+              "record_fiscal_year",
+              "record_fiscal_quarter",
+              "record_calendar_year",
+              "record_calendar_quarter",
+              "record_calendar_month"
+            ]
+          },
+          "dataTypes": {
+            "record_date": "DATE",
+            "parent_id": "STRING",
+            "classification_id": "STRING",
+            "classification_desc": "STRING",
+            "current_month_rcpt_outly_amt": "CURRENCY",
+            "current_fytd_rcpt_outly_amt": "CURRENCY",
+            "prior_fytd_rcpt_outly_amt": "CURRENCY",
+            "table_nbr": "STRING",
+            "src_line_nbr": "INTEGER",
+            "print_order_nbr": "STRING",
+            "line_code_nbr": "STRING",
+            "data_type_cd": "STRING",
+            "_omitted_keys": [
+              "record_type_cd",
+              "sequence_level_nbr",
+              "sequence_number_cd",
+              "record_fiscal_year",
+              "record_fiscal_quarter",
+              "record_calendar_year",
+              "record_calendar_quarter",
+              "record_calendar_month"
+            ]
+          },
+          "dataFormats": {
+            "record_date": "YYYY-MM-DD",
+            "parent_id": "String",
+            "classification_id": "String",
+            "classification_desc": "String",
+            "current_month_rcpt_outly_amt": "$10.20",
+            "current_fytd_rcpt_outly_amt": "$10.20",
+            "prior_fytd_rcpt_outly_amt": "$10.20",
+            "table_nbr": "String",
+            "src_line_nbr": "10",
+            "print_order_nbr": "String",
+            "line_code_nbr": "String",
+            "data_type_cd": "String",
+            "_omitted_keys": [
+              "record_type_cd",
+              "sequence_level_nbr",
+              "sequence_number_cd",
+              "record_fiscal_year",
+              "record_fiscal_quarter",
+              "record_calendar_year",
+              "record_calendar_quarter",
+              "record_calendar_month"
+            ]
+          },
+          "total-count": 140,
+          "total-pages": 28
+        },
+        "links": {
+          "self": "&page%5Bnumber%5D=1&page%5Bsize%5D=5",
+          "first": "&page%5Bnumber%5D=1&page%5Bsize%5D=5",
+          "prev": null,
+          "next": "&page%5Bnumber%5D=2&page%5Bsize%5D=5",
+          "last": "&page%5Bnumber%5D=28&page%5Bsize%5D=5"
+        }
+      }
+    }
+  ]
+}

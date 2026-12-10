@@ -1,0 +1,63 @@
+{
+  "worldmonitor_operation_id": "GetDisplacementSummary",
+  "source_name": "UNHCR Refugee Statistics API",
+  "source_url": "https://api.unhcr.org/docs/refugee-statistics.html",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official UNHCR statistics; no key documented for the Refugee Statistics / Data Finder APIs. Citation of UNHCR required. Confirm current terms on the official docs.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "unhcr_population",
+      "requested_url": "https://api.unhcr.org/population/v1/population/?limit=5&year=2023",
+      "final_url": "https://api.unhcr.org/population/v1/population/?limit=5&year=2023",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 359,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "UNHCR Refugee Statistics population endpoint, five rows for 2023.",
+      "sample": {
+        "page": 1,
+        "short-url": "290IxA",
+        "maxPages": 1,
+        "total": [],
+        "items": [
+          {
+            "year": 2023,
+            "coo_id": "-",
+            "coo_name": "-",
+            "coo": "-",
+            "coo_iso": "-",
+            "coa_id": "-",
+            "coa_name": "-",
+            "coa": "-",
+            "coa_iso": "-",
+            "refugees": 31637408,
+            "asylum_seekers": 6858501,
+            "returned_refugees": 1126551,
+            "_omitted_keys": [
+              "idps",
+              "returned_idps",
+              "stateless",
+              "ooc",
+              "oip",
+              "hst"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

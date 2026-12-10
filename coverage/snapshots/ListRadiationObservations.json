@@ -1,0 +1,113 @@
+{
+  "worldmonitor_operation_id": "ListRadiationObservations",
+  "source_name": "EPA RadNet and Safecast API",
+  "source_url": "https://www.epa.gov/radnet/radnet-csv-file-downloads",
+  "retrieved_at": "2026-12-10T16:09:02Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "EPA RadNet is US government public data (CSV/REST paths on radnet.epa.gov). Safecast (https://api.safecast.org/) is a public citizen-science API; Safecast documents openness on safecast.org (confirm the current dataset license, often CC0, before redistribution).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "safecast_measurements",
+      "requested_url": "https://api.safecast.org/measurements.json?distance=400&latitude=35.68&longitude=139.69",
+      "final_url": "https://api.safecast.org/measurements.json?distance=400&latitude=35.68&longitude=139.69",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 8223,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:02Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Safecast measurements near Tokyo. An empty list is a real response.",
+      "sample": {
+        "preview": [
+          {
+            "id": 47759181,
+            "user_id": 539,
+            "value": 40.0,
+            "unit": "cpm",
+            "location_name": null,
+            "device_id": null,
+            "original_id": null,
+            "measurement_import_id": 19013,
+            "captured_at": "2015-05-30T01:05:18.000Z",
+            "height": null,
+            "devicetype_id": null,
+            "sensor_id": null,
+            "_omitted_keys": [
+              "station_id",
+              "channel_id",
+              "latitude",
+              "longitude"
+            ]
+          },
+          {
+            "id": 47765162,
+            "user_id": 539,
+            "value": 44.0,
+            "unit": "cpm",
+            "location_name": null,
+            "device_id": null,
+            "original_id": null,
+            "measurement_import_id": 19012,
+            "captured_at": "2015-05-23T06:28:08.000Z",
+            "height": null,
+            "devicetype_id": null,
+            "sensor_id": null,
+            "_omitted_keys": [
+              "station_id",
+              "channel_id",
+              "latitude",
+              "longitude"
+            ]
+          }
+        ],
+        "omitted": 23,
+        "length": 25
+      }
+    },
+    {
+      "label": "epa_radnet",
+      "requested_url": "https://www.epa.gov/radnet/radnet-csv-file-downloads",
+      "final_url": "https://www.epa.gov/radnet/radnet-csv-file-downloads",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 149546,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:02Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "EPA RadNet download page.",
+      "sample": {
+        "title": "RadNet CSV File Downloads | US EPA",
+        "text": "RadNet CSV File Downloads | US EPA Skip to main content An official website of the United States government Here\u2019s how you know Here\u2019s how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock A locked padlock ) or https:// means you\u2019ve safely connected to the .gov website. Share sensitive information only on official, secure websites. JavaScript appears to be disabled on this computer. Please click here to see any active alerts . Menu Search Search Primary navigation Environmental Topics Environmental Topics Air Bed Bugs Chemicals, Toxics, and Pesticide Emergency Response Environmental Information by Location Health Land, Waste, and Cleanup Lead Mold Radon Research Science Topics Water Topics A-Z Topic Index Laws &amp; Regulations Laws &amp; Regulations By Business Sector By Topic Compliance Enforcement Guidance Laws and Executive Orders Regulations Report a Violation Report a Violation Environmental Violations Fraud, Waste or Abuse About EPA About EPA Our Mission and What We Do Headquarters Offices Regional Offices Labs and Research Centers Newsroom Planning, Budget, and",
+        "hrefs": [
+          "https://www.epa.gov/radnet/radnet-csv-file-downloads",
+          "https://www.epa.gov/node/272336",
+          "/themes/epa_theme/images/favicon.ico",
+          "/themes/epa_theme/images/favicon-196.png",
+          "/themes/epa_theme/images/favicon-152.png",
+          "/themes/epa_theme/images/favicon-144.png",
+          "/themes/epa_theme/images/favicon-120.png",
+          "/themes/epa_theme/images/favicon-114.png",
+          "/themes/epa_theme/images/favicon-72.png",
+          "/themes/epa_theme/images/favicon-180.png",
+          "/themes/epa_theme/images/favicon-32.png",
+          "/themes/epa_theme/fonts/source-sans-pro/sourcesanspro-regular-webfont.woff2"
+        ]
+      }
+    }
+  ]
+}

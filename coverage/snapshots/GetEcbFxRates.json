@@ -1,0 +1,36 @@
+{
+  "worldmonitor_operation_id": "GetEcbFxRates",
+  "source_name": "ECB Data Portal EXR / euro foreign-exchange reference rates",
+  "source_url": "https://data.ecb.europa.eu/help/api/data",
+  "retrieved_at": "2026-12-10T16:06:34Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "No API key. ECB statistical data are official; reuse is generally permitted with attribution under ECB/Commission rules. Confirm the ECB copyright notice.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "ecb_usd_eur",
+      "requested_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=8&format=csvdata",
+      "final_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=8&format=csvdata",
+      "status": 503,
+      "content_type": "text/html",
+      "bytes": 8000,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_503",
+      "retrieved_at": "2026-12-10T16:06:34Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "ECB reference rate, USD per EUR, eight observations.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html><html><head><title>Security Check</title><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width\"><style>.col,.icon{position:relative}.error-info,.icon,h1,h6{text-align:center}body{font:16px/18px Helvetica,Arial,sans-serif;margin:0}h1,h2,h6{font-weight:lighter}.ie-arrow,.ie-img,center,hr{display:none}div.logo{width:100%;height:140px}.clearfix:after{content:\"\";display"
+      }
+    }
+  ]
+}

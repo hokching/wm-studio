@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "ListSanctionsPressure",
+  "source_name": "OFAC Sanctions List Service and Canada SEMA consolidated list",
+  "source_url": "https://ofac.treasury.gov/sanctions-list-service",
+  "retrieved_at": "2026-12-10T16:09:31Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official US and Canadian government lists; no commercial licence required to read. US government public data; Canada SEMA list is official GAC data with Crown terms. Do not treat this as legal advice or a certified screening implementation.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: canada_sema: http_404",
+  "calls": [
+    {
+      "label": "ofac_sdn_advanced",
+      "requested_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ADVANCED.XML",
+      "final_url": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/579a0602-bb3e-4924-9658-a13ac60313bc/2026-12-09/30d36ec1-0acc-4973-92aa-0a45691fda91/SDN_ADVANCED.XML?X-Amz-Expires=3600&X-Amz-Security-Token=FwoDYXdzEE4aDMNztvRCC6rKgzdMLyLsBAv4l%2BNIzl3Ge08JYJM%2B5%2B%2B2vxIS29zq5D6gT5cIdw%2BW5rEch2frP3xTX6rrH%2FiG2QEcHO7qZNe7Xxq9zvEhs9quYyjdj2X80Brc2MvFf2%2BI%2FGapazk8VL%2BVGYcbPZ9s7h7obBbTH%2Bv1i11CjKrtFv6EsChIbaMPwP60Lv3ib7bbSbHGVpohob%2Bkj9sLcHBypc7PefC8wr%2BOmmyrYjiZ%2F16a2doZyXxN%2BMw6a1vabh8pJDc2r6vCZVzb%2BYwA9DiKuWNCESPuKUhDfx9H8%2BXq%2FcyNnJEt4BX1S8fU3fH31MN0utW4FUyy7He0zV7PDQ%2BinrtgoxQLuTWG81lGp0q407yfuwZsH%2FMfAIR0hJWKJ1ocetkzzooeCEcYcvo8t5JM2zvX3fZvXUUv7W%2FWqbwL1WVnbXgX9n9waA%2FcoD5fkTscYi9DDSmPDGCpkSBxRnrCwZsW9LlVbd09izy6FayMfj4u8GCGyRl%2FLj98pyzzzinPJbp9ijpkL27LpLAA%2Ff6AYN0HXvAruxoS88lBcrpIKDka%2BHJKOVJNyGtDFdy9ZasrtfeDqC%2BjpwyD7Bma3RTC5kkEOKOfDo1Ts9amHZlf3TGZR8zSEXlaOq2rIm7D0DHIHR%2Bg2EqKFT7NdPuj85LsV7sRewjkdBmI9OzILQFmcOV%2FMcnYZLHBY13zl%2F691AUPSY%2F4g4mDkYS0ORe7%2BzmmYqTU3LZOCMBFmdlVH3hzq3Z%2FUsHvIkkfBAVoOwNRbxO1a%2Fe%2B9mh25eSoHc8rgnneRKaaaC5qSEQ4JCeNKEs6sAS717Qj%2BoRu9lBI732kz%2B2TRjpPwoF3EHN8n6X0KNOP69gGMkEImQQDo9a4jx0W8dqzg6NuZKUucmCidVtpsFC0vNXGsXvyB3qUt92Lc5nd5H%2Fgt%2FgTMVsmylUuTC8AV3Zi3HhnXQ%3D%3D&response-content-disposition=attachment%3B+filename%3D%22sdn_advanced.xml%22&response-content-type=text%2Fxml&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASARBLFPLIIBF6MXV%2F20261210%2Fus-gov-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T160931Z&X-Amz-SignedHeaders=host&X-Amz-Signature=32bc6d59fa1ee6d416b08c01dfed1dcaf8751bbe93b523ec5a2d1fd7500b14bc",
+      "status": 200,
+      "content_type": "text/xml",
+      "bytes": 150000,
+      "truncated": true,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:31Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "OFAC SDN Advanced XML, truncated sample. Canada SEMA is the page below.",
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\r\n<Sanctions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" Version=\"3\" xsi:schemaLocation=\"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADVANCED_XML https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADVANCED_XML.xsd\" xmlns=\"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADVANCED_XML\">\r\n  <DateOfIssue CalendarTypeID=\"1\">\r\n    <Year>2026</Year>\r\n    <Month>12</Month>\r\n    <Day>10</Day>\r\n  </DateOfIssue>\r\n  <ReferenceValueSets>\r\n    <AliasTypeValues>\r\n      <AliasType ID=\"1400\">A.K.A.</AliasType>\r\n      <AliasType ID=\"1401\">F.K.A.</AliasType>\r\n      <AliasType ID=\"1402\">N.K.A.</AliasType>\r\n      <AliasType ID=\"1403\">Name</AliasType>\r\n    </AliasTypeValues>\r\n    <AreaCodeValues>\r\n      <AreaCode ID=\"11029\" CountryID=\"11029\" Description=\"Afghanistan\" AreaCodeTypeID=\"1\">AF</AreaCode>\r\n      <AreaCode ID=\"11030\" CountryID=\"11030\" Description=\"Albania\" AreaCodeTypeID=\"1\">AL</AreaCode>\r\n      <AreaCode ID=\"11031\" CountryID=\"11031\" Description=\"Algeria\" AreaCodeTypeID=\"1\">DZ</AreaCode>\r\n      <AreaCode ID=\"11033\" CountryID=\"11033\" Description=\"Angola\" AreaCodeTypeID=\"1\">AO</AreaCode>\r\n      <AreaCode ID=\"11034\" CountryID=\"11034\" Description=\"Antigua and Barbuda\" AreaCodeTypeID=\"1\">AG</AreaCode>\r\n      <AreaCode ID=\"11035\" CountryID=\"11035\" Description=\"Argentina\" AreaCodeTypeID=\"1\">AR</AreaCode>\r\n      <AreaCode ID=\"11036\" CountryID=\"11036\" Description=\"Armenia\" AreaCodeTypeID=\"1\">AM</AreaCode>\r\n      <AreaCode ID=\"11037\" CountryID=\"11037\" Description=\"Australia\" AreaCodeTypeID=\"1\">AU</AreaCode>\r\n      <AreaCode ID=\"11038\" CountryID=\"11038\" Description=\"Austria\" AreaCodeTypeID=\"1\">AT</AreaCode>\r\n      <AreaCode ID=\"11039\" CountryID=\"11039\" Description=\"Azerbaijan\" AreaCodeTypeID=\"1\">AZ</AreaCode>\r\n      <AreaCode ID=\"11040\" CountryID=\"11040\" Description=\"Bahamas, The\" AreaCodeTypeID=\"1\">BS</AreaCode>\r\n      <AreaCode ID=\"11041\" CountryID=\"11041\" Description=\"Bahrain\" AreaCodeTypeID=\"1\">BH</AreaCode>\r\n      <AreaCode ID=\"11042\" CountryID=\"11042\" Description=\"Bangladesh\" AreaCodeTypeID=\"1\">BD</AreaCode>\r\n      <AreaCode ID=\"11043\" CountryID=\"11043\" Description=\"Barbados\" AreaCodeTypeID=\"1\">BB</AreaCode>\r\n      <AreaCode ID=\"11044\" CountryID=\"11044\" Description=\"Belarus\" AreaCodeTypeID=\"1\">BY</AreaCode>\r\n      <AreaCode ID=\"11045\" CountryID=\"11045\" Description=\"Belgium\" AreaCodeTypeID=\"1\">BE</AreaCode>\r\n      <AreaCode ID=\"11046\" CountryID=\"11046\" Description=\"Belize\" AreaCodeTypeID=\"1\">BZ</AreaCode>\r\n      <AreaCode ID=\"11047\" CountryID=\"11047\" Description=\"Benin\" AreaCodeTypeID=\"1\">BJ</AreaCode>\r\n      <AreaCode ID=\"11049\" CountryID=\"11049\" Description=\"Bolivia\" AreaCodeTypeID=\"1\">BO</AreaCode>\r\n      <AreaCode ID=\"11050\" CountryID=\"11050\" Description=\"Bosnia and Herzegovina\" AreaCodeTypeID=\"1\">BA</AreaCode>\r\n      <AreaCode ID=\"11052\" CountryID=\"11052\" Description=\"Brazil\" AreaCodeTypeID=\"1\">BR</AreaCode>\r\n      <AreaCode ID=\"11054\" CountryID=\"11054\" Description=\"Bulgaria\" AreaCodeTypeID=\"1\">BG</AreaCode>\r\n      <AreaCode ID=\"11055\" CountryID=\"11055\" Description=\"Burkina Faso\" AreaCodeTypeID=\"1\">BF</AreaCode>\r\n      <AreaCode ID=\"11056\" CountryID=\"11056\" Description=\"Burma\" AreaCodeTypeID=\"1\">MM</AreaCode>\r\n      <AreaCode ID=\"11058\" CountryID=\"11058\" Description=\"Cambodia\" AreaCodeTypeID=\"1\">KH</AreaCode>\r\n      <AreaCode ID=\"11060\" CountryID=\"11060\" Description=\"Canada\" AreaCodeTypeID=\"1\">CA</AreaCode>\r\n      <AreaCode ID=\"11061\" CountryID=\"11061\" Description=\"Cabo Verde\" AreaCodeTypeID=\"1\">CV</AreaCode>\r\n      <AreaCode ID=\"11062\" CountryID=\"11062\" Description=\"Central African Republic\" AreaCodeTypeID=\"1\">CF</AreaCode>\r\n      <AreaCode ID=\"11064\" CountryID=\"11064\" Description=\"Chile\" AreaCodeTypeID=\"1\">CL</AreaCode>\r\n      <AreaCode ID=\"11065\" CountryID=\"11065\" Description=\"China\" AreaCodeTypeID=\"1\">CN</AreaCode>\r\n      <AreaCode ID=\"11066\" CountryID=\"11066\" Description=\"Colombia\" AreaCodeT"
+    },
+    {
+      "label": "canada_sema",
+      "requested_url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/sema-lmes.aspx?lang=eng",
+      "final_url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/sema-lmes.aspx?lang=eng",
+      "status": 404,
+      "content_type": "text/html",
+      "bytes": 8000,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_404",
+      "retrieved_at": "2026-12-10T16:09:31Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Global Affairs Canada SEMA sanctions page.",
+      "sample": {
+        "excerpt": "\r\n\r\n<!doctype html>\r\n<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\r\n<meta charset=\"utf-8\" />\r\n<!-- Adobe Analytics RUN PROD 1of2 start --> \r\n<script src=\"//assets.adobedtm.com/be5dfd287373/0127575cd23a/launch-f7c3e6060667.min.js\"></script> \r\n<!-- Adobe Analytics RUN PROD 1of2 end -->\r\n<link href=\"https://wet-boew.github.io/th"
+      }
+    }
+  ]
+}

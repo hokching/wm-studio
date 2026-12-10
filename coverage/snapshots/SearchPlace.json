@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "SearchPlace",
+  "source_name": "OpenStreetMap Nominatim search API",
+  "source_url": "https://nominatim.org/release-docs/latest/api/Search/",
+  "retrieved_at": "2026-12-10T16:07:06Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Same ODbL + Nominatim usage policy as ReverseGeocode (1 req/s on the public instance, attribution, no autocomplete-per-keystroke against the public server).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nominatim_search",
+      "requested_url": "https://nominatim.openstreetmap.org/search?q=Port+of+Rotterdam&format=jsonv2&limit=1",
+      "final_url": "https://nominatim.openstreetmap.org/search?q=Port+of+Rotterdam&format=jsonv2&limit=1",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 533,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:07:06Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Nominatim search sample.",
+      "sample": [
+        {
+          "place_id": 108035965,
+          "licence": "Data \u00a9 OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+          "osm_type": "way",
+          "osm_id": 274539092,
+          "lat": "51.9043330",
+          "lon": "4.4298268",
+          "category": "building",
+          "type": "industrial",
+          "place_rank": 30,
+          "importance": 0.48530758963653003,
+          "addresstype": "building",
+          "name": "Port of Rotterdam",
+          "_omitted_keys": [
+            "display_name",
+            "boundingbox"
+          ]
+        }
+      ]
+    }
+  ]
+}

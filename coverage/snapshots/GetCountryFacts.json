@@ -1,0 +1,48 @@
+{
+  "worldmonitor_operation_id": "GetCountryFacts",
+  "source_name": "Wikidata SPARQL and MediaWiki APIs",
+  "source_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+  "retrieved_at": "2026-12-10T16:06:44Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Wikidata is CC0. Wikipedia text is CC BY-SA 4.0 with attribution. Respect query-service and API user-agent/rate norms.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "wikidata_country_facts",
+      "requested_url": "https://query.wikidata.org/sparql?query=SELECT+%3Fcountry+%3FcountryLabel+%3Fpopulation+%3Fiso+WHERE+%7B%0A++++++%3Fcountry+wdt%3AP31+wd%3AQ6256%3B+wdt%3AP1082+%3Fpopulation%3B+wdt%3AP298+%3Fiso.%0A++++++FILTER%28%3Fiso+IN+%28%22US%22%2C+%22DE%22%2C+%22JP%22%2C+%22BR%22%2C+%22NG%22%29%29%0A++++++SERVICE+wikibase%3Alabel+%7B+bd%3AserviceParam+wikibase%3Alanguage+%22en%22.+%7D%0A++++%7D+LIMIT+5&format=json",
+      "final_url": "https://query.wikidata.org/sparql?query=SELECT+%3Fcountry+%3FcountryLabel+%3Fpopulation+%3Fiso+WHERE+%7B%0A++++++%3Fcountry+wdt%3AP31+wd%3AQ6256%3B+wdt%3AP1082+%3Fpopulation%3B+wdt%3AP298+%3Fiso.%0A++++++FILTER%28%3Fiso+IN+%28%22US%22%2C+%22DE%22%2C+%22JP%22%2C+%22BR%22%2C+%22NG%22%29%29%0A++++++SERVICE+wikibase%3Alabel+%7B+bd%3AserviceParam+wikibase%3Alanguage+%22en%22.+%7D%0A++++%7D+LIMIT+5&format=json",
+      "status": 200,
+      "content_type": "application/sparql-results+json",
+      "bytes": 126,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:44Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Wikidata SPARQL sample of five countries: population and ISO code.",
+      "sample": {
+        "head": {
+          "vars": {
+            "preview": [
+              "country",
+              "countryLabel"
+            ],
+            "omitted": 2,
+            "length": 4
+          }
+        },
+        "results": {
+          "bindings": []
+        }
+      }
+    }
+  ]
+}

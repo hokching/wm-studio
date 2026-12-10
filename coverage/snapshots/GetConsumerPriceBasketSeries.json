@@ -1,0 +1,60 @@
+{
+  "worldmonitor_operation_id": "GetConsumerPriceBasketSeries",
+  "source_name": "Official CPI and FAO GIEWS food prices (not retailer scrapes)",
+  "source_url": "https://www.bls.gov/developers/",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "free_key",
+  "fit": "partial",
+  "license_or_terms": "BLS and most national statistics are official public data (BLS requires a free registration key for its API). FAO GIEWS terms apply to FPMA. There is no openly licensed global multi-retailer grocery scrape equivalent to WorldMonitor's baskets.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [
+    "FRED_API_KEY"
+  ],
+  "detail": "Official CPI sample. Not a retailer basket. Still missing: FRED_API_KEY.",
+  "calls": [
+    {
+      "label": "fao_ffpi_csv",
+      "requested_url": "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv",
+      "final_url": "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv",
+      "status": 200,
+      "content_type": "text/csv",
+      "bytes": 48318,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "FAO Food Price Index. Not a retailer basket and not store-level prices. BLS or FRED CPI still needs a key.",
+      "sample": {
+        "lines": [
+          "FAO Food Price Index,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2014-2016=100,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "Date,Food Price Index,Meat,Dairy,Cereals,Oils,Sugar,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-01,64.4,74.3,53.5,64.1,44.59,87.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-02,64.7,76.8,52.2,62.2,44.50,90.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-03,64.0,78.5,41.4,61.3,45.75,95.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-04,66.0,81.2,48.4,62.8,44.02,94.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-05,64.6,81.8,39.2,62.0,45.50,90.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-06,64.1,84.2,39.2,60.7,43.80,80.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-07,62.9,84.5,39.2,57.9,43.72,74.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "1990-08,61.8,84.5,36.8,55.7,45.37,67.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+        ],
+        "tail": [
+          "2026-06,130.1,130.5,116.9,110.0,192.0,90.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2026-07,131.9,129.4,117.6,113.8,195.7,95.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2026-08,133.9,129.0,119.2,116.8,196.9,107.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2026-09,135.3,126.3,119.4,122.3,198.6,113.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2026-10,133.7,124.9,118.1,116.8,199.2,121.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+          "2026-11,132.0,124.8,119.7,113.6,198.3,109.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+        ],
+        "line_count_in_sample": 447
+      }
+    }
+  ]
+}

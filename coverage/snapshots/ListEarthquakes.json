@@ -1,0 +1,154 @@
+{
+  "worldmonitor_operation_id": "ListEarthquakes",
+  "source_name": "USGS FDSN Event API and Earthquakes Canada FDSN",
+  "source_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+  "retrieved_at": "2026-12-10T16:09:32Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "USGS and NRCan official public FDSN services; no key. US/Canadian government data. The nuclear-test-site proximity flag is WorldMonitor enrichment, not an official USGS field. start/end/min_magnitude params are currently ignored in WorldMonitor (it is a 7-day M4.5+ seed).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "usgs_fdsn",
+      "requested_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-03&minmagnitude=4.5&limit=5",
+      "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-03&minmagnitude=4.5&limit=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 3860,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:32Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "USGS FDSN events, magnitude 4.5 and above, last seven days.",
+      "sample": {
+        "type": "FeatureCollection",
+        "metadata": {
+          "generated": 1796918971000,
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-03&minmagnitude=4.5&limit=5",
+          "title": "USGS Earthquakes",
+          "status": 200,
+          "api": "2.9.0",
+          "limit": 5,
+          "offset": 1
+        },
+        "features": {
+          "preview": [
+            {
+              "type": "Feature",
+              "properties": {
+                "mag": 4.9,
+                "place": "110 km E of Gualaquiza, Ecuador",
+                "time": 1796908591602,
+                "updated": 1796912112040,
+                "tz": null,
+                "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgr",
+                "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uhgr&format=geojson",
+                "felt": null,
+                "cdi": null,
+                "mmi": null,
+                "alert": null,
+                "status": "reviewed",
+                "_omitted_keys": [
+                  "tsunami",
+                  "sig",
+                  "net",
+                  "code",
+                  "ids",
+                  "sources",
+                  "types",
+                  "nst"
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": {
+                  "preview": [
+                    "\u2026",
+                    "\u2026"
+                  ],
+                  "omitted": 1,
+                  "length": 3
+                }
+              },
+              "id": "us6000uhgr"
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "mag": 4.5,
+                "place": "289 km ESE of Levuka, Fiji",
+                "time": 1796900678707,
+                "updated": 1796901662040,
+                "tz": null,
+                "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgd",
+                "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uhgd&format=geojson",
+                "felt": null,
+                "cdi": null,
+                "mmi": null,
+                "alert": null,
+                "status": "reviewed",
+                "_omitted_keys": [
+                  "tsunami",
+                  "sig",
+                  "net",
+                  "code",
+                  "ids",
+                  "sources",
+                  "types",
+                  "nst"
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": {
+                  "preview": [
+                    "\u2026",
+                    "\u2026"
+                  ],
+                  "omitted": 1,
+                  "length": 3
+                }
+              },
+              "id": "us6000uhgd"
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        },
+        "bbox": {
+          "preview": [
+            -178.0828,
+            -18.8971
+          ],
+          "omitted": 4,
+          "length": 6
+        }
+      }
+    },
+    {
+      "label": "canada_fdsn",
+      "requested_url": "https://www.earthquakescanada.nrcan.gc.ca/fdsnws/event/1/query?format=text&starttime=2026-11-26&minmagnitude=3&limit=3",
+      "final_url": "https://www.earthquakescanada.nrcan.gc.ca/fdsnws/event/1/query?format=text&starttime=2026-11-26&minmagnitude=3&limit=3",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 454,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:32Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Earthquakes Canada FDSN text format. geojson is rejected by that service.",
+      "sample": "#EventID|Time|Latitude|Longitude|Depth/km|MagType|Magnitude|EventLocationName\nca2026yeit|2026-12-07T04:39:31.000Z|59.3865|-138.6646|5|ML|3.37|165 km SSW of Haines Junction, YT/165 km SSO de Haines Junction, YT\nca2026ydxu|2026-12-06T23:10:10.000Z|44.0836|-56.6021|10|ML|3.37|363 km SE of Cape Breton, NS/363 km SE de Cape Breton, NS\nca2026ydrp|2026-12-06T20:04:56.000Z|49.0958|-129.4954|10|Mw'|3.19|231 km SW of Port Hardy, BC/231 km SO de Port Hardy, BC\n"
+    }
+  ]
+}

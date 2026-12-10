@@ -1,0 +1,43 @@
+{
+  "worldmonitor_operation_id": "GetBisExchangeRates",
+  "source_name": "BIS Stats API WS_EER",
+  "source_url": "https://stats.bis.org/api-doc/v2/",
+  "retrieved_at": "2026-12-10T16:06:30Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "No API key; BIS attribution and any series-level restrictions as documented by BIS.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "bis_ws_eer_us",
+      "requested_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.US?format=csv&lastNObservations=3",
+      "final_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.US?format=csv&lastNObservations=3",
+      "status": 200,
+      "content_type": "text/csv",
+      "bytes": 374,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:30Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "BIS effective exchange rates, US real broad index, three observations.",
+      "sample": {
+        "lines": [
+          "FREQ,EER_TYPE,EER_BASKET,REF_AREA,UNIT_MEASURE,TIME_FORMAT,COLLECTION,TITLE_TS,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK",
+          "M,R,B,US,882,,A,United States - Real - Broad (64 economies),2026-08,106.7,A,F,",
+          "M,R,B,US,882,,A,United States - Real - Broad (64 economies),2026-09,107.11,A,F,",
+          "M,R,B,US,882,,A,United States - Real - Broad (64 economies),2026-10,108.89,A,F,"
+        ],
+        "tail": [],
+        "line_count_in_sample": 4
+      }
+    }
+  ]
+}

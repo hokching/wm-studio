@@ -1,0 +1,313 @@
+{
+  "worldmonitor_operation_id": "ListServiceStatuses",
+  "source_name": "Vendors' official public status pages",
+  "source_url": "https://www.cloudflarestatus.com/",
+  "retrieved_at": "2026-12-10T16:06:40Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Each vendor's status page (often Atlassian Statuspage JSON) is publicly readable; reuse and scraping limits are set by that vendor. There is no official unified 30-service status API.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "cloudflare_status",
+      "requested_url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+      "final_url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 227986,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "",
+      "sample": {
+        "page": {
+          "id": "yh6f0r4529hb",
+          "name": "Cloudflare Status",
+          "url": "https://www.cloudflarestatus.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-10T16:00:22.230Z"
+        },
+        "components": {
+          "preview": [
+            {
+              "id": "57ctn3f2qsyj",
+              "name": "Amsterdam, Netherlands - (AMS)",
+              "status": "operational",
+              "created_at": "2014-10-27T20:35:05.000Z",
+              "updated_at": "2026-12-10T03:59:57.885Z",
+              "position": 1,
+              "description": null,
+              "showcase": false,
+              "start_date": null,
+              "group_id": "zqxhg7y54vy8",
+              "page_id": "yh6f0r4529hb",
+              "group": false,
+              "_omitted_keys": [
+                "only_show_if_degraded"
+              ]
+            },
+            {
+              "id": "1km35smx8p41",
+              "name": "Cloudflare Sites and Services",
+              "status": "degraded_performance",
+              "created_at": "2014-10-27T21:59:30.000Z",
+              "updated_at": "2026-12-10T11:53:04.238Z",
+              "position": 1,
+              "description": "Sites and services that Cloudflare customers use to interact with the Cloudflare Network and its provided services",
+              "showcase": false,
+              "start_date": null,
+              "group_id": null,
+              "page_id": "yh6f0r4529hb",
+              "group": true,
+              "_omitted_keys": [
+                "only_show_if_degraded",
+                "components"
+              ]
+            }
+          ],
+          "omitted": 485,
+          "length": 487
+        },
+        "incidents": {
+          "preview": [
+            {
+              "id": "fcxza02y1yhq",
+              "name": "Increased HTTP Errors in Beirut, Lebanon",
+              "status": "identified",
+              "created_at": "2026-12-10T14:57:27.599Z",
+              "updated_at": "2026-12-10T15:56:07.000Z",
+              "monitoring_at": null,
+              "resolved_at": null,
+              "impact": "minor",
+              "shortlink": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
+              "started_at": "2026-12-10T14:57:27.599Z",
+              "page_id": "yh6f0r4529hb",
+              "incident_updates": [
+                {
+                  "id": "\u2026",
+                  "status": "\u2026",
+                  "body": "\u2026",
+                  "incident_id": "\u2026",
+                  "created_at": "\u2026",
+                  "updated_at": "\u2026",
+                  "display_at": "\u2026",
+                  "affected_components": "\u2026",
+                  "deliver_notifications": "\u2026",
+                  "custom_tweet": "\u2026",
+                  "tweet_id": "\u2026"
+                }
+              ],
+              "_omitted_keys": [
+                "components",
+                "reminder_intervals"
+              ]
+            },
+            {
+              "id": "xgmf2gi54roi",
+              "name": "SSL Certificate Provisioning Delays",
+              "status": "identified",
+              "created_at": "2026-12-10T11:53:04.238Z",
+              "updated_at": "2026-12-10T12:42:43.909Z",
+              "monitoring_at": null,
+              "resolved_at": null,
+              "impact": "minor",
+              "shortlink": "https://www.cloudflarestatus.com/incidents/xgmf2gi54roi",
+              "started_at": "2026-12-10T11:53:04.236Z",
+              "page_id": "yh6f0r4529hb",
+              "incident_updates": [
+                {
+                  "id": "\u2026",
+                  "status": "\u2026",
+                  "body": "\u2026",
+                  "incident_id": "\u2026",
+                  "created_at": "\u2026",
+                  "updated_at": "\u2026",
+                  "display_at": "\u2026",
+                  "affected_components": "\u2026",
+                  "deliver_notifications": "\u2026",
+                  "custom_tweet": "\u2026",
+                  "tweet_id": "\u2026"
+                },
+                {
+                  "id": "\u2026",
+                  "status": "\u2026",
+                  "body": "\u2026",
+                  "incident_id": "\u2026",
+                  "created_at": "\u2026",
+                  "updated_at": "\u2026",
+                  "display_at": "\u2026",
+                  "affected_components": "\u2026",
+                  "deliver_notifications": "\u2026",
+                  "custom_tweet": "\u2026",
+                  "tweet_id": "\u2026"
+                }
+              ],
+              "_omitted_keys": [
+                "components",
+                "reminder_intervals"
+              ]
+            }
+          ],
+          "omitted": 1,
+          "length": 3
+        },
+        "scheduled_maintenances": {
+          "preview": [
+            {
+              "id": "17qez6qsp3cc",
+              "name": "HKG (Hong Kong) on 2026-12-10",
+              "status": "scheduled",
+              "created_at": "2026-12-04T17:28:42.213Z",
+              "updated_at": "2026-12-04T17:28:42.213Z",
+              "monitoring_at": null,
+              "resolved_at": null,
+              "impact": "maintenance",
+              "shortlink": "https://www.cloudflarestatus.com/incidents/17qez6qsp3cc",
+              "started_at": "2026-12-10T18:00:00.000Z",
+              "page_id": "yh6f0r4529hb",
+              "incident_updates": [
+                {
+                  "id": "\u2026",
+                  "status": "\u2026",
+                  "body": "\u2026",
+                  "incident_id": "\u2026",
+                  "created_at": "\u2026",
+                  "updated_at": "\u2026",
+                  "display_at": "\u2026",
+                  "affected_components": "\u2026",
+                  "deliver_notifications": "\u2026",
+                  "custom_tweet": "\u2026",
+                  "tweet_id": "\u2026"
+                }
+              ],
+              "_omitted_keys": [
+                "components",
+                "scheduled_for",
+                "scheduled_until"
+              ]
+            },
+            {
+              "id": "kbv5zmzpzdbf",
+              "name": "SIN (Singapore) on 2026-12-10",
+              "status": "scheduled",
+              "created_at": "2026-12-04T17:28:42.213Z",
+              "updated_at": "2026-12-04T17:28:42.213Z",
+              "monitoring_at": null,
+              "resolved_at": null,
+              "impact": "maintenance",
+              "shortlink": "https://www.cloudflarestatus.com/incidents/kbv5zmzpzdbf",
+              "started_at": "2026-12-10T18:00:00.000Z",
+              "page_id": "yh6f0r4529hb",
+              "incident_updates": [
+                {
+                  "id": "\u2026",
+                  "status": "\u2026",
+                  "body": "\u2026",
+                  "incident_id": "\u2026",
+                  "created_at": "\u2026",
+                  "updated_at": "\u2026",
+                  "display_at": "\u2026",
+                  "affected_components": "\u2026",
+                  "deliver_notifications": "\u2026",
+                  "custom_tweet": "\u2026",
+                  "tweet_id": "\u2026"
+                }
+              ],
+              "_omitted_keys": [
+                "components",
+                "scheduled_for",
+                "scheduled_until"
+              ]
+            }
+          ],
+          "omitted": 23,
+          "length": 25
+        },
+        "status": {
+          "indicator": "minor",
+          "description": "Partially Degraded Service"
+        }
+      }
+    },
+    {
+      "label": "github_status",
+      "requested_url": "https://www.githubstatus.com/api/v2/summary.json",
+      "final_url": "https://www.githubstatus.com/api/v2/summary.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 4310,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Two vendor status pages, not a universal rollup.",
+      "sample": {
+        "page": {
+          "id": "kctbh9vrtdwd",
+          "name": "GitHub",
+          "url": "https://www.githubstatus.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-10T15:57:25.237Z"
+        },
+        "components": {
+          "preview": [
+            {
+              "id": "8l4ygp009s5s",
+              "name": "Git Operations",
+              "status": "operational",
+              "created_at": "2017-01-31T20:05:05.370Z",
+              "updated_at": "2026-11-25T16:25:34.166Z",
+              "position": 1,
+              "description": "Performance of git clones, pulls, pushes, and associated operations",
+              "showcase": true,
+              "start_date": null,
+              "group_id": null,
+              "page_id": "kctbh9vrtdwd",
+              "group": false,
+              "_omitted_keys": [
+                "only_show_if_degraded"
+              ]
+            },
+            {
+              "id": "4230lsnqdsld",
+              "name": "Webhooks",
+              "status": "operational",
+              "created_at": "2019-11-13T18:00:24.256Z",
+              "updated_at": "2026-12-02T19:08:18.664Z",
+              "position": 2,
+              "description": "Real time HTTP callbacks of user-generated and system events",
+              "showcase": true,
+              "start_date": null,
+              "group_id": null,
+              "page_id": "kctbh9vrtdwd",
+              "group": false,
+              "_omitted_keys": [
+                "only_show_if_degraded"
+              ]
+            }
+          ],
+          "omitted": 10,
+          "length": 12
+        },
+        "incidents": [],
+        "scheduled_maintenances": [],
+        "status": {
+          "indicator": "none",
+          "description": "All Systems Operational"
+        }
+      }
+    }
+  ]
+}

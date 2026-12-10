@@ -1,0 +1,162 @@
+{
+  "worldmonitor_operation_id": "ListPredictionMarkets",
+  "source_name": "Polymarket Gamma API and Metaculus API",
+  "source_url": "https://docs.polymarket.com/getting-started/api",
+  "retrieved_at": "2026-12-10T16:09:02Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Polymarket public market metadata requires no credentials; subject to Polymarket terms. Metaculus has its own API terms. PredictIt/Kalshi have more restrictive or key-gated access and are not relied on here as the primary open path.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "polymarket_markets",
+      "requested_url": "https://gamma-api.polymarket.com/markets?limit=3&active=true",
+      "final_url": "https://gamma-api.polymarket.com/markets?limit=3&active=true",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 17220,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:02Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Polymarket Gamma markets. Crowd contracts, not a forecast product.",
+      "sample": {
+        "preview": [
+          {
+            "id": "559651",
+            "question": "Xi Jinping out before 2027?",
+            "conditionId": "0xa467b14d51f01b957109d9cbb1d6c124fab2a089d52ed8f471d23c2812e743b7",
+            "slug": "xi-jinping-out-before-2027",
+            "resolutionSource": "",
+            "endDate": "2027-01-01T04:59:00Z",
+            "liquidity": "519550.44789",
+            "startDate": "2025-07-03T20:37:00.228Z",
+            "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/xi-jinping-out-in-2025-EjF4SM20eaa3.jpg",
+            "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/xi-jinping-out-in-2025-EjF4SM20eaa3.jpg",
+            "description": "This market will resolve to \"Yes\" if China's General Secretary of the Communist Party, Xi Jinping, is removed from power for any length of time between July 3, 2025, and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nCCP General Secretary Xi Jinping will be considered removed from power if he announces his resignation from his role as General Secretary, or is otherwise dismissed, detained, disqualified, or otherwise loses his position or is prevented from fulfillin\u2026",
+            "outcomes": "[\"Yes\", \"No\"]",
+            "_omitted_keys": [
+              "outcomePrices",
+              "volume",
+              "active",
+              "closed",
+              "createdAt",
+              "updatedAt",
+              "new",
+              "featured"
+            ]
+          },
+          {
+            "id": "559652",
+            "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+            "conditionId": "0x0f49db97f71c68b1e42a6d16e3de93d85dbf7d4148e3f018eb79e88554be9f75",
+            "slug": "will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568",
+            "resolutionSource": "",
+            "endDate": "2028-11-08T04:59:00Z",
+            "liquidity": "424217.05904",
+            "startDate": "2025-07-11T18:35:56.805Z",
+            "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/pf26-gavin-newsom-d-84c5fe8c63.jpg",
+            "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/pf26-gavin-newsom-d-84c5fe8c63.jpg",
+            "description": "This market will resolve to \u201cYes\u201d if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources.\n\nAny replacement of the democratic nominee before election day will not change the resolution of the market.",
+            "outcomes": "[\"Yes\", \"No\"]",
+            "_omitted_keys": [
+              "outcomePrices",
+              "volume",
+              "active",
+              "closed",
+              "createdAt",
+              "updatedAt",
+              "new",
+              "featured"
+            ]
+          }
+        ],
+        "omitted": 1,
+        "length": 3
+      }
+    },
+    {
+      "label": "metaculus_questions",
+      "requested_url": "https://www.metaculus.com/api2/questions/?limit=3",
+      "final_url": "https://www.metaculus.com/api2/questions/?limit=3",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 14279,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:02Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Metaculus public questions.",
+      "sample": {
+        "count": 8080,
+        "next": "https://www.metaculus.com/api2/questions/?include_coherence=false&include_cp_history=false&include_cp_scores=false&include_movements=false&limit=3&offset=3",
+        "previous": null,
+        "results": {
+          "preview": [
+            {
+              "id": 46939,
+              "title": "Will the French Parliament pass the 2027 national budget by vote before 2027?",
+              "short_title": "Will the French Parliament pass the 2027 national budget by vote before 2027?",
+              "url_title": "Will the French Parliament pass the 2027 national budget by vote before 2027?",
+              "slug": "will-the-french-parliament-pass-the-2027-national-budget-by-vote-before-2027",
+              "author_id": 168191,
+              "author_username": "ADQ",
+              "coauthors": [],
+              "created_at": "2026-12-06T04:27:17.779627Z",
+              "published_at": "2026-12-10T15:00:00Z",
+              "edited_at": "2026-12-10T16:08:28.263765Z",
+              "curation_status": "approved",
+              "_omitted_keys": [
+                "curation_status_updated_at",
+                "comment_count",
+                "status",
+                "resolved",
+                "actual_close_time",
+                "scheduled_close_time",
+                "scheduled_resolve_time",
+                "actual_resolve_time"
+              ]
+            },
+            {
+              "id": 46938,
+              "title": "Will the EU formally adopt a 22nd package of sanctions against Russia before January 1, 2027?",
+              "short_title": "Will the EU formally adopt a 22nd Russia sanctions package before Jan 1, 2027?",
+              "url_title": "Will the EU formally adopt a 22nd Russia sanctions package before Jan 1, 2027?",
+              "slug": "will-the-eu-formally-adopt-a-22nd-russia-sanctions-package-before-jan-1-2027",
+              "author_id": 115975,
+              "author_username": "johnnycaffeine",
+              "coauthors": [],
+              "created_at": "2026-12-06T04:27:04.782243Z",
+              "published_at": "2026-12-10T12:00:00Z",
+              "edited_at": "2026-12-10T15:00:00.281255Z",
+              "curation_status": "approved",
+              "_omitted_keys": [
+                "curation_status_updated_at",
+                "comment_count",
+                "status",
+                "resolved",
+                "actual_close_time",
+                "scheduled_close_time",
+                "scheduled_resolve_time",
+                "actual_resolve_time"
+              ]
+            }
+          ],
+          "omitted": 1,
+          "length": 3
+        }
+      }
+    }
+  ]
+}

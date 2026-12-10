@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "ListAviationNews",
+  "source_name": "Publisher aviation RSS feeds (e.g. FlightGlobal)",
+  "source_url": "https://www.flightglobal.com/",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Public RSS/web pages are readable but remain copyrighted journalism. Redistribution and commercial reuse are restricted by each publisher's terms.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "flightglobal",
+      "requested_url": "https://www.flightglobal.com/",
+      "final_url": "https://www.flightglobal.com/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 97554,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Publisher page for FlightGlobal. Journalism stays copyrighted.",
+      "sample": {
+        "title": "FlightGlobal - Pioneering aviation news and insight",
+        "text": "FlightGlobal - Pioneering aviation news and insight Home Facebook LinkedIn YouTube Advertise Contact us Subscribe subscribe log in Username Password Remember login Forgot password? Menu Home News Aerospace All aerospace MRO Systems &amp; interiors Helicopters Civil UAVs Air Transport All air transport Airframers Engines Aircraft programmes Orders &amp; deliveries Space Safety Business &amp; General Aviation Region Europe Africa North America Latin America Asia Pacific Middle East Analysis Interviews In Depth Podcasts Airlines All airlines Strategy Networks Fleets Defence All defence Helicopters Fixed-wing Uncrewed Propulsion Munitions Flight International Latest Issue Flight International digital edition Subscribe Flight International Opinion 110 years of Flight Airbus at 50 Events &#038; Webinars Events &#038; webinars Airline Strategy Awards Airlines 2026 Industry events Jobs Airline Business Agenda Profiles Financials Traffic and capacity Fleets Indicators Rankings search search searchclose Trending now: FlightGlobal podcast &#8211; listen now Paid content Industry events ANALYSIS Has time finally run out for the airline that \u2018refuses to die\u2019? SpiceJet has dealt with multiple cr",
+        "hrefs": [
+          "https://www.flightglobal.com/",
+          "https://www.flightglobal.com/page/2/",
+          "//hcaptcha.com",
+          "//ppt.promedia.nl",
+          "//fonts.googleapis.com",
+          "//cdnjs.cloudflare.com",
+          "https://www.flightglobal.com/wp-content/plugins/pmgAirlineBusiness/airline-business.css?ver=1784806885",
+          "https://www.flightglobal.com/wp-content/plugins/pmgAirlineBusiness/powerbi.css?ver=1784806885",
+          "https://ppt.promedia.nl/client.css?ver=0.0.5",
+          "https://fonts.googleapis.com/css2?family=Hind:ital,wght@0,400;0,600;1,400;1,600&#038;display=swap",
+          "//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css?ver=4.7.0",
+          "https://www.flightglobal.com/wp-content/themes/pmgnews/style.css?ver=1796001833"
+        ]
+      }
+    }
+  ]
+}

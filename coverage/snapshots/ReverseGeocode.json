@@ -1,0 +1,52 @@
+{
+  "worldmonitor_operation_id": "ReverseGeocode",
+  "source_name": "OpenStreetMap Nominatim reverse API",
+  "source_url": "https://nominatim.org/release-docs/latest/api/Reverse/",
+  "retrieved_at": "2026-12-10T16:06:58Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "OSM data is ODbL (share-alike, attribution required: \u00a9 OpenStreetMap contributors). The public nominatim.openstreetmap.org instance allows at most 1 request/second, requires a meaningful User-Agent, and forbids bulk/systematic query patterns. Self-hosting is the path for heavier use. Policy: https://operations.osmfoundation.org/policies/nominatim/",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nominatim_reverse",
+      "requested_url": "https://nominatim.openstreetmap.org/reverse?lat=51.9496&lon=4.1453&format=jsonv2",
+      "final_url": "https://nominatim.openstreetmap.org/reverse?lat=51.9496&lon=4.1453&format=jsonv2",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 664,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:58Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Nominatim reverse sample at the Port of Rotterdam. One request per second.",
+      "sample": {
+        "place_id": 107821428,
+        "licence": "Data \u00a9 OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+        "osm_type": "way",
+        "osm_id": 7573956,
+        "lat": "51.9494234",
+        "lon": "4.1452121",
+        "category": "highway",
+        "type": "unclassified",
+        "place_rank": 26,
+        "importance": 0.05338550774395358,
+        "addresstype": "unclassified",
+        "name": "Rijndwarsweg",
+        "_omitted_keys": [
+          "display_name",
+          "address",
+          "boundingbox"
+        ]
+      }
+    }
+  ]
+}

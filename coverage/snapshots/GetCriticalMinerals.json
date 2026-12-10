@@ -1,0 +1,85 @@
+{
+  "worldmonitor_operation_id": "GetCriticalMinerals",
+  "source_name": "USGS Mineral Commodity Summaries and related official mineral statistics",
+  "source_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+  "retrieved_at": "2026-12-10T16:09:34Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "USGS MCS is official US government public data (typically public domain with citation). IEA critical minerals work is partly public and partly subscription \u2014 prefer USGS/BGS as the free official path. WorldMonitor does not name the indicator vendor in this operation.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "usgs_mcs",
+      "requested_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "final_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 98365,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:34Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "USGS Mineral Commodity Summaries page. No criticality score is computed.",
+      "sample": {
+        "title": "Mineral Commodity Summaries | U.S. Geological Survey",
+        "text": "Mineral Commodity Summaries | U.S. Geological Survey Skip to main content An official website of the United States government Here's how you know Here's how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( ) or https:// means you\u2019ve safely connected to the .gov website. Share sensitive information only on official, secure websites. U.S. Geological Survey Science Science Explorer Biology Climate Coasts Energy Environmental Health Geology Information Systems Maps and Mapping Minerals Methods and Analysis Natural Hazards Ocean Planetary Science Science Technology Water Mission Areas Core Science Systems Ecosystems Geology, Energy, and Minerals Natural Hazards Water Resources Programs Regions Northeast Region Southeast Region Midcontinent Region Rocky Mountain Region Southwest Region Alaska Region Northwest-Pacific Islands Region Science Centers Observatories Laboratories Frequently Asked Questions Educational Resources Special Topics Products Data Data Management Data Releases Real-time Data All Data Maps Geologic Maps Map Releases Topographic (Topo) Maps Volcanic Maps All Ma",
+        "hrefs": [
+          "/themes/custom/usgs_tantalum/manifest.json",
+          "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+          "/themes/custom/usgs_tantalum/favicon.ico",
+          "/core/assets/vendor/jquery.ui/themes/base/core.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/controlgroup.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/checkboxradio.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/resizable.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/button.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/dialog.css?tptt9a",
+          "/core/modules/system/css/components/align.module.css?tptt9a",
+          "/core/modules/system/css/components/container-inline.module.css?tptt9a",
+          "/core/modules/system/css/components/clearfix.module.css?tptt9a"
+        ]
+      }
+    },
+    {
+      "label": "usgs_mcs_file",
+      "requested_url": "https://www.usgs.gov/themes/custom/usgs_tantalum/manifest.json",
+      "final_url": "https://www.usgs.gov/themes/custom/usgs_tantalum/manifest.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 406,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:34Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Data link discovered on the official page.",
+      "sample": {
+        "name": "U.S. Geological Survey",
+        "short_name": "USGS",
+        "description": "Science for a changing world",
+        "start_url": "https://www.usgs.gov/",
+        "display": "standalone",
+        "lang": "en",
+        "dir": "ltr",
+        "icons": [
+          {
+            "src": "/themes/custom/usgs_tantalum/favicon.ico",
+            "sizes": "48x48"
+          }
+        ],
+        "theme_color": "#00264a",
+        "background_color": "#FFFFFF",
+        "orientation": "any"
+      }
+    }
+  ]
+}

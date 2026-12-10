@@ -1,0 +1,94 @@
+{
+  "worldmonitor_operation_id": "ListCyberThreats",
+  "source_name": "CISA KEV catalog and NVD CVE API",
+  "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "CISA KEV and NIST NVD are US government public data. AlienVault OTX requires a free key and has its own terms. WorldMonitor's indicator cache source list is not named in the spec.",
+  "confidence": "medium",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "cisa_kev",
+      "requested_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "final_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 200000,
+      "truncated": true,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "CISA Known Exploited Vulnerabilities catalog. Sample is truncated.",
+      "sample": "{\n    \"title\": \"CISA Catalog of Known Exploited Vulnerabilities\",\n    \"catalogVersion\": \"2026.12.10\",\n    \"dateReleased\": \"2026-12-10T15:32:03.5045Z\",\n    \"count\": 1824,\n    \"vulnerabilities\": [\n        {\n            \"cveID\": \"CVE-2026-136858\",\n            \"vendorProject\": \"JetBrains\",\n            \"product\": \"TeamCity\",\n            \"vulnerabilityName\": \"JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability\",\n            \"dateAdded\": \"2026-12-10\",\n            \"shortDescription\": \"JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.\",\n            \"requiredAction\": \"Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\\u2019s \\u201cForensics Triage Requirements\\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.\",\n            \"dueDate\": \"2026-12-13\",\n            \"knownRansomwareCampaignUse\": \"Unknown\",\n            \"forensicTriage\": \"Yes\",\n            \"notes\": \"https:\\/\\/blog.jetbrains.com\\/teamcity\\/2026\\/12\\/cve-2026-136858 ; BOD 26-04: https:\\/\\/www.cisa.gov\\/news-events\\/directives\\/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https:\\/\\/www.cisa.gov\\/news-events\\/directives\\/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https:\\/\\/nvd.nist.gov\\/vuln\\/detail\\/CVE-2026-136858\",\n            \"cwes\": [\n                \"CWE-639\"\n            ]\n        },\n        {\n            \"cveID\": \"CVE-2026-147577\",\n            \"vendorProject\": \"Fortinet\",\n            \"product\": \"FortiAnalyzer and FortiManager\",\n            \"vulnerabilityName\": \"Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability\",\n            \"dateAdded\": \"2026-12-10\",\n            \"shortDescription\": \"Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.\",\n            \"requiredAction\": \"Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\\u2019s \\u201cForensics Triage Requirements\\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.\",\n            \"dueDate\": \"2026-12-13\",\n            \"knownRansomwareCampaignUse\": \"Unknown\",\n            \"forensicTriage\": \"Yes\",\n            \"notes\": \"https:\\/\\/www.fortiguard.com\\/psirt\\/FG-IR-26-290 ; BOD 26-04: https:\\/\\/www.cisa.gov\\/news-events\\/directives\\/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https:\\/\\/www.cisa.gov\\/news-events\\/directives\\/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https:\\/\\/nvd.nist.gov\\/vuln\\/detail\\/CVE-2026-147577\",\n            \"cwes\": [\n                \"CWE-287\"\n            ]\n        },\n        {\n            \"cveID\": \"CVE-2026-0342\",\n            \"vendorProject\": \"Palo Alto Networks\",\n            \"product\": \"PAN-OS\",\n            \"vulnerabilityName\": \"Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability\",\n        "
+    },
+    {
+      "label": "nvd_cve",
+      "requested_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1",
+      "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2517,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:33Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NVD CVE 2.0, one record. No NVD API key is sent.",
+      "sample": {
+        "resultsPerPage": 1,
+        "startIndex": 0,
+        "totalResults": 444717,
+        "format": "NVD_CVE",
+        "version": "2.0",
+        "timestamp": "2026-12-10T16:06:33.164",
+        "vulnerabilities": [
+          {
+            "cve": {
+              "id": "CVE-1999-0095",
+              "sourceIdentifier": "cve@mitre.org",
+              "published": "1988-10-01T04:00:00.000",
+              "lastModified": "2026-06-16T21:47:34.460",
+              "vulnStatus": "Modified",
+              "cveTags": [],
+              "descriptions": [
+                "\u2026",
+                "\u2026"
+              ],
+              "affected": [
+                "\u2026"
+              ],
+              "metrics": {
+                "cvssMetricV2": "\u2026"
+              },
+              "weaknesses": [
+                "\u2026"
+              ],
+              "configurations": [
+                "\u2026"
+              ],
+              "references": {
+                "preview": [
+                  "\u2026",
+                  "\u2026"
+                ],
+                "omitted": 8,
+                "length": 10
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

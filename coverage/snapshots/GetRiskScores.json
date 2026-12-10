@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "GetRiskScores",
+  "source_name": "INFORM Risk Index (closest official composite); not the same score",
+  "source_url": "https://drmkc.jrc.ec.europa.eu/inform-index",
+  "retrieved_at": "2026-12-10T16:06:54Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "INFORM is an official EC JRC / IASC humanitarian risk index; check INFORM download terms. WorldMonitor's composite and 'strategic assessments' are a product, not INFORM.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "inform_risk",
+      "requested_url": "https://drmkc.jrc.ec.europa.eu/inform-index",
+      "final_url": "https://drmkc.jrc.ec.europa.eu/inform-index",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 111040,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:54Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "INFORM Risk page. This is a different model from any WorldMonitor score.",
+      "sample": {
+        "title": "INFORM - Global, open-source risk assessment for humanitarian crises and disasters",
+        "text": "INFORM - Global, open-source risk assessment for humanitarian crises and disasters Search Log in DRMKC - INFORM Ask INFORM Menu Close Menu Back Home INFORM Risk Risk Facts &amp; Figures Results and data Country Risk Profile Methodology Data Sources Map Explorer INFORM Epidemic Risk Index INFORM COVID-19 Risk INFORM COVID-19 Warning (beta version) INFORM COVID-19 Warning Datasources INFORM Subnational Risk Bosnia and Herzegovina Kyrgyz Republic INFORM based - Kenya Georgia Albania Armenia Eswatini Sahel Central Asia Latin America and Caribbean Lebanon Chad Honduras Niger Moldova South East Europe Bangladesh Myanmar Greater Horn of Africa South Caucasus Central Asia &amp; Caucasus Colombia Guatemala Subnational Training INFORM Warning INFORM Warning platform INFORM Severity Severity Facts &amp; Figures About INFORM Severity Index Results and data Severity Crisis Profile Methodology INFORM Climate Change INFORM Climate Change Tool About INFORM Climate Change Results and data Methodology Exploratory Analysis About Publications INFORM Users statistic DRMKC INFORM Home Home INFORM is a multi-stakeholder forum for developing shared, quantitative analysis to support humanitarian and develo",
+        "hrefs": [
+          "/inform-index/Resources/Shared/stylesheets/dnndefault/7.0.0/default.css?cdv=649",
+          "/inform-index/DesktopModules/HTML/module.css?cdv=649",
+          "/inform-index/DesktopModules/MVC/InformDownloadManager/module.css?cdv=649",
+          "/Inform-Index/Resources/Search/SearchSkinObjectPreview.css?cdv=649",
+          "/Inform-Index/Portals/_default/skins/inform_ecl/skin.css?cdv=649",
+          "/inform-index/Portals/0/portal.css?cdv=649",
+          "/inform-index/Portals/0/favicon.ico?ver=j6znbFk3aFVBLR6U1NWUBA%3d%3d",
+          "/inform-index/Portals/_default/skins/inform_ecl/dist/styles/ecl-ec-preset-full.css",
+          "/inform-index/Portals/_default/skins/inform_ecl/dist/styles/ecl-ec-preset-full-print.css",
+          "javascript:__doPostBack(&#39;dnn$eclHeader$dnnSearch$cmdSearch&#39;,&#39;&#39;)",
+          "/",
+          "https://drmkc.jrc.ec.europa.eu/inform-index/LoginPage?returnurl=%2finform-index"
+        ]
+      }
+    }
+  ]
+}

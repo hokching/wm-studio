@@ -1,0 +1,36 @@
+{
+  "worldmonitor_operation_id": "GetAirportOpsSummary",
+  "source_name": "FAA NAS Status and ASPM/OPS reports",
+  "source_url": "https://nasstatus.faa.gov/api/airport-events",
+  "retrieved_at": "2026-12-10T16:06:27Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "FAA NAS Status is a public US government feed; ASPM may have separate registration. Terms not fully confirmed.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "faa_airport_events",
+      "requested_url": "https://nasstatus.faa.gov/api/airport-events",
+      "final_url": "https://nasstatus.faa.gov/api/airport-events",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 397,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_403",
+      "retrieved_at": "2026-12-10T16:06:27Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "FAA NAS Status airport events.",
+      "sample": {
+        "excerpt": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;nasstatus&#46;faa&#46;gov&#47;api&#47;airport&#45;events\" on this server.<P>\nReference&#32;&#35;18&#46;620c0317&#46;1796918787&#46;6f91d38f\n<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;620c0317&#46;1796918787&#46;6f91d38f</P>\n</BODY>\n</HTML>\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "worldmonitor_operation_id": "ListClimateDisasters",
+  "source_name": "ReliefWeb, GDACS, NASA EONET and NASA FIRMS",
+  "source_url": "https://apidoc.reliefweb.int/",
+  "retrieved_at": "2026-12-10T16:06:27Z",
+  "access": "free_key",
+  "fit": "exact_upstream",
+  "license_or_terms": "ReliefWeb requires an approved appname on every call. EONET is keyless. GDACS public API/RSS. FIRMS requires a free MAP_KEY. Each source has its own reuse terms; US government sources are generally public domain.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [
+    "RELIEFWEB_APPNAME"
+  ],
+  "detail": "ReliefWeb appname. NASA FIRMS remains a separate key. EONET is fetched without a key. Still missing: RELIEFWEB_APPNAME.",
+  "calls": [
+    {
+      "label": "nasa_eonet",
+      "requested_url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=10&status=open",
+      "final_url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=10&status=open",
+      "status": 200,
+      "content_type": "application/rss+xml",
+      "bytes": 13323,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:27Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "EONET is the keyless component named beside ReliefWeb and FIRMS.",
+      "sample": {
+        "title": "EONET Events",
+        "description": "Natural events from EONET.",
+        "link": "https://eonet.gsfc.nasa.gov/api/v3/events",
+        "events": {
+          "preview": [
+            {
+              "id": "EONET_26968",
+              "title": "Tropical Cyclone Kaani",
+              "description": null,
+              "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26968",
+              "closed": null,
+              "categories": [
+                {
+                  "id": "\u2026",
+                  "title": "\u2026"
+                }
+              ],
+              "sources": [
+                {
+                  "id": "\u2026",
+                  "url": "\u2026"
+                }
+              ],
+              "geometry": {
+                "preview": [
+                  {
+                    "magnitudeValue": "\u2026",
+                    "magnitudeUnit": "\u2026",
+                    "date": "\u2026",
+                    "type": "\u2026",
+                    "coordinates": "\u2026"
+                  },
+                  {
+                    "magnitudeValue": "\u2026",
+                    "magnitudeUnit": "\u2026",
+                    "date": "\u2026",
+                    "type": "\u2026",
+                    "coordinates": "\u2026"
+                  }
+                ],
+                "omitted": 7,
+                "length": 9
+              }
+            },
+            {
+              "id": "EONET_26869",
+              "title": "Tropical Cyclone Bertrand",
+              "description": null,
+              "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26869",
+              "closed": null,
+              "categories": [
+                {
+                  "id": "\u2026",
+                  "title": "\u2026"
+                }
+              ],
+              "sources": [
+                {
+                  "id": "\u2026",
+                  "url": "\u2026"
+                }
+              ],
+              "geometry": {
+                "preview": [
+                  {
+                    "magnitudeValue": "\u2026",
+                    "magnitudeUnit": "\u2026",
+                    "date": "\u2026",
+                    "type": "\u2026",
+                    "coordinates": "\u2026"
+                  },
+                  {
+                    "magnitudeValue": "\u2026",
+                    "magnitudeUnit": "\u2026",
+                    "date": "\u2026",
+                    "type": "\u2026",
+                    "coordinates": "\u2026"
+                  }
+                ],
+                "omitted": 27,
+                "length": 29
+              }
+            }
+          ],
+          "omitted": 8,
+          "length": 10
+        }
+      }
+    }
+  ]
+}

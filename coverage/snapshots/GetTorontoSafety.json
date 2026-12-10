@@ -1,0 +1,189 @@
+{
+  "worldmonitor_operation_id": "GetTorontoSafety",
+  "source_name": "Toronto Police Service Public Safety Data Portal",
+  "source_url": "https://opendata-torontops.opendata.arcgis.com/pages/open-data",
+  "retrieved_at": "2026-12-10T16:09:30Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official TPS open data; typically an open government licence (confirm the dataset licence on the portal, e.g. City of Toronto or TPS terms). Locations may be offset for privacy. No key for the public portal.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "toronto_police_catalog",
+      "requested_url": "https://opendata-torontops.opendata.arcgis.com/api/search/v1/collections/dataset/items?limit=2",
+      "final_url": "https://opendata-torontops.opendata.arcgis.com/api/search/v1/collections/dataset/items?limit=2",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 29249,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:30Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Toronto Police open-data catalog search.",
+      "sample": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "id": "724113c886ee4df2b917dcc047f82d26",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+              "snippet": "Intimate Partner and Family Violence occurrences by reported year.",
+              "extent": null,
+              "commentsEnabled": true,
+              "groupDesignations": null,
+              "access": "public",
+              "apiToken2ExpirationDate": -1,
+              "typeKeywords": {
+                "preview": [
+                  "\u2026",
+                  "\u2026"
+                ],
+                "omitted": 7,
+                "length": 9
+              },
+              "description": "<p>This data set includes all verified Intimate Partner Violence occurrences investigated by Toronto Police Service by reported date since 2014. The Intimate Partner Violence categories include Family, Intimate Partner, and Unclassified. Count is an aggregated count of Intimate Partner Violence by fields listed in the dataset.</p><p><a target='_blank' href='https://data.tps.ca/pages/0b1ac7fc90e44497b6602edd610cd49f' rel='nofollow ugc noopener noreferrer'>Intimate Partner Violence Dashboard</a></\u2026",
+              "licenseInfo": "",
+              "ownerId": "d5f606fff59d3129dcf371b376cffa61",
+              "title": "Intimate Partner and Family Violence Open Data",
+              "type": "Feature Service",
+              "_omitted_keys": [
+                "orgId",
+                "screenshots",
+                "subInfo",
+                "advancedSettings",
+                "appCategories",
+                "modified",
+                "avgRating",
+                "id"
+              ]
+            },
+            "time": null,
+            "links": [
+              {
+                "rel": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "href": "\u2026"
+              },
+              {
+                "rel": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "href": "\u2026"
+              }
+            ]
+          },
+          {
+            "id": "79c8e950bfe54ce39334ba108e1b325f",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+              "snippet": "Persons in crisis calls for service attended.",
+              "extent": null,
+              "commentsEnabled": true,
+              "groupDesignations": null,
+              "access": "public",
+              "apiToken2ExpirationDate": -1,
+              "typeKeywords": {
+                "preview": [
+                  "\u2026",
+                  "\u2026"
+                ],
+                "omitted": 7,
+                "length": 9
+              },
+              "description": "<div>This dataset includes all Persons in Crisis (PIC) calls for service attended (CFSA), including the following Event Types: Attempt Suicide, Elopee, Fall from Heights, Overdose, Person in Crisis and Threaten Suicide. To protect the privacy of individuals involved in Calls for Service, these Event Types have been aggregated into Person in Crisis calls (Person in Crisis, Elopee), Suicide-related calls (Attempt Suicide, Fall from Heights and Threaten Suicide), and Overdose calls. This dataset in\u2026",
+              "licenseInfo": "<p style='margin:18pt 0cm 9pt; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; background:rgb(248, 248, 248);'><span style='font-size:24pt; font-family:&quot;Avenir Next&quot;, serif; color:rgb(2, 42, 86);'>Open Government Licence \u2013 Ontario</span><br /></p><p style='margin:18pt 0cm 9pt; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir\u2026",
+              "ownerId": "d5f606fff59d3129dcf371b376cffa61",
+              "title": "Persons in Crisis Calls for Service Attended Open Data",
+              "type": "Feature Service",
+              "_omitted_keys": [
+                "orgId",
+                "screenshots",
+                "subInfo",
+                "advancedSettings",
+                "appCategories",
+                "modified",
+                "avgRating",
+                "id"
+              ]
+            },
+            "time": null,
+            "links": [
+              {
+                "rel": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "href": "\u2026"
+              },
+              {
+                "rel": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "href": "\u2026"
+              }
+            ]
+          }
+        ],
+        "timestamp": "2026-12-10T16:09:30.571Z",
+        "numberMatched": 71,
+        "numberReturned": 2,
+        "links": {
+          "preview": [
+            {
+              "rel": "self",
+              "type": "application/geo+json",
+              "title": "This document as GeoJSON",
+              "href": "https://opendata-torontops.opendata.arcgis.com/api/search/v1/collections/dataset/items"
+            },
+            {
+              "rel": "next",
+              "type": "application/geo+json",
+              "title": "items (next)",
+              "href": "https://opendata-torontops.opendata.arcgis.com/api/search/v1/collections/dataset/items?limit=2&startindex=3"
+            }
+          ],
+          "omitted": 1,
+          "length": 3
+        }
+      }
+    },
+    {
+      "label": "toronto_police_portal",
+      "requested_url": "https://data.torontopolice.on.ca/",
+      "final_url": "https://data.tps.ca/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 52134,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:30Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Toronto Police Service open-data portal.",
+      "sample": {
+        "title": "Toronto Police Service Public Safety Data Portal",
+        "text": "Toronto Police Service Public Safety Data Portal --> -->",
+        "hrefs": [
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/vendor-9e3b869413c8ca5dca96a541db80b8f0.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/chunk.63222.c7dc5926dbcef1662ed5.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/chunk.33524.4909cf4422c829e16ce2.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/opendata-ui-e88870a1342c1fe4d81df751077f8ff2.css",
+          "https://hubcdn.arcgis.com/opendata-ui/assets/assets/opendata-rtl-70804ce4169ca8100522de9ee43d9c2b.css",
+          "//cdn.rawgit.com/morteza/bootstrap-rtl/v3.3.4/dist/css/bootstrap-rtl.min.css"
+        ]
+      }
+    }
+  ]
+}

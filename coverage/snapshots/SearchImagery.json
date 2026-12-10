@@ -1,0 +1,280 @@
+{
+  "worldmonitor_operation_id": "SearchImagery",
+  "source_name": "STAC catalogs (Element84 Earth Search, Microsoft Planetary Computer, Copernicus)",
+  "source_url": "https://planetarycomputer.microsoft.com/docs/overview/about",
+  "retrieved_at": "2026-12-10T16:06:40Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Public STAC endpoints; some providers require a free account for signed asset URLs (Planetary Computer, Copernicus Dataspace). Scene licenses vary (USGS Landsat/Sentinel typically open; commercial constellations are not). Confirm each collection's license.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "earth_search_sentinel2",
+      "requested_url": "https://earth-search.aws.element84.com/v1/search",
+      "final_url": "https://earth-search.aws.element84.com/v1/search",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 21517,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Element84 Earth Search STAC sample, one Sentinel-2 scene.",
+      "sample": {
+        "type": "FeatureCollection",
+        "stac_version": "1.0.0",
+        "stac_extensions": [],
+        "context": {
+          "limit": 1,
+          "matched": 973,
+          "returned": 1
+        },
+        "numberMatched": 973,
+        "numberReturned": 1,
+        "features": [
+          {
+            "type": "Feature",
+            "stac_version": "1.0.0",
+            "stac_extensions": {
+              "preview": [
+                "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+                "https://stac-extensions.github.io/processing/v1.1.0/schema.json"
+              ],
+              "omitted": 6,
+              "length": 8
+            },
+            "id": "S2C_10SEG_20261209_0_L2A",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                "\u2026"
+              ]
+            },
+            "bbox": {
+              "preview": [
+                -123.000216,
+                36.951489
+              ],
+              "omitted": 2,
+              "length": 4
+            },
+            "properties": {
+              "created": "2026-12-09T23:02:12.674Z",
+              "platform": "sentinel-2c",
+              "constellation": "sentinel-2",
+              "instruments": [
+                "\u2026"
+              ],
+              "eo:cloud_cover": 0.211356,
+              "proj:epsg": 32610,
+              "proj:centroid": {
+                "lat": "\u2026",
+                "lon": "\u2026"
+              },
+              "mgrs:utm_zone": 10,
+              "mgrs:latitude_band": "S",
+              "mgrs:grid_square": "EG",
+              "grid:code": "MGRS-10SEG",
+              "view:azimuth": 114.39557187485968,
+              "_omitted_keys": [
+                "view:incidence_angle",
+                "view:sun_azimuth",
+                "view:sun_elevation",
+                "s2:tile_id",
+                "s2:degraded_msi_data_percentage",
+                "s2:nodata_pixel_percentage",
+                "s2:saturated_defective_pixel_percentage",
+                "s2:cloud_shadow_percentage"
+              ]
+            },
+            "links": {
+              "preview": [
+                {
+                  "rel": "\u2026",
+                  "type": "\u2026",
+                  "href": "\u2026"
+                },
+                {
+                  "rel": "\u2026",
+                  "href": "\u2026",
+                  "type": "\u2026"
+                }
+              ],
+              "omitted": 6,
+              "length": 8
+            },
+            "assets": {
+              "aot": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "blue": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "cloud": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "coastal": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "granule_metadata": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "roles": "\u2026"
+              },
+              "green": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "nir": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "nir08": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "nir09": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "product_metadata": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "roles": "\u2026"
+              },
+              "red": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "rededge1": {
+                "href": "\u2026",
+                "type": "\u2026",
+                "title": "\u2026",
+                "eo:bands": "\u2026",
+                "gsd": "\u2026",
+                "proj:shape": "\u2026",
+                "proj:transform": "\u2026",
+                "raster:bands": "\u2026",
+                "roles": "\u2026"
+              },
+              "_omitted_keys": [
+                "rededge2",
+                "rededge3",
+                "scl",
+                "snow",
+                "swir16",
+                "swir22",
+                "tileinfo_metadata",
+                "visual"
+              ]
+            },
+            "collection": "sentinel-2-l2a"
+          }
+        ],
+        "links": [
+          {
+            "rel": "next",
+            "title": "Next page of Items",
+            "method": "POST",
+            "type": "application/geo+json",
+            "href": "https://earth-search.aws.element84.com/v1/search",
+            "merge": false,
+            "body": {
+              "collections": [
+                "\u2026"
+              ],
+              "bbox": {
+                "preview": [
+                  "\u2026",
+                  "\u2026"
+                ],
+                "omitted": 2,
+                "length": 4
+              },
+              "limit": 1,
+              "next": "2026-12-09T19:04:08.455000Z,S2C_10SEG_20261209_0_L2A,sentinel-2-l2a"
+            }
+          },
+          {
+            "rel": "root",
+            "type": "application/json",
+            "href": "https://earth-search.aws.element84.com/v1"
+          }
+        ]
+      }
+    }
+  ]
+}

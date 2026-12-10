@@ -1,3 +1,142 @@
-# New repo
+# WorldMonitor open collector
 
-This repo was created by a Cursor cloud agent.
+Local archive of free and open substitutes for the 270 operations in the WorldMonitor API, using the 21 November 2026 source map in `catalog/`. The collector calls the named upstreams. It does not call WorldMonitor, and it does not reconstruct proprietary scores, nowcasts, resilience indexes, scenario engines, or LLM briefs.
+
+This is a data collector and archive. It is not investment advice.
+
+Repository: https://origin.cursor.com/git/hokching/tmp-3addbea462e62d26
+
+## Run
+
+From this directory, with Python 3.11+:
+
+```bash
+PYTHONPATH=src python3 -m wmcollect run
+```
+
+That reads `catalog/worldmonitor-free-alternatives.csv`, fetches sources that can be called without a paid subscription, and overwrites `coverage/`.
+
+Open sources are fetched even when no keys are set. A missing free key does not stop the run. Restricted sources are called only when their public terms allow unauthenticated or free registered access. ACLED and SIPRI are not called. X is not scraped.
+
+Optional keys are read from the environment. Put them in a `.env` file only if you load it yourself; the CLI does not read `.env`, and that file is gitignored. Keys are redacted from stored URLs and samples.
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests
+```
+
+## Coverage from the 10 December 2026 run
+
+All 270 operations have a status. Counts:
+
+| Status | Operations |
+|---|---:|
+| `fetched` | 98 |
+| `implemented_needs_key` | 64 |
+| `blocked_by_terms` | 4 |
+| `not_implementable` | 88 |
+| `fetch_failed` | 16 |
+
+The map's own split still holds: 182 operations have a usable free or open path, and 88 do not. Of those 182, this run fetched 98, left 64 waiting on a key, blocked 4 on terms, and recorded 16 failed fetches.
+
+Among the 98 fetches:
+
+| What came back | Operations |
+|---|---:|
+| Machine-readable dataset | 74 |
+| Feed (RSS, Atom, or similar) | 9 |
+| Official page, not a parsed series | 13 |
+| SDMX dataflow metadata, not observations | 1 |
+| Binary file, stored as a hash and a truncated sample | 1 |
+
+`GetCapitalFlows` is the metadata row. `dataservices.imf.org` did not resolve, and the BIS locational-banking request returned a dataflow structure rather than observations. `ListFuelPrices` is the binary row: the EIA weekly retail gasoline workbook.
+
+The 13 official pages include portals that do not publish a single bulk API (NBS English releases, FOMC calendar, FAO FPMA, INFORM, Shanghai Gold Exchange, SCFI, Global Energy Monitor's download page, HIFLD, FlightGlobal, and gpsjam.org). The page text is archived. No series was invented from it.
+
+### Fetch failures
+
+These were attempted and failed. Nothing was filled in.
+
+| Operation | What happened |
+|---|---|
+| `GetAirportOpsSummary`, `ListAirportDelays` | FAA NAS Status returned HTTP 403 |
+| `GetCarrierOps` | FAA ASPM returned HTTP 403 |
+| `ListAirportFlights`, `GetAircraftDetails`, `GetAircraftDetailsBatch` | OpenSky TLS handshake timed out. Live positions for other aviation operations came from adsb.lol, which the map names as a fallback |
+| `GetEcbFxRates`, `GetEuFsi`, `GetEuYieldCurve` | ECB Data Portal returned a security interstitial (HTTP 503) after earlier successful calls from this host. The US Treasury par curve and NY Fed rates were fetched separately |
+| `GetEnergyCrisisPolicies`, `GetOilStocksAnalysis` | IEA tool pages returned HTTP 403 |
+| `GetCableHealth`, `ListNavigationalWarnings` | NGA broadcast-warning API returned HTTP 503 |
+| `ListUkmtoIncidents` | UKMTO returned HTTP 403 |
+| `ListOrefAlerts` | Home Front Command alerts JSON returned HTTP 403 |
+| `GetBilateralTariff` | The WITS URL pattern in the source map returned HTTP 404 |
+
+`GetPizzintStatus` is `fetched` from GDELT only. `pizzint.watch` disallows this collector in `robots.txt`, so that page was not fetched.
+
+### Blocked by terms
+
+- `ListAcledEvents`, `ListIranEvents`, `ListUnrestEvents`: ACLED API access is not on the Open tier. LiveUAMap is not an open API. Neither was scraped. GDELT was not used as a substitute for the ACLED layer.
+- `GetDefenseIndustrialBase`: SIPRI files require accepting SIPRI terms. The click-wrap download was not automated.
+
+UCDP and Reddit allow free registered access, so their clients are implemented and marked `implemented_needs_key` until `UCDP_ACCESS_TOKEN` or Reddit app credentials are set. Reddit is called only through the official OAuth API.
+
+### Not implementable
+
+88 operations have no public equivalent of the WorldMonitor function: account and company-monitoring plumbing, LLM briefs, proprietary composites, scenario and forecast engines, retailer-scraped baskets' freshness telemetry, the monitored X feed, and licensed S&P 500 breadth. Where the map names building-block inputs, those URLs are stored in `proxy_links` and labeled `proxy`. They are not treated as successful substitutes.
+
+The OpenAPI bundle contains one extra operation, `ChokepointDisruptionWebhook`, that is not in the 270-row map. It is not given a substitute.
+
+The full per-operation table, including the 88 gaps by service, is `coverage/COVERAGE.md`.
+
+## Optional keys
+
+No key was set for this run. Setting one and re-running calls that client. CPI operations accept `FRED_API_KEY` or `BLS_API_KEY`. `BLS_API_KEY` is the alternate and is not listed below because `FRED_API_KEY` is preferred.
+
+| Variable | Operations | Signup |
+|---|---:|---|
+| `FRED_API_KEY` | 10 | https://fred.stlouisfed.org/docs/api/api_key.html |
+| `EIA_API_KEY` | 6 | https://www.eia.gov/opendata/register.php |
+| `COINGECKO_API_KEY` | 6 | https://www.coingecko.com/en/api/pricing |
+| `FINNHUB_API_KEY` | 5 | https://finnhub.io/register |
+| `ALPHAVANTAGE_API_KEY` | 4 | https://www.alphavantage.co/support/#api-key |
+| `AMADEUS_CLIENT_ID` and `AMADEUS_CLIENT_SECRET` | 4 | https://developers.amadeus.com/self-service/category/flights |
+| `UN_COMTRADE_API_KEY` | 4 | https://comtradeplus.un.org/ |
+| `WTO_SUBSCRIPTION_KEY` | 4 | https://apiportal.wto.org/ |
+| `CLOUDFLARE_API_TOKEN` | 3 | https://developers.cloudflare.com/radar/ |
+| `HDX_APP_IDENTIFIER` | 2 | https://hapi.humdata.org/docs |
+| `IOM_DTM_API_KEY` | 2 | https://dtm.iom.int/data-and-analysis/dtm-api |
+| `NASA_FIRMS_MAP_KEY` | 2 | https://firms.modaps.eosdis.nasa.gov/api/map_key/ |
+| `OPENAQ_API_KEY` | 2 | https://docs.openaq.org/ |
+| `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` | 2 | https://www.reddit.com/dev/api/ |
+| `RELIEFWEB_APPNAME` | 2 | https://apidoc.reliefweb.int/ |
+| `WINDY_API_KEY` | 2 | https://api.windy.com/webcams/docs |
+| `AISSTREAM_API_KEY` | 1 | https://aisstream.io/documentation |
+| `COPERNICUS_CLIENT_ID` and `COPERNICUS_CLIENT_SECRET` | 1 | https://dataspace.copernicus.eu/ |
+| `EARTHDATA_TOKEN` | 1 | https://urs.earthdata.nasa.gov/ |
+| `EMBER_API_KEY` | 1 | https://ember-energy.org/data/api/ |
+| `GIE_AGSI_API_KEY` | 1 | https://agsi.gie.eu/ |
+| `GITHUB_TOKEN` | 1 | https://github.com/settings/tokens |
+| `GOOGLE_FACTCHECK_API_KEY` | 1 | https://developers.google.com/fact-check/tools/api |
+| `MAXMIND_LICENSE_KEY` | 1 | https://dev.maxmind.com/geoip/geolite2-free-geolocation-data |
+| `SAM_GOV_API_KEY` | 1 | https://open.gsa.gov/api/get-opportunities-public-api/ |
+| `TELEGRAM_BOT_TOKEN` | 1 | https://core.telegram.org/bots/api |
+| `TRADE_GOV_API_KEY` | 1 | https://developer.trade.gov/ |
+| `UCDP_ACCESS_TOKEN` | 1 | https://ucdp.uu.se/apidocs/ |
+| `USDA_FAS_API_KEY` | 1 | https://apps.fas.usda.gov/psdonline/app/index.html |
+| `USPTO_API_KEY` | 1 | https://data.uspto.gov/support/transition-guide/patentsview |
+
+`ListTrendingRepos` uses GitHub search. The OSS Insight API returned HTTP 410 on 4 December 2026 and is not called. `TELEGRAM_CHANNEL` is optional and is read only when the bot is allowed to see that chat. `IOM_DTM_BASE_URL` overrides the DTM path if the current docs differ. `REDDIT_USER_AGENT` overrides the default User-Agent. UCDP tokens are issued by email from the API docs, not from an instant signup form. Reddit use has to stay inside the official Data API terms; the collector does not scrape Reddit.
+
+## Storage
+
+| Path | Contents |
+|---|---|
+| `catalog/worldmonitor-free-alternatives.csv` | The 270-row source map |
+| `catalog/worldmonitor-free-alternatives.md` | The research brief for that map |
+| `catalog/openapi-operation-index.json` | Operation ids and summaries from the WorldMonitor OpenAPI 3.1 bundle. The API itself is not called |
+| `coverage/COVERAGE.md` | Status counts, keys, failures, and the 88 gaps |
+| `coverage/coverage.csv` | One row per operation |
+| `coverage/coverage.json` | The same rows |
+| `coverage/coverage.sqlite` | Table `coverage` |
+| `coverage/snapshots/<OperationId>.json` | Sample for each operation that was attempted |
+
+Each snapshot stores the source name, source URL, retrieval time in UTC, the WorldMonitor `operation_id` it stands in for, the access and fit labels, and the license note from the CSV. Samples are truncated. A `shared_retrieval` flag means the bytes were downloaded once and reused for another operation that names the same URL.
+
+HTML pages are fetched only when `robots.txt` allows this user agent. Documented APIs are called under the provider's own rate limits. Nominatim is limited to one request a second. GDELT is limited to one request every eight seconds. SEC requests use an identifying User-Agent.

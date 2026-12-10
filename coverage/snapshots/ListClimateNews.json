@@ -1,0 +1,38 @@
+{
+  "worldmonitor_operation_id": "ListClimateNews",
+  "source_name": "ReliefWeb reports API and publisher climate RSS",
+  "source_url": "https://apidoc.reliefweb.int/",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "free_key",
+  "fit": "partial",
+  "license_or_terms": "ReliefWeb requires an appname. Publisher RSS remains copyrighted. Not a substitute license for WorldMonitor's seed list.",
+  "confidence": "high",
+  "status": "implemented_needs_key",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [
+    "RELIEFWEB_APPNAME"
+  ],
+  "detail": "Needs RELIEFWEB_APPNAME. Signup: https://apidoc.reliefweb.int/. ReliefWeb reports. Publisher RSS is a separate open attempt. Keyless attempt failed: carbon_brief_feed: http_403",
+  "calls": [
+    {
+      "label": "carbon_brief_feed",
+      "requested_url": "https://www.carbonbrief.org/feed/",
+      "final_url": "https://www.carbonbrief.org/feed/",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 5964,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_403",
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Carbon Brief feed, the publisher example named in the source map.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+      }
+    }
+  ]
+}

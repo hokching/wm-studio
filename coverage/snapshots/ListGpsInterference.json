@@ -1,0 +1,89 @@
+{
+  "worldmonitor_operation_id": "ListGpsInterference",
+  "source_name": "gpsjam.org",
+  "source_url": "https://gpsjam.org/",
+  "retrieved_at": "2026-12-10T16:06:55Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Community site built from ADS-B; a documented public bulk API and license were not confirmed in this research. Treat as a public visualization first, and respect the site's terms. Do not assume open redistribution of the H3 hex ratings.",
+  "confidence": "medium",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gpsjam",
+      "requested_url": "https://gpsjam.org/",
+      "final_url": "https://gpsjam.org/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 8100,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:55Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "gpsjam.org page. A stable download API was not verified in the source map.",
+      "sample": {
+        "title": "GPSJAM GPS/GNSS Interference Map",
+        "text": "GPSJAM GPS/GNSS Interference Map GPSJAM Daily maps of GPS interference About | FAQ Latest Play Learn more. Options Show One day Last 30 days Last 90 days Last year Since a date\u2026 From the 30 days before From another day\u2026 Base map OpenStreetMap OpenFreeMap (English) Dark (English) Colors Classic Colorblind-safe Hide hexagons with 1 or fewer aircraft Overlay a GeoJSON or KML file Copy link Export PNG Export MP4 Level of GPS interference Low 0-2% Medium 2-10% High > 10%",
+        "hrefs": [
+          "/data/manifest.csv",
+          "/data/merged/2026-12-09-h3_4.csv",
+          "./favicon.png",
+          "./_app/immutable/assets/0.BgJ3up4G.css",
+          "./_app/immutable/assets/3.tqNw3Wsb.css",
+          "/",
+          "/about/",
+          "/faq/",
+          "/faq/#incomplete-data"
+        ]
+      }
+    },
+    {
+      "label": "gpsjam_file",
+      "requested_url": "https://gpsjam.org/data/manifest.csv",
+      "final_url": "https://gpsjam.org/data/manifest.csv",
+      "status": 200,
+      "content_type": "text/csv",
+      "bytes": 60911,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:56Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Data link discovered on the official page.",
+      "sample": {
+        "lines": [
+          "date,suspect,num_bad_aircraft_hexes,source",
+          "2022-02-14,true,89,adsbexchange",
+          "2022-02-15,false,190,adsbexchange",
+          "2022-02-16,false,206,adsbexchange",
+          "2022-02-17,false,195,adsbexchange",
+          "2022-02-18,false,204,adsbexchange",
+          "2022-02-19,false,208,adsbexchange",
+          "2022-02-20,false,224,adsbexchange",
+          "2022-02-21,false,198,adsbexchange",
+          "2022-02-22,false,187,adsbexchange",
+          "2022-02-23,false,179,adsbexchange",
+          "2022-02-24,false,143,adsbexchange"
+        ],
+        "tail": [
+          "2026-12-04,false,576,merged",
+          "2026-12-05,false,613,merged",
+          "2026-12-06,false,615,merged",
+          "2026-12-07,false,674,merged",
+          "2026-12-08,false,594,merged",
+          "2026-12-09,false,714,merged"
+        ],
+        "line_count_in_sample": 1759
+      }
+    }
+  ]
+}

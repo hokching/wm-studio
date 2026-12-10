@@ -1,0 +1,111 @@
+{
+  "worldmonitor_operation_id": "TrackAircraft",
+  "source_name": "OpenSky Network state vectors",
+  "source_url": "https://openskynetwork.github.io/opensky-api/rest.html",
+  "retrieved_at": "2026-12-10T16:07:16Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "No key for anonymous /states/all; credit limits apply. Registered OAuth clients get higher limits and 1-hour history. Read OpenSky terms before redistribution.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: opensky_states: timeout: _ssl.c:983: The handshake operation timed out",
+  "calls": [
+    {
+      "label": "opensky_states",
+      "requested_url": "https://opensky-network.org/api/states/all?lamin=51.3&lomin=-0.6&lamax=51.7&lomax=0.2",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "timeout: _ssl.c:983: The handshake operation timed out",
+      "retrieved_at": "2026-12-10T16:07:05Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "OpenSky state vectors in a small box. adsb.lol is the documented fallback.",
+      "sample": null
+    },
+    {
+      "label": "adsb_lol_area",
+      "requested_url": "https://api.adsb.lol/v2/lat/51.47/lon/-0.45/dist/25",
+      "final_url": "https://api.adsb.lol/v2/lat/51.47/lon/-0.45/dist/25",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 36868,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:07:16Z",
+      "robots": "allowed",
+      "shared_retrieval": true,
+      "note": "adsb.lol live positions, 25 km around Heathrow.",
+      "sample": {
+        "ac": {
+          "preview": [
+            {
+              "hex": "406012",
+              "type": "adsb_icao",
+              "flight": "EZY83TD ",
+              "r": "G-EZTH",
+              "t": "A320",
+              "alt_baro": 15000,
+              "alt_geom": 14950,
+              "gs": 383.8,
+              "ias": 270,
+              "tas": 332,
+              "mach": 0.536,
+              "wd": 307,
+              "_omitted_keys": [
+                "ws",
+                "oat",
+                "tat",
+                "track",
+                "track_rate",
+                "roll",
+                "mag_heading",
+                "true_heading"
+              ]
+            },
+            {
+              "hex": "4006c0",
+              "type": "adsb_icao",
+              "flight": "BAW19N  ",
+              "r": "G-VIIN",
+              "t": "B772",
+              "alt_baro": 7700,
+              "alt_geom": 7675,
+              "gs": 286.0,
+              "ias": 251,
+              "mach": 0.436,
+              "track": 216.47,
+              "mag_heading": 222.54,
+              "_omitted_keys": [
+                "true_heading",
+                "baro_rate",
+                "geom_rate",
+                "squawk",
+                "emergency",
+                "category",
+                "nav_qnh",
+                "nav_altitude_mcp"
+              ]
+            }
+          ],
+          "omitted": 73,
+          "length": 75
+        },
+        "msg": "No error",
+        "now": 1796918836013,
+        "total": 75,
+        "ctime": 1796918836013,
+        "ptime": 0
+      }
+    }
+  ]
+}

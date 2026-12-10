@@ -1,0 +1,122 @@
+{
+  "worldmonitor_operation_id": "GetChokepointHistory",
+  "source_name": "IMF PortWatch daily chokepoints time series",
+  "source_url": "https://portwatch.imf.org/pages/data-and-methodology",
+  "retrieved_at": "2026-12-10T16:09:32Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Same official PortWatch terms as GetChokepointStatus.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "portwatch_chokepoints_history",
+      "requested_url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=false&resultRecordCount=8&f=json&orderByFields=date+DESC",
+      "final_url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=false&resultRecordCount=8&f=json&orderByFields=date+DESC",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 6298,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:32Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "IMF PortWatch feature service on imf-dataviz (org weJ1QsnbMYJlCHdG).",
+      "sample": {
+        "objectIdFieldName": "ObjectId",
+        "uniqueIdField": {
+          "name": "ObjectId",
+          "isSystemMaintained": true
+        },
+        "globalIdFieldName": "",
+        "fields": {
+          "preview": [
+            {
+              "name": "date",
+              "type": "esriFieldTypeDateOnly",
+              "alias": "date",
+              "sqlType": "sqlTypeDate",
+              "domain": null,
+              "defaultValue": null
+            },
+            {
+              "name": "year",
+              "type": "esriFieldTypeInteger",
+              "alias": "year",
+              "sqlType": "sqlTypeInteger",
+              "domain": null,
+              "defaultValue": null
+            }
+          ],
+          "omitted": 19,
+          "length": 21
+        },
+        "exceededTransferLimit": true,
+        "features": {
+          "preview": [
+            {
+              "attributes": {
+                "date": "2026-12-06",
+                "year": 2026,
+                "month": 12,
+                "day": 6,
+                "portid": "chokepoint1",
+                "portname": "Suez Canal",
+                "n_container": 15,
+                "n_dry_bulk": 9,
+                "n_general_cargo": 5,
+                "n_roro": 3,
+                "n_tanker": 17,
+                "n_cargo": 32,
+                "_omitted_keys": [
+                  "n_total",
+                  "capacity_container",
+                  "capacity_dry_bulk",
+                  "capacity_general_cargo",
+                  "capacity_roro",
+                  "capacity_tanker",
+                  "capacity_cargo",
+                  "capacity"
+                ]
+              }
+            },
+            {
+              "attributes": {
+                "date": "2026-12-06",
+                "year": 2026,
+                "month": 12,
+                "day": 6,
+                "portid": "chokepoint2",
+                "portname": "Panama Canal",
+                "n_container": 8,
+                "n_dry_bulk": 1,
+                "n_general_cargo": 1,
+                "n_roro": 3,
+                "n_tanker": 12,
+                "n_cargo": 13,
+                "_omitted_keys": [
+                  "n_total",
+                  "capacity_container",
+                  "capacity_dry_bulk",
+                  "capacity_general_cargo",
+                  "capacity_roro",
+                  "capacity_tanker",
+                  "capacity_cargo",
+                  "capacity"
+                ]
+              }
+            }
+          ],
+          "omitted": 6,
+          "length": 8
+        }
+      }
+    }
+  ]
+}

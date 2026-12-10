@@ -1,0 +1,71 @@
+{
+  "worldmonitor_operation_id": "ListFuelPrices",
+  "source_name": "EU Weekly Oil Bulletin and US EIA retail fuel prices",
+  "source_url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+  "retrieved_at": "2026-12-10T16:06:40Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "European Commission Oil Bulletin and EIA are official public data. EU reuse is generally allowed with attribution under Commission reuse rules; EIA has its reuse policy. No key for the bulletin files; EIA API prices need a free key.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "binary",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "eia_retail_gasoline_xls",
+      "requested_url": "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls",
+      "final_url": "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls",
+      "status": 200,
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 200000,
+      "truncated": true,
+      "content_kind": "binary",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "EIA public weekly retail gasoline workbook. Binary; a hash is stored, not a parsed price.",
+      "sample": {
+        "bytes": 200000,
+        "sha256": "7c259434aabc95bc90988789138f5ae2a825a4980b741fbdfcadf7a4b9e6eec2"
+      }
+    },
+    {
+      "label": "eu_weekly_oil_bulletin",
+      "requested_url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "final_url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 111768,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "European Commission Weekly Oil Bulletin page.",
+      "sample": {
+        "title": "Weekly Oil Bulletin",
+        "text": "Weekly Oil Bulletin Skip to main content en Select your language Close bg \u0431\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438 es espa\u00f1ol cs \u010de\u0161tina da dansk de Deutsch et eesti el \u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac en English fr fran\u00e7ais ga Gaeilge hr hrvatski it italiano lv latvie\u0161u lt lietuvi\u0173 hu magyar mt Malti nl Nederlands pl polski pt portugu\u00eas ro rom\u00e2n\u0103 sk sloven\u010dina sl sloven\u0161\u010dina fi suomi sv svenska Search Search &nbsp; &nbsp; Energy &nbsp; Menu Close Menu Back Previous items Next items Home Topics Energy efficiency Renewable energy Markets and consumers EU&#039;s energy system Infrastructure Nuclear energy Energy security Carbon management and fossil fuels International cooperation Research and technology Clean energy transition initiatives Funding and financing See all Strategy Affordable energy AccelerateEU to strengthen EU energy resilience REPowerEU \u2013 phase out of Russian energy imports Energy union EU competitiveness and energy Energy and the Green Deal Equality platform for the energy sector See all Data and analysis Weekly Oil Bulletin Market analysis Energy prices and costs in Europe Energy modelling EU energy statistical pocketbook and country datasheets Energy union indicators webtool Eurobarometers on energy See all Energy expl",
+        "hrefs": [
+          "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+          "/themes/contrib/oe_theme/images/favicons/ec/favicon.ico",
+          "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+          "/themes/contrib/oe_theme/images/favicons/ec/favicon.svg",
+          "/themes/contrib/oe_theme/images/favicons/ec/favicon.png",
+          "/sites/default/files/css/css_oZxZbezEZLdojuIS0yOZZ9oM11PsHHl9DUfRx795Evs.css?delta=0&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_fObz4DTetIl-O545BrDqCmWImYYzSL0669Tnj1Kcpa8.css?delta=1&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_SDRrSt_wjI8Vl1plzrxj1V2q6gzk_75O-6IP-w02Mus.css?delta=2&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_NAun_ILSO9FXragsuff0Q1g7FgYY0bnc3aPQQJ3zOho.css?delta=3&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_g-1RlnfxKEv7B4VTcZlJw4349RCdBn6E0PQplNQ1STw.css?delta=4&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_P76JVQIJWZcYergAwcjBxLS-ILBVfrK_8TSbjAwshWU.css?delta=5&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w",
+          "/sites/default/files/css/css_UlFGH5TnbzNMlYIFD0F1buYteLQZZCHyUK4-l5t_SSM.css?delta=6&amp;language=en&amp;theme=ewcms_theme&amp;include=eJxFyUEKwCAMBMAPCXlSUFkwYIyYheLvS0-9zGXwdE_BpzJi0nYJKAcc0sN3LCzqtHbquYr-7z62WPIm4dJq4gWS5B4w"
+        ]
+      }
+    }
+  ]
+}

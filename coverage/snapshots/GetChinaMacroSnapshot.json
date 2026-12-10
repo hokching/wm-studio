@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "GetChinaMacroSnapshot",
+  "source_name": "National Bureau of Statistics of China / official releases",
+  "source_url": "https://www.stats.gov.cn/english/",
+  "retrieved_at": "2026-12-10T16:06:44Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Official NBS/PBOC/customs publications; terms and machine-access rules are set by Chinese official sites (often HTML/Excel rather than a stable open API). License for bulk reuse is not assumed here.",
+  "confidence": "medium",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nbs_english",
+      "requested_url": "https://www.stats.gov.cn/english/",
+      "final_url": "https://www.stats.gov.cn/english/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 25337,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:44Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "NBS English portal. There is no single official China macro snapshot API.",
+      "sample": {
+        "title": "National Bureau of Statistics of China",
+        "text": "National Bureau of Statistics of China Chinese(GB) RSS Organizational Chart Data Communiqu\u00e9s Legal Framework Classifications & Methods Latest Releases International Cooperation Understanding Statistics Agency National Economy was Generally Stable with Innovation-Led and High-Quality Development in October Statistical data Statistical Database Monthly Data Quarterly Data Annual Data Yearbook Census Data Monthly Data Quarterly Data Annual Data Yearbook Census Data --> Other Data --> Latest Release More 04 12 2026 Market Prices of Important Means of Production in Circulation,November 21-... 01 12 2026 Purchasing Managers\u2019 Index for November 2026 28 11 2026 Profits of Industrial Enterprises above the Designated Size from January t... 24 11 2026 Market Prices of Important Means of Production in Circulation,November 11-... International Cooperation International Training More More Kang Yi Meets with UN Under-Secretary-General Li Junhua and Signs the Agreement on Fourth Phase of China-UN Trust Fu... On the afternoon of November 2, Kang Yi, Commissioner of the National Bureau of Statistics of China (NBS of China), met with Li Junhua, Under-Secretary-General for Economic and Social Affairs ",
+        "hrefs": [
+          "/favicon.ico",
+          "../images/gtjen2023_pc.css",
+          "../images/gtjen2023_m.css",
+          "../images/swiper.min.4.5.3.css",
+          "/",
+          "http://www.stats.gov.cn/wzgl/rss/202305/t20230519_1939842.html",
+          "http://www.stats.gov.cn/english/AI/OS/202208/t20220824_1887612.html",
+          "http://www.stats.gov.cn/english/",
+          "http://www.stats.gov.cn/english/",
+          "http://www.stats.gov.cn/english/Statisticaldata/",
+          "http://www.stats.gov.cn/english/StatisticalCommuniqu/",
+          "http://www.stats.gov.cn/english/LF/"
+        ]
+      }
+    }
+  ]
+}

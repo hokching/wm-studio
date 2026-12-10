@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "GetNetworkInfo",
+  "source_name": "RIPEstat Data API",
+  "source_url": "https://stat.ripe.net/docs/02.data-api/",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "RIPEstat is a public RIPE NCC service; no key for typical data-api calls. Usage and attribution are governed by RIPE NCC terms. Confirm current fair-use limits in the official docs.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "ripestat_network_info",
+      "requested_url": "https://stat.ripe.net/data/network-info/data.json?resource=193.0.0.0",
+      "final_url": "https://stat.ripe.net/data/network-info/data.json?resource=193.0.0.0",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 440,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "RIPEstat network-info for the documentation-style resource 193.0.0.0.",
+      "sample": {
+        "messages": [],
+        "see_also": [],
+        "version": "1.1",
+        "data_call_name": "network-info",
+        "data_call_status": "supported",
+        "cached": false,
+        "expiry": "2026-12-10T16:06:43.410697",
+        "query_id": "20261210160628-f263e939-6824-45c3-932e-574cbe29f765",
+        "process_time": 11,
+        "server_id": "app192",
+        "build_version": "v0.12.8-2026.12.10",
+        "pipeline": "1566251",
+        "_omitted_keys": [
+          "status",
+          "status_code",
+          "time",
+          "data"
+        ]
+      }
+    }
+  ]
+}

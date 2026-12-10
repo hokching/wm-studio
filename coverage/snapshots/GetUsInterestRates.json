@@ -1,0 +1,63 @@
+{
+  "worldmonitor_operation_id": "GetUsInterestRates",
+  "source_name": "NY Fed reference rates, Fed H.15, and FRED",
+  "source_url": "https://www.newyorkfed.org/markets/reference-rates",
+  "retrieved_at": "2026-12-10T16:06:37Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "NY Fed, Federal Reserve Board and FRED official public data. FRED API needs a free key if you use FRED as the access path.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nyfed_reference_rates",
+      "requested_url": "https://markets.newyorkfed.org/api/rates/all/latest.json",
+      "final_url": "https://markets.newyorkfed.org/api/rates/all/latest.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 1427,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:37Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NY Fed published reference rates, latest.",
+      "sample": {
+        "refRates": {
+          "preview": [
+            {
+              "effectiveDate": "2026-12-10",
+              "type": "SOFRAI",
+              "average30day": 3.93703,
+              "average90day": 3.90721,
+              "average180day": 3.79522,
+              "index": 1.27062619,
+              "revisionIndicator": ""
+            },
+            {
+              "effectiveDate": "2026-12-09",
+              "type": "EFFR",
+              "percentRate": 3.89,
+              "percentPercentile1": 3.86,
+              "percentPercentile25": 3.88,
+              "percentPercentile75": 3.9,
+              "percentPercentile99": 3.93,
+              "targetRateFrom": 3.75,
+              "targetRateTo": 4.0,
+              "volumeInBillions": 100,
+              "revisionIndicator": ""
+            }
+          ],
+          "omitted": 4,
+          "length": 6
+        }
+      }
+    }
+  ]
+}

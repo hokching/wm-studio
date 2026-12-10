@@ -1,0 +1,149 @@
+{
+  "worldmonitor_operation_id": "GetPopulationExposure",
+  "source_name": "WorldPop and UN World Population Prospects",
+  "source_url": "https://www.worldpop.org/",
+  "retrieved_at": "2026-12-10T16:06:29Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "WorldPop datasets are typically CC BY 4.0 with required citation (confirm the specific dataset page). UN WPP is official UN data with UN terms. GHSL (EU JRC) is another open alternative.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "worldpop_catalog",
+      "requested_url": "https://www.worldpop.org/rest/data/pop/wpgp?iso3=USA",
+      "final_url": "https://hub.worldpop.org/rest/data/pop/wpgp?iso3=USA",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 39301,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:29Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "WorldPop dataset listing for the United States. Not a point-exposure grid.",
+      "sample": {
+        "data": {
+          "preview": [
+            {
+              "id": "1573",
+              "title": "The spatial distribution of population in 2000, United States of America",
+              "desc": "Estimated total number of people per grid-cell. The dataset is available to download in Geotiff format at a resolution of 3 arc (approximately 100m at the equator). The projection is Geographic Coordinate System, WGS84. The units are number of people per pixel. The mapping approach is Random Forest-based dasymetric redistribution.",
+              "doi": "10.5258/SOTON/WP00645",
+              "date": "2018-11-01",
+              "popyear": "2000",
+              "citation": "WorldPop (www.worldpop.org - School of Geography and Environmental Science, University of Southampton; Department of Geography and Geosciences, University of Louisville; Departement de Geographie, Universite de Namur) and Center for International Earth Science Information Network (CIESIN), Columbia University (2018). Global High Resolution Population Denominators Project - Funded by The Bill and Melinda Gates Foundation (OPP1134076). https://dx.doi.org/10.5258/SOTON/WP00645",
+              "data_file": "GIS/Population/Global_2000_2020/2000/USA/usa_ppp_2000.tif",
+              "archive": "N",
+              "public": "Y",
+              "source": "WorldPop, University of Southampton, UK",
+              "data_format": "Geotiff",
+              "_omitted_keys": [
+                "author_email",
+                "author_name",
+                "maintainer_name",
+                "maintainer_email",
+                "project",
+                "category",
+                "gtype",
+                "continent"
+              ]
+            },
+            {
+              "id": "1822",
+              "title": "The spatial distribution of population in 2001, United States of America",
+              "desc": "Estimated total number of people per grid-cell. The dataset is available to download in Geotiff format at a resolution of 3 arc (approximately 100m at the equator). The projection is Geographic Coordinate System, WGS84. The units are number of people per pixel. The mapping approach is Random Forest-based dasymetric redistribution.",
+              "doi": "10.5258/SOTON/WP00645",
+              "date": "2018-11-01",
+              "popyear": "2001",
+              "citation": "WorldPop (www.worldpop.org - School of Geography and Environmental Science, University of Southampton; Department of Geography and Geosciences, University of Louisville; Departement de Geographie, Universite de Namur) and Center for International Earth Science Information Network (CIESIN), Columbia University (2018). Global High Resolution Population Denominators Project - Funded by The Bill and Melinda Gates Foundation (OPP1134076). https://dx.doi.org/10.5258/SOTON/WP00645",
+              "data_file": "GIS/Population/Global_2000_2020/2001/USA/usa_ppp_2001.tif",
+              "archive": "N",
+              "public": "Y",
+              "source": "WorldPop, University of Southampton, UK",
+              "data_format": "Geotiff",
+              "_omitted_keys": [
+                "author_email",
+                "author_name",
+                "maintainer_name",
+                "maintainer_email",
+                "project",
+                "category",
+                "gtype",
+                "continent"
+              ]
+            }
+          ],
+          "omitted": 19,
+          "length": 21
+        }
+      }
+    },
+    {
+      "label": "world_bank_population",
+      "requested_url": "https://api.worldbank.org/v2/country/USA/indicator/SP.POP.TOTL?format=json&mrv=2",
+      "final_url": "https://api.worldbank.org/v2/country/USA/indicator/SP.POP.TOTL?format=json&mrv=2",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 496,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:33Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "World Bank total population, latest two values.",
+      "sample": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 50,
+          "total": 2,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "SP.POP.TOTL",
+              "value": "Population, total"
+            },
+            "country": {
+              "id": "US",
+              "value": "United States"
+            },
+            "countryiso3code": "USA",
+            "date": "2025",
+            "value": 341784857,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SP.POP.TOTL",
+              "value": "Population, total"
+            },
+            "country": {
+              "id": "US",
+              "value": "United States"
+            },
+            "countryiso3code": "USA",
+            "date": "2024",
+            "value": 340003797,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          }
+        ]
+      ]
+    }
+  ]
+}

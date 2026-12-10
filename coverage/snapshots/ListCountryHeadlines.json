@@ -1,0 +1,61 @@
+{
+  "worldmonitor_operation_id": "ListCountryHeadlines",
+  "source_name": "GDELT DOC 2.0 country queries or official publisher RSS",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-10T16:11:04Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "GDELT free public API. Publisher RSS remains copyrighted. This is not WorldMonitor's cache.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_us_headlines",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AUS&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AUS&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2604,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:11:04Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": {
+          "preview": [
+            {
+              "url": "https://www.foxnews.com/us/fox-news-antisemitism-exposed-newsletter-jews-fight-right-pray-home",
+              "url_mobile": "https://www.foxnews.com/us/fox-news-antisemitism-exposed-newsletter-jews-fight-right-pray-home.amp",
+              "title": "Fox News  Antisemitism Exposed  Newsletter : Jews fight for right to pray at home",
+              "seendate": "20261210T150000Z",
+              "socialimage": "https://static.foxnews.com/foxnews.com/content/uploads/2026/09/Supreme-Court-at-dusk.jpg",
+              "domain": "foxnews.com",
+              "language": "English",
+              "sourcecountry": "United States"
+            },
+            {
+              "url": "https://www.foxnews.com/entertainment/jackie-kennedy-didnt-mince-words-frank-sinatra-unearthed-interview-not-very-savoury-character",
+              "url_mobile": "https://www.foxnews.com/entertainment/jackie-kennedy-didnt-mince-words-frank-sinatra-unearthed-interview-not-very-savoury-character.amp",
+              "title": "Jackie Kennedy Onassis slammed Sinatra in newly uncovered 1976 interview",
+              "seendate": "20261210T150000Z",
+              "socialimage": "https://static.foxnews.com/foxnews.com/content/uploads/2026/12/Jackie-Kennedy-Frank-Sinatra.jpg",
+              "domain": "foxnews.com",
+              "language": "English",
+              "sourcecountry": "United States"
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "worldmonitor_operation_id": "SearchSecFilings",
+  "source_name": "SEC EDGAR full-text search and data.sec.gov APIs",
+  "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "retrieved_at": "2026-12-10T16:06:59Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "SEC fair-access policy; no key. Official public filings.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "sec_full_text",
+      "requested_url": "https://efts.sec.gov/LATEST/search-index?q=earnings&forms=8-K&dateRange=custom&startdt=2026-11-30&enddt=2026-12-10",
+      "final_url": "https://efts.sec.gov/LATEST/search-index?q=earnings&forms=8-K&dateRange=custom&startdt=2026-11-30&enddt=2026-12-10",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 63251,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:59Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "SEC full-text search, recent 8-K filings mentioning earnings.",
+      "sample": {
+        "took": 406,
+        "timed_out": false,
+        "_shards": {
+          "total": 50,
+          "successful": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        "hits": {
+          "total": {
+            "value": 566,
+            "relation": "eq"
+          },
+          "max_score": 4.245246,
+          "hits": {
+            "preview": [
+              {
+                "_index": "edgar_file",
+                "_id": "0000014707-26-000172:cal-ex99d1.htm",
+                "_score": 4.245246,
+                "_source": {
+                  "ciks": "\u2026",
+                  "period_ending": "\u2026",
+                  "file_num": "\u2026",
+                  "display_names": "\u2026",
+                  "xsl": "\u2026",
+                  "sequence": "\u2026",
+                  "root_forms": "\u2026",
+                  "file_date": "\u2026",
+                  "biz_states": "\u2026",
+                  "sics": "\u2026",
+                  "form": "\u2026",
+                  "adsh": "\u2026",
+                  "_omitted_keys": [
+                    "film_num",
+                    "biz_locations",
+                    "file_type",
+                    "ma_i_individual",
+                    "file_description",
+                    "inc_states",
+                    "items"
+                  ]
+                }
+              },
+              {
+                "_index": "edgar_file",
+                "_id": "0000016732-26-000040:exhibit991-q12027.htm",
+                "_score": 4.2266183,
+                "_source": {
+                  "ciks": "\u2026",
+                  "period_ending": "\u2026",
+                  "file_num": "\u2026",
+                  "display_names": "\u2026",
+                  "xsl": "\u2026",
+                  "sequence": "\u2026",
+                  "root_forms": "\u2026",
+                  "file_date": "\u2026",
+                  "biz_states": "\u2026",
+                  "sics": "\u2026",
+                  "form": "\u2026",
+                  "adsh": "\u2026",
+                  "_omitted_keys": [
+                    "film_num",
+                    "biz_locations",
+                    "file_type",
+                    "ma_i_individual",
+                    "file_description",
+                    "inc_states",
+                    "items"
+                  ]
+                }
+              }
+            ],
+            "omitted": 98,
+            "length": 100
+          }
+        },
+        "aggregations": {
+          "entity_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 450,
+            "buckets": {
+              "preview": [
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                },
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                }
+              ],
+              "omitted": 28,
+              "length": 30
+            }
+          },
+          "sic_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 249,
+            "buckets": {
+              "preview": [
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                },
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                }
+              ],
+              "omitted": 28,
+              "length": 30
+            }
+          },
+          "form_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "\u2026",
+                "doc_count": "\u2026"
+              }
+            ]
+          },
+          "biz_states_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 23,
+            "buckets": {
+              "preview": [
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                },
+                {
+                  "key": "\u2026",
+                  "doc_count": "\u2026"
+                }
+              ],
+              "omitted": 28,
+              "length": 30
+            }
+          }
+        },
+        "query": {
+          "_source": {
+            "exclude": [
+              "doc_text"
+            ]
+          },
+          "query": {
+            "bool": {
+              "must": [
+                "\u2026"
+              ],
+              "must_not": [],
+              "should": [],
+              "filter": [
+                "\u2026",
+                "\u2026"
+              ]
+            }
+          },
+          "from": 0,
+          "size": 100,
+          "aggregations": {
+            "form_filter": {
+              "terms": {
+                "field": "\u2026",
+                "size": "\u2026"
+              }
+            },
+            "entity_filter": {
+              "terms": {
+                "field": "\u2026",
+                "size": "\u2026"
+              }
+            },
+            "sic_filter": {
+              "terms": {
+                "field": "\u2026",
+                "size": "\u2026"
+              }
+            },
+            "biz_states_filter": {
+              "terms": {
+                "field": "\u2026",
+                "size": "\u2026"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

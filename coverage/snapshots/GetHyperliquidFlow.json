@@ -1,0 +1,57 @@
+{
+  "worldmonitor_operation_id": "GetHyperliquidFlow",
+  "source_name": "Hyperliquid Info API",
+  "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint",
+  "retrieved_at": "2026-12-10T16:06:59Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Public JSON POST endpoint https://api.hyperliquid.xyz/info with no key for market info. Subject to Hyperliquid terms of use; not an open-data license. WorldMonitor's 'flow scores' may be derived.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "hyperliquid_all_mids",
+      "requested_url": "https://api.hyperliquid.xyz/info",
+      "final_url": "https://api.hyperliquid.xyz/info",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 25806,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:59Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Hyperliquid info endpoint, allMids. Not a reconstructed flow score.",
+      "sample": {
+        "#114910": "0.5",
+        "#114911": "0.5",
+        "#114920": "0.082725",
+        "#114921": "0.917275",
+        "#114930": "0.263815",
+        "#114931": "0.736185",
+        "#114940": "0.057065",
+        "#114941": "0.942935",
+        "#114950": "0.104645",
+        "#114951": "0.895355",
+        "#114960": "0.087105",
+        "#114961": "0.912895",
+        "_omitted_keys": [
+          "#114970",
+          "#114971",
+          "#114980",
+          "#114981",
+          "#114990",
+          "#114991",
+          "#14720",
+          "#14721"
+        ]
+      }
+    }
+  ]
+}

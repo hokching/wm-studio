@@ -1,0 +1,61 @@
+{
+  "worldmonitor_operation_id": "SearchClaimHeadlines",
+  "source_name": "GDELT DOC 2.0 or direct RSS keyword search",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-10T16:17:59Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "GDELT open; publisher RSS copyrighted. WorldMonitor searches only its configured feeds.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_election",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22election%22&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22election%22&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2035,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:17:59Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": {
+          "preview": [
+            {
+              "url": "https://n.yam.com/Article/20261210331540",
+              "url_mobile": "",
+              "title": "90\u6b72\u963f\u516c\u53c3\u9078\u5713\u5922 \u9a57\u7968\u5c112\u7968\u843d\u5f8c \u5bb6\u4eba\u5766\u7136\u63a5\u53d7",
+              "seendate": "20261210T150000Z",
+              "socialimage": "https://ni.yam.com/20261210/SQ12106-4-1-1--0dc67e445c47d07f.webp",
+              "domain": "n.yam.com",
+              "language": "Chinese",
+              "sourcecountry": "Taiwan"
+            },
+            {
+              "url": "https://www.ettoday.net/news/20261210/3286857.htm",
+              "url_mobile": "https://www.ettoday.net/amp/3286857",
+              "title": "\u50b3\u8cf4\u6e05\u5fb7\u64ec \u300c \u5fb5\u53ec\u738b\u7fa9\u5ddd \u300d \u6230\u53f0\u5357\u7acb\u59d4\u88dc\u9078 \u672c\u4eba\u9996\u9732\u9762\u56de\u61c9",
+              "seendate": "20261210T150000Z",
+              "socialimage": "https://cdn2.ettoday.net/images/8959/e8959153.jpg",
+              "domain": "ettoday.net",
+              "language": "Chinese",
+              "sourcecountry": "Taiwan"
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        }
+      }
+    }
+  ]
+}

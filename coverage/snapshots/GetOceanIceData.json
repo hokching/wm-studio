@@ -1,0 +1,136 @@
+{
+  "worldmonitor_operation_id": "GetOceanIceData",
+  "source_name": "NSIDC Sea Ice Index, NASA sea level, NOAA ocean heat and SST",
+  "source_url": "https://nsidc.org/data/g02135",
+  "retrieved_at": "2026-12-10T16:06:27Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "NSIDC, NASA and NOAA are US government / NSF-supported public datasets; citation required. No key for the Sea Ice Index CSVs.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nsidc_arctic_extent_daily",
+      "requested_url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv",
+      "final_url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 1921218,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:27Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NSIDC Sea Ice Index daily Arctic extent, filename listed in the official directory.",
+      "sample": {
+        "lines": [
+          "Year, Month, Day,     Extent,    Missing, Source Data",
+          "YYYY,    MM,  DD, 10^6 sq km, 10^6 sq km, Source data product web sites: http://nsidc.org/data/nsidc-0081.html and http://nsidc.org/data/nsidc-0051.html",
+          "1978,    10,  26,     10.231,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.26/nt_19781026_n07_v1.1_n.bin']",
+          "1978,    10,  28,     10.420,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.28/nt_19781028_n07_v1.1_n.bin']",
+          "1978,    10,  30,     10.557,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.30/nt_19781030_n07_v1.1_n.bin']",
+          "1978,    11,  01,     10.670,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.01/nt_19781101_n07_v1.1_n.bin']",
+          "1978,    11,  03,     10.777,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.03/nt_19781103_n07_v1.1_n.bin']",
+          "1978,    11,  05,     10.968,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.05/nt_19781105_n07_v1.1_n.bin']",
+          "1978,    11,  07,     11.080,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.07/nt_19781107_n07_v1.1_n.bin']",
+          "1978,    11,  09,     11.189,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.09/nt_19781109_n07_v1.1_n.bin']",
+          "1978,    11,  11,     11.314,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.11/nt_19781111_n07_v1.1_n.bin']",
+          "1978,    11,  13,     11.460,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.11.13/nt_19781113_n07_v1.1_n.bin']"
+        ],
+        "tail": [
+          "2026,    12,  04,     10.142,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261203_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261204_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261205_v2.0.nc']\"",
+          "2026,    12,  05,     10.105,      0.000, ['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261205_v2.0.nc']",
+          "2026,    12,  06,     10.197,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261205_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261206_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261207_v2.0.nc']\"",
+          "2026,    12,  07,     10.283,      0.000, ['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261207_v2.0.nc']",
+          "2026,    12,  08,     10.551,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261207_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261208_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261209_v2.0.nc']\"",
+          "2026,    12,  09,     10.503,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261208_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261209_v2.0.nc']\""
+        ],
+        "line_count_in_sample": 15928
+      }
+    },
+    {
+      "label": "nsidc_arctic_climatology",
+      "requested_url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_climatology_1981-2010_v4.0.csv",
+      "final_url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_climatology_1981-2010_v4.0.csv",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 34520,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NSIDC Arctic extent climatology file.",
+      "sample": "std Years = 1981-2010\nDOY,   Average Extent,   Std Deviation,      10th,      25th,      50th,      75th,      90th\n001,           13.778,           0.407,    13.183,    13.479,    13.823,    14.095,    14.257\n002,           13.842,           0.434,    13.201,    13.538,    13.886,    14.164,    14.321\n003,           13.891,           0.443,    13.264,    13.502,    13.884,    14.283,    14.369\n004,           13.930,           0.443,    13.284,    13.590,    13.925,    14.288,    14.417\n005,           13.978,           0.437,    13.349,    13.617,    14.036,    14.304,    14.470\n006,           14.028,           0.447,    13.388,    13.645,    14.139,    14.359,    14.512\n007,           14.091,           0.440,    13.473,    13.761,    14.188,    14.419,    14.547\n008,           14.132,           0.451,    13.454,    13.846,    14.303,    14.434,    14.595\n009,           14.170,           0.455,    13.513,    13.797,    14.310,    14.493,    14.640\n010,           14.196,           0.461,    13.570,    13.915,    14.240,    14.507,    14.696\n011,           14.245,           0.452,    13.666,    13.917,    14.265,    14.523,    14.744\n012,           14.275,           0.464,    13.645,    13.980,    14.332,    14.593,    14.787\n013,           14.328,           0.452,    13.721,    14.060,    14.398,    14.623,    14.833\n014,           14.369,           0.462,    13.746,    14.042,    14.401,    14.724,    14.863\n015,           14.405,           0.468,    13.800,    14.064,    14.449,    14.743,    14.975\n016,           14.448,           0.452,    13.812,    14.160,    14.476,    14.787,    14.985\n017,           14.489,           0.468,    13.812,    14.213,    14.526,    14.854,    15.012\n018,           14.527,           0.494,    13.821,    14.253,    14.602,    14.932,    15.071\n019,           14.581,           0.475,    13.889,    14.324,    14.638,    14.977,    15.155\n020,           14.619,           0.488,    13.956,    14.362,    14.715,    15.018,    15.185\n021,           14.640,           0.510,    13.950,    14.285,    14.698,    15.035,    15.246\n022,           14.677,           0.501,    14.002,    14.376,    14.680,    15.072,    15.289\n023,           14.719,           0.489,    14.067,    14.437,    14.731,    15.069,    15.339\n024,           14.748,           0.486,    14.153,    14.483,    14.717,    15.049,    15.373\n025,           14.781,           0.494,    14.149,    14.585,    14.773,    15.110,    15.387\n026,           14.813,           0.509,    14.129,    14.539,    14.783,    15.192,    15.388\n027,           14.852,           0.506,    14.213,    14.549,    14.803,    15.248,    15.442\n028,           14.899,           0.518,    14.200,    14.636,    14.880,    15.287,    15.512\n029,           14.920,           0.511,    14.206,    14.636,    14.892,    15.339,    15.548\n030,           14.953,           0.517,    14.262,    14.681,    14.954,    15.351,    15.570\n031,           14.989,           0.521,    14.223,    14.712,    14.963,    15.388,    15.633\n032,           15.040,           0.518,    14.221,    14.743,    15.040,    15.416,    15.644\n033,           15.075,           0.503,    14.360,    14.809,    15.076,    15.425,    15.655\n034,           15.089,           0.504,    14.320,    14.806,    15.147,    15.450,    15.670\n035,           15.098,           0.501,    14.309,    14.789,    15.171,    15.429,    15.669\n036,           15.122,           0.493,    14.313,    14.858,    15.222,    15.481,    15.663\n037,           15.136,           0.492,    14.316,    14.849,    15.173,    15.507,    15.664\n038,           15.158,           0.486,    14.341,    14.896,    15.204,    15.482,    15.661\n039,           15.188,           0.482,    14.348,    14.960,    15.229,    15.519,    15.733\n040,           15.212,           0.457,    14.434,    14.985,    15.266,    15.535,    15.781\n041,           15.231,           0.460,    14.434,    15.019,    15.261,    15.567,    15.792\n042,           15.239,        "
+    },
+    {
+      "label": "nasa_sea_level",
+      "requested_url": "https://sealevel.nasa.gov/",
+      "final_url": "https://sealevel.nasa.gov/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 130391,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "NASA sea-level portal named beside the sea-ice files.",
+      "sample": {
+        "title": "Home \u2013 NASA Sea Level Change Portal",
+        "text": "You are using an outdated browser. Please upgrade your browser to improve your experience. Home \u2013 NASA Sea Level Change Portal NASA Sea Level Change Skip Navigation menu close modal Stay Connected Improving our understanding of sea level change and turning science into action Our approach \u203a vital signs \u203a tools \u203a Pacific Islands Flooding Analysis Tool View and analyze projections of high-tide flooding frequency in coming decades for the Pacific Islands. IPCC AR6 Sea Level Projection Tool Visualize and download global and local sea level projections from the Intergovernmental Panel on Climate Change Sixth Assessment Report. Sea Level Explorer View past, present, and future sea level rise and impacts for coastal locations around the world. Highlights NASA Sea Level Change Team releases \"Sea Level Rise Under Overshoot\", Companion to UNEP Overshoot Report The Seas Will Keep Rising, Even If the Planet Cools Global sea level rose faster than expected. NASA Analysis Shows Unexpected Amount of Sea Level Rise in 2024 Past satellite observations help pinpoint the causes that drive sea level change globally. Rate of Sea Level Rise Doubled over 30 Years, New Study Shows In its 10th year, the NA",
+        "hrefs": [
+          "/manifest.json",
+          "http://browsehappy.com/",
+          "/apple-touch-icon.png",
+          "/favicon-32x32.png",
+          "/favicon-16x16.png",
+          "/safari-pinned-tab.svg",
+          "https://sealevel.nasa.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBc0VLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--8d4f4d0d586714b5d54e93f2c183b6911aa7f937/nasa-sea-level-change-portal.webp",
+          "https://sealevel.nasa.gov/",
+          "https://fonts.googleapis.com/css?family=Open+Sans:400italic,600,700,300,400",
+          "/assets/public_manifest-9cdcc53908b03c9dd970e05159bf1bb5a6c934032d766cf97d91582ae692dab8.css",
+          "/assets/mbcms/vendor/jquery.fancybox3-d5d81bdfc05a59e4ea72bca1d8b7fcc399bd3b61f7c06af95a8a48795df69d7a.css",
+          "/assets/mbcms/vendor/jquery.fancybox-thumbs-63891ea3fd7b7f15621befe5cbdf329cd554b2129f7d69a7ea8d7cedb4c98323.css"
+        ]
+      }
+    },
+    {
+      "label": "nasa_sea_level_file",
+      "requested_url": "https://sealevel.nasa.gov/manifest.json",
+      "final_url": "https://sealevel.nasa.gov/manifest.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 169,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Data link discovered on the official page.",
+      "sample": {
+        "icons": [
+          {
+            "src": "/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          }
+        ],
+        "theme_color": "#ffffff",
+        "display": "standalone"
+      }
+    }
+  ]
+}

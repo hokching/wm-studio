@@ -1,0 +1,1091 @@
+{
+ "title": "WorldMonitor API",
+ "version": "1.0.0",
+ "operation_count": 271,
+ "operations": [
+  {
+   "operation_id": "ListAircraftEmergencies",
+   "summary": "ListAirportDelays"
+  },
+  {
+   "operation_id": "ListAirportDelays",
+   "summary": "GetAirportOpsSummary"
+  },
+  {
+   "operation_id": "GetAirportOpsSummary",
+   "summary": "ListAirportFlights"
+  },
+  {
+   "operation_id": "ListAirportFlights",
+   "summary": "GetCarrierOps"
+  },
+  {
+   "operation_id": "GetCarrierOps",
+   "summary": "GetFlightStatus"
+  },
+  {
+   "operation_id": "GetFlightStatus",
+   "summary": "TrackAircraft"
+  },
+  {
+   "operation_id": "TrackAircraft",
+   "summary": "GetYoutubeLiveStreamInfo"
+  },
+  {
+   "operation_id": "GetYoutubeLiveStreamInfo",
+   "summary": "SearchFlightPrices"
+  },
+  {
+   "operation_id": "SearchFlightPrices",
+   "summary": "ListAviationNews"
+  },
+  {
+   "operation_id": "ListAviationNews",
+   "summary": "SearchGoogleFlights"
+  },
+  {
+   "operation_id": "SearchGoogleFlights",
+   "summary": "SearchGoogleDates"
+  },
+  {
+   "operation_id": "SearchGoogleDates",
+   "summary": "ExecuteBatch"
+  },
+  {
+   "operation_id": "ExecuteBatch",
+   "summary": "ListClimateAnomalies"
+  },
+  {
+   "operation_id": "ListClimateAnomalies",
+   "summary": "ListClimateDisasters"
+  },
+  {
+   "operation_id": "ListClimateDisasters",
+   "summary": "GetCo2Monitoring"
+  },
+  {
+   "operation_id": "GetCo2Monitoring",
+   "summary": "GetOceanIceData"
+  },
+  {
+   "operation_id": "GetOceanIceData",
+   "summary": "ListAirQualityData"
+  },
+  {
+   "operation_id": "ListAirQualityData",
+   "summary": "ListReservoirLevels"
+  },
+  {
+   "operation_id": "ListReservoirLevels",
+   "summary": "ListClimateNews"
+  },
+  {
+   "operation_id": "ListClimateNews",
+   "summary": "CreateMonitoredCompany"
+  },
+  {
+   "operation_id": "CreateMonitoredCompany",
+   "summary": "UpdateMonitoredCompany"
+  },
+  {
+   "operation_id": "UpdateMonitoredCompany",
+   "summary": "SetMonitoredCompanyState"
+  },
+  {
+   "operation_id": "SetMonitoredCompanyState",
+   "summary": "ImportMonitoredCompanyBatch"
+  },
+  {
+   "operation_id": "ImportMonitoredCompanyBatch",
+   "summary": "ListMonitoredCompanies"
+  },
+  {
+   "operation_id": "ListMonitoredCompanies",
+   "summary": "ListCompanyEventImpacts"
+  },
+  {
+   "operation_id": "ListCompanyEventImpacts",
+   "summary": "ListCompanyEventChanges"
+  },
+  {
+   "operation_id": "ListCompanyEventChanges",
+   "summary": "GetCompanyMaterialEvent"
+  },
+  {
+   "operation_id": "GetCompanyMaterialEvent",
+   "summary": "GetCompanyCoverage"
+  },
+  {
+   "operation_id": "GetCompanyCoverage",
+   "summary": "GetCompanyMonitoringStatus"
+  },
+  {
+   "operation_id": "GetCompanyMonitoringStatus",
+   "summary": "ListAcledEvents"
+  },
+  {
+   "operation_id": "ListAcledEvents",
+   "summary": "ListUcdpEvents"
+  },
+  {
+   "operation_id": "ListUcdpEvents",
+   "summary": "GetHumanitarianSummary"
+  },
+  {
+   "operation_id": "GetHumanitarianSummary",
+   "summary": "ListIranEvents"
+  },
+  {
+   "operation_id": "ListIranEvents",
+   "summary": "GetHumanitarianSummaryBatch"
+  },
+  {
+   "operation_id": "GetHumanitarianSummaryBatch",
+   "summary": "GetConsumerPriceOverview"
+  },
+  {
+   "operation_id": "GetConsumerPriceOverview",
+   "summary": "GetConsumerPriceBasketSeries"
+  },
+  {
+   "operation_id": "GetConsumerPriceBasketSeries",
+   "summary": "ListConsumerPriceCategories"
+  },
+  {
+   "operation_id": "ListConsumerPriceCategories",
+   "summary": "ListConsumerPriceMovers"
+  },
+  {
+   "operation_id": "ListConsumerPriceMovers",
+   "summary": "ListRetailerPriceSpreads"
+  },
+  {
+   "operation_id": "ListRetailerPriceSpreads",
+   "summary": "GetConsumerPriceFreshness"
+  },
+  {
+   "operation_id": "GetConsumerPriceFreshness",
+   "summary": "GetNetworkInfo"
+  },
+  {
+   "operation_id": "GetNetworkInfo",
+   "summary": "ListCyberThreats"
+  },
+  {
+   "operation_id": "ListCyberThreats",
+   "summary": "GetDisplacementSummary"
+  },
+  {
+   "operation_id": "GetDisplacementSummary",
+   "summary": "GetInternalDisplacement"
+  },
+  {
+   "operation_id": "GetInternalDisplacement",
+   "summary": "GetCrossBorderMovements"
+  },
+  {
+   "operation_id": "GetCrossBorderMovements",
+   "summary": "GetPopulationExposure"
+  },
+  {
+   "operation_id": "GetPopulationExposure",
+   "summary": "GetFredSeries"
+  },
+  {
+   "operation_id": "GetFredSeries",
+   "summary": "ListWorldBankIndicators"
+  },
+  {
+   "operation_id": "ListWorldBankIndicators",
+   "summary": "GetEnergyPrices"
+  },
+  {
+   "operation_id": "GetEnergyPrices",
+   "summary": "GetMacroSignals"
+  },
+  {
+   "operation_id": "GetMacroSignals",
+   "summary": "GetChinaMacroSnapshot"
+  },
+  {
+   "operation_id": "GetChinaMacroSnapshot",
+   "summary": "GetChinaActivityNowcast"
+  },
+  {
+   "operation_id": "GetChinaActivityNowcast",
+   "summary": "GetNo2Activity"
+  },
+  {
+   "operation_id": "GetNo2Activity",
+   "summary": "GetEnergyCapacity"
+  },
+  {
+   "operation_id": "GetEnergyCapacity",
+   "summary": "GetBisPolicyRates"
+  },
+  {
+   "operation_id": "GetBisPolicyRates",
+   "summary": "GetBisExchangeRates"
+  },
+  {
+   "operation_id": "GetBisExchangeRates",
+   "summary": "GetBisCredit"
+  },
+  {
+   "operation_id": "GetBisCredit",
+   "summary": "GetFredSeriesBatch"
+  },
+  {
+   "operation_id": "GetFredSeriesBatch",
+   "summary": "ListGroceryBasketPrices"
+  },
+  {
+   "operation_id": "ListGroceryBasketPrices",
+   "summary": "ListBigMacPrices"
+  },
+  {
+   "operation_id": "ListBigMacPrices",
+   "summary": "GetNationalDebt"
+  },
+  {
+   "operation_id": "GetNationalDebt",
+   "summary": "ListFuelPrices"
+  },
+  {
+   "operation_id": "ListFuelPrices",
+   "summary": "GetBlsSeries"
+  },
+  {
+   "operation_id": "GetBlsSeries",
+   "summary": "GetEconomicCalendar"
+  },
+  {
+   "operation_id": "GetEconomicCalendar",
+   "summary": "GetCrudeInventories"
+  },
+  {
+   "operation_id": "GetCrudeInventories",
+   "summary": "GetNatGasStorage"
+  },
+  {
+   "operation_id": "GetNatGasStorage",
+   "summary": "GetEcbFxRates"
+  },
+  {
+   "operation_id": "GetEcbFxRates",
+   "summary": "GetEurostatCountryData"
+  },
+  {
+   "operation_id": "GetEurostatCountryData",
+   "summary": "GetEuGasStorage"
+  },
+  {
+   "operation_id": "GetEuGasStorage",
+   "summary": "GetEuYieldCurve"
+  },
+  {
+   "operation_id": "GetEuYieldCurve",
+   "summary": "GetEuFsi"
+  },
+  {
+   "operation_id": "GetEuFsi",
+   "summary": "GetEconomicStress"
+  },
+  {
+   "operation_id": "GetEconomicStress",
+   "summary": "GetFaoFoodPriceIndex"
+  },
+  {
+   "operation_id": "GetFaoFoodPriceIndex",
+   "summary": "GetFoodPrices"
+  },
+  {
+   "operation_id": "GetFoodPrices",
+   "summary": "GetOilStocksAnalysis"
+  },
+  {
+   "operation_id": "GetOilStocksAnalysis",
+   "summary": "GetOilInventories"
+  },
+  {
+   "operation_id": "GetOilInventories",
+   "summary": "GetEnergyCrisisPolicies"
+  },
+  {
+   "operation_id": "GetEnergyCrisisPolicies",
+   "summary": "ListGlobalTenders"
+  },
+  {
+   "operation_id": "ListGlobalTenders",
+   "summary": "GetUsCpiMonthly"
+  },
+  {
+   "operation_id": "GetUsCpiMonthly",
+   "summary": "GetUsTreasuryParYieldCurve"
+  },
+  {
+   "operation_id": "GetUsTreasuryParYieldCurve",
+   "summary": "GetUsInterestRates"
+  },
+  {
+   "operation_id": "GetUsInterestRates",
+   "summary": "GetCapitalFlows"
+  },
+  {
+   "operation_id": "GetCapitalFlows",
+   "summary": "GetWorldCpiMonthly"
+  },
+  {
+   "operation_id": "GetWorldCpiMonthly",
+   "summary": "GetGovernmentYieldCurve"
+  },
+  {
+   "operation_id": "GetGovernmentYieldCurve",
+   "summary": "SubmitReport"
+  },
+  {
+   "operation_id": "SubmitReport",
+   "summary": "GetForecasts"
+  },
+  {
+   "operation_id": "GetForecasts",
+   "summary": "GetForecastScorecard"
+  },
+  {
+   "operation_id": "GetForecastScorecard",
+   "summary": "GetSimulationPackage"
+  },
+  {
+   "operation_id": "GetSimulationPackage",
+   "summary": "GetSimulationOutcome"
+  },
+  {
+   "operation_id": "GetSimulationOutcome",
+   "summary": "TriggerSimulation"
+  },
+  {
+   "operation_id": "TriggerSimulation",
+   "summary": "GetGivingSummary"
+  },
+  {
+   "operation_id": "GetGivingSummary",
+   "summary": "ListDiseaseOutbreaks"
+  },
+  {
+   "operation_id": "ListDiseaseOutbreaks",
+   "summary": "ListAirQualityAlerts"
+  },
+  {
+   "operation_id": "ListAirQualityAlerts",
+   "summary": "SearchImagery"
+  },
+  {
+   "operation_id": "SearchImagery",
+   "summary": "ListInternetOutages"
+  },
+  {
+   "operation_id": "ListInternetOutages",
+   "summary": "ListServiceStatuses"
+  },
+  {
+   "operation_id": "ListServiceStatuses",
+   "summary": "GetTemporalBaseline"
+  },
+  {
+   "operation_id": "GetTemporalBaseline",
+   "summary": "GetIpGeo"
+  },
+  {
+   "operation_id": "GetIpGeo",
+   "summary": "ReverseGeocode"
+  },
+  {
+   "operation_id": "ReverseGeocode",
+   "summary": "SearchPlace"
+  },
+  {
+   "operation_id": "SearchPlace",
+   "summary": "GetBootstrapData"
+  },
+  {
+   "operation_id": "GetBootstrapData",
+   "summary": "RecordBaselineSnapshot"
+  },
+  {
+   "operation_id": "RecordBaselineSnapshot",
+   "summary": "GetCableHealth"
+  },
+  {
+   "operation_id": "GetCableHealth",
+   "summary": "ListTemporalAnomalies"
+  },
+  {
+   "operation_id": "ListTemporalAnomalies",
+   "summary": "ListInternetDdosAttacks"
+  },
+  {
+   "operation_id": "ListInternetDdosAttacks",
+   "summary": "ListInternetTrafficAnomalies"
+  },
+  {
+   "operation_id": "ListInternetTrafficAnomalies",
+   "summary": "GetCountrySignalObservations"
+  },
+  {
+   "operation_id": "GetCountrySignalObservations",
+   "summary": "GetRiskScores"
+  },
+  {
+   "operation_id": "GetRiskScores",
+   "summary": "GetPizzintStatus"
+  },
+  {
+   "operation_id": "GetPizzintStatus",
+   "summary": "ClassifyEvent"
+  },
+  {
+   "operation_id": "ClassifyEvent",
+   "summary": "GetCountryHistory"
+  },
+  {
+   "operation_id": "GetCountryHistory",
+   "summary": "GetCountryRisk"
+  },
+  {
+   "operation_id": "GetCountryRisk",
+   "summary": "GetCountryIntelBrief"
+  },
+  {
+   "operation_id": "GetCountryIntelBrief",
+   "summary": "GetCountryCoverage"
+  },
+  {
+   "operation_id": "GetCountryCoverage",
+   "summary": "SearchGdeltDocuments"
+  },
+  {
+   "operation_id": "SearchGdeltDocuments",
+   "summary": "DeductSituation"
+  },
+  {
+   "operation_id": "DeductSituation",
+   "summary": "ListSatellites"
+  },
+  {
+   "operation_id": "ListSatellites",
+   "summary": "ListGpsInterference"
+  },
+  {
+   "operation_id": "ListGpsInterference",
+   "summary": "ListOrefAlerts"
+  },
+  {
+   "operation_id": "ListOrefAlerts",
+   "summary": "ListTelegramFeed"
+  },
+  {
+   "operation_id": "ListTelegramFeed",
+   "summary": "ListXFeed"
+  },
+  {
+   "operation_id": "ListXFeed",
+   "summary": "GetCompanyEnrichment"
+  },
+  {
+   "operation_id": "GetCompanyEnrichment",
+   "summary": "ListCompanySignals"
+  },
+  {
+   "operation_id": "ListCompanySignals",
+   "summary": "SearchSecFilings"
+  },
+  {
+   "operation_id": "SearchSecFilings",
+   "summary": "ListMaterialEvents"
+  },
+  {
+   "operation_id": "ListMaterialEvents",
+   "summary": "GetCountryFacts"
+  },
+  {
+   "operation_id": "GetCountryFacts",
+   "summary": "ListSecurityAdvisories"
+  },
+  {
+   "operation_id": "ListSecurityAdvisories",
+   "summary": "GetGdeltTopicTimeline"
+  },
+  {
+   "operation_id": "GetGdeltTopicTimeline",
+   "summary": "ListCrossSourceSignals"
+  },
+  {
+   "operation_id": "ListCrossSourceSignals",
+   "summary": "ListMarketImplications"
+  },
+  {
+   "operation_id": "ListMarketImplications",
+   "summary": "ListWsbTickers"
+  },
+  {
+   "operation_id": "ListWsbTickers",
+   "summary": "GetSocialVelocity"
+  },
+  {
+   "operation_id": "GetSocialVelocity",
+   "summary": "GetCountryEnergyProfile"
+  },
+  {
+   "operation_id": "GetCountryEnergyProfile",
+   "summary": "ComputeEnergyShockScenario"
+  },
+  {
+   "operation_id": "ComputeEnergyShockScenario",
+   "summary": "GetCountryPortActivity"
+  },
+  {
+   "operation_id": "GetCountryPortActivity",
+   "summary": "GetChinaDecisionSignals"
+  },
+  {
+   "operation_id": "GetChinaDecisionSignals",
+   "summary": "GetRegionalSnapshot"
+  },
+  {
+   "operation_id": "GetRegionalSnapshot",
+   "summary": "GetRegimeHistory"
+  },
+  {
+   "operation_id": "GetRegimeHistory",
+   "summary": "GetRegionalBrief"
+  },
+  {
+   "operation_id": "GetRegionalBrief",
+   "summary": "SearchIntelHistory"
+  },
+  {
+   "operation_id": "SearchIntelHistory",
+   "summary": "GetIntelTimeline"
+  },
+  {
+   "operation_id": "GetIntelTimeline",
+   "summary": "GetSimilarEvents"
+  },
+  {
+   "operation_id": "GetSimilarEvents",
+   "summary": "SubmitContact"
+  },
+  {
+   "operation_id": "SubmitContact",
+   "summary": "RegisterInterest"
+  },
+  {
+   "operation_id": "RegisterInterest",
+   "summary": "ListUkmtoIncidents"
+  },
+  {
+   "operation_id": "ListUkmtoIncidents",
+   "summary": "GetVesselSnapshot"
+  },
+  {
+   "operation_id": "GetVesselSnapshot",
+   "summary": "ListNavigationalWarnings"
+  },
+  {
+   "operation_id": "ListNavigationalWarnings",
+   "summary": "ListMarketQuotes"
+  },
+  {
+   "operation_id": "ListMarketQuotes",
+   "summary": "ListCryptoQuotes"
+  },
+  {
+   "operation_id": "ListCryptoQuotes",
+   "summary": "ListCommodityQuotes"
+  },
+  {
+   "operation_id": "ListCommodityQuotes",
+   "summary": "GetPhysicalPremiums"
+  },
+  {
+   "operation_id": "GetPhysicalPremiums",
+   "summary": "GetPhysicalDivergenceIndex"
+  },
+  {
+   "operation_id": "GetPhysicalDivergenceIndex",
+   "summary": "GetSectorSummary"
+  },
+  {
+   "operation_id": "GetSectorSummary",
+   "summary": "ListStablecoinMarkets"
+  },
+  {
+   "operation_id": "ListStablecoinMarkets",
+   "summary": "ListEtfFlows"
+  },
+  {
+   "operation_id": "ListEtfFlows",
+   "summary": "GetCountryStockIndex"
+  },
+  {
+   "operation_id": "GetCountryStockIndex",
+   "summary": "GetPriceHistory"
+  },
+  {
+   "operation_id": "GetPriceHistory",
+   "summary": "ListGulfQuotes"
+  },
+  {
+   "operation_id": "ListGulfQuotes",
+   "summary": "AnalyzeStock"
+  },
+  {
+   "operation_id": "AnalyzeStock",
+   "summary": "GetStockAnalysisHistory"
+  },
+  {
+   "operation_id": "GetStockAnalysisHistory",
+   "summary": "BacktestStock"
+  },
+  {
+   "operation_id": "BacktestStock",
+   "summary": "ListStoredStockBacktests"
+  },
+  {
+   "operation_id": "ListStoredStockBacktests",
+   "summary": "ListCryptoSectors"
+  },
+  {
+   "operation_id": "ListCryptoSectors",
+   "summary": "ListDefiTokens"
+  },
+  {
+   "operation_id": "ListDefiTokens",
+   "summary": "ListAiTokens"
+  },
+  {
+   "operation_id": "ListAiTokens",
+   "summary": "ListOtherTokens"
+  },
+  {
+   "operation_id": "ListOtherTokens",
+   "summary": "GetFearGreedIndex"
+  },
+  {
+   "operation_id": "GetFearGreedIndex",
+   "summary": "ListEarningsCalendar"
+  },
+  {
+   "operation_id": "ListEarningsCalendar",
+   "summary": "GetCotPositioning"
+  },
+  {
+   "operation_id": "GetCotPositioning",
+   "summary": "GetInsiderTransactions"
+  },
+  {
+   "operation_id": "GetInsiderTransactions",
+   "summary": "GetMarketBreadthHistory"
+  },
+  {
+   "operation_id": "GetMarketBreadthHistory",
+   "summary": "GetGoldIntelligence"
+  },
+  {
+   "operation_id": "GetGoldIntelligence",
+   "summary": "GetHyperliquidFlow"
+  },
+  {
+   "operation_id": "GetHyperliquidFlow",
+   "summary": "ListMilitaryFlights"
+  },
+  {
+   "operation_id": "ListMilitaryFlights",
+   "summary": "GetTheaterPosture"
+  },
+  {
+   "operation_id": "GetTheaterPosture",
+   "summary": "GetAircraftDetails"
+  },
+  {
+   "operation_id": "GetAircraftDetails",
+   "summary": "GetAircraftDetailsBatch"
+  },
+  {
+   "operation_id": "GetAircraftDetailsBatch",
+   "summary": "GetWingbitsStatus"
+  },
+  {
+   "operation_id": "GetWingbitsStatus",
+   "summary": "GetUSNIFleetReport"
+  },
+  {
+   "operation_id": "GetUSNIFleetReport",
+   "summary": "ListMilitaryBases"
+  },
+  {
+   "operation_id": "ListMilitaryBases",
+   "summary": "GetWingbitsLiveFlight"
+  },
+  {
+   "operation_id": "GetWingbitsLiveFlight",
+   "summary": "ListDefensePatents"
+  },
+  {
+   "operation_id": "ListDefensePatents",
+   "summary": "GetDefenseIndustrialBase"
+  },
+  {
+   "operation_id": "GetDefenseIndustrialBase",
+   "summary": "ListNaturalEvents"
+  },
+  {
+   "operation_id": "ListNaturalEvents",
+   "summary": "SummarizeArticle"
+  },
+  {
+   "operation_id": "SummarizeArticle",
+   "summary": "GetSummarizeArticleCache"
+  },
+  {
+   "operation_id": "GetSummarizeArticleCache",
+   "summary": "ListFeedDigest"
+  },
+  {
+   "operation_id": "ListFeedDigest",
+   "summary": "ListCountryHeadlines"
+  },
+  {
+   "operation_id": "ListCountryHeadlines",
+   "summary": "ListMediaPerspective"
+  },
+  {
+   "operation_id": "ListMediaPerspective",
+   "summary": "ListNewsPool"
+  },
+  {
+   "operation_id": "ListNewsPool",
+   "summary": "ListSourceItems"
+  },
+  {
+   "operation_id": "ListSourceItems",
+   "summary": "ListLabelChanges"
+  },
+  {
+   "operation_id": "ListLabelChanges",
+   "summary": "SubmitErrorReport"
+  },
+  {
+   "operation_id": "SubmitErrorReport",
+   "summary": "ListErrorReports"
+  },
+  {
+   "operation_id": "ListErrorReports",
+   "summary": "ReviewErrorReport"
+  },
+  {
+   "operation_id": "ReviewErrorReport",
+   "summary": "SearchFactChecks"
+  },
+  {
+   "operation_id": "SearchFactChecks",
+   "summary": "SearchClaimHeadlines"
+  },
+  {
+   "operation_id": "SearchClaimHeadlines",
+   "summary": "SearchHeadlines"
+  },
+  {
+   "operation_id": "SearchHeadlines",
+   "summary": "SearchHeadlineArchive"
+  },
+  {
+   "operation_id": "SearchHeadlineArchive",
+   "summary": "ListSentAlerts"
+  },
+  {
+   "operation_id": "ListSentAlerts",
+   "summary": "ListImagingSatellites"
+  },
+  {
+   "operation_id": "ListImagingSatellites",
+   "summary": "GetPointPasses"
+  },
+  {
+   "operation_id": "GetPointPasses",
+   "summary": "GetCountryImageryEvidence"
+  },
+  {
+   "operation_id": "GetCountryImageryEvidence",
+   "summary": "GetWatchedSiteImagery"
+  },
+  {
+   "operation_id": "GetWatchedSiteImagery",
+   "summary": "ListPositiveGeoEvents"
+  },
+  {
+   "operation_id": "ListPositiveGeoEvents",
+   "summary": "ListPredictionMarkets"
+  },
+  {
+   "operation_id": "ListPredictionMarkets",
+   "summary": "ListRadiationObservations"
+  },
+  {
+   "operation_id": "ListRadiationObservations",
+   "summary": "ListArxivPapers"
+  },
+  {
+   "operation_id": "ListArxivPapers",
+   "summary": "ListTrendingRepos"
+  },
+  {
+   "operation_id": "ListTrendingRepos",
+   "summary": "ListHackernewsItems"
+  },
+  {
+   "operation_id": "ListHackernewsItems",
+   "summary": "ListTechEvents"
+  },
+  {
+   "operation_id": "ListTechEvents",
+   "summary": "GetResilienceScore"
+  },
+  {
+   "operation_id": "GetResilienceScore",
+   "summary": "GetResilienceIndicators"
+  },
+  {
+   "operation_id": "GetResilienceIndicators",
+   "summary": "GetFoodStocks"
+  },
+  {
+   "operation_id": "GetFoodStocks",
+   "summary": "GetDemographicsCapability"
+  },
+  {
+   "operation_id": "GetDemographicsCapability",
+   "summary": "GetResilienceRanking"
+  },
+  {
+   "operation_id": "GetResilienceRanking",
+   "summary": "GetResilienceRuntimeManifest"
+  },
+  {
+   "operation_id": "GetResilienceRuntimeManifest",
+   "summary": "GetTorontoSafety"
+  },
+  {
+   "operation_id": "GetTorontoSafety",
+   "summary": "ListSanctionsPressure"
+  },
+  {
+   "operation_id": "ListSanctionsPressure",
+   "summary": "LookupSanctionEntity"
+  },
+  {
+   "operation_id": "LookupSanctionEntity",
+   "summary": "RunScenario"
+  },
+  {
+   "operation_id": "RunScenario",
+   "summary": "GetScenarioStatus"
+  },
+  {
+   "operation_id": "GetScenarioStatus",
+   "summary": "ListScenarioTemplates"
+  },
+  {
+   "operation_id": "ListScenarioTemplates",
+   "summary": "GetFiveFactorScorecard"
+  },
+  {
+   "operation_id": "GetFiveFactorScorecard",
+   "summary": "ListFiveFactorScorecards"
+  },
+  {
+   "operation_id": "ListFiveFactorScorecards",
+   "summary": "GetBlocScorecard"
+  },
+  {
+   "operation_id": "GetBlocScorecard",
+   "summary": "ListEarthquakes"
+  },
+  {
+   "operation_id": "ListEarthquakes",
+   "summary": "RouteIntelligence"
+  },
+  {
+   "operation_id": "RouteIntelligence",
+   "summary": "ListWebhooks"
+  },
+  {
+   "operation_id": "ListWebhooks",
+   "summary": "RegisterWebhook"
+  },
+  {
+   "operation_id": "RegisterWebhook",
+   "summary": "GetShippingRates"
+  },
+  {
+   "operation_id": "GetShippingRates",
+   "summary": "GetChokepointStatus"
+  },
+  {
+   "operation_id": "GetChokepointStatus",
+   "summary": "GetChokepointHistory"
+  },
+  {
+   "operation_id": "GetChokepointHistory",
+   "summary": "GetCriticalMinerals"
+  },
+  {
+   "operation_id": "GetCriticalMinerals",
+   "summary": "GetMineralProduction"
+  },
+  {
+   "operation_id": "GetMineralProduction",
+   "summary": "GetShippingStress"
+  },
+  {
+   "operation_id": "GetShippingStress",
+   "summary": "GetCountryChokepointIndex"
+  },
+  {
+   "operation_id": "GetCountryChokepointIndex",
+   "summary": "GetBypassOptions"
+  },
+  {
+   "operation_id": "GetBypassOptions",
+   "summary": "GetCountryCostShock"
+  },
+  {
+   "operation_id": "GetCountryCostShock",
+   "summary": "GetCountryProducts"
+  },
+  {
+   "operation_id": "GetCountryProducts",
+   "summary": "GetMultiSectorCostShock"
+  },
+  {
+   "operation_id": "GetMultiSectorCostShock",
+   "summary": "GetSectorDependency"
+  },
+  {
+   "operation_id": "GetSectorDependency",
+   "summary": "GetRouteExplorerLane"
+  },
+  {
+   "operation_id": "GetRouteExplorerLane",
+   "summary": "GetRouteImpact"
+  },
+  {
+   "operation_id": "GetRouteImpact",
+   "summary": "ListPipelines"
+  },
+  {
+   "operation_id": "ListPipelines",
+   "summary": "GetPipelineDetail"
+  },
+  {
+   "operation_id": "GetPipelineDetail",
+   "summary": "ListStorageFacilities"
+  },
+  {
+   "operation_id": "ListStorageFacilities",
+   "summary": "GetStorageFacilityDetail"
+  },
+  {
+   "operation_id": "GetStorageFacilityDetail",
+   "summary": "ListFuelShortages"
+  },
+  {
+   "operation_id": "ListFuelShortages",
+   "summary": "GetFuelShortageDetail"
+  },
+  {
+   "operation_id": "GetFuelShortageDetail",
+   "summary": "ListEnergyDisruptions"
+  },
+  {
+   "operation_id": "ListEnergyDisruptions",
+   "summary": "GetChinaCorridorControlTowers"
+  },
+  {
+   "operation_id": "GetChinaCorridorControlTowers",
+   "summary": "GetCountryVulnerabilities"
+  },
+  {
+   "operation_id": "GetCountryVulnerabilities",
+   "summary": "GetChokepointDependencies"
+  },
+  {
+   "operation_id": "GetChokepointDependencies",
+   "summary": "ListVulnerabilityRankings"
+  },
+  {
+   "operation_id": "ListVulnerabilityRankings",
+   "summary": "ListThermalEscalations"
+  },
+  {
+   "operation_id": "ListThermalEscalations",
+   "summary": "GetTradeRestrictions"
+  },
+  {
+   "operation_id": "GetTradeRestrictions",
+   "summary": "GetTariffTrends"
+  },
+  {
+   "operation_id": "GetTariffTrends",
+   "summary": "GetBilateralTariff"
+  },
+  {
+   "operation_id": "GetBilateralTariff",
+   "summary": "GetUsImportDuty"
+  },
+  {
+   "operation_id": "GetUsImportDuty",
+   "summary": "GetTradeFlows"
+  },
+  {
+   "operation_id": "GetTradeFlows",
+   "summary": "GetTradeBarriers"
+  },
+  {
+   "operation_id": "GetTradeBarriers",
+   "summary": "GetCustomsRevenue"
+  },
+  {
+   "operation_id": "GetCustomsRevenue",
+   "summary": "GetMonthlySitcTrade"
+  },
+  {
+   "operation_id": "GetMonthlySitcTrade",
+   "summary": "ListComtradeFlows"
+  },
+  {
+   "operation_id": "ListComtradeFlows",
+   "summary": "ListUnrestEvents"
+  },
+  {
+   "operation_id": "ListUnrestEvents",
+   "summary": "ListWebcams"
+  },
+  {
+   "operation_id": "ListWebcams",
+   "summary": "GetWebcamImage"
+  },
+  {
+   "operation_id": "GetWebcamImage",
+   "summary": "ListFireDetections"
+  },
+  {
+   "operation_id": "ListFireDetections",
+   "summary": "Chokepoint disruption alert (outbound, signed)"
+  },
+  {
+   "operation_id": "ChokepointDisruptionWebhook",
+   "summary": ""
+  }
+ ]
+}

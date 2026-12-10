@@ -1,0 +1,61 @@
+{
+  "worldmonitor_operation_id": "SearchHeadlineArchive",
+  "source_name": "GDELT DOC 2.0 (multi-day / full-year search)",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-10T16:29:37Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "GDELT open; longer windows are supported in current DOC 2.0 (see GDELT blog updates on full-year searching).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_inflation_30d",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=ArtList&format=json&timespan=30d&maxrecords=5",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=ArtList&format=json&timespan=30d&maxrecords=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2422,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:29:37Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": {
+          "preview": [
+            {
+              "url": "https://www.memurlar.net/haber/1185621/memur-ve-emekli-zamminda-4-farkli-senaryo.html",
+              "url_mobile": "",
+              "title": "Memur Ve Emekli Zamm\u00fdnda 4 Farkl\u00fd Senaryo",
+              "seendate": "20261129T161500Z",
+              "socialimage": "https://www.memurlar.net/common/news/images/1185621/headline.jpg",
+              "domain": "memurlar.net",
+              "language": "Turkish",
+              "sourcecountry": "Turkey"
+            },
+            {
+              "url": "https://www.haberturk.com/bilgi/foto/enflasyon-ne-zaman-aciklanacak-saat-kacta-tuik-2026-kasim-enflasyon-beklentisi-ne-yonde-3931054",
+              "url_mobile": "",
+              "title": "Enflasyon ne zaman a\u00e7\u0131klanacak , saat ka\u00e7ta ? T\u00dc\u0130K 2026 Kas\u0131m enflasyon beklentisi ne y\u00f6nde ? ",
+              "seendate": "20261129T193000Z",
+              "socialimage": "",
+              "domain": "haberturk.com",
+              "language": "Turkish",
+              "sourcecountry": "Turkey"
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        }
+      }
+    }
+  ]
+}

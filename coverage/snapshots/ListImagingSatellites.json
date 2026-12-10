@@ -1,0 +1,81 @@
+{
+  "worldmonitor_operation_id": "ListImagingSatellites",
+  "source_name": "CelesTrak TLEs plus a public satellite catalog (UCS/SATCAT)",
+  "source_url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+  "retrieved_at": "2026-12-10T16:08:50Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "CelesTrak public GP data with site notices. UCS Satellite Database is a well-known public catalog with UCS terms. WorldMonitor's sensor-profile inventory (payload/swath etc.) is a curated product layer.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "celestrak_resource",
+      "requested_url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=json",
+      "final_url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 69347,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:08:50Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "CelesTrak earth-resources group. Imagery tasking is not computed.",
+      "sample": {
+        "preview": [
+          {
+            "OBJECT_NAME": "SCD 1",
+            "OBJECT_ID": "1993-009B",
+            "EPOCH": "2026-12-10T00:23:14.874432",
+            "MEAN_MOTION": 14.46181786,
+            "ECCENTRICITY": 0.00418099,
+            "INCLINATION": 24.9682,
+            "RA_OF_ASC_NODE": 201.8856,
+            "ARG_OF_PERICENTER": 198.8542,
+            "MEAN_ANOMALY": 310.4416,
+            "EPHEMERIS_TYPE": 0,
+            "CLASSIFICATION_TYPE": "U",
+            "NORAD_CAT_ID": 22490,
+            "_omitted_keys": [
+              "ELEMENT_SET_NO",
+              "REV_AT_EPOCH",
+              "BSTAR",
+              "MEAN_MOTION_DOT",
+              "MEAN_MOTION_DDOT"
+            ]
+          },
+          {
+            "OBJECT_NAME": "TECHSAT 1B (GO-32)",
+            "OBJECT_ID": "1998-043D",
+            "EPOCH": "2026-12-09T22:49:31.999584",
+            "MEAN_MOTION": 14.24457103,
+            "ECCENTRICITY": 0.00022733,
+            "INCLINATION": 99.018,
+            "RA_OF_ASC_NODE": 341.2571,
+            "ARG_OF_PERICENTER": 79.4265,
+            "MEAN_ANOMALY": 280.7169,
+            "EPHEMERIS_TYPE": 0,
+            "CLASSIFICATION_TYPE": "U",
+            "NORAD_CAT_ID": 25397,
+            "_omitted_keys": [
+              "ELEMENT_SET_NO",
+              "REV_AT_EPOCH",
+              "BSTAR",
+              "MEAN_MOTION_DOT",
+              "MEAN_MOTION_DDOT"
+            ]
+          }
+        ],
+        "omitted": 164,
+        "length": 166
+      }
+    }
+  ]
+}

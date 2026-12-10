@@ -1,0 +1,38 @@
+{
+  "worldmonitor_operation_id": "GetOilInventories",
+  "source_name": "EIA, GIE AGSI+ and IEA oil-stocks tool",
+  "source_url": "https://www.eia.gov/opendata/documentation.php",
+  "retrieved_at": "2026-12-10T16:06:37Z",
+  "access": "free_key",
+  "fit": "close",
+  "license_or_terms": "EIA free key; GIE AGSI+ free key; IEA tool is public web (no free API). Each body's terms apply.",
+  "confidence": "high",
+  "status": "implemented_needs_key",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [
+    "EIA_API_KEY"
+  ],
+  "detail": "Needs EIA_API_KEY. Signup: https://www.eia.gov/opendata/register.php. EIA crude stocks when a key is present. The IEA page is attempted without a key. Keyless attempt failed: iea_oil_stocks: http_403",
+  "calls": [
+    {
+      "label": "iea_oil_stocks",
+      "requested_url": "https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries",
+      "final_url": "https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 5851,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_403",
+      "retrieved_at": "2026-12-10T16:06:37Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "IEA oil-stocks page. EIA weekly stocks still need EIA_API_KEY.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+      }
+    }
+  ]
+}

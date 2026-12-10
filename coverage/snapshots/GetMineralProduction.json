@@ -1,0 +1,138 @@
+{
+  "worldmonitor_operation_id": "GetMineralProduction",
+  "source_name": "USGS Mineral Commodity Summaries and BGS World Mineral Statistics",
+  "source_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+  "retrieved_at": "2026-12-10T16:09:34Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "USGS official public data. BGS World Mineral Statistics have British Geological Survey terms (often free to view/download with citation; confirm current licence). HHI is a derived calculation, not a USGS field.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: usgs_mcs2025_file: http_404",
+  "calls": [
+    {
+      "label": "usgs_mcs",
+      "requested_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "final_url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 98365,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:34Z",
+      "robots": "checked",
+      "shared_retrieval": true,
+      "note": "USGS Mineral Commodity Summaries page.",
+      "sample": {
+        "title": "Mineral Commodity Summaries | U.S. Geological Survey",
+        "text": "Mineral Commodity Summaries | U.S. Geological Survey Skip to main content An official website of the United States government Here's how you know Here's how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( ) or https:// means you\u2019ve safely connected to the .gov website. Share sensitive information only on official, secure websites. U.S. Geological Survey Science Science Explorer Biology Climate Coasts Energy Environmental Health Geology Information Systems Maps and Mapping Minerals Methods and Analysis Natural Hazards Ocean Planetary Science Science Technology Water Mission Areas Core Science Systems Ecosystems Geology, Energy, and Minerals Natural Hazards Water Resources Programs Regions Northeast Region Southeast Region Midcontinent Region Rocky Mountain Region Southwest Region Alaska Region Northwest-Pacific Islands Region Science Centers Observatories Laboratories Frequently Asked Questions Educational Resources Special Topics Products Data Data Management Data Releases Real-time Data All Data Maps Geologic Maps Map Releases Topographic (Topo) Maps Volcanic Maps All Ma",
+        "hrefs": [
+          "/themes/custom/usgs_tantalum/manifest.json",
+          "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+          "/themes/custom/usgs_tantalum/favicon.ico",
+          "/core/assets/vendor/jquery.ui/themes/base/core.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/controlgroup.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/checkboxradio.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/resizable.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/button.css?tptt9a",
+          "/core/assets/vendor/jquery.ui/themes/base/dialog.css?tptt9a",
+          "/core/modules/system/css/components/align.module.css?tptt9a",
+          "/core/modules/system/css/components/container-inline.module.css?tptt9a",
+          "/core/modules/system/css/components/clearfix.module.css?tptt9a"
+        ]
+      }
+    },
+    {
+      "label": "usgs_mcs_file",
+      "requested_url": "https://www.usgs.gov/themes/custom/usgs_tantalum/manifest.json",
+      "final_url": "https://www.usgs.gov/themes/custom/usgs_tantalum/manifest.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 406,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:34Z",
+      "robots": "checked",
+      "shared_retrieval": true,
+      "note": "Data link discovered on the official page.",
+      "sample": {
+        "name": "U.S. Geological Survey",
+        "short_name": "USGS",
+        "description": "Science for a changing world",
+        "start_url": "https://www.usgs.gov/",
+        "display": "standalone",
+        "lang": "en",
+        "dir": "ltr",
+        "icons": [
+          {
+            "src": "/themes/custom/usgs_tantalum/favicon.ico",
+            "sizes": "48x48"
+          }
+        ],
+        "theme_color": "#00264a",
+        "background_color": "#FFFFFF",
+        "orientation": "any"
+      }
+    },
+    {
+      "label": "usgs_mcs2025",
+      "requested_url": "https://pubs.usgs.gov/publication/mcs2025",
+      "final_url": "https://pubs.usgs.gov/publication/mcs2025",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 74267,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:35Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "USGS MCS 2025 publication page.",
+      "sample": {
+        "title": "Mineral commodity summaries 2025",
+        "text": "Mineral commodity summaries 2025 USGS Publications Warehouse BEFORE any stylesheet. Keep this above the page_style/head_script blocks, which is where child templates link their CSS. --> Skip to main content An official website of the United States government Here\u2019s how you know Here\u2019s how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock A locked padlock ) or https:// means you\u2019ve safely connected to the .gov website. Share sensitive information only on official, secure websites. Menu USGS Publications Warehouse Explore Explore recent publications by USGS authors Browse all of Pubs Warehouse by publication type and year Documentation About FAQs Web service documentation Other resources Descriptions of US Geological Survey Report Series Contact Disclaimer Search Mineral Commodity Summaries 2025 Mineral Commodity Summaries 2025 By: U.S. Geological Survey https://doi.org/10.3133/mcs2025 Tweet --> Metrics Cited by 249 publications in Crossref Metrics definitions Links Document: Report (9.94 MB pdf) Additional Report Piece: Data visualization Related Works: Mineral Commodit",
+        "hrefs": [
+          "/opensearch.xml",
+          "https://pubs.usgs.gov/periodicals/mcs2025/versionHist.txt",
+          "https://pubs.usgs.gov/periodicals/mcs2025/versionHist.txt",
+          "https://pubs.usgs.gov/static/vendor/academicons/css/academicons.css",
+          "https://pubs.usgs.gov/static/vendor/academicons/css/academicons.css",
+          "https://pubs.usgs.gov/static/pubs_base.45bf58dd.css",
+          "https://pubs.usgs.gov/static/images/pubswh/favicon.72b5542e.ico",
+          "/unapi",
+          "https://pubs.usgs.gov/pubs-services/publication/rss",
+          "#main-content",
+          "https://www.usgs.gov",
+          "/"
+        ]
+      }
+    },
+    {
+      "label": "usgs_mcs2025_file",
+      "requested_url": "https://pubs.usgs.gov/opensearch.xml",
+      "final_url": "https://pubs.usgs.gov/opensearch.xml",
+      "status": 404,
+      "content_type": "text/html",
+      "bytes": 6744,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_404",
+      "retrieved_at": "2026-12-10T16:09:39Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "Data link discovered on the official page.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-1\" />\n<title>Page Not Found</title>\n<link rel=\"shortcut icon\" href=\"/_errors/images/favicon.ico\" />\n<link href=\"/_errors/stylesheets/common.css\" rel=\"stylesheet\" type=\"text/css\" />\n<link href=\"/_errors/stylesheets/custom.css\" rel=\"stylesheet\" type=\"text/css\" />\n<!-- H"
+      }
+    }
+  ]
+}

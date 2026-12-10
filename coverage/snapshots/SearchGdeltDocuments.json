@@ -1,0 +1,61 @@
+{
+  "worldmonitor_operation_id": "SearchGdeltDocuments",
+  "source_name": "GDELT DOC 2.0 API",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-10T16:16:28Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "GDELT DOC 2.0 is a free, no-key public API. The GDELT project describes the data as free and open; confirm current project terms before redistribution. Fair use and attribution to GDELT are expected.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_sanctions",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sanctions&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sanctions&mode=ArtList&format=json&timespan=24h&maxrecords=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2421,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:16:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": {
+          "preview": [
+            {
+              "url": "https://aristeguinoticias.com/1012/mexico/aristegui-en-vivo-trump-y-rubio-afirman-que-carteles-superan-al-gobierno-en-mexico-ee-uu-sanciona-a-red-del-cjng-10-12-2026/",
+              "url_mobile": "",
+              "title": "Aristegui en Vivo : Trump y Rubio afirman que carteles superan al gobierno en M\u00e9xico ; EE . UU . sanciona a red del CJNG ( 10 / 12 / 2026 ) ",
+              "seendate": "20261210T150000Z",
+              "socialimage": "https://editorial.aristeguinoticias.com/wp-content/uploads/2026/12/IMG-20261210-WA00171.jpg",
+              "domain": "aristeguinoticias.com",
+              "language": "Spanish",
+              "sourcecountry": "Mexico"
+            },
+            {
+              "url": "https://www.aol.co.uk/articles/jcb-considering-legal-response-over-225743000.html",
+              "url_mobile": "",
+              "title": "JCB  considering legal response  over claims it supplied machines to Russia",
+              "seendate": "20261209T234500Z",
+              "socialimage": "https://hermes.media.static.aol.com/media/2026/12/09/d784895c-ba8c-3508-a1d5-72845cf576de/cbbea585-fb5d-4597-934b-efc17ce457f1.jpg",
+              "domain": "aol.co.uk",
+              "language": "English",
+              "sourcecountry": "United Kingdom"
+            }
+          ],
+          "omitted": 3,
+          "length": 5
+        }
+      }
+    }
+  ]
+}

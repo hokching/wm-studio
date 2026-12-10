@@ -1,0 +1,36 @@
+{
+  "worldmonitor_operation_id": "GetBilateralTariff",
+  "source_name": "WITS UNCTAD TRAINS API",
+  "source_url": "https://wits.worldbank.org/witsapiintro.aspx?lang=en",
+  "retrieved_at": "2026-12-10T16:10:19Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official WITS API user guide documents a public SDMX/REST TRAINS path. Confirm any current registration requirement in the official user guide (https://wits.worldbank.org/data/public/WITSAPI_UserGuide.pdf). UNCTAD/World Bank terms apply.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "wits_trains",
+      "requested_url": "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/TRN/reporter/842/partner/156/product/020110/year/2022/datatype/reported?format=JSON",
+      "final_url": "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/TRN/reporter/842/partner/156/product/020110/year/2022/datatype/reported?format=JSON",
+      "status": 404,
+      "content_type": "text/html",
+      "bytes": 30,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_404",
+      "retrieved_at": "2026-12-10T16:10:19Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "WITS TRAINS request using the URL pattern in the source map: US reporter, China partner, HS 020110, year 2022.",
+      "sample": {
+        "excerpt": "{}Not Found - NoRecordsFound\r\n"
+      }
+    }
+  ]
+}

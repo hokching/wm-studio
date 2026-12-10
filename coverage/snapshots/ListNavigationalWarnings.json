@@ -1,0 +1,36 @@
+{
+  "worldmonitor_operation_id": "ListNavigationalWarnings",
+  "source_name": "NGA Maritime Safety Information broadcast warnings API",
+  "source_url": "https://msi.nga.mil/NavWarnings",
+  "retrieved_at": "2026-12-10T16:06:43Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official US government MSI service; public REST endpoint, no key observed. Confirm any listed reuse notice on msi.nga.mil.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "nga_broadcast_warnings",
+      "requested_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
+      "final_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
+      "status": 503,
+      "content_type": "text/html",
+      "bytes": 8000,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_503",
+      "retrieved_at": "2026-12-10T16:06:43Z",
+      "robots": "allowed",
+      "shared_retrieval": true,
+      "note": "NGA active broadcast warnings.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n    <head>\r\n        <meta charset=\"utf-8\">\r\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\r\n        <meta name=\"theme-color\" content=\"#000000\">\r\n        <link rel=\"shortcut icon\" href=\"apology_objects/favicon.ico\">\r\n        <link rel=\"stylesheet\" href=\"apology_objects/bootstrap.min.css\" />\r\n        <link rel=\"styles"
+      }
+    }
+  ]
+}

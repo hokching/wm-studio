@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "ListTechEvents",
+  "source_name": "Techmeme and dev.events official pages/feeds",
+  "source_url": "https://www.techmeme.com/",
+  "retrieved_at": "2026-12-10T16:09:03Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "Techmeme and dev.events content is copyrighted; public pages/feeds may be read but are not open datasets. WorldMonitor's type filters (conference, earnings, IPO) and curated extras are a product mix.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "feed",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: dev_events: robots_disallowed",
+  "calls": [
+    {
+      "label": "techmeme_rss",
+      "requested_url": "https://www.techmeme.com/feed.xml",
+      "final_url": "https://www.techmeme.com/feed.xml",
+      "status": 200,
+      "content_type": "text/xml",
+      "bytes": 21838,
+      "truncated": false,
+      "content_kind": "feed",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:03Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Techmeme RSS.",
+      "sample": "<?xml version=\"1.0\"?>\n<rss version=\"2.0\">\n<channel>\n<title>Techmeme</title>\n<link>https://www.techmeme.com/</link>\n<description>Top news and commentary for technology&apos;s leaders, from all around the web</description>\n<language>en-us</language>\n<pubDate>Thu, 10 Dec 2026 10:56:02 -0500</pubDate>\n<lastBuildDate>Thu, 10 Dec 2026 10:56:02 -0500</lastBuildDate>\n<item>\n  <title>Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, and other coding agents, with a separate allowance (Google)</title>\n  <link>https://www.techmeme.com/261210/p30#a261210p30</link>\n  <description><![CDATA[<A HREF=\"https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/\"><IMG VSPACE=\"4\" HSPACE=\"4\" BORDER=\"0\" ALIGN=\"RIGHT\" SRC=\"http://www.techmeme.com/261210/i30.jpg\"></A>\n<P><A HREF=\"https://www.techmeme.com/261210/p30#a261210p30\" TITLE=\"Techmeme permalink\"><IMG WIDTH=11 HEIGHT=12 SRC=\"http://www.techmeme.com/img/pml.png\" STYLE=\"border:none;padding:0;margin:0;\"></A> <A HREF=\"https://blog.google/\">Google</A>:<BR>\n<SPAN STYLE=\"font-size:1.3em;\"><B><A HREF=\"https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/\">Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, and other coding agents, with a separate allowance</A></B></SPAN>&nbsp; &mdash;&nbsp; Starting today in a new pilot, Google AI Ultra subscribers get a separate monthly allowance to try Gemini 4 models directly inside Amp &hellip; </P>\n]]></description>\n  <pubDate>Thu, 10 Dec 2026 10:55:00 -0500</pubDate>\n  <guid>https://www.techmeme.com/261210/p30#a261210p30</guid>\n</item>\n<item>\n  <title>Amazon secures 70+ rocket launches from Eric Schmidt&apos;s Relativity Space in a &quot;significant multibillion-dollar commitment&quot;, as it diversifies its rocket partners (Annie Palmer/CNBC)</title>\n  <link>https://www.techmeme.com/261210/p29#a261210p29</link>\n  <description><![CDATA[<A HREF=\"https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html\"><IMG VSPACE=\"4\" HSPACE=\"4\" BORDER=\"0\" ALIGN=\"RIGHT\" SRC=\"http://www.techmeme.com/261210/i29.jpg\"></A>\n<P><A HREF=\"https://www.techmeme.com/261210/p29#a261210p29\" TITLE=\"Techmeme permalink\"><IMG WIDTH=11 HEIGHT=12 SRC=\"http://www.techmeme.com/img/pml.png\" STYLE=\"border:none;padding:0;margin:0;\"></A> Annie Palmer / <A HREF=\"http://www.cnbc.com/\">CNBC</A>:<BR>\n<SPAN STYLE=\"font-size:1.3em;\"><B><A HREF=\"https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html\">Amazon secures 70+ rocket launches from Eric Schmidt's Relativity Space in a &ldquo;significant multibillion-dollar commitment&rdquo;, as it diversifies its rocket partners</A></B></SPAN>&nbsp; &mdash;&nbsp; Amazon said Thursday it signed a deal with Eric Schmidt's startup Relativity Space to buy more than 70 rocket launches &hellip; </P>\n]]></description>\n  <pubDate>Thu, 10 Dec 2026 10:40:00 -0500</pubDate>\n  <guid>https://www.techmeme.com/261210/p29#a261210p29</guid>\n</item>\n<item>\n  <title>The UK AISI releases drafts of its first three frontier AI best practices: monitor high-risk internal deployments, disclose R&amp;D automation, and document risks (AI Security Institute)</title>\n  <link>https://www.techmeme.com/261210/p28#a261210p28</link>\n  <description><![CDATA[<A HREF=\"https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices\"><IMG VSPACE=\"4\" HSPACE=\"4\" BORDER=\"0\" ALIGN=\"RIGHT\" SRC=\"http://www.techmeme.com/261210/i28.jpg\"></A>\n<P><A HREF=\"https://www.techmeme.com/261210/p28#a261210p28\" TITLE=\"Techmeme permalink\"><IMG WIDTH=11 HEIGHT=12 SRC=\"http://www.techmeme.com/img/pml.png\" STYLE=\"border:none;padding:0;margin:0;\"></A> <A HREF=\"https://www.aisi.gov.uk/\">AI Security Institute</A>:<BR>\n<SPAN STYLE=\"font-size:1.3em;\"><B><A HREF=\"https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices\">Th"
+    },
+    {
+      "label": "dev_events",
+      "requested_url": "https://dev.events/",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "robots_disallowed",
+      "retrieved_at": "2026-12-10T16:09:04Z",
+      "robots": "disallowed",
+      "shared_retrieval": false,
+      "note": "dev.events page.",
+      "sample": null
+    }
+  ]
+}

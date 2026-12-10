@@ -1,0 +1,82 @@
+{
+  "worldmonitor_operation_id": "GetCapitalFlows",
+  "source_name": "IMF SDMX (BOP, CPIS, CDIS) and BIS locational banking statistics",
+  "source_url": "https://data.imf.org/en/Resource-Pages/IMF-API",
+  "retrieved_at": "2026-12-10T16:06:31Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "IMF Data API and BIS Stats API are official public services (BIS has no key). Attribution required. Confirm current IMF API authentication. Derived 'Forbes-Warnock' surge/stop/flight/retrenchment labels are WorldMonitor methodology.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "metadata",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: imf_bop_us_current_account: network_error: [Errno -2] Name or service not known",
+  "calls": [
+    {
+      "label": "imf_bop_us_current_account",
+      "requested_url": "https://dataservices.imf.org/REST/SDMX_JSON.svc/CompactData/BOP/A.US.BCA_BP6_USD?startPeriod=2022&endPeriod=2024",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "network_error: [Errno -2] Name or service not known",
+      "retrieved_at": "2026-12-10T16:06:30Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Legacy IMF SDMX BOP current-account request. The hostname may not resolve.",
+      "sample": null
+    },
+    {
+      "label": "bis_lbs_structure",
+      "requested_url": "https://stats.bis.org/api/v2/structure/dataflow/BIS/WS_LBS_D_PUB?references=none&detail=allstubs",
+      "final_url": "https://stats.bis.org/api/v2/structure/dataflow/BIS/WS_LBS_D_PUB?references=none&detail=allstubs",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 832,
+      "truncated": false,
+      "content_kind": "metadata",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:31Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "BIS locational banking dataflow structure when that dataflow id is published.",
+      "sample": {
+        "meta": {
+          "id": "IDREF79fc20f9-e6f9-4851-bd77-f6f6655083b0",
+          "test": false,
+          "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+          "prepared": "2026-12-10T16:06:31Z",
+          "contentLanguages": [
+            "en"
+          ],
+          "sender": {
+            "id": "UNKNOWN"
+          }
+        },
+        "data": {
+          "dataflows": [
+            {
+              "links": [
+                "\u2026"
+              ],
+              "id": "WS_LBS_D_PUB",
+              "name": "Locational banking",
+              "names": {
+                "en": "\u2026"
+              },
+              "version": "1.0",
+              "agencyID": "BIS",
+              "isExternalReference": true,
+              "isFinal": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

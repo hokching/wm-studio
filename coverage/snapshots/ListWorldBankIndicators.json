@@ -1,0 +1,81 @@
+{
+  "worldmonitor_operation_id": "ListWorldBankIndicators",
+  "source_name": "World Bank Indicators API v2",
+  "source_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+  "retrieved_at": "2026-12-10T16:06:40Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "No API key required. World Bank Open Data is generally offered for reuse with attribution (commonly CC BY 4.0 on the Open Data site); confirm the license statement on data.worldbank.org for the specific indicator.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "world_bank_gdp",
+      "requested_url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.CD?format=json&mrv=3",
+      "final_url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.CD?format=json&mrv=3",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 723,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "World Bank Indicators API, US GDP, latest three values.",
+      "sample": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 50,
+          "total": 3,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        {
+          "preview": [
+            {
+              "indicator": {
+                "id": "NY.GDP.MKTP.CD",
+                "value": "GDP (current US$)"
+              },
+              "country": {
+                "id": "US",
+                "value": "United States"
+              },
+              "countryiso3code": "USA",
+              "date": "2025",
+              "value": 30769700000000,
+              "unit": "",
+              "obs_status": "",
+              "decimal": 0
+            },
+            {
+              "indicator": {
+                "id": "NY.GDP.MKTP.CD",
+                "value": "GDP (current US$)"
+              },
+              "country": {
+                "id": "US",
+                "value": "United States"
+              },
+              "countryiso3code": "USA",
+              "date": "2024",
+              "value": 29298013000000,
+              "unit": "",
+              "obs_status": "",
+              "decimal": 0
+            }
+          ],
+          "omitted": 1,
+          "length": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[project]
+name = "wmcollect"
+version = "0.1.0"
+description = "Local archive of free and open substitutes for WorldMonitor API operations"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+wmcollect = "wmcollect.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.unittest]
+# Run with: PYTHONPATH=src python -m unittest discover -s tests

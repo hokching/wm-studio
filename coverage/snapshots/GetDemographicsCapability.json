@@ -1,0 +1,199 @@
+{
+  "worldmonitor_operation_id": "GetDemographicsCapability",
+  "source_name": "UN World Population Prospects, UNESCO UIS and ILOSTAT / World Bank",
+  "source_url": "https://population.un.org/wpp/",
+  "retrieved_at": "2026-12-10T16:09:44Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "UN WPP Data Portal API is official UN data. UNESCO UIS and ILOSTAT have official APIs/downloads with their own terms. World Bank WDI is an additional no-key path for some education/labor series.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "world_bank_population_multi",
+      "requested_url": "https://api.worldbank.org/v2/country/USA;NGA;JPN/indicator/SP.POP.TOTL?format=json&mrv=1",
+      "final_url": "https://api.worldbank.org/v2/country/USA;NGA;JPN/indicator/SP.POP.TOTL?format=json&mrv=1",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 685,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:44Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "World Bank population. UNESCO UIS and ILOSTAT are not called.",
+      "sample": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 50,
+          "total": 3,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        {
+          "preview": [
+            {
+              "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+              },
+              "country": {
+                "id": "JP",
+                "value": "Japan"
+              },
+              "countryiso3code": "JPN",
+              "date": "2025",
+              "value": 123366734,
+              "unit": "",
+              "obs_status": "",
+              "decimal": 0
+            },
+            {
+              "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+              },
+              "country": {
+                "id": "NG",
+                "value": "Nigeria"
+              },
+              "countryiso3code": "NGA",
+              "date": "2025",
+              "value": 237527782,
+              "unit": "",
+              "obs_status": "",
+              "decimal": 0
+            }
+          ],
+          "omitted": 1,
+          "length": 3
+        }
+      ]
+    },
+    {
+      "label": "world_bank_life_expectancy",
+      "requested_url": "https://api.worldbank.org/v2/country/USA/indicator/SP.DYN.LE00.IN?format=json&mrv=1",
+      "final_url": "https://api.worldbank.org/v2/country/USA/indicator/SP.DYN.LE00.IN?format=json&mrv=1",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 324,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:45Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "",
+      "sample": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 50,
+          "total": 1,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "SP.DYN.LE00.IN",
+              "value": "Life expectancy at birth, total (years)"
+            },
+            "country": {
+              "id": "US",
+              "value": "United States"
+            },
+            "countryiso3code": "USA",
+            "date": "2024",
+            "value": 78.890243902439,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          }
+        ]
+      ]
+    },
+    {
+      "label": "un_wpp_indicators",
+      "requested_url": "https://population.un.org/dataportalapi/api/v1/indicators?pageNumber=1&pageSize=2",
+      "final_url": "https://population.un.org/dataportalapi/api/v1/indicators?pageNumber=1&pageSize=2",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2503,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:45Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "UN World Population Prospects data-portal indicator catalog, two rows. No indicator id was guessed.",
+      "sample": {
+        "pageNumber": 1,
+        "pageSize": 2,
+        "previousPage": null,
+        "nextPage": "https://population.un.org/dataportalapi/api/v1/indicators?pageNumber=2&pageSize=2",
+        "pages": 43,
+        "total": 86,
+        "data": [
+          {
+            "id": 1,
+            "name": "Contraceptive prevalence: Any method (Percent)",
+            "shortName": "CPAnyP",
+            "description": "Percentage of women of reproductive age (15-49 years) who are currently using any method of contraception",
+            "displayName": "Any",
+            "dimAge": false,
+            "dimSex": false,
+            "dimVariant": true,
+            "dimCategory": true,
+            "defaultAgeId": 31,
+            "defaultSexId": 2,
+            "defaultVariantId": 4,
+            "_omitted_keys": [
+              "defaultCategoryId",
+              "variableType",
+              "valueType",
+              "unitScaling",
+              "precision",
+              "isThousandSeparatorSpace",
+              "formatString",
+              "unitShortLabel"
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Contraceptive prevalence: Any modern method (Percent)",
+            "shortName": "CPModP",
+            "description": "Percentage of women of reproductive age (15-49 years) who are currently using any modern method of contraception",
+            "displayName": "CP Modern",
+            "dimAge": false,
+            "dimSex": false,
+            "dimVariant": true,
+            "dimCategory": true,
+            "defaultAgeId": 31,
+            "defaultSexId": 2,
+            "defaultVariantId": 4,
+            "_omitted_keys": [
+              "defaultCategoryId",
+              "variableType",
+              "valueType",
+              "unitScaling",
+              "precision",
+              "isThousandSeparatorSpace",
+              "formatString",
+              "unitShortLabel"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

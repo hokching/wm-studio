@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "GetGovernmentYieldCurve",
+  "source_name": "National DMOs/central banks and OECD monthly 10-year government bond yields",
+  "source_url": "https://data.ecb.europa.eu/help/api/data",
+  "retrieved_at": "2026-12-10T16:06:35Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official national and OECD/ECB statistics; each publisher's terms apply. No single global open yield-curve API. OECD access may require registration.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "feed",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: ecb_aaa_10y: http_503",
+  "calls": [
+    {
+      "label": "treasury_par_yield_xml",
+      "requested_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "final_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "status": 200,
+      "content_type": "application/xml",
+      "bytes": 363737,
+      "truncated": false,
+      "content_kind": "feed",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:35Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "US Treasury daily par yield curve XML for the current calendar year.",
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?>\n<feed xml:base=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml\" xmlns:d=\"http://schemas.microsoft.com/ado/2007/08/dataservices\" xmlns:m=\"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata\" xmlns=\"http://www.w3.org/2005/Atom\"> \n<title type=\"text\">DailyTreasuryYieldCurveRateData</title>\n<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve</id>\n  <updated>2026-12-09T20:46:54Z</updated>\n  <link rel=\"self\" title=\"DailyTreasuryYieldCurveRateData\" href=\"DailyTreasuryYieldCurveRateData\"/>\n<entry>\n<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=140</id>\n<title type=\"text\"></title>\n<updated>2026-11-24T08:56:12Z</updated>\n<author><name /></author>\n<link rel=\"edit\" title=\"DailyTreasuryYieldCurveRateDatum\" href=\"/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=140\" />\n<category term=\"TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum\" scheme=\"http://schemas.microsoft.com/ado/2007/08/dataservices/scheme\" />\n<content type=\"application/xml\">\n<m:properties>\n<d:Id m:type=\"Edm.Int32\">140</d:Id>\n<d:NEW_DATE m:type=\"Edm.DateTime\">2026-01-02T00:00:00</d:NEW_DATE>\n<d:BC_1MONTH m:type=\"Edm.Double\">3.72</d:BC_1MONTH>\n<d:BC_1_5MONTH m:type=\"Edm.Double\">3.71</d:BC_1_5MONTH>\n<d:BC_2MONTH m:type=\"Edm.Double\">3.66</d:BC_2MONTH>\n<d:BC_3MONTH m:type=\"Edm.Double\">3.65</d:BC_3MONTH>\n<d:BC_4MONTH m:type=\"Edm.Double\">3.62</d:BC_4MONTH>\n<d:BC_6MONTH m:type=\"Edm.Double\">3.58</d:BC_6MONTH>\n<d:BC_1YEAR m:type=\"Edm.Double\">3.47</d:BC_1YEAR>\n<d:BC_2YEAR m:type=\"Edm.Double\">3.47</d:BC_2YEAR>\n<d:BC_3YEAR m:type=\"Edm.Double\">3.55</d:BC_3YEAR>\n<d:BC_5YEAR m:type=\"Edm.Double\">3.74</d:BC_5YEAR>\n<d:BC_7YEAR m:type=\"Edm.Double\">3.95</d:BC_7YEAR>\n<d:BC_10YEAR m:type=\"Edm.Double\">4.19</d:BC_10YEAR>\n<d:BC_20YEAR m:type=\"Edm.Double\">4.81</d:BC_20YEAR>\n<d:BC_30YEAR m:type=\"Edm.Double\">4.86</d:BC_30YEAR>\n<d:BC_30YEARDISPLAY m:type=\"Edm.Double\">4.86</d:BC_30YEARDISPLAY>\n</m:properties>\n</content>\n</entry>\n<entry>\n<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=141</id>\n<title type=\"text\"></title>\n<updated>2026-11-24T08:56:12Z</updated>\n<author><name /></author>\n<link rel=\"edit\" title=\"DailyTreasuryYieldCurveRateDatum\" href=\"/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=141\" />\n<category term=\"TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum\" scheme=\"http://schemas.microsoft.com/ado/2007/08/dataservices/scheme\" />\n<content type=\"application/xml\">\n<m:properties>\n<d:Id m:type=\"Edm.Int32\">141</d:Id>\n<d:NEW_DATE m:type=\"Edm.DateTime\">2026-01-05T00:00:00</d:NEW_DATE>\n<d:BC_1MONTH m:type=\"Edm.Double\">3.71</d:BC_1MONTH>\n<d:BC_1_5MONTH m:type=\"Edm.Double\">3.68</d:BC_1_5MONTH>\n<d:BC_2MONTH m:type=\"Edm.Double\">3.64</d:BC_2MONTH>\n<d:BC_3MONTH m:type=\"Edm.Double\">3.64</d:BC_3MONTH>\n<d:BC_4MONTH m:type=\"Edm.Double\">3.61</d:BC_4MONTH>\n<d:BC_6MONTH m:type=\"Edm.Double\">3.57</d:BC_6MONTH>\n<d:BC_1YEAR m:type=\"Edm.Double\">3.47</d:BC_1YEAR>\n<d:BC_2YEAR m:type=\"Edm.Double\">3.46</d:BC_2YEAR>\n<d:BC_3YEAR m:type=\"Edm.Double\">3.53</d:BC_3YEAR>\n<d:BC_5YEAR m:type=\"Edm.Double\">3.71</d:BC_5YEAR>\n<d:BC_7YEAR m:type=\"Edm.Double\">3.92</d:BC_7YEAR>\n<d:BC_10YEAR m:type=\"Edm.Double\">4.17</d:BC_10YEAR>\n<d:BC_20YEAR m:type=\"Edm.Double\">4.79</d:BC_20YEAR>\n<d:BC_30YEAR m:type=\"Edm.Double\">4.85</d:BC_30YEAR>\n<d:BC_30YEARDISPLAY m:type=\"Edm.Double\">4.85</d:BC_30YEARDISPLAY>\n</m:properties>\n</content>\n</entry>\n<entry>\n<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=142</id>\n<title type=\"text\"></title>\n<updated>2026-11-24T08:56:12Z</updated>\n<author><name /></author>\n"
+    },
+    {
+      "label": "ecb_aaa_10y",
+      "requested_url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=8&format=csvdata",
+      "final_url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=8&format=csvdata",
+      "status": 503,
+      "content_type": "text/html",
+      "bytes": 8000,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_503",
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": true,
+      "note": "Euro area 10-year beside the US par curve.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html><html><head><title>Security Check</title><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width\"><style>.col,.icon{position:relative}.error-info,.icon,h1,h6{text-align:center}body{font:16px/18px Helvetica,Arial,sans-serif;margin:0}h1,h2,h6{font-weight:lighter}.ie-arrow,.ie-img,center,hr{display:none}div.logo{width:100%;height:140px}.clearfix:after{content:\"\";display"
+      }
+    }
+  ]
+}

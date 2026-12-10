@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "ListDiseaseOutbreaks",
+  "source_name": "WHO Disease Outbreak News, CDC, ECDC and related official/alert pages",
+  "source_url": "https://www.who.int/emergencies/disease-outbreak-news",
+  "retrieved_at": "2026-12-10T16:06:40Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official public health bulletins; generally readable without a key. Content remains copyrighted by each publisher (WHO, CDC, ECDC, CIDRAP, ThinkGlobalHealth/CFR). ProMED access may require registration. Not a combined open dataset.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "Partial failure: who_don: robots_disallowed",
+  "calls": [
+    {
+      "label": "who_don",
+      "requested_url": "https://www.who.int/emergencies/disease-outbreak-news",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "robots_disallowed",
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "disallowed",
+      "shared_retrieval": false,
+      "note": "WHO Disease Outbreak News page.",
+      "sample": null
+    },
+    {
+      "label": "who_news_rss",
+      "requested_url": "https://www.who.int/rss-feeds/news-english.xml",
+      "final_url": "https://www.who.int/rss-feeds/news-english.xml",
+      "status": 200,
+      "content_type": "application/rss+xml",
+      "bytes": 400000,
+      "truncated": true,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:40Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "WHO English news RSS. Broader than outbreak notices.",
+      "sample": {
+        "truncated_sample": "{\"lines\": [\"\\ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><rss xmlns:a10=\\\"http://www.w3.org/2005/Atom\\\" version=\\\"2.0\\\"><channel><title>News (English) - World Health Organization</title><link>https://www.who.int/</link><description>Corporate news releases, statements, and notes for media issued by the World Health Organization.</description><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:contributor><a10:name> </a10:name></a10:contributor><a10:link rel=\\\"self\\\" type=\\\"application/rss+xml\\\" href=\\\"https://www.who.int/rss-feeds/news-english.xml\\\" /><item><guid isPermaLink=\\\"false\\\">urn:uuid:bd8af334-aa22-4b0e-b7fc-99c1489bca25</guid><link>https://www.who.int/news/item/27-08-2020-new-who-technical-package-health-data-for-covid-19-response</link><a10:author><a10:name> </a10:name></a10:author><title>New WHO technical package to help countries improve health data for COVID-19 response and beyond</title><description>&lt;h3&gt;&lt;em&gt;&lt;/em&gt;&lt;/h3&gt;&lt;p&gt;Today, as part of its commitment to strengthening health information systems and improving health[1], especially in the context of the COVID-19 pandemic, WHO announced a new approach to improving access to life-saving data: the &lt;strong&gt;SCORE for Health Data Technical Package. &lt;/strong&gt;The COVID-19 pandemic has highlighted the urgent need for timely and reliable data to drive strategic health action. Too many countries still lack both the infrastructure to routinely gather health data and the analytical capacity to use these data for effective health actions and emergency response. &lt;/p&gt;&lt;p&gt;&amp;ldquo;Countries must be able to measure progress to make progress,&amp;rdquo; said WHO Director-General Dr Tedros Adhanom Ghebreyesus. &amp;ldquo;Particularly during COVID-19, reliable data is the best way to coordinate response efforts and improve health in all areas.&amp;rdquo; &lt;/p&gt;&lt;p&gt;Accurate health data are necessary to understand specific country needs in order to improve health and save lives. Data also helps direct scarce resources to where they are needed most.&lt;strong&gt; &lt;/strong&gt;&lt;/p&gt;&lt;p&gt;The SCORE &lt;strong&gt;(Survey, Count, Optimize, Review, Enable) &lt;/strong&gt;Technical Package aims to improve the availability of timely, reliable, validated, and comparable health data. For the first time in a single, harmonized package, it represents all the key elements for optimized health information system performance. Simply put, SCORE will help governments around the globe set benchmarks and improve standards in healthcare.&lt;/p&gt;&lt;p&gt;In response to the challenges of data availability highlighted in the WHO World Health Statistics 2020 report, SCORE includes more than 90 universally-accepted tools and standards for health information systems strengthening. &amp;ldquo;Using data to inform public health priorities and strategies has never been more important,&amp;rdquo; said Dr Kelly Henning, Director of Public Health Programs at Bloomberg Philanthropies[2]. &amp;ldquo;The SCORE Technical Package provides country governments around the world with high-quality, essential technical guidance so that countries can strengthen their own data systems.&amp;rdquo;&amp;nbsp;WHO is proud to partner with the Bloomberg Philanthropies Data for Health Initiative to deliver this timely resource to countries. &amp;nbsp;&lt;/p&gt;&lt;p&gt;Below are some examples of how SCORE can improve individual lives and communities:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The birth of a child is registered so they can access essential health services, attend school, and apply for a passport;&lt;/li&gt;&lt;li&gt;A death is registered with cause-of-death accurately captured so that policy-makers have a better understanding of all-cause and COVID-specific mortality and associated risk factors and implement programs and policies to save lives;&lt;/li&gt;&lt;li&gt;Health data are disaggregated by age, sex and cause of death to illustrate the root causes of health disparities and help direct resources to the most vulnerable groups such as those who do not speak the local language or face stigma and discrimination in their community; &lt;/li&gt;&lt;li&gt;Health facilities have the capacity to regularly measure the quality of their services, workforce and patient data and can make a compelling case for increased funding to national and international stakeholders;&lt;/li&gt;&lt;li&gt;Health data are integrated with other sectors so that social determinants of health such as pollution, sanitation and nutrition are addressed to reduce the overall burden of disease.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The package's initial release includes two documents: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;SCORE Essential Interventions &amp;ndash; including an overview of health information systems, underlying elements, and indicators to assess progress with sample actions; and&lt;/li&gt;&lt;li&gt;SCORE Tools and Standards -- including resources to address critical health data gaps and strengthen country health data.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&amp;ldquo;We must keep score to save lives. WHO is committed to working with countries and partners to rapidly scale"
+      }
+    }
+  ]
+}

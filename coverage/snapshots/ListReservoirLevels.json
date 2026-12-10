@@ -1,0 +1,64 @@
+{
+  "worldmonitor_operation_id": "ListReservoirLevels",
+  "source_name": "NASA ICESat-2 ATL13 inland water / Hydroweb",
+  "source_url": "https://nsidc.org/data/atl13",
+  "retrieved_at": "2026-12-10T16:06:28Z",
+  "access": "free_key",
+  "fit": "close",
+  "license_or_terms": "ICESat-2 data are NASA/NSIDC; an Earthdata login is typically required. Hydroweb (LEGOS/Theia) offers altimetry lake levels with registration. Licenses are public-science terms; confirm before bulk redistribution.",
+  "confidence": "medium",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [
+    "EARTHDATA_TOKEN"
+  ],
+  "detail": "Earthdata bearer token for protected granules. CMR search is also attempted without a token. Reservoir levels are not computed. Still missing: EARTHDATA_TOKEN.",
+  "calls": [
+    {
+      "label": "cmr_atl13",
+      "requested_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=ATL13&page_size=1",
+      "final_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=ATL13&page_size=1",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 27180,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:06:28Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "NASA CMR granule search for ICESat-2 ATL13. File download still needs an Earthdata login. Levels are not computed.",
+      "sample": {
+        "feed": {
+          "updated": "2026-12-10T16:06:28.058Z",
+          "id": "https://cmr.earthdata.nasa.gov:443/search/granules.json?short_name=ATL13&page_size=1",
+          "title": "ECHO granule metadata",
+          "entry": [
+            {
+              "producer_granule_id": "ATL13_20181013205512_02330101_007_01.h5",
+              "time_start": "2018-10-13T20:55:12.000Z",
+              "updated": "2026-07-15T15:47:35.568Z",
+              "dataset_id": "ATLAS/ICESat-2 L3A Along Track Inland Surface Water Data V007",
+              "data_center": "NSIDC_CPRD",
+              "title": "ATL13_20181013205512_02330101_007_01.h5",
+              "coordinate_system": "GEODETIC",
+              "time_end": "2018-10-14T03:12:22.000Z",
+              "id": "G3565580433-NSIDC_CPRD",
+              "original_format": "ISO-SMAP",
+              "granule_size": "32.0",
+              "browse_flag": true,
+              "_omitted_keys": [
+                "polygons",
+                "collection_concept_id",
+                "online_access_flag",
+                "links"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

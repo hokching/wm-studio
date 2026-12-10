@@ -1,0 +1,51 @@
+{
+  "worldmonitor_operation_id": "GetMonthlySitcTrade",
+  "source_name": "Malaysia OpenDOSM monthly trade by SITC section",
+  "source_url": "https://open.dosm.gov.my/data-catalogue/trade_sitc_1d",
+  "retrieved_at": "2026-12-10T16:09:46Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official Department of Statistics Malaysia / data.gov.my open data; no key for the OpenDOSM API. Confirm the dataset licence on data.gov.my (typically Malaysia's open data licence with attribution).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "opendosm_sitc",
+      "requested_url": "https://api.data.gov.my/opendosm?id=trade_sitc_1d&limit=5",
+      "final_url": "https://api.data.gov.my/opendosm/?id=trade_sitc_1d&limit=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 422,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-10T16:09:46Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Malaysia OpenDOSM monthly trade by SITC section.",
+      "sample": {
+        "preview": [
+          {
+            "date": "2009-02-01",
+            "exports": 2996637225,
+            "imports": 249146363,
+            "section": "4"
+          },
+          {
+            "date": "1997-10-01",
+            "exports": 1218674476,
+            "imports": 44730665,
+            "section": "4"
+          }
+        ],
+        "omitted": 3,
+        "length": 5
+      }
+    }
+  ]
+}
