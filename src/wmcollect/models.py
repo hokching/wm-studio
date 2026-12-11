@@ -41,6 +41,8 @@ class Call:
     timeout: float = 25.0
     note: str = ""
     expand: str | None = None
+    # Tried, in order, only when this call does not succeed.
+    fallbacks: tuple[Call, ...] = ()
 
 
 @dataclass

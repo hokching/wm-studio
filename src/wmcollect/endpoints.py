@@ -118,6 +118,27 @@ def _hyperliquid() -> Call:
     )
 
 
+def _nga_warnings(note: str) -> Call:
+    fallbacks = tuple(
+        _get(
+            url,
+            label,
+            max_bytes=200_000,
+            timeout=30,
+            note=f"{note} Plain-text fallback ({area}) published on NGA's maintenance page.",
+        )
+        for url, label, area in NGA_TEXT_FALLBACKS
+    )
+    return _get(
+        NGA,
+        "nga_broadcast_warnings",
+        max_bytes=200_000,
+        timeout=30,
+        note=note,
+        fallbacks=fallbacks,
+    )
+
+
 def _port(service: str, label: str, count: str, order_by_date: bool = True) -> Call:
     params = {
         "where": "1=1",
@@ -146,6 +167,18 @@ FAO_FPI = "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-librar
 SEC_8K = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&count=10&output=atom"
 TRAVEL = "https://cadataapi.state.gov/api/TravelAdvisories"
 NGA = "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json"
+# Official plain-text warnings linked from the NGA maintenance page while that JSON API returns HTTP 503.
+NGA_TEXT_FALLBACKS = (
+    ("https://msi.nga.mil/apology_objects/DailyMemIV.txt", "nga_dailymem_iv", "NAVAREA IV"),
+    ("https://msi.nga.mil/apology_objects/DailyMemXII.txt", "nga_dailymem_xii", "NAVAREA XII"),
+    ("https://msi.nga.mil/apology_objects/DailyMemLAN.txt", "nga_dailymem_lan", "HYDROLANT"),
+    ("https://msi.nga.mil/apology_objects/DailyMemPAC.txt", "nga_dailymem_pac", "HYDROPAC"),
+    ("https://msi.nga.mil/apology_objects/DailyMemARC.txt", "nga_dailymem_arc", "HYDROARC"),
+)
+# The monthly sovereign key 4F_C_SOV.SOV.EW.IDX returns 404. This daily equal-country-weight
+# sovereign series is the current match; the systemic composite SS_CI.IDX stops in May 2025.
+ECB_CISS_SOVEREIGN = "https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SOV_EWN.IDX"
+ECB_RETRY_NOTE = "HTTP 503 is retried with this same URL. A security interstitial is not treated as data."
 CELESTRAK_STATIONS = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=json"
 ADSB_AREA = "https://api.adsb.lol/v2/lat/51.47/lon/-0.45/dist/25"
 FPMA = "https://fpma.fao.org/giews/fpmat4/"
@@ -325,7 +358,11 @@ def open_calls() -> dict[str, list[Call]]:
             )
         ],
         "GetEcbFxRates": [
-            _get(ECB_FX, "ecb_usd_eur", note="ECB reference rate, USD per EUR, eight observations."),
+            _get(
+                ECB_FX,
+                "ecb_usd_eur",
+                note=f"ECB reference rate, USD per EUR, eight observations. {ECB_RETRY_NOTE}",
+            ),
         ],
         "GetEconomicCalendar": [
             _page(
@@ -339,14 +376,25 @@ def open_calls() -> dict[str, list[Call]]:
         ],
         "GetEuFsi": [
             _get(
-                "https://data-api.ecb.europa.eu/service/data/CISS/M.U2.Z0Z.4F_C_SOV.SOV.EW.IDX",
+                ECB_CISS_SOVEREIGN,
                 "ecb_ciss",
                 params={"lastNObservations": "6", "format": "csvdata"},
-                note="ECB CISS sovereign series. A security interstitial is recorded as a failure.",
+                note=(
+                    "ECB daily euro-area sovereign stress, equal-country weights (SOV_EWN). "
+                    "The previous monthly key M.U2.Z0Z.4F_C_SOV.SOV.EW.IDX returns 404 No Series. "
+                    "SOV_GDPWN is current on the same day but weights countries by real GDP. The broken key used equal weights, so SOV_EWN is the closer match. "
+                    "The systemic composite SS_CI.IDX is not used: its latest observation is 2 May 2025. "
+                    "SS_CIN is the new systemic composite, not the sovereign series. "
+                    f"{ECB_RETRY_NOTE}"
+                ),
             )
         ],
         "GetEuYieldCurve": [
-            _get(ECB_10Y, "ecb_aaa_10y", note="ECB euro area yield curve, 10-year, eight observations."),
+            _get(
+                ECB_10Y,
+                "ecb_aaa_10y",
+                note=f"ECB euro area yield curve, 10-year, eight observations. {ECB_RETRY_NOTE}",
+            ),
         ],
         "GetEurostatCountryData": [
             _get(
@@ -449,12 +497,9 @@ def open_calls() -> dict[str, list[Call]]:
         ],
         "SearchImagery": [_stac()],
         "GetCableHealth": [
-            _get(
-                NGA,
-                "nga_broadcast_warnings",
-                max_bytes=200_000,
-                timeout=30,
-                note="NGA broadcast warnings. Not a submarine-cable health score.",
+            _nga_warnings(
+                "NGA broadcast warnings, used only as a stand-in. Not a submarine-cable health score. "
+                "While the JSON API is unavailable, the official plain-text DailyMem files are fetched."
             )
         ],
         "ListServiceStatuses": [
@@ -540,7 +585,9 @@ def open_calls() -> dict[str, list[Call]]:
             )
         ],
         "ListNavigationalWarnings": [
-            _get(NGA, "nga_broadcast_warnings", max_bytes=200_000, timeout=30, note="NGA active broadcast warnings."),
+            _nga_warnings(
+                "NGA active broadcast warnings. While the JSON API is unavailable, the official plain-text DailyMem files are fetched."
+            ),
         ],
         "ListUkmtoIncidents": [
             _page("https://www.ukmto.org/ukmto-products/warnings", "ukmto_warnings", "UKMTO warnings page."),

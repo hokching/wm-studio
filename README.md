@@ -70,6 +70,16 @@ These were attempted and failed. Nothing was filled in.
 
 `GetPizzintStatus` is `fetched` from GDELT only. `pizzint.watch` disallows this collector in `robots.txt`, so that page was not fetched.
 
+### Follow-up for five of those failures
+
+Checked again on 11 December 2026. The 10 December coverage files above are unchanged.
+
+- `ListNavigationalWarnings` and `GetCableHealth`: the broadcast-warning JSON API still returns HTTP 503. NGA's maintenance page links five plain-text files: NAVAREA IV, NAVAREA XII, HYDROLANT, HYDROPAC, and HYDROARC. Those files are fetched when the JSON call does not succeed. On 11 December 2026 they were last modified 10 December 2026 00:44 HKT and headed `IN FORCE AS OF 091440Z DEC`. `GetCableHealth` remains a stand-in for that warnings feed and is not a submarine-cable health score.
+- `GetEcbFxRates` and `GetEuYieldCurve`: the series URLs are unchanged. Each returned CSV when requested without the collector's repository URL in the user agent. The collector retries HTTP 503 from `data-api.ecb.europa.eu` with that same request. It does not change the URL or headers to get past a security check, captcha, or WAF. On the 11 December collector run, the identifying user agent received HTTP 503 Security Check for both series after those retries, so both operations stayed `fetch_failed`.
+- `GetEuFsi`: `CISS/M.U2.Z0Z.4F_C_SOV.SOV.EW.IDX` returns 404 No Series. The daily systemic composite `SS_CI.IDX` still responds, and its latest observation is 2 May 2025, so it is not used. The euro-area daily CISS index keys that currently exist are `SOV_EWN`, `SOV_GDPWN`, `SS_CI`, and `SS_CIN`. `SOV_EWN` is equal-country-weight sovereign stress, the closest current match to the old sovereign equal-weight key, with an observation on 10 December 2026. `SOV_GDPWN` is the GDP-weighted sovereign series. `SS_CIN` is the new systemic-stress composite, not the sovereign series. The same collector run received HTTP 503 Security Check for `SOV_EWN` as well. A separate request to that series, without the repository URL in the user agent, returned the 10 December 2026 observation.
+
+OpenSky, Home Front Command alerts, and GDELT `SearchClaimHeadlines` are unchanged.
+
 ### Blocked by terms
 
 - `ListAcledEvents`, `ListIranEvents`, `ListUnrestEvents`: ACLED API access is not on the Open tier. LiveUAMap is not an open API. Neither was scraped. GDELT was not used as a substitute for the ACLED layer.

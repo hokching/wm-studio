@@ -61,6 +61,9 @@ class HttpClient:
             return [self._websocket(call, secrets)]
         primary = self._cached(call, secrets)
         results = [primary]
+        if not primary.ok and call.fallbacks:
+            for fallback in call.fallbacks:
+                results.extend(self.fetch(fallback, secrets))
         if call.expand == "windy_first_image" and primary.ok:
             webcam_id = _nested_id(primary.sample)
             if webcam_id:
@@ -144,7 +147,7 @@ class HttpClient:
             self._last[host] = time.monotonic()
             result = self._attempt(call, secrets)
             attempts = 0
-            while attempts < 3 and (result.status == 429 or (result.error or "").startswith("timeout")):
+            while attempts < 3 and _should_retry(host, result):
                 attempts += 1
                 pause = 8.0 if host == "api.gdeltproject.org" or result.status == 429 else 2.0
                 time.sleep(pause)
@@ -252,6 +255,20 @@ class HttpClient:
                 lock = threading.Lock()
                 self._locks[host] = lock
             return lock
+
+
+def _should_retry(host: str, result: CallResult) -> bool:
+    """Repeat the same request after a rate limit, a timeout, or an ECB HTTP 503.
+
+    The ECB data API has returned a 503 security page for a URL that later
+    returns CSV. The retry sends that same request again. It does not change
+    the URL or headers, and it does not try to pass a captcha or a WAF.
+    """
+    if result.ok:
+        return False
+    if result.status == 429 or (result.error or "").startswith("timeout"):
+        return True
+    return host == "data-api.ecb.europa.eu" and result.status == 503
 
 
 def _full_url(call: Call) -> str:
