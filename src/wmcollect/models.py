@@ -37,12 +37,10 @@ class Call:
     content_type: str | None = None
     follow_data_link: bool = False
     check_robots: bool = False
-    max_bytes: int = 400_000
+    max_bytes: int = 8_000_000
     timeout: float = 25.0
     note: str = ""
     expand: str | None = None
-    # Tried, in order, only when this call does not succeed.
-    fallbacks: tuple[Call, ...] = ()
 
 
 @dataclass

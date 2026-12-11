@@ -280,9 +280,6 @@ def snapshot_document(outcome: Outcome) -> dict:
 
 def _call_dict(result: CallResult) -> dict:
     sample = result.sample
-    encoded = json.dumps(sample, default=str)
-    if len(encoded) > 6_000:
-        sample = {"truncated_sample": encoded[:6_000]}
     return {
         "label": result.label,
         "requested_url": result.requested_url,

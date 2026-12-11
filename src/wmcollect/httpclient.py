@@ -9,9 +9,10 @@ import ssl
 import threading
 import time
 from datetime import datetime, timezone
+from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPCookieProcessor, HTTPSHandler, Request, build_opener, urlopen
 
 from wmcollect.models import Call, CallResult
 from wmcollect.redact import redact_headers, redact_url
@@ -22,7 +23,7 @@ USER_AGENT = (
 )
 
 HOST_DELAY = {
-    "api.gdeltproject.org": 8.0,
+    "api.gdeltproject.org": 12.0,
     "nominatim.openstreetmap.org": 1.1,
     "query.wikidata.org": 1.0,
     "www.sec.gov": 0.4,
@@ -55,15 +56,15 @@ class HttpClient:
         self._cache: dict[str, CallResult] = {}
         self._inflight: dict[str, threading.Lock] = {}
         self._ssl = ssl.create_default_context()
+        # Cookie jar is required for hosts such as FAA ASPM that 302-loop until the session cookie is sent.
+        self._cookie_jar = CookieJar()
+        self._opener = build_opener(HTTPCookieProcessor(self._cookie_jar), HTTPSHandler(context=self._ssl))
 
     def fetch(self, call: Call, secrets: list[str] | None = None) -> list[CallResult]:
         if call.method == "WEBSOCKET":
             return [self._websocket(call, secrets)]
         primary = self._cached(call, secrets)
         results = [primary]
-        if not primary.ok and call.fallbacks:
-            for fallback in call.fallbacks:
-                results.extend(self.fetch(fallback, secrets))
         if call.expand == "windy_first_image" and primary.ok:
             webcam_id = _nested_id(primary.sample)
             if webcam_id:
@@ -83,7 +84,7 @@ class HttpClient:
                     link,
                     f"{call.label}_file",
                     check_robots=True,
-                    max_bytes=min(call.max_bytes, 500_000),
+                    max_bytes=min(call.max_bytes, 8_000_000),
                     timeout=call.timeout,
                     note="Data link discovered on the official page.",
                 )
@@ -147,9 +148,9 @@ class HttpClient:
             self._last[host] = time.monotonic()
             result = self._attempt(call, secrets)
             attempts = 0
-            while attempts < 3 and _should_retry(host, result):
+            while attempts < 5 and _should_retry(result):
                 attempts += 1
-                pause = 8.0 if host == "api.gdeltproject.org" or result.status == 429 else 2.0
+                pause = _retry_pause(host, result)
                 time.sleep(pause)
                 self._last[host] = time.monotonic()
                 retried = self._attempt(call, secrets)
@@ -167,7 +168,7 @@ class HttpClient:
             headers["Content-Type"] = call.content_type
         request = Request(requested, data=call.body, headers=headers, method=call.method)
         try:
-            with urlopen(request, timeout=call.timeout, context=self._ssl) as response:
+            with self._opener.open(request, timeout=call.timeout) as response:
                 payload = response.read(call.max_bytes + 1)
                 truncated = len(payload) > call.max_bytes
                 if truncated:
@@ -257,18 +258,29 @@ class HttpClient:
             return lock
 
 
-def _should_retry(host: str, result: CallResult) -> bool:
-    """Repeat the same request after a rate limit, a timeout, or an ECB HTTP 503.
 
-    The ECB data API has returned a 503 security page for a URL that later
-    returns CSV. The retry sends that same request again. It does not change
-    the URL or headers, and it does not try to pass a captcha or a WAF.
-    """
+def _should_retry(result: CallResult) -> bool:
     if result.ok:
         return False
-    if result.status == 429 or (result.error or "").startswith("timeout"):
+    if result.status in {429, 503}:
         return True
-    return host == "data-api.ecb.europa.eu" and result.status == 503
+    error = result.error or ""
+    if error.startswith("timeout") or error.startswith("network_error"):
+        return True
+    if error == "gdelt_query_rejected":
+        return True
+    return False
+
+
+def _retry_pause(host: str, result: CallResult) -> float:
+    error = result.error or ""
+    if result.status == 429 or error == "gdelt_query_rejected" or host == "api.gdeltproject.org":
+        return 30.0
+    if result.status == 503:
+        return 8.0
+    if error.startswith("network_error"):
+        return 3.0
+    return 2.0
 
 
 def _full_url(call: Call) -> str:
@@ -381,16 +393,14 @@ def _sample(text: str, content_type: str, payload: bytes):
             return kind, _shrink(parsed)
     if "csv" in ctype or _looks_like_csv(text):
         lines = text.splitlines()
-        head = lines[:12]
-        tail = lines[-6:] if len(lines) > 18 else []
-        return "dataset", {"lines": head, "tail": tail, "line_count_in_sample": len(lines)}
+        return "dataset", {"lines": lines, "line_count_in_sample": len(lines), "complete": True}
     if any(token in ctype for token in ("xml", "rss", "atom")) or stripped.startswith("<?xml") or stripped.startswith("<rss"):
         kind = "feed" if any(token in (ctype + stripped[:200].lower()) for token in ("rss", "atom", "<feed")) else "dataset"
-        return kind, text[:4_000]
+        return kind, text
     if "html" in ctype or stripped.lower().startswith("<!doctype html") or stripped.lower().startswith("<html"):
         return "official_page", _html_sample(text)
     if text and _mostly_text(payload):
-        return "dataset", text[:4_000]
+        return "dataset", text
     return "binary", {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
 
 
@@ -417,23 +427,7 @@ def _mostly_text(payload: bytes) -> bool:
 
 
 def _shrink(value, depth: int = 0):
-    if depth > 4:
-        return "…"
-    if isinstance(value, list):
-        preview = [_shrink(item, depth + 1) for item in value[:2]]
-        if len(value) > 2:
-            return {"preview": preview, "omitted": len(value) - 2, "length": len(value)}
-        if value and isinstance(value[0], int):
-            return {"preview": value[:3], "length": len(value)}
-        return preview
-    if isinstance(value, dict):
-        items = list(value.items())
-        kept = {key: _shrink(item, depth + 1) for key, item in items[:12]}
-        if len(items) > 12:
-            kept["_omitted_keys"] = [key for key, _ in items[12:20]]
-        return kept
-    if isinstance(value, str) and len(value) > 500:
-        return value[:500] + "…"
+    """Complete-fetch mode: keep the full parsed body (no preview/omitted trimming)."""
     return value
 
 
@@ -455,8 +449,9 @@ def _html_sample(text: str) -> dict[str, object]:
             other.append(href)
     return {
         "title": title[:300],
-        "text": cleaned[:1_200],
-        "hrefs": (data_links + other)[:12],
+        "text": cleaned[:50_000],
+        "hrefs": (data_links + other)[:200],
+        "complete_text_capped": len(cleaned) > 50_000,
     }
 
 

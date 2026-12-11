@@ -27,7 +27,7 @@ def _page(url: str, label: str, note: str = "", timeout: float = 25.0) -> Call:
     )
 
 
-def _gdelt(query: str, mode: str, label: str, timespan: str = "24h", maxrecords: int | None = 5) -> Call:
+def _gdelt(query: str, mode: str, label: str, timespan: str = "24h", maxrecords: int | None = 250) -> Call:
     params = {"query": query, "mode": mode, "format": "json", "timespan": timespan}
     if maxrecords is not None and mode.lower() == "artlist":
         params["maxrecords"] = str(maxrecords)
@@ -80,7 +80,7 @@ def _wikidata() -> Call:
       ?country wdt:P31 wd:Q6256; wdt:P1082 ?population; wdt:P298 ?iso.
       FILTER(?iso IN ("US", "DE", "JP", "BR", "NG"))
       SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-    } LIMIT 5
+    } LIMIT 50
     """.strip()
     return _get(
         "https://query.wikidata.org/sparql",
@@ -93,7 +93,7 @@ def _wikidata() -> Call:
 
 def _stac() -> Call:
     body = (
-        b'{"collections":["sentinel-2-l2a"],"limit":1,'
+        b'{"collections":["sentinel-2-l2a"],"limit":10,'
         b'"bbox":[-122.4,37.7,-122.3,37.8]}'
     )
     return Call(
@@ -117,28 +117,6 @@ def _hyperliquid() -> Call:
         note="Hyperliquid info endpoint, allMids. Not a reconstructed flow score.",
     )
 
-
-def _nga_warnings(note: str) -> Call:
-    fallbacks = tuple(
-        _get(
-            url,
-            label,
-            max_bytes=200_000,
-            timeout=30,
-            note=f"{note} Plain-text fallback ({area}) published on NGA's maintenance page.",
-        )
-        for url, label, area in NGA_TEXT_FALLBACKS
-    )
-    return _get(
-        NGA,
-        "nga_broadcast_warnings",
-        max_bytes=200_000,
-        timeout=30,
-        note=note,
-        fallbacks=fallbacks,
-    )
-
-
 def _port(service: str, label: str, count: str, order_by_date: bool = True) -> Call:
     params = {
         "where": "1=1",
@@ -159,15 +137,15 @@ def _port(service: str, label: str, count: str, order_by_date: bool = True) -> C
 
 
 FAA_EVENTS = "https://nasstatus.faa.gov/api/airport-events"
-EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?limit=10&status=open"
-CFTC = "https://publicreporting.cftc.gov/resource/6dca-aqww.csv?$limit=5"
-ECB_FX = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=8&format=csvdata"
-ECB_10Y = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=8&format=csvdata"
+EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?limit=500&status=open"
+CFTC = "https://publicreporting.cftc.gov/resource/6dca-aqww.csv?$limit=50000"
+ECB_FX = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=120&format=csvdata"
+ECB_10Y = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=120&format=csvdata"
 FAO_FPI = "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv"
-SEC_8K = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&count=10&output=atom"
+SEC_8K = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&count=100&output=atom"
 TRAVEL = "https://cadataapi.state.gov/api/TravelAdvisories"
 NGA = "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json"
-# Official plain-text warnings linked from the NGA maintenance page while that JSON API returns HTTP 503.
+# Official plain-text warnings linked from the NGA maintenance page while the JSON API returns HTTP 503.
 NGA_TEXT_FALLBACKS = (
     ("https://msi.nga.mil/apology_objects/DailyMemIV.txt", "nga_dailymem_iv", "NAVAREA IV"),
     ("https://msi.nga.mil/apology_objects/DailyMemXII.txt", "nga_dailymem_xii", "NAVAREA XII"),
@@ -175,10 +153,23 @@ NGA_TEXT_FALLBACKS = (
     ("https://msi.nga.mil/apology_objects/DailyMemPAC.txt", "nga_dailymem_pac", "HYDROPAC"),
     ("https://msi.nga.mil/apology_objects/DailyMemARC.txt", "nga_dailymem_arc", "HYDROARC"),
 )
-# The monthly sovereign key 4F_C_SOV.SOV.EW.IDX returns 404. This daily equal-country-weight
-# sovereign series is the current match; the systemic composite SS_CI.IDX stops in May 2025.
-ECB_CISS_SOVEREIGN = "https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SOV_EWN.IDX"
-ECB_RETRY_NOTE = "HTTP 503 is retried with this same URL. A security interstitial is not treated as data."
+
+
+def _nga_warning_calls(note: str) -> list[Call]:
+    calls = [
+        _get(NGA, "nga_broadcast_warnings", max_bytes=200_000, timeout=30, note=note),
+    ]
+    for url, label, area in NGA_TEXT_FALLBACKS:
+        calls.append(
+            _get(
+                url,
+                label,
+                max_bytes=200_000,
+                timeout=30,
+                note=f"{note} Official plain-text fallback ({area}) linked from NGA's maintenance page.",
+            )
+        )
+    return calls
 CELESTRAK_STATIONS = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=json"
 ADSB_AREA = "https://api.adsb.lol/v2/lat/51.47/lon/-0.45/dist/25"
 FPMA = "https://fpma.fao.org/giews/fpmat4/"
@@ -292,7 +283,7 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://api.unhcr.org/population/v1/population/",
                 "unhcr_population",
-                params={"limit": "5", "year": "2023"},
+                params={"limit": "200", "year": "2023"},
                 note="UNHCR Refugee Statistics population endpoint, five rows for 2023.",
             )
         ],
@@ -358,11 +349,7 @@ def open_calls() -> dict[str, list[Call]]:
             )
         ],
         "GetEcbFxRates": [
-            _get(
-                ECB_FX,
-                "ecb_usd_eur",
-                note=f"ECB reference rate, USD per EUR, eight observations. {ECB_RETRY_NOTE}",
-            ),
+            _get(ECB_FX, "ecb_usd_eur", note="ECB reference rate, USD per EUR, eight observations."),
         ],
         "GetEconomicCalendar": [
             _page(
@@ -376,25 +363,14 @@ def open_calls() -> dict[str, list[Call]]:
         ],
         "GetEuFsi": [
             _get(
-                ECB_CISS_SOVEREIGN,
+                "https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SOV_EWN.IDX",
                 "ecb_ciss",
                 params={"lastNObservations": "6", "format": "csvdata"},
-                note=(
-                    "ECB daily euro-area sovereign stress, equal-country weights (SOV_EWN). "
-                    "The previous monthly key M.U2.Z0Z.4F_C_SOV.SOV.EW.IDX returns 404 No Series. "
-                    "SOV_GDPWN is current on the same day but weights countries by real GDP. The broken key used equal weights, so SOV_EWN is the closer match. "
-                    "The systemic composite SS_CI.IDX is not used: its latest observation is 2 May 2025. "
-                    "SS_CIN is the new systemic composite, not the sovereign series. "
-                    f"{ECB_RETRY_NOTE}"
-                ),
+                note="ECB daily euro-area sovereign stress, equal-country weights (SOV_EWN). The previous monthly key M.U2.Z0Z.4F_C_SOV.SOV.EW.IDX returns 404. A security interstitial is recorded as a failure.",
             )
         ],
         "GetEuYieldCurve": [
-            _get(
-                ECB_10Y,
-                "ecb_aaa_10y",
-                note=f"ECB euro area yield curve, 10-year, eight observations. {ECB_RETRY_NOTE}",
-            ),
+            _get(ECB_10Y, "ecb_aaa_10y", note="ECB euro area yield curve, 10-year, eight observations."),
         ],
         "GetEurostatCountryData": [
             _get(
@@ -496,12 +472,9 @@ def open_calls() -> dict[str, list[Call]]:
             ),
         ],
         "SearchImagery": [_stac()],
-        "GetCableHealth": [
-            _nga_warnings(
-                "NGA broadcast warnings, used only as a stand-in. Not a submarine-cable health score. "
-                "While the JSON API is unavailable, the official plain-text DailyMem files are fetched."
-            )
-        ],
+        "GetCableHealth": _nga_warning_calls(
+            "NGA broadcast warnings. Not a submarine-cable health score."
+        ),
         "ListServiceStatuses": [
             _get("https://www.cloudflarestatus.com/api/v2/summary.json", "cloudflare_status"),
             _get("https://www.githubstatus.com/api/v2/summary.json", "github_status", note="Two vendor status pages, not a universal rollup."),
@@ -524,7 +497,7 @@ def open_calls() -> dict[str, list[Call]]:
         ],
         "GetCountryFacts": [_wikidata()],
         "GetCountryPortActivity": [
-            _port("Daily_Ports_Data", "portwatch_daily_ports", "2"),
+            _port("Daily_Ports_Data", "portwatch_daily_ports", "2000"),
         ],
         "GetCountryRisk": [
             _get(TRAVEL, "state_travel_advisories", max_bytes=250_000, note="US travel advisories. No proprietary risk score is computed."),
@@ -532,7 +505,7 @@ def open_calls() -> dict[str, list[Call]]:
         "GetGdeltTopicTimeline": [_gdelt("climate", "TimelineVol", "gdelt_timeline", timespan="7d", maxrecords=None)],
         "GetPizzintStatus": [
             _page("https://pizzint.watch/", "pizzint_watch", "pizzint.watch page. A stable machine API was not verified."),
-            _gdelt("pizza pentagon", "ArtList", "gdelt_pizza", timespan="7d", maxrecords=3),
+            _gdelt("pizza pentagon", "ArtList", "gdelt_pizza", timespan="7d", maxrecords=250),
         ],
         "GetRiskScores": [
             _page(
@@ -568,7 +541,7 @@ def open_calls() -> dict[str, list[Call]]:
         "ListSecurityAdvisories": [
             _get(TRAVEL, "state_travel_advisories", max_bytes=250_000, note="US Department of State travel advisories."),
         ],
-        "SearchGdeltDocuments": [_gdelt("sanctions", "ArtList", "gdelt_sanctions", maxrecords=5)],
+        "SearchGdeltDocuments": [_gdelt("sanctions", "ArtList", "gdelt_sanctions", maxrecords=250)],
         "SearchSecFilings": [
             _get(
                 "https://efts.sec.gov/LATEST/search-index",
@@ -584,11 +557,7 @@ def open_calls() -> dict[str, list[Call]]:
                 note="SEC full-text search, recent 8-K filings mentioning earnings.",
             )
         ],
-        "ListNavigationalWarnings": [
-            _nga_warnings(
-                "NGA active broadcast warnings. While the JSON API is unavailable, the official plain-text DailyMem files are fetched."
-            ),
-        ],
+        "ListNavigationalWarnings": _nga_warning_calls("NGA active broadcast warnings."),
         "ListUkmtoIncidents": [
             _page("https://www.ukmto.org/ukmto-products/warnings", "ukmto_warnings", "UKMTO warnings page."),
         ],
@@ -598,7 +567,7 @@ def open_calls() -> dict[str, list[Call]]:
         "GetHyperliquidFlow": [_hyperliquid()],
         "GetInsiderTransactions": [
             _get(
-                "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&owner=include&count=10&output=atom",
+                "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&owner=include&count=100&output=atom",
                 "sec_form4_current",
                 note="SEC current Form 4 atom feed. Holdings are not parsed into a proprietary score.",
             )
@@ -650,7 +619,7 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://hifld-geoplatform.opendata.arcgis.com/api/search/v1/collections/dataset/items",
                 "hifld_search",
-                params={"q": "military installations", "limit": "2"},
+                params={"q": "military installations", "limit": "100"},
                 note="HIFLD open-data catalog search.",
             ),
             Call(
@@ -726,13 +695,13 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://gamma-api.polymarket.com/markets",
                 "polymarket_markets",
-                params={"limit": "3", "active": "true"},
+                params={"limit": "100", "active": "true"},
                 note="Polymarket Gamma markets. Crowd contracts, not a forecast product.",
             ),
             _get(
                 "https://www.metaculus.com/api2/questions/",
                 "metaculus_questions",
-                params={"limit": "3"},
+                params={"limit": "100"},
                 note="Metaculus public questions.",
             ),
         ],
@@ -794,7 +763,7 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://opendata-torontops.opendata.arcgis.com/api/search/v1/collections/dataset/items",
                 "toronto_police_catalog",
-                params={"limit": "2"},
+                params={"limit": "100"},
                 note="Toronto Police open-data catalog search.",
             ),
             _page("https://data.torontopolice.on.ca/", "toronto_police_portal", "Toronto Police Service open-data portal."),
@@ -817,25 +786,37 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://earthquake.usgs.gov/fdsnws/event/1/query",
                 "usgs_fdsn",
-                params={"format": "geojson", "starttime": _iso_days_ago(7), "minmagnitude": "4.5", "limit": "5"},
+                params={"format": "geojson", "starttime": _iso_days_ago(7), "minmagnitude": "4.5", "limit": "200"},
                 note="USGS FDSN events, magnitude 4.5 and above, last seven days.",
             ),
             _get(
                 "https://www.earthquakescanada.nrcan.gc.ca/fdsnws/event/1/query",
                 "canada_fdsn",
-                params={"format": "text", "starttime": _iso_days_ago(14), "minmagnitude": "3", "limit": "3"},
+                params={"format": "text", "starttime": _iso_days_ago(14), "minmagnitude": "3", "limit": "200"},
                 note="Earthquakes Canada FDSN text format. geojson is rejected by that service.",
             ),
         ],
         "GetChokepointHistory": [
-            _port("Daily_Chokepoints_Data", "portwatch_chokepoints_history", "8"),
+            _port("Daily_Chokepoints_Data", "portwatch_chokepoints_history", "2000"),
         ],
         "GetChokepointStatus": [
-            _port("Daily_Chokepoints_Data", "portwatch_chokepoints_latest", "3"),
-            _port("PortWatch_chokepoints_database", "portwatch_chokepoint_names", "5", order_by_date=False),
+            _port("Daily_Chokepoints_Data", "portwatch_chokepoints_latest", "2000"),
+            _port("PortWatch_chokepoints_database", "portwatch_chokepoint_names", "2000", order_by_date=False),
         ],
         "GetCriticalMinerals": [
             _page(USGS_MCS, "usgs_mcs", "USGS Mineral Commodity Summaries page. No criticality score is computed."),
+            _page(
+                "https://pubs.usgs.gov/publication/mcs2025",
+                "usgs_mcs2025",
+                "USGS MCS 2025 publication page on pubs.usgs.gov (official alternate when www.usgs.gov serves a WAF challenge).",
+            ),
+            _get(
+                "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf",
+                "usgs_mcs2025_pdf",
+                max_bytes=250_000,
+                timeout=40,
+                note="Official USGS Mineral Commodity Summaries 2025 PDF.",
+            ),
         ],
         "GetMineralProduction": [
             _page(USGS_MCS, "usgs_mcs", "USGS Mineral Commodity Summaries page."),
@@ -862,11 +843,11 @@ def open_calls() -> dict[str, list[Call]]:
         "ListStorageFacilities": [_page(GEM, "gem_download", "GEM download page for infrastructure trackers.")],
         "GetBilateralTariff": [
             _get(
-                "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/TRN/reporter/842/partner/156/product/020110/year/2022/datatype/reported",
+                "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/TRN/reporter/840/partner/000/product/020110/year/2022/datatype/reported",
                 "wits_trains",
                 params={"format": "JSON"},
-                timeout=40,
-                note="WITS TRAINS request using the URL pattern in the source map: US reporter, China partner, HS 020110, year 2022.",
+                timeout=60,
+                note="WITS TRAINS using the documented public example: reporter 840 (US), partner 000 (World/MFN), HS 020110, year 2022. Reporter 842 returned NoRecordsFound.",
             )
         ],
         "GetCustomsRevenue": [
@@ -885,7 +866,7 @@ def open_calls() -> dict[str, list[Call]]:
             _get(
                 "https://api.data.gov.my/opendosm",
                 "opendosm_sitc",
-                params={"id": "trade_sitc_1d", "limit": "5"},
+                params={"id": "trade_sitc_1d", "limit": "200"},
                 note="Malaysia OpenDOSM monthly trade by SITC section.",
             )
         ],

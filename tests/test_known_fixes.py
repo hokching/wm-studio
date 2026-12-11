@@ -1,13 +1,23 @@
-"""The five source fixes: NGA text fallbacks, ECB 503 retry, and the CISS sovereign key."""
+"""Five source fixes on the 11 December local collector."""
 
 from __future__ import annotations
 
 import unittest
+from http.cookiejar import CookieJar
 from unittest.mock import patch
 
-from wmcollect.endpoints import ECB_10Y, ECB_CISS_SOVEREIGN, ECB_FX, open_calls
-from wmcollect.httpclient import HttpClient, _should_retry
+from wmcollect.cli import main
+from wmcollect.endpoints import ECB_10Y, ECB_FX, open_calls
+from wmcollect.httpclient import USER_AGENT, HttpClient, _should_retry
 from wmcollect.models import Call, CallResult
+
+DAILYMEM = {
+    "https://msi.nga.mil/apology_objects/DailyMemIV.txt",
+    "https://msi.nga.mil/apology_objects/DailyMemXII.txt",
+    "https://msi.nga.mil/apology_objects/DailyMemLAN.txt",
+    "https://msi.nga.mil/apology_objects/DailyMemPAC.txt",
+    "https://msi.nga.mil/apology_objects/DailyMemARC.txt",
+}
 
 
 def _result(url: str, *, status: int, ok: bool, error: str | None, kind: str = "") -> CallResult:
@@ -29,49 +39,41 @@ def _result(url: str, *, status: int, ok: bool, error: str | None, kind: str = "
 
 
 class KnownFixTests(unittest.TestCase):
-    def test_fx_and_yield_urls_are_unchanged(self):
+    def test_fx_and_yield_keep_the_local_urls(self):
         calls = open_calls()
         self.assertEqual(calls["GetEcbFxRates"][0].url, ECB_FX)
-        self.assertIn("lastNObservations=8", ECB_FX)
+        self.assertIn("lastNObservations=120", ECB_FX)
+        self.assertNotIn("lastNObservations=8", ECB_FX)
         self.assertEqual(calls["GetEuYieldCurve"][0].url, ECB_10Y)
-        self.assertIn("lastNObservations=8", ECB_10Y)
-        self.assertIn("retried with this same URL", calls["GetEcbFxRates"][0].note)
-        self.assertIn("retried with this same URL", calls["GetEuYieldCurve"][0].note)
+        self.assertIn("lastNObservations=120", ECB_10Y)
+        self.assertNotIn("lastNObservations=8", ECB_10Y)
 
     def test_ciss_uses_equal_weight_sovereign_series(self):
         call = open_calls()["GetEuFsi"][0]
-        self.assertEqual(call.url, ECB_CISS_SOVEREIGN)
-        self.assertIn("D.U2.Z0Z.4F.EC.SOV_EWN.IDX", call.url)
+        self.assertIn("CISS/D.U2.Z0Z.4F.EC.SOV_EWN.IDX", call.url)
         self.assertNotIn("SS_CI", call.url)
         self.assertNotIn("4F_C_SOV", call.url)
         self.assertEqual(call.params["lastNObservations"], "6")
         self.assertEqual(call.params["format"], "csvdata")
-        self.assertIn("2 May 2025", call.note)
         self.assertIn("sovereign", call.note.lower())
 
-    def test_nga_json_falls_back_to_the_five_official_text_files(self):
-        expected = {
-            "https://msi.nga.mil/apology_objects/DailyMemIV.txt",
-            "https://msi.nga.mil/apology_objects/DailyMemXII.txt",
-            "https://msi.nga.mil/apology_objects/DailyMemLAN.txt",
-            "https://msi.nga.mil/apology_objects/DailyMemPAC.txt",
-            "https://msi.nga.mil/apology_objects/DailyMemARC.txt",
-        }
+    def test_nga_text_files_are_sibling_calls(self):
         for operation in ("ListNavigationalWarnings", "GetCableHealth"):
-            call = open_calls()[operation][0]
-            self.assertIn("broadcast-warn", call.url)
-            self.assertEqual({item.url for item in call.fallbacks}, expected)
+            calls = open_calls()[operation]
+            self.assertEqual(len(calls), 6)
+            self.assertIn("broadcast-warn", calls[0].url)
+            self.assertEqual({call.url for call in calls[1:]}, DAILYMEM)
+            for call in calls:
+                self.assertFalse(hasattr(call, "fallbacks"))
         cable = open_calls()["GetCableHealth"][0]
         self.assertIn("Not a submarine-cable health score", cable.note)
 
-    def test_ecb_503_is_retried_and_nga_503_is_not(self):
+    def test_http_503_is_retried_with_the_same_request(self):
         failed = _result("https://data-api.ecb.europa.eu/x", status=503, ok=False, error="http_503")
-        self.assertTrue(_should_retry("data-api.ecb.europa.eu", failed))
-        self.assertFalse(_should_retry("msi.nga.mil", failed))
+        self.assertTrue(_should_retry(failed))
         ok = _result("https://data-api.ecb.europa.eu/x", status=200, ok=True, error=None, kind="dataset")
-        self.assertFalse(_should_retry("data-api.ecb.europa.eu", ok))
+        self.assertFalse(_should_retry(ok))
 
-    def test_ecb_503_retries_the_same_request(self):
         seen: list[str] = []
 
         class Client(HttpClient):
@@ -81,44 +83,31 @@ class KnownFixTests(unittest.TestCase):
                     return _result(call.url, status=503, ok=False, error="http_503")
                 return _result(call.url, status=200, ok=True, error=None, kind="dataset")
 
-        call = Call("GET", "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A", "ecb_usd_eur")
+        call = Call("GET", ECB_FX, "ecb_usd_eur")
         with patch("wmcollect.httpclient.time.sleep"):
             result = Client()._execute(call, None)
         self.assertTrue(result.ok)
         self.assertEqual(seen, [call.url, call.url])
 
-    def test_failed_primary_fetches_fallbacks_and_success_does_not(self):
-        fallback = Call("GET", "https://msi.nga.mil/apology_objects/DailyMemIV.txt", "nga_dailymem_iv")
-        primary = Call(
-            "GET",
-            "https://msi.nga.mil/api/publications/broadcast-warn",
-            "nga_broadcast_warnings",
-            fallbacks=(fallback,),
-        )
-        attempted: list[str] = []
+    def test_local_limits_cookie_jar_and_only_flag(self):
+        sanctions = open_calls()["SearchGdeltDocuments"][0]
+        self.assertEqual(sanctions.params["maxrecords"], "250")
+        tariff = open_calls()["GetBilateralTariff"][0]
+        self.assertIn("/reporter/840/partner/000/", tariff.url)
+        self.assertNotIn("/reporter/842/", tariff.url)
+        minerals = {call.url for call in open_calls()["GetCriticalMinerals"]}
+        self.assertIn("https://pubs.usgs.gov/publication/mcs2025", minerals)
+        self.assertIn("https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf", minerals)
+        client = HttpClient()
+        self.assertIsInstance(client._cookie_jar, CookieJar)
+        self.assertIn("worldmonitor-open-collector/0.1", USER_AGENT)
+        self.assertIn("origin.cursor.com/git/hokching/tmp-3addbea462e62d26", USER_AGENT)
 
-        class Client(HttpClient):
-            def __init__(self, primary_ok: bool) -> None:
-                super().__init__()
-                self.primary_ok = primary_ok
-
-            def _attempt(self, call, secrets):
-                attempted.append(call.url)
-                if "broadcast-warn" in call.url:
-                    return _result(call.url, status=200 if self.primary_ok else 503, ok=self.primary_ok, error=None if self.primary_ok else "http_503", kind="dataset" if self.primary_ok else "")
-                return _result(call.url, status=200, ok=True, error=None, kind="dataset")
-
-        with patch("wmcollect.httpclient.time.sleep"):
-            failed = Client(False).fetch(primary)
-        self.assertEqual([item.ok for item in failed], [False, True])
-        self.assertEqual(attempted.count(primary.url), 1)
-
-        attempted.clear()
-        with patch("wmcollect.httpclient.time.sleep"):
-            succeeded = Client(True).fetch(primary)
-        self.assertEqual(len(succeeded), 1)
-        self.assertTrue(succeeded[0].ok)
-        self.assertNotIn(fallback.url, attempted)
+        with patch("wmcollect.cli.run_plans", return_value=[]) as run, patch("wmcollect.cli.write_report", return_value={}):
+            code = main(["run", "--only", "GetEuFsi"])
+        self.assertEqual(code, 0)
+        plans = run.call_args.args[0]
+        self.assertEqual([plan.row.operation_id for plan in plans], ["GetEuFsi"])
 
 
 if __name__ == "__main__":

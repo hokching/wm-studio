@@ -20,10 +20,22 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--catalog", default="catalog/worldmonitor-free-alternatives.csv")
     run.add_argument("--out", default="coverage")
     run.add_argument("--workers", type=int, default=6)
+    run.add_argument(
+        "--only",
+        nargs="+",
+        default=None,
+        help="Only fetch these WorldMonitor operation_id values.",
+    )
     args = parser.parse_args(argv)
     if args.command == "run":
         rows = load_catalog(args.catalog)
         plans = build_plans(rows, os.environ)
+        if args.only:
+            wanted = set(args.only)
+            plans = [plan for plan in plans if plan.row.operation_id in wanted]
+            missing = wanted - {plan.row.operation_id for plan in plans}
+            if missing:
+                print("unknown --only ids: " + ", ".join(sorted(missing)))
         outcomes = run_plans(plans, secrets=_secrets(), workers=args.workers)
         counts = write_report(outcomes, args.out)
         print(f"wrote {Path(args.out) / 'COVERAGE.md'}")
