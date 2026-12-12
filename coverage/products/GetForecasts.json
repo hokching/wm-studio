@@ -1,0 +1,20 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetForecasts",
+  "report_status": "implemented",
+  "method": "Returns stored probabilities. Prediction-market prices are copied only when the snapshot still contains a numeric probability. The archived Polymarket sample omitted outcomePrices, so those markets are not assigned a probability. These are not WorldMonitor generated forecasts.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 probabilities",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "forecasts": [],
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "degraded": false,
+    "error": "",
+    "stale": false
+  }
+}

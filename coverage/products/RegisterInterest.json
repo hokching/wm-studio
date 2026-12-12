@@ -1,0 +1,20 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "RegisterInterest",
+  "report_status": "not meaningfully implementable",
+  "method": "The upstream form is Turnstile-gated and sends mail. Turnstile is not bypassed, and this collector does not send email. The email is not stored.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "refused; Turnstile not bypassed",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "emailSuppressed": true,
+    "position": 0,
+    "referralCode": "",
+    "referralCount": 0,
+    "status": "refused"
+  }
+}

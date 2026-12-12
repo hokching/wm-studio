@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "SearchIntelHistory",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Embeds the query and stored event titles with the configured embedding model, then ranks by cosine similarity. Lexical search is not substituted. If embeddings are not configured, no ranking is returned.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. embedding provider is not set",
+  "headline": "needs embedding config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "query": "newsroomamerica . com",
+    "records": [],
+    "partial": false,
+    "upstreamUnavailable": false
+  }
+}

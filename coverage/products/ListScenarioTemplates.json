@@ -1,0 +1,35 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListScenarioTemplates",
+  "report_status": "implemented",
+  "method": "Three local templates: Hormuz, Suez, and Malacca petroleum disruptions at a default 50 percent closure. These are not WorldMonitor template ids.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "3 templates",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "templates": [
+      {
+        "id": "local-hormuz-closure",
+        "title": "Local analogue: Hormuz petroleum disruption",
+        "chokepointId": "hormuz",
+        "defaultDisruptionPct": 50
+      },
+      {
+        "id": "local-suez-closure",
+        "title": "Local analogue: Suez petroleum disruption",
+        "chokepointId": "suez",
+        "defaultDisruptionPct": 50
+      },
+      {
+        "id": "local-malacca-closure",
+        "title": "Local analogue: Malacca petroleum disruption",
+        "chokepointId": "malacca",
+        "defaultDisruptionPct": 50
+      }
+    ]
+  }
+}

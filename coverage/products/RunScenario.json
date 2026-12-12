@@ -1,0 +1,18 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "RunScenario",
+  "report_status": "implemented",
+  "method": "Runs the local energy-shock arithmetic immediately and stores the job. There is no external scenario queue.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "job_2",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "jobId": "job_2",
+    "status": "done",
+    "statusUrl": "local://scenario/job_2"
+  }
+}

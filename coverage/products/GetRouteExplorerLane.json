@@ -1,0 +1,76 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetRouteExplorerLane",
+  "report_status": "implemented as proxy",
+  "method": "Structural exposure shares are this collector's qualitative shipping weights (0 to 1), not measured import shares. A component score is 100 * share * (0.35 + 0.65 * liveStress). liveStress is 0 when fewer than two PortWatch tanker-count days are stored for that chokepoint; otherwise it is the fractional drop of the latest tanker count from the mean of earlier days, clipped at 0. The vulnerability index is the sum of component scores, capped at 100. Oil-flow constants are rounded public EIA chokepoint volumes in kb/d. This is not a WorldMonitor exposure index. The lane is the destination country's primary reference chokepoint, not a navigated path. HS2 is not applied. Freight rates are not parsed from the SCFI page. Geometry is not emitted.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. The lane is the destination country's primary reference chokepoint, not a navigated path. HS2 is not applied. Freight rates are not parsed from the SCFI page. Geometry is not emitted.",
+  "headline": "SA->JP via malacca score 66.5",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "GetChokepointStatus",
+    "GetChokepointHistory"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "fromIso2": "SA",
+    "toIso2": "JP",
+    "hs2": "27",
+    "cargoType": "crude",
+    "fetchedAt": "2026-12-12T04:23:56Z",
+    "primaryRouteId": "local:malacca",
+    "chokepointExposures": [
+      {
+        "chokepointId": "hormuz",
+        "label": "Strait of Hormuz",
+        "exposureShare": 0.8,
+        "liveStress": 0.0,
+        "liveFlowRatio": null,
+        "score": 28.0,
+        "oilKbdConstant": 20000
+      },
+      {
+        "chokepointId": "malacca",
+        "label": "Strait of Malacca",
+        "exposureShare": 0.85,
+        "liveStress": 0.0,
+        "liveFlowRatio": null,
+        "score": 29.75,
+        "oilKbdConstant": 16000
+      },
+      {
+        "chokepointId": "taiwan",
+        "label": "Taiwan Strait",
+        "exposureShare": 0.25,
+        "liveStress": 0.0,
+        "liveFlowRatio": null,
+        "score": 8.75,
+        "oilKbdConstant": 0
+      }
+    ],
+    "bypassOptions": [
+      {
+        "id": "lombok",
+        "label": "Lombok Strait",
+        "extraTransitDays": 3,
+        "waypointRisk": 0.25
+      },
+      {
+        "id": "sunda",
+        "label": "Sunda Strait",
+        "extraTransitDays": 2,
+        "waypointRisk": 0.28
+      }
+    ],
+    "disruptionScore": 66.5,
+    "warRiskTier": "high",
+    "primaryRouteGeometry": null,
+    "estTransitDaysRange": {
+      "minDays": 7,
+      "maxDays": 14
+    },
+    "estFreightUsdPerTeuRange": null,
+    "noModeledLane": false
+  }
+}

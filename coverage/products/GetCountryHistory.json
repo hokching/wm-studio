@@ -1,0 +1,38 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetCountryHistory",
+  "report_status": "implemented",
+  "method": "Each products run stores one point per reference country. cii is 12 points per stored event that names the country, capped at 100. resilience is the US debt-to-GDP proxy when both series exist, and null otherwise. Neither series is a WorldMonitor CII or resilience score.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "1 points",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "country": "US",
+    "points": [
+      {
+        "date": "2026-12-12",
+        "capturedAt": "2026-12-12",
+        "cii": 48.0,
+        "resilience": 39.43,
+        "ciiVersionBreak": "local-cii-1",
+        "resilienceVersionBreak": "local-resilience-1",
+        "keySignals": {
+          "mentions": 4,
+          "ciiRule": "12 points per matching stored event, capped at 100"
+        },
+        "topEvents": []
+      }
+    ],
+    "fetchedAt": "2026-12-12T04:23:56Z",
+    "requestedDays": null,
+    "returnedDays": 1,
+    "effectiveDays": 1,
+    "allowedDays": 1,
+    "stale": false,
+    "upstreamUnavailable": false
+  }
+}

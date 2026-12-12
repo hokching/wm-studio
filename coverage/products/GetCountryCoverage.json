@@ -1,0 +1,52 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetCountryCoverage",
+  "report_status": "implemented",
+  "method": "Joins stored news and other events whose country code or title matches the requested country. Threat labels are left blank because they are not classified without the AI client.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "VN: 1 headlines",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "countryCode": "VN",
+    "countryName": "Vietnam",
+    "containment": "snapshot_sample",
+    "degraded": false,
+    "events": [
+      {
+        "label": "N\u0103m APEC Vi\u1ec7t Nam 2027 s\u1ebd t\u1ea1o n\u00ean nh\u1eefng k\u1ebft qu\u1ea3 c\u00f3 gi\u00e1 tr\u1ecb l\u00e2u d\u00e0i cho khu v\u1ef1c",
+        "lane": "news",
+        "occurredAt": "2026-12-09",
+        "origin": "vov.vn",
+        "severity": "",
+        "source": "vov.vn",
+        "timestampMs": ""
+      }
+    ],
+    "headlines": [
+      {
+        "title": "N\u0103m APEC Vi\u1ec7t Nam 2027 s\u1ebd t\u1ea1o n\u00ean nh\u1eefng k\u1ebft qu\u1ea3 c\u00f3 gi\u00e1 tr\u1ecb l\u00e2u d\u00e0i cho khu v\u1ef1c",
+        "url": "http://vov.vn/emagazine/nam-apec-viet-nam-2027-se-tao-nen-nhung-ket-qua-co-gia-tri-lau-dai-cho-khu-vuc-1356392.vov",
+        "source": "vov.vn",
+        "publishedAt": "2026-12-09",
+        "publishedAtMs": "",
+        "threat": ""
+      }
+    ],
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "sources": [
+      {
+        "source": "snapshots",
+        "state": "truncated_sample",
+        "contributed": true,
+        "detail": "preview rows only",
+        "fetchedAt": "2026-12-10",
+        "ageSeconds": null
+      }
+    ],
+    "windowHours": 0
+  }
+}

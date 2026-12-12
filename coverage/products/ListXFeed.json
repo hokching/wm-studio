@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListXFeed",
+  "report_status": "not meaningfully implementable",
+  "method": "The official X API is paid. This collector does not scrape X and does not return posts.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "X is not scraped",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "count": 0,
+    "enabled": false,
+    "error": "X is not scraped and the paid X API is not called.",
+    "posts": []
+  }
+}

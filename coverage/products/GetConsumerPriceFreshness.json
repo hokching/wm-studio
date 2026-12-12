@@ -1,0 +1,31 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetConsumerPriceFreshness",
+  "report_status": "implemented as proxy",
+  "method": "Freshness of the FAO Food Price Index snapshot this collector already stored. Retailer scrape success is not available because this collector does not scrape retailers. A feed is stalled when the snapshot is older than 45 days.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "FAO snapshot",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "GetConsumerPriceOverview"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "asOf": "2026-12-10T16:06:28Z",
+    "marketCode": "FAO",
+    "overallFreshnessMin": 2177.5,
+    "retailers": [
+      {
+        "name": "FAO Food Price Index",
+        "lastRun": "2026-12-10T16:06:28Z",
+        "parseSuccess": true,
+        "stalled": false,
+        "note": "Not a retailer feed."
+      }
+    ],
+    "stalledCount": 0,
+    "upstreamUnavailable": false
+  }
+}

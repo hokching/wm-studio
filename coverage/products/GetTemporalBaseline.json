@@ -1,0 +1,23 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetTemporalBaseline",
+  "report_status": "implemented",
+  "method": "Compares the latest stored count with the mean and population standard deviation of earlier days of the same series. A z-score is withheld until 8 earlier days exist (learning). An anomaly flag requires |z| >= 2 after that. Same-weekday baselines are not claimed from shorter samples.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "learning",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "anomaly": false,
+    "baseline": 614.4,
+    "error": "",
+    "learning": true,
+    "sampleCount": 5,
+    "samplesNeeded": 8,
+    "z": null,
+    "current": 714.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetStockAnalysisHistory",
+  "report_status": "implemented",
+  "method": "Reads stock analyses previously stored by AnalyzeStock, including the provider and model that wrote each narrative.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 stored analyses",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "items": []
+  }
+}

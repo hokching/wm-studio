@@ -1,0 +1,28 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetSimulationOutcome",
+  "report_status": "implemented",
+  "method": "Reads an outcome stored by TriggerSimulation. The mean of Bernoulli draws is reported per stored forecast.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "sim_2",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "found": true,
+    "runId": "sim_2",
+    "processing": false,
+    "note": "No stored probabilities, so no draws were made.",
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "schemaVersion": "local-sim-1",
+    "completionStatus": "empty",
+    "theaterCount": 0,
+    "eligibleTheaterCount": 0,
+    "failedTheaterCount": 0,
+    "allTheatersFailed": false,
+    "theaterSummariesJson": "[]",
+    "error": ""
+  }
+}

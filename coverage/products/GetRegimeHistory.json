@@ -1,0 +1,16 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetRegimeHistory",
+  "report_status": "implemented",
+  "method": "Transitions are changes in this module's own region label (quiet, watch, stressed) between products runs, based on how many stored events name the region's countries. They are not a political regime ledger, and none are invented for the first observation of a region.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 transitions",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "transitions": []
+  }
+}

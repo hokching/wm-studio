@@ -1,0 +1,16 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListWebhooks",
+  "report_status": "implemented",
+  "method": "Lists locally registered callback URLs. The secret is omitted. This module does not POST to callback URLs.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 webhooks; delivery disabled",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "webhooks": []
+  }
+}

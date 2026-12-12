@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "SubmitReport",
+  "report_status": "implemented",
+  "method": "Stores one feedback report in the local warehouse. It is not sent to WorldMonitor and it is not acted on.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "message required",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "advisoryUrl": "",
+    "notice": "message is required",
+    "reportId": "",
+    "status": "rejected"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetResilienceRanking",
+  "report_status": "implemented as proxy",
+  "method": "local-resilience-1. The macro domain for the United States is clip(100 - max(0, debt/GDP - 0.6) / 1.2 * 100, 0, 100), using the stored Treasury debt total and World Bank NY.GDP.MKTP.CD. Other domains are omitted rather than filled from a global index. The FAO Food Price Index is not assigned as a country's food score. This is not a WorldMonitor resilience score and not INFORM. Countries without a scored domain are left off the ranking.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "1 scored",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "items": [
+      {
+        "countryCode": "US",
+        "country": "United States",
+        "overallScore": 39.43,
+        "lowConfidence": true,
+        "level": "fragile"
+      }
+    ],
+    "scored": 1,
+    "total": 29,
+    "coverage": 0.034,
+    "partial": true,
+    "greyedOut": [
+      "AE",
+      "AU",
+      "BR",
+      "CN",
+      "DE",
+      "EG",
+      "ES",
+      "FR",
+      "GB",
+      "GR",
+      "ID",
+      "IN",
+      "IQ",
+      "IT",
+      "JP",
+      "KR",
+      "MY",
+      "NL",
+      "PH",
+      "PL",
+      "QA",
+      "SA",
+      "SG",
+      "TH",
+      "TR",
+      "TW",
+      "VN",
+      "ZA"
+    ],
+    "fetchedAt": "2026-12-12T04:23:56Z"
+  }
+}

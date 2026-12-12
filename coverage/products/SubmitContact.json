@@ -1,0 +1,17 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "SubmitContact",
+  "report_status": "not meaningfully implementable",
+  "method": "The upstream contact form is Turnstile-gated and emails operators. Turnstile is not bypassed, and this collector does not send email. The message is not stored.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "refused; Turnstile not bypassed",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "emailSent": false,
+    "status": "refused"
+  }
+}

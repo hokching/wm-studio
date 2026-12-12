@@ -1,0 +1,75 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetEconomicStress",
+  "report_status": "implemented but needs a data key",
+  "method": "Local equal-weight 0-100 stress index from six FRED series: STLFSI4, VIXCLS, BAMLH0A0HYM2, BAMLC0A0CM, T10Y2Y, and UNRATE. Each series is mapped with the rule stored on the component. The composite is the mean of the components that are present. Missing series stay missing and are not filled with zero. This is not the WorldMonitor Economic Stress Index and not STLFSI4 itself. Observations come from the warehouse. A products run copies them from FRED only when FRED_API_KEY is set.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. FRED_API_KEY is not set and no observations for the six series are in the warehouse.",
+  "headline": "unavailable; needs FRED observations",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "components": [
+      {
+        "id": "STLFSI4",
+        "label": "St. Louis Fed Financial Stress Index",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip(50 + 25 * value, 0, 100). Zero maps to 50."
+      },
+      {
+        "id": "VIXCLS",
+        "label": "CBOE VIX",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip((value - 12) / 28 * 100, 0, 100). 12 maps to 0 and 40 maps to 100."
+      },
+      {
+        "id": "BAMLH0A0HYM2",
+        "label": "ICE BofA US high-yield OAS (percent)",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip(value / 8 * 100, 0, 100)."
+      },
+      {
+        "id": "BAMLC0A0CM",
+        "label": "ICE BofA US corporate OAS (percent)",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip(value / 3 * 100, 0, 100)."
+      },
+      {
+        "id": "T10Y2Y",
+        "label": "10-year minus 2-year Treasury spread",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip((1.5 - value) / 3 * 100, 0, 100). A negative spread raises the score."
+      },
+      {
+        "id": "UNRATE",
+        "label": "US unemployment rate",
+        "rawValue": null,
+        "score": null,
+        "weight": 0.1667,
+        "missing": true,
+        "map": "score = clip((value - 3.5) / 6.5 * 100, 0, 100)."
+      }
+    ],
+    "compositeScore": null,
+    "label": "",
+    "seededAt": "2026-12-12T04:23:56Z",
+    "unavailable": true
+  }
+}

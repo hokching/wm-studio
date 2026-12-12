@@ -95,6 +95,18 @@ The OpenAPI bundle contains one extra operation, `ChokepointDisruptionWebhook`, 
 
 The full per-operation table, including the 88 gaps by service, is `coverage/COVERAGE.md`.
 
+## Local analogues for those 88
+
+The fetch command does not compute them. A separate command, in the same package, reads the snapshots the fetch already stored:
+
+```bash
+PYTHONPATH=src python3 -m wmcollect products
+```
+
+The code is `src/wmcollect/products`. It writes `coverage/ANALOGUES.md` and `coverage/products/*.json`, and keeps history in `data/products.sqlite`. Formulas are local. They are not WorldMonitor scores. Plumbing that is only a WorldMonitor account, a Turnstile form, a paid X feed, or a curated list this collector does not have is reported as not meaningfully implementable instead of a fake feature.
+
+AI calls go through `wmcollect.products.ai`. Copy `config/ai.example.json` if you want a local file, or pass flags. A flag overrides an environment variable, which overrides the file. The settings are the provider, model, embedding provider, embedding model, base URL, and the environment-variable name that holds the API key (`WM_AI_PROVIDER`, `WM_AI_MODEL`, `WM_AI_EMBEDDING_PROVIDER`, `WM_AI_EMBEDDING_MODEL`, `WM_AI_BASE_URL`, `WM_AI_API_KEY_ENV`, and the embedding base URL and key-name equivalents). OpenAI-compatible hosts (OpenRouter, OpenAI, Ollama, or any other base URL), Gemini, and Anthropic chat are supported. No model name is built in. Without a provider, model, and key, AI operations return a needs-config status and do not invent text. The `fake` provider is for tests.
+
 ## Optional keys
 
 No key was set for this run. Setting one and re-running calls that client. CPI operations accept `FRED_API_KEY` or `BLS_API_KEY`. `BLS_API_KEY` is the alternate and is not listed below because `FRED_API_KEY` is preferred.

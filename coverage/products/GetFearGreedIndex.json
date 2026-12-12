@@ -1,0 +1,99 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetFearGreedIndex",
+  "report_status": "implemented as proxy",
+  "method": "Local sentiment composite. Volatility uses VIX when stored: score = clip(100 - (vix - 12) / 28 * 100, 0, 100), so high VIX is fear. Cross-asset uses the stored BTC market-cap percent change: score = clip(50 + change * 5, 0, 100). AAII survey, put/call, and S&P breadth are not in the snapshots and stay degraded. CNN Fear & Greed is not copied. A composite is emitted only when at least two categories have a score; weights of those categories are renormalized.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Survey and S&P breadth components are omitted.",
+  "headline": "composite withheld; fewer than two scored categories",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "compositeScore": null,
+    "compositeLabel": "",
+    "unavailable": true,
+    "seededAt": "2026-12-12T04:23:56Z",
+    "vix": null,
+    "aaiiBull": null,
+    "aaiiBear": null,
+    "cnnFearGreed": null,
+    "cnnLabel": null,
+    "pctAbove200d": null,
+    "putCallRatio": null,
+    "hySpread": null,
+    "fsiValue": null,
+    "fsiLabel": null,
+    "fsiAsOf": null,
+    "previousScore": null,
+    "yield10y": null,
+    "hygPrice": null,
+    "tltPrice": null,
+    "fedRate": null,
+    "sectorPerformance": [],
+    "volatility": {
+      "score": null,
+      "weight": 0.25,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{\"VIXCLS\": null}"
+    },
+    "crossAsset": {
+      "score": 15.65,
+      "weight": 0.15,
+      "contribution": 2.35,
+      "degraded": false,
+      "inputsJson": "{\"btcMarketCapChange24h\": -6.869999885559082}"
+    },
+    "sentiment": {
+      "score": null,
+      "weight": 0.15,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{\"aaii\": \"not stored\"}"
+    },
+    "breadth": {
+      "score": null,
+      "weight": 0.15,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{\"sp500\": \"not used; constituents are licensed\"}"
+    },
+    "credit": {
+      "score": null,
+      "weight": 0.1,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{\"hyOas\": \"not stored\"}"
+    },
+    "liquidity": {
+      "score": null,
+      "weight": 0.05,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{}"
+    },
+    "macro": {
+      "score": null,
+      "weight": 0.05,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{}"
+    },
+    "momentum": {
+      "score": null,
+      "weight": 0.05,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{}"
+    },
+    "positioning": {
+      "score": null,
+      "weight": 0.05,
+      "contribution": null,
+      "degraded": true,
+      "inputsJson": "{}"
+    }
+  }
+}

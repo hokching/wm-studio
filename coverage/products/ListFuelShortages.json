@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListFuelShortages",
+  "report_status": "not meaningfully implementable",
+  "method": "Fuel-shortage rows in the upstream API are curated. This collector has no curated shortage table, and it does not infer confirmed shortages from headlines or from the unparsed EIA workbook.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Fuel-shortage rows in the upstream API are curated. This collector has no curated shortage table, and it does not infer confirmed shortages from headlines or from the unparsed EIA workbook.",
+  "headline": "no curated shortage rows",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "classifierVersion": "none",
+    "fetchedAt": "2026-12-12T04:23:56Z",
+    "shortages": [],
+    "upstreamUnavailable": true
+  }
+}

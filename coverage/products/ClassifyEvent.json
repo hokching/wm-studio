@@ -1,0 +1,16 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ClassifyEvent",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Sends the headline to the configured chat model and asks for one of 14 local categories (military, conflict, terrorism, cyber, economic, energy, political, diplomatic, social, disaster, health, infrastructure, environmental, other) and the OpenAPI severity enum. Results are cached for 24 hours under the provider and model that produced them. If the AI client is not configured, no category is guessed.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "classification": null
+  }
+}

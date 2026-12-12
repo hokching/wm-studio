@@ -26,7 +26,47 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Only fetch these WorldMonitor operation_id values.",
     )
+    products = sub.add_parser(
+        "products",
+        help="Compute local analogues for the 88 product-only operations from stored snapshots.",
+    )
+    products.add_argument("--snapshots", default="coverage/snapshots")
+    products.add_argument("--warehouse", default="data/products.sqlite")
+    products.add_argument("--out", default="coverage/products")
+    products.add_argument("--report", default="coverage/ANALOGUES.md")
+    products.add_argument("--ai-config", default="config/ai.example.json")
+    products.add_argument("--ai-provider", default=None)
+    products.add_argument("--ai-model", default=None)
+    products.add_argument("--ai-embedding-provider", default=None)
+    products.add_argument("--ai-embedding-model", default=None)
+    products.add_argument("--ai-base-url", default=None)
+    products.add_argument("--ai-api-key-env", default=None)
+    products.add_argument("--only", nargs="+", default=None)
     args = parser.parse_args(argv)
+    if args.command == "products":
+        from wmcollect.products.run import run_products, status_counts
+
+        results = run_products(
+            snapshot_dir=args.snapshots,
+            warehouse_path=args.warehouse,
+            out_dir=args.out,
+            report_path=args.report,
+            ai_config=args.ai_config,
+            overrides={
+                "provider": args.ai_provider,
+                "model": args.ai_model,
+                "embedding_provider": args.ai_embedding_provider,
+                "embedding_model": args.ai_embedding_model,
+                "base_url": args.ai_base_url,
+                "api_key_env": args.ai_api_key_env,
+            },
+            only=args.only,
+        )
+        print(f"wrote {args.report}")
+        for phrase, count in status_counts(results).items():
+            if count:
+                print(f"{phrase} {count}")
+        return 0
     if args.command == "run":
         rows = load_catalog(args.catalog)
         plans = build_plans(rows, os.environ)

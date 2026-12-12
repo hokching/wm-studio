@@ -1,0 +1,85 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetChokepointDependencies",
+  "report_status": "implemented as proxy",
+  "method": "Structural exposure shares are this collector's qualitative shipping weights (0 to 1), not measured import shares. A component score is 100 * share * (0.35 + 0.65 * liveStress). liveStress is 0 when fewer than two PortWatch tanker-count days are stored for that chokepoint; otherwise it is the fractional drop of the latest tanker count from the mean of earlier days, clipped at 0. The vulnerability index is the sum of component scores, capped at 100. Oil-flow constants are rounded public EIA chokepoint volumes in kb/d. This is not a WorldMonitor exposure index. The dependency list is the inverse of the exposure table for one chokepoint.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "10 countries",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "GetChokepointStatus",
+    "GetChokepointHistory"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "chokepointId": "hormuz",
+    "chokepoint": "Strait of Hormuz",
+    "dependencies": [
+      {
+        "iso2": "QA",
+        "country": "Qatar",
+        "commodityId": "crude-petroleum",
+        "share": 0.95
+      },
+      {
+        "iso2": "AE",
+        "country": "United Arab Emirates",
+        "commodityId": "crude-petroleum",
+        "share": 0.9
+      },
+      {
+        "iso2": "SA",
+        "country": "Saudi Arabia",
+        "commodityId": "crude-petroleum",
+        "share": 0.85
+      },
+      {
+        "iso2": "JP",
+        "country": "Japan",
+        "commodityId": "crude-petroleum",
+        "share": 0.8
+      },
+      {
+        "iso2": "KR",
+        "country": "South Korea",
+        "commodityId": "crude-petroleum",
+        "share": 0.7
+      },
+      {
+        "iso2": "IN",
+        "country": "India",
+        "commodityId": "crude-petroleum",
+        "share": 0.55
+      },
+      {
+        "iso2": "CN",
+        "country": "China",
+        "commodityId": "crude-petroleum",
+        "share": 0.45
+      },
+      {
+        "iso2": "IQ",
+        "country": "Iraq",
+        "commodityId": "crude-petroleum",
+        "share": 0.4
+      },
+      {
+        "iso2": "AU",
+        "country": "Australia",
+        "commodityId": "crude-petroleum",
+        "share": 0.15
+      },
+      {
+        "iso2": "US",
+        "country": "United States",
+        "commodityId": "crude-petroleum",
+        "share": 0.05
+      }
+    ],
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "methodologyVersion": "local-exposure-1",
+    "upstreamUnavailable": false
+  }
+}

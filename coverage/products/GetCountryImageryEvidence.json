@@ -1,0 +1,23 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetCountryImageryEvidence",
+  "report_status": "implemented",
+  "method": "Would list watched sites whose stored scene coordinates fall in the country. The stored Sentinel-2 sample redacts centroid coordinates and keeps only part of the bounding box, so no site is assigned to a country and none are invented.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Imagery coordinates in the stored sample are not usable.",
+  "headline": "no sites",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "SearchImagery"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "countryCode": "US",
+    "asOf": "2026-12-12T04:23:56Z",
+    "siteCount": 0,
+    "confirmedFlagCount": 0,
+    "sites": [],
+    "stale": true
+  }
+}

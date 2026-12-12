@@ -1,0 +1,20 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListMonitoredCompanies",
+  "report_status": "implemented",
+  "method": "Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 companies",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "companies": [],
+    "nextCursor": "",
+    "snapshot": {
+      "generation": "0"
+    }
+  }
+}

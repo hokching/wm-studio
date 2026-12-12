@@ -1,0 +1,24 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetSummarizeArticleCache",
+  "report_status": "implemented",
+  "method": "Reads a summary previously stored by SummarizeArticle. It does not call a model.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "not found",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "status": "not_found",
+    "summary": null,
+    "provider": null,
+    "model": null,
+    "fallback": false,
+    "tokens": null,
+    "error": null,
+    "errorType": null,
+    "statusDetail": "no stored summary for that cache key"
+  }
+}

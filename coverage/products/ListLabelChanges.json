@@ -1,0 +1,30 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListLabelChanges",
+  "report_status": "implemented",
+  "method": "A story is corroborated when stored articles with the same normalized title come from two or more domains, otherwise singlePublisher. Changes are diffs against the previous products run.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 changes, 13 stories",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "ListNewsPool",
+    "SearchGdeltDocuments",
+    "SearchHeadlines"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "changes": [],
+    "counts": {
+      "at": "2026-12-12T04:23:56Z",
+      "corroborated": 0,
+      "singlePublisher": 13,
+      "stories": 13,
+      "tier4Only": 0,
+      "unknown": 0
+    },
+    "retentionDays": 0,
+    "state": "local"
+  }
+}

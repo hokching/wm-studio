@@ -1,0 +1,63 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListCrossSourceSignals",
+  "report_status": "implemented",
+  "method": "Ranks GPS, earthquake, crypto, and news signals from stored snapshots. GPS alerts only when the latest bad-aircraft count is at least 1.5 times the median of earlier days. Crypto alerts only when the stored market-cap change is -5 percent or worse. News volume is informational because the snapshot is a short preview.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "3 signals",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "ListGpsInterference",
+    "ListEarthquakes",
+    "ListCryptoQuotes",
+    "ListNewsPool"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "signals": [
+      {
+        "id": "local-earthquake",
+        "type": "earthquake",
+        "severity": "info",
+        "severityScore": 25,
+        "summary": "2 stored earthquake rows in the sample.",
+        "theater": "global",
+        "contributingTypes": [
+          "earthquake"
+        ],
+        "signalCount": 1,
+        "detectedAt": ""
+      },
+      {
+        "id": "local-crypto",
+        "type": "crypto",
+        "severity": "medium",
+        "severityScore": 55,
+        "summary": "Stored BTC market-cap change is -6.869999885559082 percent.",
+        "theater": "global",
+        "contributingTypes": [
+          "crypto"
+        ],
+        "signalCount": 1,
+        "detectedAt": ""
+      },
+      {
+        "id": "local-news",
+        "type": "news",
+        "severity": "info",
+        "severityScore": 40,
+        "summary": "Stored GDELT sample length is 10.0. The sample is truncated.",
+        "theater": "global",
+        "contributingTypes": [
+          "news"
+        ],
+        "signalCount": 1,
+        "detectedAt": ""
+      }
+    ],
+    "compositeCount": 3,
+    "evaluatedAt": "2026-12-12T04:23:56Z"
+  }
+}

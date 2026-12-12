@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListMarketImplications",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Asks the configured model for trade-implication cards from stored headlines. Cards are not filled in when AI is not configured. This is not investment advice.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "cards": [],
+    "degraded": false,
+    "emptyReason": "needs_ai_config",
+    "generatedAt": "2026-12-12T04:23:56Z"
+  }
+}

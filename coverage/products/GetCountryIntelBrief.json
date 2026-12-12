@@ -1,0 +1,41 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetCountryIntelBrief",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Evidence lines are taken from stored events that name the country. The brief text itself comes only from the configured model.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "stored events"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "brief": null,
+    "countryCode": "VN",
+    "countryName": "Vietnam",
+    "evidence": [
+      {
+        "id": "6",
+        "kind": "news",
+        "label": "N\u0103m APEC Vi\u1ec7t Nam 2027 s\u1ebd t\u1ea1o n\u00ean nh\u1eefng k\u1ebft qu\u1ea3 c\u00f3 gi\u00e1 tr\u1ecb l\u00e2u d\u00e0i cho khu v\u1ef1c",
+        "factText": "N\u0103m APEC Vi\u1ec7t Nam 2027 s\u1ebd t\u1ea1o n\u00ean nh\u1eefng k\u1ebft qu\u1ea3 c\u00f3 gi\u00e1 tr\u1ecb l\u00e2u d\u00e0i cho khu v\u1ef1c",
+        "url": "http://vov.vn/emagazine/nam-apec-viet-nam-2027-se-tao-nen-nhung-ket-qua-co-gia-tri-lau-dai-cho-khu-vuc-1356392.vov",
+        "asOf": "2026-12-09",
+        "value": null
+      }
+    ],
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "model": null,
+    "sources": [
+      {
+        "title": "N\u0103m APEC Vi\u1ec7t Nam 2027 s\u1ebd t\u1ea1o n\u00ean nh\u1eefng k\u1ebft qu\u1ea3 c\u00f3 gi\u00e1 tr\u1ecb l\u00e2u d\u00e0i cho khu v\u1ef1c",
+        "url": "http://vov.vn/emagazine/nam-apec-viet-nam-2027-se-tao-nen-nhung-ket-qua-co-gia-tri-lau-dai-cho-khu-vuc-1356392.vov",
+        "source": "news",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  }
+}

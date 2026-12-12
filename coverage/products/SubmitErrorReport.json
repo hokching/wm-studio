@@ -1,0 +1,17 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "SubmitErrorReport",
+  "report_status": "implemented",
+  "method": "Stores a reader's correction in the local warehouse. Nothing is sent upstream.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "message required",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "reportId": "",
+    "status": "rejected"
+  }
+}

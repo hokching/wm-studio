@@ -1,0 +1,32 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetResilienceRuntimeManifest",
+  "report_status": "implemented",
+  "method": "Publishes this module's formula tag and domain list. It is not WorldMonitor's deployed manifest.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "local-resilience-1",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "manifestVersion": "local-resilience-1",
+    "formulaTag": "local-resilience-1",
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "dataVersion": "warehouse",
+    "constructVersions": {
+      "macro": "debt-gdp-1"
+    },
+    "flags": {
+      "worldmonitorFormula": false
+    },
+    "cache": "sqlite",
+    "rankingCache": "computed each run",
+    "intervals": {
+      "history": "one point per products run"
+    },
+    "deployedCommitSha": null,
+    "vercelEnv": null
+  }
+}

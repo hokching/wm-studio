@@ -1,0 +1,38 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetPhysicalDivergenceIndex",
+  "report_status": "implemented",
+  "method": "Robust z-score of a metal's stored physical premium against its own earlier observations, using median and MAD. Index = clip(50 + 15 * z, 0, 100). Fewer than five prior points is not scored. The Shanghai Gold Exchange page stored by the collector is HTML and is not parsed into a premium.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "not scored",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "composite": {
+      "index": null,
+      "methodologyVersion": "local-physical-1",
+      "state": "insufficient_observations",
+      "reason": "no metal had five prior premium observations",
+      "weights": {
+        "gold": 1.0
+      }
+    },
+    "evaluatedAt": "2026-12-12T04:23:56Z",
+    "methodologyVersion": "local-physical-1",
+    "readings": [
+      {
+        "metal": "gold",
+        "premium": null,
+        "historyPoints": 0,
+        "robustZ": null,
+        "index": null,
+        "methodologyVersion": "local-physical-1",
+        "reason": "need at least 5 prior premium observations",
+        "provenance": "warehouse premiums table"
+      }
+    ]
+  }
+}

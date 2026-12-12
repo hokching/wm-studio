@@ -1,0 +1,39 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetForecastScorecard",
+  "report_status": "implemented",
+  "method": "Brier score of warehouse forecasts that have both a stored probability and a stored 0/1 outcome. An empty scorecard is healthy emptiness, not a filled accuracy number. No outcomes are inferred.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "no resolved forecasts",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "schemaVersion": "local-scorecard-1",
+    "degraded": false,
+    "stale": false,
+    "error": "",
+    "overall": null,
+    "totals": {
+      "stored": 0,
+      "resolved": 0
+    },
+    "methodology": "brier = mean((probability - outcome)^2)",
+    "byDomain": [],
+    "byGenerationOrigin": [],
+    "calibration": null,
+    "familyOutcomes": [],
+    "funnel": null,
+    "marketAlerts": [],
+    "publishedByDomain": [],
+    "receipts": [],
+    "rollingWindowDays": null,
+    "skill": null,
+    "uncertainty": null,
+    "underAudit": false,
+    "vsMarketSkill": null
+  }
+}

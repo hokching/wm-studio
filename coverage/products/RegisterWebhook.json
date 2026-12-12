@@ -1,0 +1,17 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "RegisterWebhook",
+  "report_status": "implemented",
+  "method": "Stores a callback URL and a one-time secret locally. No HTTP request is made to the callback.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "callbackUrl and eventType are required",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "secret": "",
+    "subscriberId": ""
+  }
+}

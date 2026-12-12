@@ -1,0 +1,17 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "RecordBaselineSnapshot",
+  "report_status": "not meaningfully implementable",
+  "method": "The upstream operation is deprecated and rejects client-supplied counts. This module also rejects them. Baselines are written only while reading stored snapshots.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "rejected client baseline write",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "error": "disabled: client-supplied baseline counts are rejected",
+    "updated": false
+  }
+}

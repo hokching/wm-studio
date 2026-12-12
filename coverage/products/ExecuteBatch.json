@@ -1,0 +1,127 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ExecuteBatch",
+  "report_status": "implemented",
+  "method": "Runs up to 20 local analogue GET handlers in this process. It does not call WorldMonitor. Nested ExecuteBatch calls are rejected.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "5 succeeded, 0 failed",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "failed": 0,
+    "succeeded": 5,
+    "results": [
+      {
+        "operationId": "GetWingbitsStatus",
+        "ok": true,
+        "reportStatus": "implemented",
+        "body": {
+          "configured": false
+        }
+      },
+      {
+        "operationId": "GetEconomicStress",
+        "ok": true,
+        "reportStatus": "implemented but needs a data key",
+        "body": {
+          "components": [
+            {
+              "id": "STLFSI4",
+              "label": "St. Louis Fed Financial Stress Index",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip(50 + 25 * value, 0, 100). Zero maps to 50."
+            },
+            {
+              "id": "VIXCLS",
+              "label": "CBOE VIX",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip((value - 12) / 28 * 100, 0, 100). 12 maps to 0 and 40 maps to 100."
+            },
+            {
+              "id": "BAMLH0A0HYM2",
+              "label": "ICE BofA US high-yield OAS (percent)",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip(value / 8 * 100, 0, 100)."
+            },
+            {
+              "id": "BAMLC0A0CM",
+              "label": "ICE BofA US corporate OAS (percent)",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip(value / 3 * 100, 0, 100)."
+            },
+            {
+              "id": "T10Y2Y",
+              "label": "10-year minus 2-year Treasury spread",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip((1.5 - value) / 3 * 100, 0, 100). A negative spread raises the score."
+            },
+            {
+              "id": "UNRATE",
+              "label": "US unemployment rate",
+              "rawValue": null,
+              "score": null,
+              "weight": 0.1667,
+              "missing": true,
+              "map": "score = clip((value - 3.5) / 6.5 * 100, 0, 100)."
+            }
+          ],
+          "compositeScore": null,
+          "label": "",
+          "seededAt": "2026-12-12T04:23:56Z",
+          "unavailable": true
+        }
+      },
+      {
+        "operationId": "ListMonitoredCompanies",
+        "ok": true,
+        "reportStatus": "implemented",
+        "body": {
+          "companies": [],
+          "nextCursor": "",
+          "snapshot": {
+            "generation": "0"
+          }
+        }
+      },
+      {
+        "operationId": "GetGivingSummary",
+        "ok": true,
+        "reportStatus": "not meaningfully implementable",
+        "body": {
+          "dataAvailable": false,
+          "fetchedAt": "0",
+          "summary": null
+        }
+      },
+      {
+        "operationId": "ListXFeed",
+        "ok": true,
+        "reportStatus": "not meaningfully implementable",
+        "body": {
+          "count": 0,
+          "enabled": false,
+          "error": "X is not scraped and the paid X API is not called.",
+          "posts": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "SummarizeArticle",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Summarizes the supplied headlines and bodies with the configured chat model. The cache key is a hash of the inputs. No summary is invented when AI is not configured.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "status": "needs_ai_config",
+    "summary": null,
+    "provider": null,
+    "model": null,
+    "fallback": false,
+    "tokens": null,
+    "error": "AI provider is not set",
+    "errorType": "needs_ai_config",
+    "statusDetail": "AI provider is not set"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetChinaDecisionSignals",
+  "report_status": "implemented",
+  "method": "Groups stored headlines and prediction-market questions that mention China. Domains keep their source. No parity score is computed.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "0 headlines, 1 markets",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "generatedAt": "2026-12-12T04:23:56Z",
+    "payloadJson": "{\"domains\": {\"predictionMarkets\": {\"items\": [{\"title\": \"Xi Jinping out before 2027?\", \"source\": \"polymarket_markets\", \"url\": \"xi-jinping-out-before-2027\", \"domain\": \"market\"}], \"provenance\": \"ListPredictionMarkets snapshot\"}, \"headlines\": {\"items\": [], \"provenance\": \"stored news snapshots\"}, \"chokepoints\": {\"note\": \"See GetChinaCorridorControlTowers for counts. This payload does not add a second score.\"}}}",
+    "upstreamUnavailable": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetMarketBreadthHistory",
+  "report_status": "implemented as proxy",
+  "method": "Percent of stored symbols whose latest close is above that symbol's own 20, 50, and 200 day average. The universe is the symbols in the warehouse price table. Official S&P 500 constituents are licensed and are not used. An empty universe returns unavailable rather than a substitute index.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Not S&P 500 breadth.",
+  "headline": "empty universe",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "currentPctAbove20d": null,
+    "currentPctAbove50d": null,
+    "currentPctAbove200d": null,
+    "history": [],
+    "unavailable": true,
+    "updatedAt": "2026-12-12T04:23:56Z",
+    "universe": "stored symbols, not the S&P 500",
+    "symbolCount": 0
+  }
+}

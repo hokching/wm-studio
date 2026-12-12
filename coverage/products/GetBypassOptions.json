@@ -1,0 +1,29 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetBypassOptions",
+  "report_status": "implemented as proxy",
+  "method": "Bypass corridors and extra days are static geography stored in this module. They are not a routed ocean network.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Cargo type does not change the static list.",
+  "headline": "1 options",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "chokepointId": "hormuz",
+    "cargoType": "crude",
+    "closurePct": 50,
+    "fetchedAt": "2026-12-12T04:23:56Z",
+    "options": [
+      {
+        "id": "cape-of-good-hope",
+        "label": "Cape of Good Hope",
+        "extraTransitDays": 15,
+        "waypointRisk": 0.35,
+        "basis": "static geography in wmcollect.products.reference"
+      }
+    ],
+    "primaryChokepointWarRiskTier": "unknown"
+  }
+}

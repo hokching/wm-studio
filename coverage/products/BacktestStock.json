@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "BacktestStock",
+  "report_status": "implemented but needs a data key",
+  "method": "Technicals from stored daily closes: SMA 5/10/20/60, Wilder RSI with period 12, and MACD 12/26/9. BUY when MA5 > MA20 and RSI12 < 70. SELL when MA5 < MA20 and RSI12 > 30. Otherwise HOLD. This is not investment advice. AI narrative is added only when the AI client is configured. Each BUY or SELL is held for 5 sessions. The signed return is the long return for BUY and its negative for SELL.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Needs stored daily closes covering the moving averages plus the hold window.",
+  "headline": "needs stored daily closes",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "symbol": "AAPL",
+    "available": false,
+    "evaluations": [],
+    "evalWindowDays": 5
+  }
+}

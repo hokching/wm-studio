@@ -1,0 +1,1094 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ListFiveFactorScorecards",
+  "report_status": "implemented",
+  "method": "Each pillar is a 0-100 warehouse series named pillar:<factor> for that country, mapped to a 1-5 band (5 at 80 or above, 4 at 60, 3 at 40, 2 at 20, else 1). Global FAO, US debt, and population size are not reused as pillar scores. SIPRI defense files are blocked on the fetch path and are not downloaded here. When no pillar series is stored, the scorecard is unavailable and no 1-5 number is emitted.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. No 1-5 scores are filled from FAO, GDP, or population.",
+  "headline": "no scores emitted",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "scorecards": [
+      {
+        "countryCode": "AE",
+        "country": "United Arab Emirates",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "AU",
+        "country": "Australia",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "BR",
+        "country": "Brazil",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "CN",
+        "country": "China",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "DE",
+        "country": "Germany",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "EG",
+        "country": "Egypt",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "ES",
+        "country": "Spain",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "FR",
+        "country": "France",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "GB",
+        "country": "United Kingdom",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "GR",
+        "country": "Greece",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "ID",
+        "country": "Indonesia",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "IN",
+        "country": "India",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "IQ",
+        "country": "Iraq",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "IT",
+        "country": "Italy",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "JP",
+        "country": "Japan",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "KR",
+        "country": "South Korea",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "MY",
+        "country": "Malaysia",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "NL",
+        "country": "Netherlands",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "PH",
+        "country": "Philippines",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "PL",
+        "country": "Poland",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "QA",
+        "country": "Qatar",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "SA",
+        "country": "Saudi Arabia",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "SG",
+        "country": "Singapore",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "TH",
+        "country": "Thailand",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "TR",
+        "country": "Turkey",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "TW",
+        "country": "Taiwan",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "US",
+        "country": "United States",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "VN",
+        "country": "Vietnam",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      },
+      {
+        "countryCode": "ZA",
+        "country": "South Africa",
+        "pillars": [
+          {
+            "factor": "food",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "energy",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "demographics",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "technology",
+            "score": null,
+            "input": null,
+            "coverage": false
+          },
+          {
+            "factor": "defense",
+            "score": null,
+            "input": null,
+            "coverage": false
+          }
+        ],
+        "methodologyVersion": "local-five-factor-1"
+      }
+    ],
+    "computedAt": "2026-12-12T04:23:56Z",
+    "methodologyVersion": "local-five-factor-1",
+    "unavailable": true,
+    "unavailableReason": "no pillar:<factor> observations are stored for these countries"
+  }
+}

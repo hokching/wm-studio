@@ -1,0 +1,38 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetBootstrapData",
+  "report_status": "implemented",
+  "method": "Bundles short JSON summaries of collector snapshots. Fast tier returns at most 20 keys. This is not a WorldMonitor dashboard cache, and no dashboard is served.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "20 keys, 0 missing",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "data": {
+      "GetAircraftDetails": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:07:31Z\", \"contentKind\": \"\"}",
+      "GetAircraftDetailsBatch": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:07:31Z\", \"contentKind\": \"\"}",
+      "GetAirportOpsSummary": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:06:27Z\", \"contentKind\": \"\"}",
+      "GetBilateralTariff": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:10:19Z\", \"contentKind\": \"\"}",
+      "GetBisCredit": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:29Z\", \"contentKind\": \"dataset\"}",
+      "GetBisExchangeRates": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:30Z\", \"contentKind\": \"dataset\"}",
+      "GetBisPolicyRates": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:30Z\", \"contentKind\": \"dataset\"}",
+      "GetCableHealth": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:06:43Z\", \"contentKind\": \"\"}",
+      "GetCapitalFlows": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:31Z\", \"contentKind\": \"metadata\"}",
+      "GetCarrierOps": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:06:27Z\", \"contentKind\": \"\"}",
+      "GetChinaMacroSnapshot": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:44Z\", \"contentKind\": \"official_page\"}",
+      "GetChokepointHistory": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:09:32Z\", \"contentKind\": \"dataset\"}",
+      "GetChokepointStatus": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:09:32Z\", \"contentKind\": \"dataset\"}",
+      "GetCo2Monitoring": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:27Z\", \"contentKind\": \"dataset\"}",
+      "GetCompanyEnrichment": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:43Z\", \"contentKind\": \"dataset\"}",
+      "GetConsumerPriceBasketSeries": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:28Z\", \"contentKind\": \"dataset\"}",
+      "GetConsumerPriceOverview": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:28Z\", \"contentKind\": \"dataset\"}",
+      "GetCotPositioning": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:59Z\", \"contentKind\": \"dataset\"}",
+      "GetCountryFacts": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:44Z\", \"contentKind\": \"dataset\"}",
+      "GetCountryPortActivity": "{\"status\": \"fetched\", \"retrievedAt\": \"2026-12-10T16:06:47Z\", \"contentKind\": \"dataset\"}"
+    },
+    "missing": []
+  }
+}

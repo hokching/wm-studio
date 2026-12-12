@@ -1,0 +1,27 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetTheaterPosture",
+  "report_status": "implemented as proxy",
+  "method": "Reports the stored adsb.lol sample size. Positions in that sample are not assigned to a theater because coordinates were not used. postureLevel is unlocated. Vessel counts are null because no AIS sample is joined here. This is not a posture assessment.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Not a theater assessment.",
+  "headline": "flights in sample: 75.0",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "ListMilitaryFlights"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "theaters": [
+      {
+        "theater": "unspecified",
+        "activeFlights": 75.0,
+        "trackedVessels": null,
+        "activeOperations": null,
+        "postureLevel": "unlocated",
+        "assessedAt": "2026-12-12T04:23:56Z"
+      }
+    ]
+  }
+}

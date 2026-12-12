@@ -1,0 +1,18 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetGivingSummary",
+  "report_status": "not meaningfully implementable",
+  "method": "WorldMonitor's giving summary is that product's own donation projections. This collector stores no donation ledger and does not invent flows.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "no local donation ledger",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "dataAvailable": false,
+    "fetchedAt": "0",
+    "summary": null
+  }
+}

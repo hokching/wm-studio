@@ -1,0 +1,58 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "ComputeEnergyShockScenario",
+  "report_status": "implemented as proxy",
+  "method": "Local petroleum-disruption arithmetic. Crude loss uses the reference kb/d constant times the country's exposure share times the disruption percent. It is not a vessel-tracking balance. Gas volumes are not stored, so gas fields are empty rather than estimated.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Not a WorldMonitor energy model.",
+  "headline": "JP hormuz loss 8000.0 kb/d at 50.0%",
+  "provider": null,
+  "model": null,
+  "inputs": [
+    "GetChokepointStatus",
+    "GetChokepointHistory"
+  ],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "countryCode": "JP",
+    "chokepointId": "hormuz",
+    "disruptionPct": 50.0,
+    "dataAvailable": true,
+    "degraded": true,
+    "crudeLossKbd": 8000.0,
+    "gulfCrudeShare": 0.8,
+    "liveFlowRatio": null,
+    "portwatchCoverage": false,
+    "chokepointConfidence": "low",
+    "coverageLevel": "reference_constant",
+    "assessment": "Local analogue: 8000.0 kb/d of the Strait of Hormuz reference flow, times JP's exposure share, at a 50.0% disruption. Not a WorldMonitor assessment.",
+    "limitations": [
+      "Crude loss uses the reference kb/d constant times the country's exposure share times the disruption percent.",
+      "It is not a vessel-tracking balance.",
+      "Gas volumes are not stored, so gas fields are empty rather than estimated."
+    ],
+    "currentFlows": {
+      "basis": "reference constant",
+      "crudeLossKbd": 8000.0,
+      "gulfCrudeShare": 0.8
+    },
+    "preCrisisBaseline": {
+      "basis": "same reference constant; not a measured baseline",
+      "crudeLossKbd": 8000.0
+    },
+    "gasImpact": {
+      "dataAvailable": false,
+      "assessment": "No gas series is stored."
+    },
+    "gasSensitivity": {
+      "dataAvailable": false
+    },
+    "products": [],
+    "reportedStocks": null,
+    "reserveEstimate": null,
+    "comtradeCoverage": false,
+    "ieaStocksCoverage": false,
+    "jodiOilCoverage": false,
+    "effectiveCoverDays": null
+  }
+}

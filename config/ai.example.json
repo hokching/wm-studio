@@ -1,0 +1,10 @@
+{
+  "provider": "",
+  "model": "",
+  "embedding_provider": "",
+  "embedding_model": "",
+  "base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "embedding_base_url": "",
+  "embedding_api_key_env": ""
+}

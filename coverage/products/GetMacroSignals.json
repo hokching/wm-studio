@@ -1,0 +1,89 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetMacroSignals",
+  "report_status": "implemented but needs a data key",
+  "method": "Seven local rules, one per series, returning BUY, CASH, or UNKNOWN. The overall verdict is BUY only when at least four signals are BUY and none are CASH, and CASH only when at least four are CASH and none are BUY. Otherwise UNKNOWN. A missing series is UNKNOWN. These thresholds are documented in the module and are not WorldMonitor's.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Needs FRED observations for T10Y2Y, UNRATE, VIXCLS, BAMLH0A0HYM2, STLFSI4, CPIAUCSL, and ICSA.",
+  "headline": "UNKNOWN; needs FRED observations",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "bullishCount": 0,
+    "meta": {
+      "method": "local-macro-1",
+      "rules": "equal voice; no proprietary weights"
+    },
+    "signals": [
+      {
+        "id": "yield_curve",
+        "seriesId": "T10Y2Y",
+        "label": "10y-2y Treasury spread",
+        "rule": "BUY if spread > 0.25; CASH if spread < 0; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "unemployment",
+        "seriesId": "UNRATE",
+        "label": "Unemployment rate",
+        "rule": "BUY if rate < 4.2; CASH if rate > 5.5; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "vix",
+        "seriesId": "VIXCLS",
+        "label": "VIX",
+        "rule": "BUY if VIX < 18; CASH if VIX > 28; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "high_yield",
+        "seriesId": "BAMLH0A0HYM2",
+        "label": "High-yield OAS",
+        "rule": "BUY if OAS < 4; CASH if OAS > 6; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "financial_stress",
+        "seriesId": "STLFSI4",
+        "label": "STLFSI4",
+        "rule": "BUY if STLFSI4 < 0; CASH if STLFSI4 > 1; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "inflation",
+        "seriesId": "CPIAUCSL",
+        "label": "CPI-U level, year-over-year when two observations exist",
+        "rule": "BUY if 1 <= yoy percent <= 3; CASH if yoy > 4 or yoy < 0; UNKNOWN if fewer than two observations.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      },
+      {
+        "id": "claims",
+        "seriesId": "ICSA",
+        "label": "Initial unemployment claims",
+        "rule": "BUY if claims < 250000; CASH if claims > 350000; otherwise UNKNOWN.",
+        "rawValue": null,
+        "verdict": "UNKNOWN",
+        "missing": true
+      }
+    ],
+    "timestamp": "2026-12-12T04:23:56Z",
+    "totalCount": 7,
+    "unavailable": true,
+    "verdict": "UNKNOWN"
+  }
+}

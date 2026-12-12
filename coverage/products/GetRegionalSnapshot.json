@@ -1,0 +1,61 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "GetRegionalSnapshot",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Structured fields are counts and event lines from stored snapshots, bucketed at run time rather than on a hosted 6-hour clock. The narrative sentence is requested from the configured model and is left null when AI is not configured.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "structured snapshot stored; narrative needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "snapshot": {
+      "regionId": "east-asia",
+      "generatedAt": "2026-12-12T04:23:56Z",
+      "actors": [
+        "CN",
+        "JP",
+        "KR",
+        "TW"
+      ],
+      "evidence": [
+        {
+          "id": "13",
+          "kind": "news",
+          "label": "\u50b3\u8cf4\u6e05\u5fb7\u64ec \u300c \u5fb5\u53ec\u738b\u7fa9\u5ddd \u300d \u6230\u53f0\u5357\u7acb\u59d4\u88dc\u9078 \u672c\u4eba\u9996\u9732\u9762\u56de\u61c9",
+          "factText": "\u50b3\u8cf4\u6e05\u5fb7\u64ec \u300c \u5fb5\u53ec\u738b\u7fa9\u5ddd \u300d \u6230\u53f0\u5357\u7acb\u59d4\u88dc\u9078 \u672c\u4eba\u9996\u9732\u9762\u56de\u61c9",
+          "url": "https://www.ettoday.net/news/20261210/3286857.htm",
+          "asOf": "2026-12-10",
+          "value": null
+        },
+        {
+          "id": "12",
+          "kind": "news",
+          "label": "90\u6b72\u963f\u516c\u53c3\u9078\u5713\u5922 \u9a57\u7968\u5c112\u7968\u843d\u5f8c \u5bb6\u4eba\u5766\u7136\u63a5\u53d7",
+          "factText": "90\u6b72\u963f\u516c\u53c3\u9078\u5713\u5922 \u9a57\u7968\u5c112\u7968\u843d\u5f8c \u5bb6\u4eba\u5766\u7136\u63a5\u53d7",
+          "url": "https://n.yam.com/Article/20261210331540",
+          "asOf": "2026-12-10",
+          "value": null
+        }
+      ],
+      "mobility": {
+        "militaryFlightSample": 75.0
+      },
+      "triggers": {
+        "earthquakeSample": 0.0
+      },
+      "balance": null,
+      "leverageEdges": [],
+      "scenarioSets": [],
+      "transmissionPaths": [],
+      "regime": "watch",
+      "narrative": null,
+      "meta": {
+        "narrative": "needs_ai_config",
+        "bucket": "6h-local"
+      }
+    }
+  }
+}

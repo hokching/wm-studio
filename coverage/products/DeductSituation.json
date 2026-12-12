@@ -1,0 +1,18 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "DeductSituation",
+  "report_status": "implemented but needs an AI key/config",
+  "method": "Sends the query and geography to the configured chat model. No reasoning text is written when the AI client is not configured.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. AI provider is not set",
+  "headline": "needs AI config",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "analysis": null,
+    "model": null,
+    "provider": null
+  }
+}

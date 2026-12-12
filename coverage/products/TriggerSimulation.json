@@ -1,0 +1,19 @@
+{
+  "local_analogue": true,
+  "worldmonitor_product": false,
+  "operation_id": "TriggerSimulation",
+  "report_status": "implemented",
+  "method": "Draws 200 Bernoulli samples from each stored probability with a seeded RNG (seed is the run id). There is no hosted queue; the run finishes in process. Markets without a stored probability are excluded.",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
+  "headline": "sim_2",
+  "provider": null,
+  "model": null,
+  "inputs": [],
+  "generated_at": "2026-12-12T04:23:56Z",
+  "result": {
+    "runId": "sim_2",
+    "queued": true,
+    "reason": "ran locally in process",
+    "pkgFingerprint": "0"
+  }
+}
