@@ -4,6 +4,8 @@ Generated 2026-12-12T04:23:56Z.
 
 Branch: `cursor/local-product-analogues-565e`.
 
+Implementation commit: `c4f374a37295f707da3117f2057adbdc531dff90`.
+
 Module: `wmcollect.products` (`src/wmcollect/products`).
 
 These operations are not part of `wmcollect run`. The fetch command still records them as `not_implementable` and does not call this module. Run the analogues separately:
