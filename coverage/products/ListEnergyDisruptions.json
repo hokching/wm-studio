@@ -5,18 +5,18 @@
   "report_status": "implemented",
   "method": "A disruption row is written only when a stored PortWatch tanker series falls at least 50% below the mean of its earlier points. Pipeline HTML pages are not turned into events.",
   "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
-  "headline": "0 drops",
+  "headline": "0 drops; panama 1 day, suez 1 day",
   "provider": null,
   "model": null,
   "inputs": [
     "GetChokepointStatus",
     "GetChokepointHistory"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "classifierVersion": "local-portwatch-drop-1",
     "events": [],
-    "fetchedAt": "2026-12-12T04:23:56Z",
+    "fetchedAt": "2026-12-12T05:23:26Z",
     "upstreamUnavailable": false
   }
 }

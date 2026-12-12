@@ -182,8 +182,17 @@ def physical(ctx: Context, request: dict) -> ProductResult:
             "readings": readings,
         },
         "",
-        "not scored" if composite_index is None else f"index {composite_index}",
+        _physical_headline(composite_index, readings),
     )
+
+
+def _physical_headline(composite_index, readings: list) -> str:
+    if composite_index is not None:
+        return f"index {composite_index}"
+    points = sum(item["historyPoints"] for item in readings)
+    if points == 0:
+        return "not scored; 0 stored premiums; the SGE page is HTML"
+    return f"not scored; {points} stored premiums, need 5 prior"
 
 
 @handler("AnalyzeStock")

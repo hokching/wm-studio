@@ -9,12 +9,12 @@
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "chokepointId": "hormuz",
     "cargoType": "crude",
     "closurePct": 50,
-    "fetchedAt": "2026-12-12T04:23:56Z",
+    "fetchedAt": "2026-12-12T05:23:26Z",
     "options": [
       {
         "id": "cape-of-good-hope",

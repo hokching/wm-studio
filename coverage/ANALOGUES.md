@@ -1,10 +1,8 @@
 # Local analogues for 88 product-only operations
 
-Generated 2026-12-12T04:23:56Z.
+Generated 2026-12-12T05:23:26Z.
 
 Branch: `cursor/local-product-analogues-565e`.
-
-Implementation commit: `c4f374a37295f707da3117f2057adbdc531dff90`.
 
 Module: `wmcollect.products` (`src/wmcollect/products`).
 
@@ -16,7 +14,7 @@ PYTHONPATH=src python3 -m wmcollect products
 
 That command reads `coverage/snapshots`, updates `data/products.sqlite`, and writes this report plus one JSON envelope per operation under `coverage/products/`.
 
-WorldMonitor's API is not called. Scores, briefs, and indexes in the envelopes are this collector's formulas. Each envelope sets `local_analogue` true and `worldmonitor_product` false.
+WorldMonitor's API is not called. Scores, briefs, and indexes in the envelopes are this collector's formulas. Each envelope sets `local_analogue` true and `worldmonitor_product` false. The 51 operations reported as implemented are classified in `coverage/IMPLEMENTED-51.md`.
 
 AI provider, model, embedding provider, embedding model, base URL, and the API-key environment-variable name are read from `config/ai.example.json` (or `--ai-config`), then overridden by `WM_AI_PROVIDER`, `WM_AI_MODEL`, `WM_AI_EMBEDDING_PROVIDER`, `WM_AI_EMBEDDING_MODEL`, `WM_AI_BASE_URL`, `WM_AI_API_KEY_ENV`, `WM_AI_EMBEDDING_BASE_URL`, and `WM_AI_EMBEDDING_API_KEY_ENV`, then by the matching `--ai-*` flags. No model is hardcoded. If chat or embeddings are not configured, those operations return `needs_ai_config` and do not invent model text. Stored AI rows keep the provider and model that produced them.
 
@@ -41,7 +39,7 @@ Operations: **88**.
 
 name is required; nothing was stored
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `ExecuteBatch`
 
@@ -63,7 +61,7 @@ Bundles short JSON summaries of collector snapshots. Fast tier returns at most 2
 
 ### `GetChinaActivityNowcast`
 
-official_missing
+official_missing; stored headline count 0 is not an index
 
 No-lookahead comparison of warehouse series china:official and china:proxy:* dated on or before generatedAt. The gap is official minus the mean of the proxy indexes, and only when both exist in index points. A headline count is stored as a proxy family but is not subtracted from an official index. No number is emitted when the official series is absent.
 
@@ -71,11 +69,11 @@ No nowcast number is produced unless both an official index and at least one pro
 
 ### `GetChinaCorridorControlTowers`
 
-counts only where the sample included the strait
+Suez Canal 17 on 2026-12-06; not in the stored preview: Strait of Malacca, Taiwan Strait, Strait of Hormuz
 
 Lists Malacca, Taiwan Strait, Suez, and Hormuz with the latest stored PortWatch tanker count and the snapshot it came from. No composite corridor score is computed.
 
-Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it.
+Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it. Catalog vessel totals from the names layer are not daily tanker counts and are not substituted.
 
 ### `GetChinaDecisionSignals`
 
@@ -87,19 +85,19 @@ Groups stored headlines and prediction-market questions that mention China. Doma
 
 company not found
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `GetCompanyMaterialEvent`
 
 impact not found
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `GetCompanyMonitoringStatus`
 
 0 companies, limit 100
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored. Feature flags say the upstream product is disabled and this local store is on.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies. Feature flags say the upstream product is disabled and this local store is on.
 
 ### `GetCountryCoverage`
 
@@ -109,17 +107,17 @@ Joins stored news and other events whose country code or title matches the reque
 
 ### `GetCountryHistory`
 
-1 points
+US 1 point, cii 48, resilience 39.43
 
 Each products run stores one point per reference country. cii is 12 points per stored event that names the country, capped at 100. resilience is the US debt-to-GDP proxy when both series exist, and null otherwise. Neither series is a WorldMonitor CII or resilience score.
 
 ### `GetCountryImageryEvidence`
 
-no sites
+no sites; centroid redacted
 
 Would list watched sites whose stored scene coordinates fall in the country. The stored Sentinel-2 sample redacts centroid coordinates and keeps only part of the bounding box, so no site is assigned to a country and none are invented.
 
-Imagery coordinates in the stored sample are not usable.
+Imagery coordinates in the stored sample are not usable. A partial bounding box and an MGRS grid code are not turned into a point.
 
 ### `GetCountrySignalObservations`
 
@@ -137,15 +135,15 @@ No 1-5 scores are filled from FAO, GDP, or population.
 
 ### `GetForecastScorecard`
 
-no resolved forecasts
+no resolved forecasts; 0 stored probabilities
 
 Brier score of warehouse forecasts that have both a stored probability and a stored 0/1 outcome. An empty scorecard is healthy emptiness, not a filled accuracy number. No outcomes are inferred.
 
 ### `GetForecasts`
 
-0 probabilities
+0 probabilities; 4 stored questions had no numeric price
 
-Returns stored probabilities. Prediction-market prices are copied only when the snapshot still contains a numeric probability. The archived Polymarket sample omitted outcomePrices, so those markets are not assigned a probability. These are not WorldMonitor generated forecasts.
+Returns stored probabilities. Prediction-market prices are copied only when the snapshot still contains a numeric probability. The archived Polymarket sample omitted outcomePrices, so those markets are not assigned a probability. The stored Metaculus questions also omit their probability fields. These are not WorldMonitor generated forecasts.
 
 ### `GetIntelTimeline`
 
@@ -157,7 +155,7 @@ partial is true because snapshot samples are truncated.
 
 ### `GetPhysicalDivergenceIndex`
 
-not scored
+not scored; 0 stored premiums; the SGE page is HTML
 
 Robust z-score of a metal's stored physical premium against its own earlier observations, using median and MAD. Index = clip(50 + 15 * z, 0, 100). Fewer than five prior points is not scored. The Shanghai Gold Exchange page stored by the collector is HTML and is not parsed into a premium.
 
@@ -175,19 +173,19 @@ Publishes this module's formula tag and domain list. It is not WorldMonitor's de
 
 ### `GetScenarioStatus`
 
-done
+done; loss 8000 kb/d
 
 Reads a job stored by RunScenario.
 
 ### `GetSimulationOutcome`
 
-sim_2
+sim_1; empty
 
 Reads an outcome stored by TriggerSimulation. The mean of Bernoulli draws is reported per stored forecast.
 
 ### `GetSimulationPackage`
 
-sim_2
+sim_1; no forecasts
 
 Reads a simulation package stored by TriggerSimulation.
 
@@ -205,17 +203,17 @@ Reads a summary previously stored by SummarizeArticle. It does not call a model.
 
 ### `GetTemporalBaseline`
 
-learning
+learning; gps_bad_aircraft current 714, 5 earlier days (need 8)
 
-Compares the latest stored count with the mean and population standard deviation of earlier days of the same series. A z-score is withheld until 8 earlier days exist (learning). An anomaly flag requires |z| >= 2 after that. Same-weekday baselines are not claimed from shorter samples.
+Compares the latest stored count with the mean and population standard deviation of earlier days of the same series. A z-score is withheld until 8 earlier days exist (learning). An anomaly flag requires |z| >= 2 after that. Same-weekday baselines are not claimed from shorter samples. The February 2022 GPS file head is not an earlier window for the December 2026 tail, because the snapshot omitted the days in between.
 
 ### `GetWatchedSiteImagery`
 
-no scene
+no scene; no site registry
 
 Looks up one watched site. No site registry is seeded, and the stored scene cannot be placed, so the image fields stay empty.
 
-No watched-site coordinates are stored.
+No watched-site coordinates are stored. The stored scene is not registered as a watched site.
 
 ### `GetWingbitsStatus`
 
@@ -227,19 +225,19 @@ Reports whether this collector is configured to call Wingbits. It is not. Live f
 
 created 0, rejected 0
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored. At most 100 rows are accepted.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies. At most 100 rows are accepted.
 
 ### `ListCompanyEventChanges`
 
 0 changes
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored. The cursor is a local integer, not a signed WorldMonitor cursor.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies. The cursor is a local integer, not a signed WorldMonitor cursor.
 
 ### `ListCompanyEventImpacts`
 
 0 impacts
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `ListCrossSourceSignals`
 
@@ -249,7 +247,7 @@ Ranks GPS, earthquake, crypto, and news signals from stored snapshots. GPS alert
 
 ### `ListEnergyDisruptions`
 
-0 drops
+0 drops; panama 1 day, suez 1 day
 
 A disruption row is written only when a stored PortWatch tanker series falls at least 50% below the mean of its earlier points. Pipeline HTML pages are not turned into events.
 
@@ -277,7 +275,7 @@ A story is corroborated when stored articles with the same normalized title come
 
 0 companies
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `ListScenarioTemplates`
 
@@ -299,11 +297,11 @@ Reads technical backtests previously stored by BacktestStock.
 
 ### `ListTemporalAnomalies`
 
-0 anomalies
+0 anomalies; gdelt_articles 0 earlier, earthquakes 0 earlier, military_flights 0 earlier, gps_bad_aircraft 5 earlier
 
 Same z-score rule as GetTemporalBaseline, applied to GDELT article counts, earthquakes, military-flight sample counts, and GPS bad-aircraft counts.
 
-Satellite-fire counts are not in the stored snapshots, so they are not a tracked type.
+Satellite-fire counts are not in the stored snapshots, so they are not a tracked type. The February 2022 GPS file head is not used: the snapshot omitted the days between that head and the December 2026 tail.
 
 ### `ListWebhooks`
 
@@ -325,7 +323,7 @@ Accepts or rejects a local error report.
 
 ### `RunScenario`
 
-job_2
+job_1; JP hormuz loss 8000 kb/d
 
 Runs the local energy-shock arithmetic immediately and stores the job. There is no external scenario queue.
 
@@ -333,7 +331,7 @@ Runs the local energy-shock arithmetic immediately and stores the job. There is 
 
 company id and lifecycle active|paused|removed are required
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ### `SubmitErrorReport`
 
@@ -349,7 +347,7 @@ Stores one feedback report in the local warehouse. It is not sent to WorldMonito
 
 ### `TriggerSimulation`
 
-sim_2
+sim_1; no draws
 
 Draws 200 Bernoulli samples from each stored probability with a seeded RNG (seed is the run id). There is no hosted queue; the run finishes in process. Markets without a stored probability are excluded.
 
@@ -357,7 +355,7 @@ Draws 200 Bernoulli samples from each stored probability with a seeded RNG (seed
 
 company not found
 
-Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. Ellipsis-truncated filing fields are ignored.
+Local SQLite watchlist in the products warehouse. WorldMonitor company monitoring is a disabled account product; this store is not that account. A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. Ellipsis-truncated SearchSecFilings fields are not searched. The default products run does not create companies.
 
 ## implemented as proxy
 

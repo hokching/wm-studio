@@ -11,7 +11,7 @@
   "inputs": [
     "ListMilitaryFlights"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "theaters": [
       {
@@ -20,7 +20,7 @@
         "trackedVessels": null,
         "activeOperations": null,
         "postureLevel": "unlocated",
-        "assessedAt": "2026-12-12T04:23:56Z"
+        "assessedAt": "2026-12-12T05:23:26Z"
       }
     ]
   }

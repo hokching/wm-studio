@@ -289,9 +289,74 @@ class SnapshotRunTests(unittest.TestCase):
             self.assertGreater(by_id["GetCountryChokepointIndex"].body["vulnerabilityIndex"], 0)
             self.assertEqual(by_id["GetWingbitsStatus"].body["configured"], False)
             self.assertFalse(by_id["GetGivingSummary"].body["dataAvailable"])
+            corridors = json.loads(by_id["GetChinaCorridorControlTowers"].body["payloadJson"])
+            suez = next(item for item in corridors["corridors"] if item["id"] == "suez")
+            hormuz = next(item for item in corridors["corridors"] if item["id"] == "hormuz")
+            self.assertEqual(suez["latestTankerCount"], 17)
+            self.assertIsNone(hormuz["latestTankerCount"])
+            self.assertIsNone(by_id["GetTemporalBaseline"].body["z"])
+            self.assertEqual(by_id["GetTemporalBaseline"].body["current"], 714)
+            self.assertEqual(by_id["GetTemporalBaseline"].body["sampleCount"], 5)
+            self.assertTrue(by_id["GetFiveFactorScorecard"].body["unavailable"])
+            self.assertEqual(by_id["GetForecasts"].body["forecasts"], [])
+            self.assertEqual(by_id["GetCompanyMonitoringStatus"].body["companyCount"], 0)
+            self.assertEqual(by_id["CreateMonitoredCompany"].body["company"], None)
+            self.assertEqual(by_id["ListEnergyDisruptions"].body["events"], [])
+            self.assertIn("suez 1 day", by_id["ListEnergyDisruptions"].headline)
+            self.assertIn("panama 1 day", by_id["ListEnergyDisruptions"].headline)
             text = (Path(tmp) / "ANALOGUES.md").read_text(encoding="utf-8")
             self.assertIn("wmcollect.products", text)
             self.assertIn("python3 -m wmcollect products", text)
+
+    def test_explicit_writes_read_stored_filings_without_touching_the_lasting_warehouse(self):
+        lasting = ROOT / "data" / "products.sqlite"
+        before = lasting.stat().st_mtime_ns if lasting.exists() else None
+        snapshots = load_snapshots(ROOT / "coverage" / "snapshots")
+        with _warehouse() as (store, ctx):
+            ctx.snapshots = snapshots
+            created = dispatch("CreateMonitoredCompany", ctx, {"name": "PACCAR INC", "ticker": "PCAR"})
+            company_id = created.body["company"]["id"]
+            self.assertEqual(created.body["company"]["coverage"], "partial")
+            coverage = dispatch("GetCompanyCoverage", ctx, {"companyId": company_id})
+            self.assertEqual(coverage.body["coverage"]["sources"], ["ListMaterialEvents"])
+            impacts = dispatch("ListCompanyEventImpacts", ctx, {"companyId": company_id})
+            self.assertEqual(len(impacts.body["impacts"]), 1)
+            event = dispatch("GetCompanyMaterialEvent", ctx, {"impactId": impacts.body["impacts"][0]["id"]})
+            evidence = event.body["evidence"][0]
+            self.assertEqual(evidence["accession"], "0001193125-26-492836")
+            self.assertIn("Item 5.02", evidence["items"])
+            self.assertEqual(evidence["source"], "ListMaterialEvents")
+            self.assertIsNone(event.body["impact"]["confidence"])
+            missed = dispatch("CreateMonitoredCompany", ctx, {"name": "IN", "ticker": "IN"})
+            self.assertEqual(missed.body["company"]["coverage"], "none")
+            renamed = dispatch(
+                "UpdateMonitoredCompany",
+                ctx,
+                {"companyId": missed.body["company"]["id"], "name": "CASTLE BIOSCIENCES INC"},
+            )
+            self.assertEqual(renamed.body["company"]["coverage"], "partial")
+            imported = dispatch(
+                "ImportMonitoredCompanyBatch",
+                ctx,
+                {"companies": [{"name": "Federal Home Loan Bank of Atlanta"}, {"ticker": "NOPE"}]},
+            )
+            self.assertEqual(imported.body["createdCount"], 1)
+            self.assertEqual(imported.body["rejectedCount"], 1)
+            state = dispatch("SetMonitoredCompanyState", ctx, {"companyId": company_id, "lifecycle": "paused"})
+            self.assertEqual(state.body["company"]["lifecycle"], "paused")
+            report = dispatch("SubmitReport", ctx, {"message": "isolated note"})
+            self.assertTrue(report.body["reportId"].startswith("rpt_"))
+            error = dispatch("SubmitErrorReport", ctx, {"message": "isolated correction"})
+            reviewed = dispatch("ReviewErrorReport", ctx, {"reportId": error.body["reportId"], "decision": "reject"})
+            self.assertEqual(reviewed.body["report"]["status"], "rejected")
+            with patch("urllib.request.urlopen", side_effect=AssertionError("network")):
+                hook = dispatch("RegisterWebhook", ctx, {"callbackUrl": "https://example.test/hook", "eventType": "filing"})
+            self.assertTrue(hook.body["secret"])
+            self.assertEqual(len(store.companies()), 3)
+        if before is None:
+            self.assertFalse(lasting.exists())
+        else:
+            self.assertEqual(lasting.stat().st_mtime_ns, before)
 
     def test_fetch_plan_still_marks_the_88_not_implementable(self):
         plans = build_plans(load_catalog(CATALOG), {})

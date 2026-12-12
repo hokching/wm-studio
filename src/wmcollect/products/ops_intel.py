@@ -509,8 +509,20 @@ def country_history(ctx: Context, request: dict) -> ProductResult:
             "upstreamUnavailable": False,
         },
         "",
-        f"{len(points)} points",
+        _history_headline(country, points),
     )
+
+
+def _history_headline(country: str, points: list) -> str:
+    if not points:
+        return f"{country} 0 points"
+    last = points[-1]
+    parts = [f"{country} {len(points)} point" + ("" if len(points) == 1 else "s")]
+    if last.get("cii") is not None:
+        parts.append(f"cii {last['cii']:g}")
+    if last.get("resilience") is not None:
+        parts.append(f"resilience {last['resilience']:g}")
+    return ", ".join(parts)
 
 
 @handler("GetRegimeHistory")

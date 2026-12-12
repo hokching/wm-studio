@@ -9,9 +9,9 @@
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
-    "generatedAt": "2026-12-12T04:23:56Z",
+    "generatedAt": "2026-12-12T05:23:26Z",
     "payloadJson": "{\"domains\": {\"predictionMarkets\": {\"items\": [{\"title\": \"Xi Jinping out before 2027?\", \"source\": \"polymarket_markets\", \"url\": \"xi-jinping-out-before-2027\", \"domain\": \"market\"}], \"provenance\": \"ListPredictionMarkets snapshot\"}, \"headlines\": {\"items\": [], \"provenance\": \"stored news snapshots\"}, \"chokepoints\": {\"note\": \"See GetChinaCorridorControlTowers for counts. This payload does not add a second score.\"}}}",
     "upstreamUnavailable": false
   }

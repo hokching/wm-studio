@@ -12,7 +12,7 @@
     "GetChokepointStatus",
     "GetChokepointHistory"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "chokepointId": "hormuz",
     "chokepoint": "Strait of Hormuz",
@@ -78,7 +78,7 @@
         "share": 0.05
       }
     ],
-    "generatedAt": "2026-12-12T04:23:56Z",
+    "generatedAt": "2026-12-12T05:23:26Z",
     "methodologyVersion": "local-exposure-1",
     "upstreamUnavailable": false
   }

@@ -12,11 +12,11 @@
     "GetChokepointStatus",
     "GetChokepointHistory"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "iso2": "JP",
     "country": "Japan",
-    "generatedAt": "2026-12-12T04:23:56Z",
+    "generatedAt": "2026-12-12T05:23:26Z",
     "methodologyVersion": "local-exposure-1",
     "upstreamUnavailable": false,
     "vulnerabilities": [

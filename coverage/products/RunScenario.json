@@ -5,14 +5,14 @@
   "report_status": "implemented",
   "method": "Runs the local energy-shock arithmetic immediately and stores the job. There is no external scenario queue.",
   "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
-  "headline": "job_2",
+  "headline": "job_1; JP hormuz loss 8000 kb/d",
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
-    "jobId": "job_2",
+    "jobId": "job_1",
     "status": "done",
-    "statusUrl": "local://scenario/job_2"
+    "statusUrl": "local://scenario/job_1"
   }
 }

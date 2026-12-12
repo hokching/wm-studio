@@ -5,11 +5,11 @@
   "report_status": "implemented",
   "method": "Reads a job stored by RunScenario.",
   "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
-  "headline": "done",
+  "headline": "done; loss 8000 kb/d",
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "status": "done",
     "result": {

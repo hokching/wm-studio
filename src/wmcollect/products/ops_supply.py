@@ -30,9 +30,27 @@ def _tankers(ctx: Context) -> dict[str, list[tuple[str, float]]]:
     found = {}
     for item in CHOKEPOINTS:
         points = [(day, value) for day, value in ctx.store.observations(f"chokepoint:{item['id']}:tankers", item["id"]) if day <= ctx.day]
+        points = _one_value_per_day(points)
         if points:
             found[item["id"]] = points
     return found
+
+
+def _one_value_per_day(points: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """Latest and history snapshots repeat the same PortWatch day under two sources.
+
+    Agreeing copies are one day. Disagreeing copies are dropped rather than averaged.
+    """
+    grouped: dict[str, list[float]] = {}
+    for day, value in points:
+        grouped.setdefault(day, []).append(value)
+    collapsed = []
+    for day in sorted(grouped):
+        values = grouped[day]
+        if any(value != values[0] for value in values):
+            continue
+        collapsed.append((day, values[0]))
+    return collapsed
 
 
 def _profile(ctx: Context, iso2: str) -> dict:
@@ -401,13 +419,25 @@ def corridors(ctx: Context, request: dict) -> ProductResult:
             }
         )
     unavailable = all(item["unavailable"] for item in payload["corridors"])
+    counted = [
+        f"{item['label']} {item['latestTankerCount']:g} on {item['latestDate']}"
+        for item in payload["corridors"]
+        if item["latestTankerCount"] is not None
+    ]
+    missing = [item["label"] for item in payload["corridors"] if item["latestTankerCount"] is None]
+    if counted:
+        headline = "; ".join(counted)
+        if missing:
+            headline += "; not in the stored preview: " + ", ".join(missing)
+    else:
+        headline = "no tanker counts in the stored preview"
     return ProductResult(
         "GetChinaCorridorControlTowers",
         IMPLEMENTED,
         "Lists Malacca, Taiwan Strait, Suez, and Hormuz with the latest stored PortWatch tanker count and the snapshot it came from. No composite corridor score is computed.",
         {"generatedAt": ctx.now, "payloadJson": json.dumps(payload), "upstreamUnavailable": unavailable},
-        "Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it.",
-        "counts only where the sample included the strait",
+        "Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it. Catalog vessel totals from the names layer are not daily tanker counts and are not substituted.",
+        headline,
         inputs=_inputs(),
     )
 
@@ -415,7 +445,8 @@ def corridors(ctx: Context, request: dict) -> ProductResult:
 @handler("ListEnergyDisruptions")
 def energy_disruptions(ctx: Context, request: dict) -> ProductResult:
     events = []
-    for chokepoint_id, points in _tankers(ctx).items():
+    series = _tankers(ctx)
+    for chokepoint_id, points in series.items():
         stress, ratio = live_stress(points)
         if stress < 0.5:
             continue
@@ -442,9 +473,21 @@ def energy_disruptions(ctx: Context, request: dict) -> ProductResult:
             "upstreamUnavailable": False,
         },
         "",
-        f"{len(events)} drops",
+        _disruption_headline(events, series),
         inputs=_inputs(),
     )
+
+
+def _disruption_headline(events: list, series: dict) -> str:
+    if events:
+        return f"{len(events)} drops"
+    if not series:
+        return "0 drops; no stored tanker days"
+    detail = ", ".join(
+        f"{name} {len(points)} day" + ("s" if len(points) != 1 else "")
+        for name, points in sorted(series.items())
+    )
+    return f"0 drops; {detail}"
 
 
 @handler("ListFuelShortages")

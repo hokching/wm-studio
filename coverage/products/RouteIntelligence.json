@@ -12,13 +12,13 @@
     "GetChokepointStatus",
     "GetChokepointHistory"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "fromIso2": "SA",
     "toIso2": "JP",
     "hs2": "",
     "cargoType": "crude",
-    "fetchedAt": "2026-12-12T04:23:56Z",
+    "fetchedAt": "2026-12-12T05:23:26Z",
     "primaryRouteId": "local:malacca",
     "chokepointExposures": [
       {

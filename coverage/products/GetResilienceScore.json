@@ -12,7 +12,7 @@
     "GetNationalDebt",
     "ListWorldBankIndicators"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "countryCode": "US",
     "overallScore": 39.43,

@@ -29,7 +29,7 @@ def write_analogue_report(results: list[ProductResult], generated_at: str) -> st
         "",
         "That command reads `coverage/snapshots`, updates `data/products.sqlite`, and writes this report plus one JSON envelope per operation under `coverage/products/`.",
         "",
-        "WorldMonitor's API is not called. Scores, briefs, and indexes in the envelopes are this collector's formulas. Each envelope sets `local_analogue` true and `worldmonitor_product` false.",
+        "WorldMonitor's API is not called. Scores, briefs, and indexes in the envelopes are this collector's formulas. Each envelope sets `local_analogue` true and `worldmonitor_product` false. The 51 operations reported as implemented are classified in `coverage/IMPLEMENTED-51.md`.",
         "",
         "AI provider, model, embedding provider, embedding model, base URL, and the API-key environment-variable name are read from `config/ai.example.json` (or `--ai-config`), then overridden by `WM_AI_PROVIDER`, `WM_AI_MODEL`, `WM_AI_EMBEDDING_PROVIDER`, `WM_AI_EMBEDDING_MODEL`, `WM_AI_BASE_URL`, `WM_AI_API_KEY_ENV`, `WM_AI_EMBEDDING_BASE_URL`, and `WM_AI_EMBEDDING_API_KEY_ENV`, then by the matching `--ai-*` flags. No model is hardcoded. If chat or embeddings are not configured, those operations return `needs_ai_config` and do not invent model text. Stored AI rows keep the provider and model that produced them.",
         "",

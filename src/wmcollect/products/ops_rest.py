@@ -63,7 +63,8 @@ def temporal_baseline(ctx: Context, request: dict) -> ProductResult:
     method = (
         "Compares the latest stored count with the mean and population standard deviation of earlier days of the same series. "
         "A z-score is withheld until 8 earlier days exist (learning). An anomaly flag requires |z| >= 2 after that. "
-        "Same-weekday baselines are not claimed from shorter samples."
+        "Same-weekday baselines are not claimed from shorter samples. "
+        "The February 2022 GPS file head is not an earlier window for the December 2026 tail, because the snapshot omitted the days in between."
     )
     if signal_type not in _TEMPORAL_SERIES:
         return ProductResult(
@@ -87,7 +88,7 @@ def temporal_baseline(ctx: Context, request: dict) -> ProductResult:
         method,
         {"anomaly": row["anomaly"], "baseline": row["baseline"], "error": "", "learning": row["learning"], "sampleCount": row["sampleCount"], "samplesNeeded": 8, "z": row["z"], "current": row["current"]},
         "",
-        "learning" if row["learning"] else f"z={row['z']}",
+        _baseline_headline(signal_type, row),
     )
 
 
@@ -100,8 +101,9 @@ def temporal_anomalies(ctx: Context, request: dict) -> ProductResult:
         IMPLEMENTED,
         "Same z-score rule as GetTemporalBaseline, applied to GDELT article counts, earthquakes, military-flight sample counts, and GPS bad-aircraft counts.",
         {"anomalies": anomalies, "computedAt": ctx.now, "trackedTypes": list(_TEMPORAL_SERIES)},
-        "Satellite-fire counts are not in the stored snapshots, so they are not a tracked type.",
-        f"{len(anomalies)} anomalies",
+        "Satellite-fire counts are not in the stored snapshots, so they are not a tracked type. "
+        "The February 2022 GPS file head is not used: the snapshot omitted the days between that head and the December 2026 tail.",
+        _anomaly_headline(anomalies, rows),
     )
 
 
@@ -343,10 +345,11 @@ def forecasts(ctx: Context, request: dict) -> ProductResult:
         PROXY if rows else IMPLEMENTED,
         "Returns stored probabilities. Prediction-market prices are copied only when the snapshot still contains a numeric probability. "
         "The archived Polymarket sample omitted outcomePrices, so those markets are not assigned a probability. "
+        "The stored Metaculus questions also omit their probability fields. "
         "These are not WorldMonitor generated forecasts.",
         {"forecasts": rows, "generatedAt": ctx.now, "degraded": False, "error": "", "stale": False},
         "",
-        f"{len(rows)} probabilities",
+        _forecast_headline(ctx, rows),
     )
 
 
@@ -386,7 +389,7 @@ def forecast_scorecard(ctx: Context, request: dict) -> ProductResult:
             "vsMarketSkill": None,
         },
         "",
-        "no resolved forecasts" if brier is None else f"brier {brier}",
+        f"no resolved forecasts; {len(rows)} stored probabilities" if brier is None else f"brier {brier}",
     )
 
 
@@ -403,7 +406,7 @@ def trigger_simulation(ctx: Context, request: dict) -> ProductResult:
         "There is no hosted queue; the run finishes in process. Markets without a stored probability are excluded.",
         {"runId": run_id, "queued": True, "reason": "ran locally in process", "pkgFingerprint": str(len(package["forecasts"]))},
         "",
-        run_id,
+        run_id if package["forecasts"] else f"{run_id}; no draws",
     )
 
 
@@ -437,7 +440,7 @@ def simulation_package(ctx: Context, request: dict) -> ProductResult:
         "Reads a simulation package stored by TriggerSimulation.",
         {"found": True, "runId": row["run_id"], "generatedAt": row["created_at"], "note": package.get("note") or "", "schemaVersion": "local-sim-1", "theaterCount": package.get("theaterCount") or 0, "error": "", "forecasts": package.get("forecasts") or []},
         "",
-        row["run_id"],
+        row["run_id"] if package.get("forecasts") else f"{row['run_id']}; no forecasts",
     )
 
 
@@ -461,8 +464,29 @@ def simulation_outcome(ctx: Context, request: dict) -> ProductResult:
         "Reads an outcome stored by TriggerSimulation. The mean of Bernoulli draws is reported per stored forecast.",
         {"found": True, "runId": row["run_id"], "processing": False, "note": outcome.get("note") or "", "generatedAt": row["created_at"], "schemaVersion": "local-sim-1", **outcome},
         "",
-        row["run_id"],
+        row["run_id"] if outcome.get("completionStatus") == "done" else f"{row['run_id']}; {outcome.get('completionStatus') or 'empty'}",
     )
+
+
+def _forecast_headline(ctx: Context, rows: list) -> str:
+    if rows:
+        return f"{len(rows)} probabilities"
+    questions = ctx.store.list_events(domain="market", limit=100)
+    return f"0 probabilities; {len(questions)} stored questions had no numeric price"
+
+
+def _baseline_headline(signal_type: str, row: dict) -> str:
+    current = "none" if row["current"] is None else f"{row['current']:g}"
+    if row["learning"]:
+        return f"learning; {signal_type} current {current}, {row['sampleCount']} earlier days (need 8)"
+    return f"z={row['z']}"
+
+
+def _anomaly_headline(anomalies: list, rows: list) -> str:
+    if anomalies:
+        return f"{len(anomalies)} anomalies"
+    detail = ", ".join(f"{row['type']} {row['sampleCount']} earlier" for row in rows)
+    return f"0 anomalies; {detail}"
 
 
 def _simulate(ctx: Context, seed: str) -> tuple[dict, dict]:
@@ -535,13 +559,15 @@ def run_scenario(ctx: Context, request: dict) -> ProductResult:
     job_id = ctx.store.next_id("job")
     ctx.store.save_job(job_id, scenario_id, "done", shock.body, ctx.now)
     ctx.store.commit()
+    loss = shock.body.get("crudeLossKbd")
+    headline = job_id if loss is None else f"{job_id}; {shock.body.get('countryCode')} {shock.body.get('chokepointId')} loss {loss:g} kb/d"
     return ProductResult(
         "RunScenario",
         IMPLEMENTED,
         "Runs the local energy-shock arithmetic immediately and stores the job. There is no external scenario queue.",
         {"jobId": job_id, "status": "done", "statusUrl": f"local://scenario/{job_id}"},
         "",
-        job_id,
+        headline,
     )
 
 
@@ -558,13 +584,16 @@ def scenario_status(ctx: Context, request: dict) -> ProductResult:
             "",
             "pending",
         )
+    result = json.loads(row["result_json"])
+    loss = result.get("crudeLossKbd") if isinstance(result, dict) else None
+    headline = row["status"] if loss is None else f"{row['status']}; loss {loss:g} kb/d"
     return ProductResult(
         "GetScenarioStatus",
         IMPLEMENTED,
         "Reads a job stored by RunScenario.",
-        {"status": row["status"], "result": json.loads(row["result_json"]), "error": ""},
+        {"status": row["status"], "result": result, "error": ""},
         "",
-        row["status"],
+        headline,
     )
 
 
@@ -609,8 +638,8 @@ def imagery_country(ctx: Context, request: dict) -> ProductResult:
             "sites": [],
             "stale": True,
         },
-        "Imagery coordinates in the stored sample are not usable.",
-        "no sites",
+        "Imagery coordinates in the stored sample are not usable. A partial bounding box and an MGRS grid code are not turned into a point.",
+        "no sites; centroid redacted",
         inputs=["SearchImagery"],
     )
 
@@ -633,8 +662,8 @@ def imagery_site(ctx: Context, request: dict) -> ProductResult:
             "evaluatedAt": ctx.now,
             "stale": True,
         },
-        "No watched-site coordinates are stored.",
-        "no scene",
+        "No watched-site coordinates are stored. The stored scene is not registered as a watched site.",
+        "no scene; no site registry",
     )
 
 

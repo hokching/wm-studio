@@ -9,7 +9,7 @@
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "data": {
       "GetAircraftDetails": "{\"status\": \"fetch_failed\", \"retrievedAt\": \"2026-12-10T16:07:31Z\", \"contentKind\": \"\"}",

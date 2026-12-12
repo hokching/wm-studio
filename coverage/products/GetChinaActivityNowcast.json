@@ -5,14 +5,14 @@
   "report_status": "implemented",
   "method": "No-lookahead comparison of warehouse series china:official and china:proxy:* dated on or before generatedAt. The gap is official minus the mean of the proxy indexes, and only when both exist in index points. A headline count is stored as a proxy family but is not subtracted from an official index. No number is emitted when the official series is absent.",
   "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. No nowcast number is produced unless both an official index and at least one proxy index are stored.",
-  "headline": "official_missing",
+  "headline": "official_missing; stored headline count 0 is not an index",
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "comparisonState": "official_missing",
-    "generatedAt": "2026-12-12T04:23:56Z",
+    "generatedAt": "2026-12-12T05:23:26Z",
     "methodVersion": "local-china-nowcast-1",
     "payloadJson": "{\"official\": null, \"proxyIndexes\": [], \"headlineCount\": {\"date\": \"2026-12-12\", \"value\": 0.0}, \"gap\": null, \"excludedFuturePoints\": true}",
     "upstreamUnavailable": true

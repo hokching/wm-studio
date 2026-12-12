@@ -4,17 +4,17 @@
   "operation_id": "GetChinaCorridorControlTowers",
   "report_status": "implemented",
   "method": "Lists Malacca, Taiwan Strait, Suez, and Hormuz with the latest stored PortWatch tanker count and the snapshot it came from. No composite corridor score is computed.",
-  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it.",
-  "headline": "counts only where the sample included the strait",
+  "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index. Taiwan Strait had no count in the stored PortWatch preview unless a row mapped to it. Catalog vessel totals from the names layer are not daily tanker counts and are not substituted.",
+  "headline": "Suez Canal 17 on 2026-12-06; not in the stored preview: Strait of Malacca, Taiwan Strait, Strait of Hormuz",
   "provider": null,
   "model": null,
   "inputs": [
     "GetChokepointStatus",
     "GetChokepointHistory"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
-    "generatedAt": "2026-12-12T04:23:56Z",
+    "generatedAt": "2026-12-12T05:23:26Z",
     "payloadJson": "{\"corridors\": [{\"id\": \"malacca\", \"label\": \"Strait of Malacca\", \"latestTankerCount\": null, \"latestDate\": null, \"provenance\": \"no PortWatch count in the stored sample\", \"unavailable\": true}, {\"id\": \"taiwan\", \"label\": \"Taiwan Strait\", \"latestTankerCount\": null, \"latestDate\": null, \"provenance\": \"no PortWatch count in the stored sample\", \"unavailable\": true}, {\"id\": \"suez\", \"label\": \"Suez Canal\", \"latestTankerCount\": 17.0, \"latestDate\": \"2026-12-06\", \"provenance\": \"GetChokepointStatus preview\", \"unavailable\": false}, {\"id\": \"hormuz\", \"label\": \"Strait of Hormuz\", \"latestTankerCount\": null, \"latestDate\": null, \"provenance\": \"no PortWatch count in the stored sample\", \"unavailable\": true}], \"note\": \"No single risk score is emitted.\"}",
     "upstreamUnavailable": false
   }

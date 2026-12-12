@@ -174,8 +174,15 @@ def china_nowcast(ctx: Context, request: dict) -> ProductResult:
             "upstreamUnavailable": state != "compared",
         },
         "No nowcast number is produced unless both an official index and at least one proxy index are stored.",
-        state,
+        _nowcast_headline(state, payload),
     )
+
+
+def _nowcast_headline(state: str, payload: dict) -> str:
+    count = payload.get("headlineCount")
+    if state == "official_missing" and isinstance(count, dict):
+        return f"official_missing; stored headline count {count['value']:g} is not an index"
+    return state
 
 
 def _year_ago(points: list[tuple[str, float]]) -> float | None:

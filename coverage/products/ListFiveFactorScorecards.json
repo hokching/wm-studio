@@ -9,7 +9,7 @@
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "scorecards": [
       {
@@ -1086,7 +1086,7 @@
         "methodologyVersion": "local-five-factor-1"
       }
     ],
-    "computedAt": "2026-12-12T04:23:56Z",
+    "computedAt": "2026-12-12T05:23:26Z",
     "methodologyVersion": "local-five-factor-1",
     "unavailable": true,
     "unavailableReason": "no pillar:<factor> observations are stored for these countries"

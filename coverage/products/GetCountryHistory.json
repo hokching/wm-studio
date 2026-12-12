@@ -5,11 +5,11 @@
   "report_status": "implemented",
   "method": "Each products run stores one point per reference country. cii is 12 points per stored event that names the country, capped at 100. resilience is the US debt-to-GDP proxy when both series exist, and null otherwise. Neither series is a WorldMonitor CII or resilience score.",
   "limitation": "This is a local analogue computed by wmcollect.products. It is not a WorldMonitor score, brief, or index.",
-  "headline": "1 points",
+  "headline": "US 1 point, cii 48, resilience 39.43",
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "country": "US",
     "points": [
@@ -27,7 +27,7 @@
         "topEvents": []
       }
     ],
-    "fetchedAt": "2026-12-12T04:23:56Z",
+    "fetchedAt": "2026-12-12T05:23:26Z",
     "requestedDays": null,
     "returnedDays": 1,
     "effectiveDays": 1,

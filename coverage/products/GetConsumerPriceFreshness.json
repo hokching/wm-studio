@@ -11,11 +11,11 @@
   "inputs": [
     "GetConsumerPriceOverview"
   ],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "asOf": "2026-12-10T16:06:28Z",
     "marketCode": "FAO",
-    "overallFreshnessMin": 2177.5,
+    "overallFreshnessMin": 2237.0,
     "retailers": [
       {
         "name": "FAO Food Price Index",

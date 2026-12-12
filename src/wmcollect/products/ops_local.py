@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import secrets
 from datetime import datetime, timezone
 
@@ -14,9 +16,12 @@ from wmcollect.products.status import IMPLEMENTED, NOT_MEANINGFUL, PROXY
 _COMPANY_METHOD = (
     "Local SQLite watchlist in the products warehouse. "
     "WorldMonitor company monitoring is a disabled account product; this store is not that account. "
-    "Coverage and material events are joined only when a stored SEC filing sample contains the company name or ticker. "
-    "Ellipsis-truncated filing fields are ignored."
+    "A material event is recorded only when a monitored company's name or CIK matches a filing parsed from the stored SEC current-filings sample. "
+    "The stored fields used are the form, filer name, CIK, accession number, filing date, and item codes. "
+    "Ellipsis-truncated SearchSecFilings fields are not searched. "
+    "The default products run does not create companies."
 )
+_FILING_TITLE = re.compile(r"^(?P<form>\S+)\s+-\s+(?P<name>.+?)\s+\((?P<cik>\d+)\)")
 _REFUSAL = "Turnstile is not bypassed, and this collector does not send email."
 
 
@@ -49,53 +54,124 @@ def _bump(ctx: Context) -> str:
     return value
 
 
-def _join_filings(ctx: Context) -> None:
-    """Attach SEC text to companies when the stored sample still contains the name."""
-    blob = json.dumps(ctx.snapshots.get("SearchSecFilings", {})) + json.dumps(ctx.snapshots.get("ListMaterialEvents", {}))
-    lowered = blob.lower()
-    if "…" in blob and lowered.count("…") > 20:
-        # Truncated samples are not searched field by field; a name that survives is still matched below.
-        pass
-    for company in ctx.store.companies():
-        name = company["name"].strip().lower()
-        ticker = company["ticker"].strip().lower()
-        if len(name) < 3 and len(ticker) < 2:
-            continue
-        matched = (len(name) >= 3 and name in lowered) or (len(ticker) >= 2 and ticker in lowered)
-        coverage = "partial" if matched else "none"
-        if company["coverage"] != coverage:
-            row = dict(company)
-            row["coverage"] = coverage
-            row["updated_at"] = ctx.now
-            ctx.store.upsert_company(
+def _xml_text(chunk: str, tag: str) -> str:
+    match = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", chunk, re.DOTALL)
+    if not match:
+        return ""
+    return re.sub(r"\s+", " ", match.group(1)).strip()
+
+
+def _material_filings(ctx: Context) -> list[dict]:
+    """Parse 8-K entries that the stored atom sample still contains in full."""
+    document = ctx.snapshots.get("ListMaterialEvents") or {}
+    texts: list[str] = []
+    for call in document.get("calls") or []:
+        sample = call.get("sample") if isinstance(call, dict) else None
+        if isinstance(sample, str) and "<entry>" in sample:
+            texts.append(sample)
+    filings = []
+    for text in texts:
+        for chunk in text.split("<entry>")[1:]:
+            title = html.unescape(_xml_text(chunk, "title"))
+            parsed = _FILING_TITLE.match(title)
+            if not parsed:
+                continue
+            summary = html.unescape(_xml_text(chunk, "summary"))
+            accession = ""
+            for pattern in (r"AccNo:\s*</b>\s*([0-9-]+)", r"accession-number=([0-9-]+)"):
+                found = re.search(pattern, summary) or re.search(pattern, chunk)
+                if found:
+                    accession = found.group(1)
+                    break
+            filed = ""
+            filed_match = re.search(r"Filed:\s*</b>\s*(\d{4}-\d{2}-\d{2})", summary)
+            if filed_match:
+                filed = filed_match.group(1)
+            elif _xml_text(chunk, "updated"):
+                filed = _xml_text(chunk, "updated")[:10]
+            filings.append(
                 {
-                    "id": row["id"],
-                    "name": row["name"],
-                    "ticker": row["ticker"],
-                    "cik": row["cik"],
-                    "lifecycle": row["lifecycle"],
-                    "notes": row["notes"],
-                    "coverage": coverage,
-                    "created_at": row["created_at"],
-                    "updated_at": ctx.now,
+                    "source": "ListMaterialEvents",
+                    "form": parsed.group("form"),
+                    "name": parsed.group("name").strip(),
+                    "cik": parsed.group("cik"),
+                    "accession": accession,
+                    "filed": filed,
+                    "items": re.findall(r"Item\s+\d+(?:\.\d+)?", summary),
+                    "title": title,
                 }
             )
-            if matched:
-                impact_id = f"imp_{row['id']}_sec"
-                ctx.store.add_impact(
-                    {
-                        "id": impact_id,
-                        "company_id": row["id"],
-                        "title": f"Stored SEC sample mentions {row['name'] or row['ticker']}",
-                        "direction": "unknown",
-                        "confidence": 0.3,
-                        "lifecycle": "open",
-                        "evidence_json": json.dumps(
-                            [{"source": "SearchSecFilings", "note": "Name or ticker occurred in the stored snapshot text."}]
-                        ),
-                        "created_at": ctx.now,
-                    }
-                )
+    return filings
+
+
+def _digits(value: str) -> str:
+    return re.sub(r"\D", "", value or "").lstrip("0")
+
+
+def _company_matches_filing(company, filing: dict) -> bool:
+    left = re.sub(r"\s+", " ", str(company["name"] or "").strip().lower())
+    right = re.sub(r"\s+", " ", filing["name"].strip().lower())
+    if len(left) >= 3 and (left == right or right.startswith(left + " ") or left.startswith(right + " ")):
+        return True
+    cik = _digits(str(company["cik"] or ""))
+    if cik and cik == _digits(filing["cik"]):
+        return True
+    return False
+
+
+def _matched_filings(ctx: Context, company) -> list[dict]:
+    return [filing for filing in _material_filings(ctx) if _company_matches_filing(company, filing)]
+
+
+def _set_coverage(ctx: Context, company, coverage: str) -> None:
+    if company["coverage"] == coverage:
+        return
+    ctx.store.upsert_company(
+        {
+            "id": company["id"],
+            "name": company["name"],
+            "ticker": company["ticker"],
+            "cik": company["cik"],
+            "lifecycle": company["lifecycle"],
+            "notes": company["notes"],
+            "coverage": coverage,
+            "created_at": company["created_at"],
+            "updated_at": ctx.now,
+        }
+    )
+
+
+def _join_filings(ctx: Context) -> None:
+    """Attach parsed SEC filings to monitored companies. Nothing is added when the watchlist is empty."""
+    for company in ctx.store.companies():
+        matched = _matched_filings(ctx, company)
+        _set_coverage(ctx, company, "partial" if matched else "none")
+        for filing in matched:
+            token = filing["accession"] or filing["title"]
+            ctx.store.add_impact(
+                {
+                    "id": "imp_" + company["id"] + "_" + re.sub(r"[^A-Za-z0-9]+", "", token)[:40],
+                    "company_id": company["id"],
+                    "title": filing["title"],
+                    "direction": "unknown",
+                    "confidence": None,
+                    "lifecycle": "open",
+                    "evidence_json": json.dumps(
+                        [
+                            {
+                                "source": filing["source"],
+                                "form": filing["form"],
+                                "name": filing["name"],
+                                "cik": filing["cik"],
+                                "accession": filing["accession"],
+                                "filed": filing["filed"],
+                                "items": filing["items"],
+                            }
+                        ]
+                    ),
+                    "created_at": ctx.now,
+                }
+            )
     ctx.store.commit()
 
 
@@ -198,6 +274,7 @@ def update_company(ctx: Context, request: dict) -> ProductResult:
     }
     ctx.store.upsert_company(updated)
     _bump(ctx)
+    _join_filings(ctx)
     return _done("UpdateMonitoredCompany", IMPLEMENTED, _COMPANY_METHOD, {"company": _company(ctx.store.company(company_id))}, f"updated {company_id}")
 
 
@@ -283,11 +360,12 @@ def company_coverage(ctx: Context, request: dict) -> ProductResult:
     row = ctx.store.company(company_id)
     if row is None:
         return _done("GetCompanyCoverage", IMPLEMENTED, _COMPANY_METHOD, {"companyId": company_id, "coverage": None}, "company not found")
+    sources = sorted({filing["source"] for filing in _matched_filings(ctx, row)})
     return _done(
         "GetCompanyCoverage",
         IMPLEMENTED,
         _COMPANY_METHOD,
-        {"companyId": company_id, "coverage": {"state": row["coverage"], "sources": ["SearchSecFilings", "ListMaterialEvents"]}},
+        {"companyId": company_id, "coverage": {"state": row["coverage"], "sources": sources}},
         row["coverage"],
     )
 

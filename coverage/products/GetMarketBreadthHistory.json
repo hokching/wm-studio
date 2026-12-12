@@ -9,14 +9,14 @@
   "provider": null,
   "model": null,
   "inputs": [],
-  "generated_at": "2026-12-12T04:23:56Z",
+  "generated_at": "2026-12-12T05:23:26Z",
   "result": {
     "currentPctAbove20d": null,
     "currentPctAbove50d": null,
     "currentPctAbove200d": null,
     "history": [],
     "unavailable": true,
-    "updatedAt": "2026-12-12T04:23:56Z",
+    "updatedAt": "2026-12-12T05:23:26Z",
     "universe": "stored symbols, not the S&P 500",
     "symbolCount": 0
   }
