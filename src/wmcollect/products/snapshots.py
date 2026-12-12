@@ -3,6 +3,13 @@
 The fetch path stores previews, omits keys, and replaces some strings with an
 ellipsis. Values that are only an ellipsis are ignored. Counts use the
 snapshot's ``length`` field when the preview is shorter than the sample.
+
+A complete CSV sample keeps every stored line under ``lines``. A legacy
+preview keeps a disconnected file head in ``lines`` and the recent window in
+``tail``; only the tail is read, because the days between them were omitted.
+A size cap can store an ArcGIS body as a cut-off JSON string. Complete
+feature objects in that string are read. The unfinished object at the cut
+is not completed.
 """
 
 from __future__ import annotations
@@ -146,6 +153,11 @@ def _walk_call(store: Store, summary: IngestSummary, operation_id: str, call: di
 
 
 def _chokepoints(store: Store, summary: IngestSummary, sample, observed_on: str, source: str) -> None:
+    sample, recovered = _stored_object(sample)
+    if recovered:
+        summary.notes.append(
+            f"{source}: truncated JSON string; kept {recovered} complete feature objects and dropped the cut-off tail"
+        )
     features = _find_key(sample, "features")
     for feature in preview_items(features):
         attributes = feature.get("attributes") if isinstance(feature.get("attributes"), dict) else feature
@@ -272,11 +284,23 @@ def _fao(store: Store, sample, source: str) -> None:
         store.add_observation("fao:ffpi", latest[0], latest[1], source)
 
 
+def _gps_rows(sample: dict) -> list:
+    """Daily rows already stored on the sample.
+
+    ``complete`` means ``lines`` is the file the collector kept, including a
+    file that runs from the first stored day to the last. A preview that also
+    has ``tail`` split the file and omitted the middle, so those ``lines``
+    are not earlier days of the tail.
+    """
+    if sample.get("complete") is True or not sample.get("tail"):
+        return list(sample.get("lines") or [])
+    return list(sample.get("tail") or [])
+
+
 def _gps(store: Store, sample, source: str) -> None:
     if not isinstance(sample, dict):
         return
-    rows = list(sample.get("tail") or [])
-    for line in rows:
+    for line in _gps_rows(sample):
         if not isinstance(line, str) or line.startswith("date"):
             continue
         parts = line.split(",")
@@ -317,7 +341,9 @@ def _unhcr(store: Store, sample, source: str) -> None:
 
 def _markets(store: Store, summary: IngestSummary, sample, source: str) -> None:
     questions = []
-    if isinstance(sample, dict):
+    if isinstance(sample, list):
+        questions.extend(preview_items(sample))
+    elif isinstance(sample, dict):
         questions.extend(preview_items(sample.get("results")))
         if "question" in sample or "title" in sample:
             questions.append(sample)
@@ -326,8 +352,8 @@ def _markets(store: Store, summary: IngestSummary, sample, source: str) -> None:
                 questions.append(value)
             questions.extend(preview_items(value))
     for row in questions:
-        title = row.get("question") or row.get("title")
-        if not usable(title):
+        title = _market_title(row)
+        if title is None:
             continue
         probability = _probability(row)
         url = row.get("url") or ""
@@ -389,22 +415,77 @@ def _count_signals(store: Store, summary: IngestSummary, snapshots: dict[str, di
     summary.signals["china_headlines"] = float(china)
 
 
+def _market_title(row: dict) -> str | None:
+    question = row.get("question")
+    if isinstance(question, str) and usable(question):
+        return question
+    if isinstance(question, dict):
+        nested = question.get("title") or question.get("question")
+        if isinstance(nested, str) and usable(nested):
+            return nested
+    title = row.get("title")
+    if isinstance(title, str) and usable(title):
+        return title
+    return None
+
+
 def _probability(row: dict) -> float | None:
     for key in ("probability", "community_prediction", "q2"):
         value = as_float(row.get(key))
         if value is not None:
             return value / 100 if value > 1 else value
     prices = row.get("outcomePrices")
+    parsed = None
     if isinstance(prices, str) and usable(prices):
         try:
             parsed = json.loads(prices)
         except json.JSONDecodeError:
             parsed = None
-        if isinstance(parsed, list) and parsed:
-            value = as_float(parsed[0])
-            if value is not None:
-                return value / 100 if value > 1 else value
+    elif isinstance(prices, list):
+        parsed = prices
+    if isinstance(parsed, list) and parsed:
+        value = as_float(parsed[0])
+        if value is not None:
+            return value / 100 if value > 1 else value
     return None
+
+
+def _stored_object(sample):
+    """Return a dict or list, and how many feature objects were recovered from a cut-off string."""
+    if not isinstance(sample, str):
+        return sample, 0
+    try:
+        return json.loads(sample), 0
+    except json.JSONDecodeError:
+        features = _complete_objects_after(sample, '"features"')
+        if not features:
+            return None, 0
+        return {"features": features}, len(features)
+
+
+def _complete_objects_after(text: str, marker: str) -> list:
+    idx = text.find(marker)
+    if idx < 0:
+        return []
+    bracket = text.find("[", idx)
+    if bracket < 0:
+        return []
+    decoder = json.JSONDecoder()
+    position = bracket + 1
+    found = []
+    while position < len(text):
+        while position < len(text) and text[position] in " \t\r\n,":
+            position += 1
+        if position >= len(text) or text[position] == "]":
+            break
+        try:
+            obj, end = decoder.raw_decode(text, position)
+        except json.JSONDecodeError:
+            break
+        if isinstance(obj, dict):
+            found.append(obj)
+        position = end
+    return found
 
 
 def _looks_like_articles(sample) -> bool:

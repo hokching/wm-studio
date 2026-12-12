@@ -397,7 +397,108 @@ class IngestTests(unittest.TestCase):
             self.assertGreater(summary.article_count, 0)
             self.assertIsNotNone(store.latest_value("treasury:total_public_debt"))
             self.assertTrue(store.observations("chokepoint:suez:tankers", "suez"))
+            gps_days = [day for day, _ in store.observations("gps:bad_aircraft")]
+            self.assertEqual(gps_days, ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"])
             store.close()
+
+    def test_complete_gps_lines_are_read_and_a_split_preview_keeps_only_the_tail(self):
+        complete = _snapshot(
+            "ListGpsInterference",
+            {
+                "lines": [
+                    "date,suspect,num_bad_aircraft_hexes,source",
+                    "2026-12-01,false,10,merged",
+                    "2026-12-02,false,20,merged",
+                ],
+                "line_count_in_sample": 3,
+                "complete": True,
+            },
+        )
+        split = _snapshot(
+            "ListGpsInterference",
+            {
+                "lines": ["date,suspect,num_bad_aircraft_hexes,source", "2022-02-14,true,89,adsbexchange"],
+                "tail": ["2026-12-09,false,714,merged"],
+                "line_count_in_sample": 1759,
+            },
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp) / "w.sqlite")
+            ingest(store, {"ListGpsInterference": complete}, now="2026-12-12T00:00:00Z")
+            self.assertEqual(
+                store.observations("gps:bad_aircraft"),
+                [("2026-12-01", 10.0), ("2026-12-02", 20.0)],
+            )
+            store.close()
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp) / "w.sqlite")
+            ingest(store, {"ListGpsInterference": split}, now="2026-12-12T00:00:00Z")
+            self.assertEqual(store.observations("gps:bad_aircraft"), [("2026-12-09", 714.0)])
+            store.close()
+
+    def test_truncated_chokepoint_json_drops_the_unfinished_object(self):
+        whole = json.dumps(
+            {
+                "features": [
+                    {"attributes": {"portname": "Suez Canal", "date": "2026-12-06", "n_tanker": 17}},
+                    {"attributes": {"portname": "Suez Canal", "date": "2026-12-05", "n_tanker": 16}},
+                ]
+            }
+        )
+        cut = whole[: whole.rfind('{"attributes"') + 20]
+        self.assertRaises(json.JSONDecodeError, json.loads, cut)
+        document = _snapshot("GetChokepointHistory", cut)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp) / "w.sqlite")
+            summary = ingest(store, {"GetChokepointHistory": document}, now="2026-12-12T00:00:00Z")
+            self.assertEqual(store.observations("chokepoint:suez:tankers", "suez"), [("2026-12-06", 17.0)])
+            self.assertTrue(any("truncated JSON string" in note for note in summary.notes))
+            store.close()
+
+    def test_polymarket_list_reads_outcome_prices_and_does_not_invent_a_metaculus_probability(self):
+        markets = _snapshot(
+            "ListPredictionMarkets",
+            [{"id": "99", "question": "Will it rain?", "outcomePrices": '["0.25", "0.75"]'}],
+            label="polymarket_markets",
+        )
+        markets["calls"].append(
+            {
+                "label": "metaculus_questions",
+                "ok": True,
+                "sample": {
+                    "results": [
+                        {
+                            "id": 7,
+                            "title": "A stored question",
+                            "question": {"title": "A stored question"},
+                            "resolved": False,
+                        }
+                    ]
+                },
+            }
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp) / "w.sqlite")
+            ingest(store, {"ListPredictionMarkets": markets}, now="2026-12-12T00:00:00Z")
+            forecasts = list(store.forecasts())
+            self.assertEqual(len(forecasts), 1)
+            self.assertEqual(forecasts[0]["probability"], 0.25)
+            self.assertEqual(forecasts[0]["resolved"], 0)
+            self.assertIsNone(forecasts[0]["outcome"])
+            titles = [row["title"] for row in store.list_events(domain="market", limit=10)]
+            self.assertIn("Will it rain?", titles)
+            self.assertIn("A stored question", titles)
+            self.assertFalse(any(title.startswith("{") for title in titles))
+            store.close()
+
+
+def _snapshot(operation_id: str, sample, label: str = "sample") -> dict:
+    return {
+        "worldmonitor_operation_id": operation_id,
+        "status": "fetched",
+        "retrieved_at": "2026-12-12T00:00:00Z",
+        "calls": [{"label": label, "ok": True, "sample": sample}],
+    }
 
 
 def _warehouse():
