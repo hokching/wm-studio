@@ -113,7 +113,14 @@ A local web app for choosing operations, fetching them, and reading stored value
 PYTHONPATH=src python3 -m wmcollect studio --host 127.0.0.1 --port 43123
 ```
 
-Then open http://127.0.0.1:43123/
+Then open http://127.0.0.1:43123/ on that same computer. With no password set, this loopback address stays open. The server refuses to start on any other address until `WM_STUDIO_PASSWORD` is set in the environment. The password is not a flag, and it is not stored in this repository.
+
+```bash
+export WM_STUDIO_PASSWORD
+PYTHONPATH=src python3 -m wmcollect studio --host 0.0.0.0 --port 43123
+```
+
+Every page, static file, stored run, background document, and API route then requires that password. The first response is a password prompt. A request without a session does not read stored data and does not start a fetch. Set the variable in the environment before launching the process. Do not put the password on the command line.
 
 Collector-path operations go through `wmcollect.runner.execute_plan`. The 88 product-only operations go through `wmcollect.products.run.run_products`. A missing key stays `implemented_needs_key`. A products status of `implemented` means the local handler ran, not that the body is a WorldMonitor product.
 

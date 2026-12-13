@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from pathlib import Path
 
 from wmcollect.catalog import load_catalog
@@ -42,14 +43,27 @@ def main(argv: list[str] | None = None) -> int:
     products.add_argument("--ai-base-url", default=None)
     products.add_argument("--ai-api-key-env", default=None)
     products.add_argument("--only", nargs="+", default=None)
-    studio = sub.add_parser("studio", help="Serve the snapshot studio on top of this collector.")
+    studio = sub.add_parser(
+        "studio",
+        help="Serve the snapshot studio on top of this collector.",
+        description=(
+            "Serves the snapshot studio. Loopback with no password stays open. "
+            "Any other host requires WM_STUDIO_PASSWORD in the environment. "
+            "The password is not a command-line flag."
+        ),
+    )
     studio.add_argument("--host", default="127.0.0.1")
     studio.add_argument("--port", type=int, default=43123)
     args = parser.parse_args(argv)
     if args.command == "studio":
+        from wmcollect.studio.auth import PublicBindError
         from wmcollect.studio.server import serve
 
-        serve(host=args.host, port=args.port)
+        try:
+            serve(host=args.host, port=args.port)
+        except PublicBindError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
         return 0
     if args.command == "products":
         from wmcollect.products.run import run_products, status_counts

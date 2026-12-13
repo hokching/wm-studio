@@ -2,20 +2,26 @@
 
 from __future__ import annotations
 
+import io
 import json
+import os
+import secrets
 import tarfile
 import tempfile
 import threading
 import time
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from wmcollect.models import Outcome
 from wmcollect.studio.archive import Studio, extract_json_archive
+from wmcollect.studio.auth import PublicBindError, guard_bind, is_loopback_host, password_from_env
 from wmcollect.studio.documents import document_index, read_document
 from wmcollect.studio.markdown import render_markdown
 from wmcollect.studio.server import bind_server
@@ -253,7 +259,9 @@ class ServerTests(unittest.TestCase):
     def test_page_catalog_and_cross_site_post(self):
         page = self._request("GET", "/")
         self.assertEqual(page.status, 200)
-        self.assertIn(b"Snapshot studio", page.read())
+        body = page.read()
+        self.assertIn(b"Snapshot studio", body)
+        self.assertIn(b'data-view="operations"', body)
         catalog = json.loads(self._request("GET", "/api/operations").read())
         self.assertEqual(catalog["count"], 270)
         refused = self._request(
@@ -310,6 +318,234 @@ class ArchiveExtractTests(unittest.TestCase):
             self.assertEqual(names, ["GetWingbitsStatus.json"])
             self.assertTrue((dest / "GetWingbitsStatus.json").is_file())
             self.assertFalse((root.parent / "GetWingbitsStatus.json").exists())
+
+
+class _StopRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, msg, headers, fp)
+
+
+class AuthTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.password = secrets.token_urlsafe(18)
+        cls.log = io.StringIO()
+        cls.calls: list[str] = []
+        cls.work = Path(tempfile.mkdtemp(prefix="studio-auth-"))
+        cls.studio = Studio(ROOT, work_dir=cls.work, env={})
+
+        def watch(name, method):
+            def wrapped(*args, **kwargs):
+                cls.calls.append(name)
+                return method(*args, **kwargs)
+
+            return wrapped
+
+        cls.studio.inventory = watch("inventory", cls.studio.inventory)
+        cls.studio.list_runs = watch("list_runs", cls.studio.list_runs)
+        cls.studio.warnings_for = watch("warnings_for", cls.studio.warnings_for)
+        cls.studio.run_detail = watch("run_detail", cls.studio.run_detail)
+        cls.studio.operation = watch("operation", cls.studio.operation)
+
+        def fake_start(ids):
+            cls.calls.append("start")
+            return {"id": "auth-probe", "status": "running", "operation_ids": list(ids or [])}
+
+        cls.studio.start = fake_start
+        cls.httpd = bind_server(cls.studio, "127.0.0.1", 0, password=cls.password)
+
+        def serve():
+            with redirect_stdout(cls.log):
+                cls.httpd.serve_forever()
+
+        cls.thread = threading.Thread(target=serve, daemon=True)
+        cls.thread.start()
+        cls.port = cls.httpd.server_address[1]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+
+    def setUp(self):
+        self.calls.clear()
+
+    def test_public_bind_requires_a_password(self):
+        self.assertTrue(is_loopback_host("127.0.0.1"))
+        self.assertTrue(is_loopback_host("::1"))
+        self.assertTrue(is_loopback_host("localhost"))
+        self.assertTrue(is_loopback_host("127.0.0.2"))
+        self.assertFalse(is_loopback_host("0.0.0.0"))
+        self.assertFalse(is_loopback_host("::"))
+        self.assertFalse(is_loopback_host("192.168.0.10"))
+        self.assertFalse(is_loopback_host("example.test"))
+        guard_bind("127.0.0.1", None)
+        guard_bind("0.0.0.0", "configured")
+        with self.assertRaises(PublicBindError):
+            guard_bind("0.0.0.0", None)
+        with self.assertRaises(PublicBindError):
+            bind_server(self.studio, "0.0.0.0", 0, password=None)
+        self.assertIsNone(password_from_env({"WM_STUDIO_PASSWORD": "  "}))
+        self.assertEqual(password_from_env({"WM_STUDIO_PASSWORD": "configured"}), "configured")
+        env = {key: value for key, value in os.environ.items() if key != "WM_STUDIO_PASSWORD"}
+        with patch.dict(os.environ, env, clear=True):
+            from wmcollect.cli import main
+
+            code = main(["studio", "--host", "0.0.0.0", "--port", "9"])
+        self.assertEqual(code, 2)
+        message = str(PublicBindError("Refusing to listen on a non-loopback address without WM_STUDIO_PASSWORD."))
+        self.assertNotIn("configured", message)
+
+    def test_requests_without_a_session_do_not_read_or_fetch(self):
+        favicon = (ROOT / "src" / "wmcollect" / "studio" / "static" / "favicon.svg").read_bytes()
+        paths = [
+            "/",
+            "/static/app.js",
+            "/static/app.css",
+            "/static/favicon.svg",
+            "/api/operations",
+            "/api/runs",
+            "/api/docs",
+            "/api/docs/ten-ops-explained-md",
+            "/api/runs/retest-2026-12-12",
+            "/api/runs/retest-2026-12-12/operations/SearchGdeltDocuments",
+        ]
+        for path in paths:
+            self.calls.clear()
+            response = self._request("GET", path)
+            body = response.read()
+            self.assertEqual(response.status, 401, path)
+            self.assertNotIn(b"studio-selected", body, path)
+            self.assertNotIn(b"What the 10 local results mean", body, path)
+            self.assertNotIn(b"GetWingbitsStatus", body, path)
+            self.assertNotEqual(body, favicon)
+            self.assertEqual(self.calls, [], path)
+        page = self._request("GET", "/").read()
+        self.assertIn(b'name="viewport"', page)
+        self.assertIn(b'min-height: 48px', page)
+        self.assertIn(b'type="password"', page)
+        self.assertNotIn(b'data-view="operations"', page)
+        self.calls.clear()
+        refused = self._request("POST", "/api/runs", {"operation_ids": ["ListWorldBankIndicators"]})
+        self.assertEqual(refused.status, 401)
+        self.assertNotIn("start", self.calls)
+        self.assertEqual(self.calls, [])
+        self.calls.clear()
+        warned = self._request("POST", "/api/warnings", {"operation_ids": ["SearchGdeltDocuments"]})
+        self.assertEqual(warned.status, 401)
+        self.assertEqual(self.calls, [])
+
+    def test_password_is_not_logged_or_accepted_from_the_query(self):
+        self._request("GET", "/api/operations?password=" + self.password)
+        self._request("GET", "/api/runs", headers={"Cookie": "wmstudio_session=" + self.password})
+        self.assertFalse(self.password in self.log.getvalue())
+        self.assertEqual(self.calls, [])
+
+    def test_wrong_password_is_rejected(self):
+        wrong = secrets.token_urlsafe(12)
+        response = self._request("POST", "/api/login", {"password": wrong})
+        body = response.read().decode()
+        self.assertEqual(response.status, 401)
+        self.assertNotIn(wrong, body)
+        self.assertNotIn(self.password, body)
+        self.assertIsNone(response.headers.get("Set-Cookie"))
+        form = self._form("/api/login", {"password": wrong})
+        text = form.read().decode()
+        self.assertEqual(form.status, 401)
+        self.assertIn("That password was not accepted.", text)
+        self.assertIn('type="password"', text)
+        self.assertNotIn(wrong, text)
+        self.assertNotIn(self.password, text)
+
+    def test_session_can_read_and_start_a_fetch(self):
+        response = self._request("POST", "/api/login", {"password": self.password})
+        self.assertEqual(response.status, 200)
+        headers = self._session(response)
+        self.assertNotIn("Secure", response.headers.get("Set-Cookie"))
+        page = self._request("GET", "/", headers=headers)
+        self.assertEqual(page.status, 200)
+        self.assertIn(b'data-view="operations"', page.read())
+        script = self._request("GET", "/static/app.js", headers=headers)
+        self.assertIn(b"studio-selected", script.read())
+        catalog = json.loads(self._request("GET", "/api/operations", headers=headers).read())
+        self.assertEqual(catalog["count"], 270)
+        self.assertIn("inventory", self.calls)
+        document = json.loads(self._request("GET", "/api/docs/ten-ops-explained-md", headers=headers).read())
+        self.assertIn("What the 10 local results mean", document["text"])
+        runs = json.loads(self._request("GET", "/api/runs", headers=headers).read())
+        self.assertGreaterEqual(len(runs["runs"]), 2)
+        self.calls.clear()
+        started = self._request(
+            "POST",
+            "/api/runs",
+            {"operation_ids": ["ListWorldBankIndicators"]},
+            headers=headers,
+        )
+        self.assertEqual(started.status, 202)
+        self.assertEqual(json.loads(started.read())["id"], "auth-probe")
+        self.assertIn("start", self.calls)
+
+    def test_form_login_sets_a_session_cookie(self):
+        response = self._form("/api/login", {"password": self.password})
+        self.assertEqual(response.status, 303)
+        self.assertEqual(response.headers.get("Location"), "/")
+        headers = self._session(response)
+        catalog = json.loads(self._request("GET", "/api/operations", headers=headers).read())
+        self.assertEqual(catalog["count"], 270)
+        secure = self._request(
+            "POST",
+            "/api/login",
+            {"password": self.password},
+            headers={"X-Forwarded-Proto": "https"},
+        )
+        self.assertIn("Secure", secure.headers.get("Set-Cookie"))
+        self.assertIn("HttpOnly", secure.headers.get("Set-Cookie"))
+
+    def test_cross_site_login_does_not_start_a_session(self):
+        response = self._request(
+            "POST",
+            "/api/login",
+            {"password": self.password},
+            headers={"Sec-Fetch-Site": "cross-site"},
+        )
+        self.assertEqual(response.status, 403)
+        self.assertIsNone(response.headers.get("Set-Cookie"))
+        follow = self._request("GET", "/api/operations")
+        self.assertEqual(follow.status, 401)
+        self.assertEqual(self.calls, [])
+
+    def _session(self, response):
+        raw = response.headers.get("Set-Cookie") or ""
+        self.assertIn("HttpOnly", raw)
+        self.assertIn("SameSite=Strict", raw)
+        pair = raw.split(";", 1)[0]
+        self.assertTrue(pair.startswith("wmstudio_session="))
+        self.assertNotIn(self.password, raw)
+        return {"Cookie": pair}
+
+    def _request(self, method: str, path: str, body: dict | None = None, headers: dict | None = None):
+        data = None if body is None else json.dumps(body).encode()
+        request_headers = {"Content-Type": "application/json"} if body is not None else {}
+        if headers:
+            request_headers.update(headers)
+        request = Request(f"http://127.0.0.1:{self.port}{path}", data=data, headers=request_headers, method=method)
+        try:
+            return urlopen(request, timeout=20)
+        except HTTPError as exc:
+            return exc
+
+    def _form(self, path: str, fields: dict):
+        data = urlencode(fields).encode()
+        request = Request(
+            f"http://127.0.0.1:{self.port}{path}",
+            data=data,
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            method="POST",
+        )
+        try:
+            return build_opener(_StopRedirect).open(request, timeout=20)
+        except HTTPError as exc:
+            return exc
 
 
 if __name__ == "__main__":
