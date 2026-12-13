@@ -1,0 +1,36 @@
+{
+  "worldmonitor_operation_id": "ListOrefAlerts",
+  "source_name": "Home Front Command / oref.org.il alerts feed",
+  "source_url": "https://www.oref.org.il/",
+  "retrieved_at": "2026-12-11T23:43:37Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official Pikud Haoref public alert feed. No key, but clients commonly must send a Referer and the endpoint may geo-restrict non-Israeli IPs. This is a public safety feed, not an openly licensed dataset; reuse cautiously. Tzeva Adom is named by WorldMonitor as the primary path with oref as fallback.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "oref_alerts",
+      "requested_url": "https://www.oref.org.il/WarningMessages/alert/alerts.json",
+      "final_url": "https://www.oref.org.il/WarningMessages/alert/alerts.json",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 919,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_403",
+      "retrieved_at": "2026-12-11T23:43:37Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "Home Front Command alerts JSON named in the source map.",
+      "sample": {
+        "excerpt": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8859-1\">\n<TITLE>ERROR: The request could not be satisfied</TITLE>\n</HEAD><BODY>\n<H1>403 ERROR</H1>\n<H2>The request could not be satisfied.</H2>\n<HR noshade size=\"1px\">\nRequest blocked.\nWe can't connect to the server for t"
+      }
+    }
+  ]
+}

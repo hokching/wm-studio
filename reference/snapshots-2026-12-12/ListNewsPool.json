@@ -1,0 +1,767 @@
+{
+  "worldmonitor_operation_id": "ListNewsPool",
+  "source_name": "Publisher RSS plus GDELT (no official merged pool)",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-12T02:45:39Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "GDELT open; publisher RSS copyrighted. WorldMonitor's cache-only merge is a product feature.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_economy",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=economy&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=economy&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 32720,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-12T02:45:39Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": [
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884326740833452795",
+            "url_mobile": "",
+            "title": "\u82f1\u56fd10\u6708\u7ecf\u6d4e\u589e\u957f\u505c\u6ede",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://blog.wenxuecity.com/myblog/84099/202612/7514.html",
+            "url_mobile": "",
+            "title": "\u8131\u4e9a\u5165\u6b27VS\u4e0d\u8131\u4e9a\u5165\u7f8e - \u535a\u5ba2",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "blog.wenxuecity.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261211_7685613.html",
+            "url_mobile": "",
+            "title": "\u4e2d\u592e\u7ecf\u6d4e\u5de5\u4f5c\u4f1a\u8bae\u5728\u5317\u4eac\u4e3e\u884c _ \u4eca\u65e5\u5173\u6ce8 _ \u5929\u6d25\u653f\u52a1\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "tj.gov.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261212_7686476.html",
+            "url_mobile": "",
+            "title": "\u8d2f\u5f7b\u843d\u5b9e\u4e2d\u592e\u7ecf\u6d4e\u5de5\u4f5c\u4f1a\u8bae\u51b3\u7b56\u90e8\u7f72 _ \u4eca\u65e5\u5173\u6ce8 _ \u5929\u6d25\u653f\u52a1\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "tj.gov.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.yicai.com/news/103479479.html",
+            "url_mobile": "",
+            "title": "\u7ea2\u7b79\u6295\u8d44 \uff1a \u7a33\u5e02\u673a\u5236\u9996\u6b21\u5199\u5165\u5b8f\u89c2\u7ecf\u6d4e\u9876\u5c42\u90e8\u7f72 \uff0c \u592f\u5b9e\u8d44\u672c\u5e02\u573a\u670d\u52a1\u5b8f\u89c2\u7ecf\u6d4e\u5168\u5c40\u7684\u957f\u671f\u7a33\u5b9a\u6839\u57fa",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "yicai.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baomoi.com/nuoi-ca-kinh-tren-dat-cat-kho-can-nong-dan-thu-lai-hang-ty-dong-c56736301.epi",
+            "url_mobile": "",
+            "title": "Nu\u00f4i c\u00e1 k\u00ecnh tr\u00ean \u0111\u1ea5t c\u00e1t kh\u00f4 c\u1eb1n , n\u00f4ng d\u00e2n thu l\u00e3i h\u00e0ng t\u1ef7 \u0111\u1ed3ng",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_12_12_296_56736301/104ff114645f8d01d44e.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.yicai.com/news/103479480.html",
+            "url_mobile": "",
+            "title": "\u5174\u8bc1\u5168\u7403\u57fa\u91d1 \uff1a \u628a\u63e1\u653f\u7b56\u5bfc\u5411 \uff0c \u670d\u52a1\u9ad8\u8d28\u91cf\u53d1\u5c55",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "yicai.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.yicai.com/news/103479478.html",
+            "url_mobile": "",
+            "title": "\u4e2d\u6b27\u57fa\u91d1 \uff1a \u5b8c\u5584\u8d44\u672c\u5e02\u573a\u7a33\u5e02\u673a\u5236 \uff0c \u4fc3\u8fdb\u8d44\u672c\u5e02\u573a\u5e73\u7a33\u5065\u5eb7\u53d1\u5c55",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "yicai.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884230795121430667",
+            "url_mobile": "",
+            "title": "\u4ece  \u8d85\u7ea7\u4e70\u5bb6  \u770b\u5e02\u573a\u4e4b\u673a \uff08 \u671b\u6d77\u697c \u00b7 \u56db\u770b  \u6709\u5e95\u6c14\u2463 \uff09 ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884330008794574789",
+            "url_mobile": "",
+            "title": "\u7ecf\u6d4e\u65e5\u62a5\u520a\u6587 \uff1a \u6295\u8d44\u7684\u52b2\u5934\u5982\u4f55\u91cd\u65b0\u56de\u6765",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261212_7686480.html",
+            "url_mobile": "",
+            "title": "\u540c\u821f\u5171\u6d4e \u7834\u6d6a\u524d\u884c _ \u4eca\u65e5\u5173\u6ce8 _ \u5929\u6d25\u653f\u52a1\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "tj.gov.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://news.hangzhou.com.cn/jjxw/content/2026-12/12/content_9423171.htm",
+            "url_mobile": "",
+            "title": "\u65b0\u95fb1+1\u4e282027 \uff1a \u600e\u6837\u82b1\u597d  \u8d22\u653f\u94b1 \uff0c \u7b97\u597d  \u6c11\u751f\u8d26 \uff1f ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "news.hangzhou.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.semana.com/economia/macroeconomia/articulo/minhacienda-pide-al-congreso-aprobar-ley-de-rescate-y-advierte-que-pasaria-si-se-hunde-acercaria-la-economia-al-abismo/202629/",
+            "url_mobile": "https://www.semana.com/amp/economia/macroeconomia/articulo/minhacienda-pide-al-congreso-aprobar-ley-de-rescate-y-advierte-que-pasaria-si-se-hunde-acercaria-la-economia-al-abismo/202629/",
+            "title": "MinHacienda pide al Congreso aprobar Ley de Rescate y advierte qu\u00e9 pasar\u00eda si se hunde :  Acercar\u00eda la econom\u00eda al abismo  ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.semana.com/resizer/v2/QXFJK4Q6SZHTRINUCAHT3WRT3U.png?auth=aee518e0e3ce9adc0501d32f23f51fba910a344dbb7b65e5fc3827264f17ff0f&smart=true&quality=75",
+            "domain": "semana.com",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LDUFSS0M05346936.html",
+            "url_mobile": "https://m.163.com/dy/article/LDUFSS0M05346936.html",
+            "title": "\u6d77\u53e3\u65e5\u6708\u5e7f\u573a\u53d1\u5e03\u4e09\u5927\u7115\u65b0\u6210\u679c\u6253\u9020\u57ce\u592e\u5fae\u5ea6\u5047\u5546\u4e1a\u6807\u6746",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.hawaiinewsnow.com/2026/12/12/economic-outlook-still-cloudy-despite-storms-passing-uhero-forecasts/",
+            "url_mobile": "https://www.hawaiinewsnow.com/2026/12/12/economic-outlook-still-cloudy-despite-storms-passing-uhero-forecasts/?outputType=amp",
+            "title": "Economic outlook still cloudy despite storms passing , UHERO forecasts",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://gray-khnl-prod.gtv-cdn.com/resizer/v2/YGLU2FRT5NEBDNNA5MNXY2MAPY.jpg?auth=d27d38caebbc01f034c99730e5d59c3655de77471252ac3e51daac93f42cd967&smart=true",
+            "domain": "hawaiinewsnow.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.financialafrik.com/2026/12/11/senegal-le-fmi-conditionne-son-pret-de-22-milliards-de-dollars-a-ladoption-du-budget-2027/",
+            "url_mobile": "",
+            "title": "S\u00e9n\u00e9gal : Le FMI conditionne son pr\u00eat de 2 , 2 milliards de dollars \u00e0 ladoption du budget 2027",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7564-1200x675.jpeg",
+            "domain": "financialafrik.com",
+            "language": "French",
+            "sourcecountry": "Morocco"
+          },
+          {
+            "url": "https://nypost.com/2026/12/11/opinion/tax-the-rich-look-how-much-elon-musk-already-gives-back/",
+            "url_mobile": "",
+            "title": "  Tax the rich ? Look how much Elon Musk already gives back",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/EMDL.jpg?quality=75&strip=all",
+            "domain": "nypost.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261212000247.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u518d\u52a0\u606f\u540e \u53e4\u5c14\u65af\u6bd4\u62c5\u5fc3\u5e94\u5bf9\u901a\u80c0\u7684\u6b65\u4f10\u4ecd\u53ef\u80fd\u843d\u540e - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-12/12/content_9423280.htm",
+            "url_mobile": "",
+            "title": "\u592a\u7a7a\u8ba1\u7b97 \uff0c \u676d\u5dde\u6765\u4e86",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "hznews.hangzhou.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www1.folha.uol.com.br/opiniao/2026/12/a-tarifa-de-energia-eletrica-deve-variar-conforme-o-horario-de-consumo-nao.shtml",
+            "url_mobile": "",
+            "title": "A tarifa de energia el\u00e9trica deve variar conforme o hor\u00e1rio de consumo ? N\u00c3O - 11 / 12 / 2026 - Opini\u00e3o",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "folha.uol.com.br",
+            "language": "Portuguese",
+            "sourcecountry": "Brazil"
+          },
+          {
+            "url": "https://www.abc.com.py/internacionales/2026/12/11/argentina-consigue-refinanciar-el-9128-de-sus-vencimientos-de-deuda-inminentes/",
+            "url_mobile": "https://www.abc.com.py/internacionales/2026/12/11/argentina-consigue-refinanciar-el-9128-de-sus-vencimientos-de-deuda-inminentes/?outputType=amp",
+            "title": "Argentina consigue refinanciar el 91 , 28 % de sus vencimientos de deuda inminentes - Mundo",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.abc.com.py/resizer/v2/YJCQ63YA6JG53DYNFYHNCB46ZU.jpg?auth=2ef689785cd0845dd6d9aefb91bf8b72308bf8af03f16928507b6e2f25a0e3a0&smart=true",
+            "domain": "abc.com.py",
+            "language": "Spanish",
+            "sourcecountry": "Paraguay"
+          },
+          {
+            "url": "https://maliactu.net/bamako-forum-mali-kura-investissement-decembre-2026/",
+            "url_mobile": "https://maliactu.net/bamako-forum-mali-kura-investissement-decembre-2026/?amp=1",
+            "title": "Bamako : plus de 3 000 participants au Forum du Mali Kura pour attirer les investissements \u2013 Mali Actu",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://maliactu.net/wp-content/uploads/2026/12/forum-malk.jpeg",
+            "domain": "maliactu.net",
+            "language": "French",
+            "sourcecountry": "Mali"
+          },
+          {
+            "url": "https://www.cronica.com.ar/politica/economia-y-dolar-hoy-a-cuanto-cotizan-el-oficial-y-el-blue-9098/",
+            "url_mobile": "https://www.cronica.com.ar/amp/politica/economia-y-dolar-hoy-a-cuanto-cotizan-el-oficial-y-el-blue-9098/",
+            "title": "Econom\u00eda y D\u00f3lar hoy : a cu\u00e1nto cotizan el oficial y el blue",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.cronica.com.ar/files/image/1740/1740883/6b0dbd4a7b13d_600_315!.jpg?s=10103f8e53160d15fc7cbb1209931eb2&d=1796062966",
+            "domain": "cronica.com.ar",
+            "language": "Spanish",
+            "sourcecountry": "Argentina"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884330182087310920",
+            "url_mobile": "",
+            "title": "\u5c71\u4e1c\u6df1\u5165\u5b9e\u65bd  \u4e94\u91cd\u4e00\u57fa  \u7a33\u5c97\u6269\u5bb9\u63d0\u8d28\u884c\u52a8 \uff0c \u52a0\u5feb\u5f62\u6210\u4e00\u6279\u5c31\u4e1a\u96c6\u805a\u533a\u548c\u589e\u957f\u6781",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884286088898600811",
+            "url_mobile": "",
+            "title": "\u7efc\u8ff0\u4e28\u4ece\u6d77\u6e7e\u4fe1\u606f\u6280\u672f\u5c55\u770bAI\u6280\u672f\u4ea7\u4e1a\u5316",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://eju.tv/2026/12/el-senado-empezara-la-proxima-semana-el-tratamiento-de-la-ley-de-inversiones-y-se-anticipa-un-amplio-debate-en-temas-clave/",
+            "url_mobile": "",
+            "title": "El Senado empezar\u00e1 la pr\u00f3xima semana el tratamiento de la Ley de Inversiones y se anticipa un amplio debate en temas clave",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://eju.tv/wp-content/uploads/2026/10/senadores_alumbrado-e1794957088168.webp",
+            "domain": "eju.tv",
+            "language": "Spanish",
+            "sourcecountry": "Bolivia"
+          },
+          {
+            "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261212_7686489.html",
+            "url_mobile": "",
+            "title": "\u4e0d\u65ad\u5f00\u521b\u6587\u827a\u4e8b\u4e1a\u7e41\u8363\u53d1\u5c55\u65b0\u5c40\u9762 _ \u4eca\u65e5\u5173\u6ce8 _ \u5929\u6d25\u653f\u52a1\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "tj.gov.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://kenh14.vn/quy-cua-vo-chong-ong-pham-nhat-vuong-vua-khanh-thanh-them-1-cay-cau-o-vung-bien-gioi-dai-hon-37m-rong-75m-tong-von-dau-tu-hon-12-ty-dong-215261211212209207.chn",
+            "url_mobile": "https://m.kenh14.vn/quy-cua-vo-chong-ong-pham-nhat-vuong-vua-khanh-thanh-them-1-cay-cau-o-vung-bien-gioi-dai-hon-37m-rong-75m-tong-von-dau-tu-hon-12-ty-dong-215261211212209207.chn",
+            "title": "Qu\u1ef9 c\u1ee7a v\u1ee3 ch\u1ed3ng \u00f4ng Ph\u1ea1m Nh\u1eadt V\u01b0\u1ee3ng v\u1eeba kh\u00e1nh th\u00e0nh th\u00eam 1 c\u00e2y c\u1ea7u \u1edf v\u00f9ng bi\u00ean gi\u1edbi : D\u00e0i h\u01a1n 37m , r\u1ed9ng 7 , 5m , t\u1ed5ng v\u1ed1n \u0111\u1ea7u t\u01b0 h\u01a1n 12 t\u1ef7 \u0111\u1ed3ng",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "kenh14.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://biz.heraldcorp.com/article/10967401",
+            "url_mobile": "",
+            "title": "\uc564\ud2b8\ub85c\ud53d \uacf5\ub3d9\ucc3d\uc5c5\uc790 , \ud2b8\ub7fc\ud504 \ud589\uc815\ubd80 \uc544\ub3d9 \uc790\uc0b0 \ud615\uc131 \uc0ac\uc5c5 \ub3d9\ucc38 \u2026 3\uc870 \uaddc\ubaa8 \uc8fc\uc2dd \uae30\ubd80",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://wimg.heraldcorp.com/news/cms/2026/12/12/news-p.v1.20261212.5480fe9c6ad44c5c9cec71d473501769_P1.jpg",
+            "domain": "biz.heraldcorp.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.tj.gov.cn/sy/tjxw/202612/t20261212_7686482.html",
+            "url_mobile": "",
+            "title": "\u4e2d\u592e\u5b89\u5168\u751f\u4ea7\u8003\u6838\u5de1\u67e5\u7ec4\u7b2c\u5341\u4e00\u7ec4\u5411\u5929\u6d25\u5e02\u53cd\u9988\u8003\u6838\u5de1\u67e5\u60c5\u51b5 _ \u5929\u6d25\u65b0\u95fb _ \u5929\u6d25\u653f\u52a1\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "tj.gov.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://kenh14.vn/dat-hon-sau-rieng-trung-quoc-boi-thu-voi-loai-nong-san-nay-du-bao-dat-110000-tan-nien-vu-2026-27-dien-tich-trong-chiem-gan-2-3-cua-the-gioi-215261211235153617.chn",
+            "url_mobile": "https://m.kenh14.vn/dat-hon-sau-rieng-trung-quoc-boi-thu-voi-loai-nong-san-nay-du-bao-dat-110000-tan-nien-vu-2026-27-dien-tich-trong-chiem-gan-2-3-cua-the-gioi-215261211235153617.chn",
+            "title": "\u0110\u1eaft h\u01a1n s\u1ea7u ri\u00eang , Trung Qu\u1ed1c b\u1ed9i thu v\u1edbi lo\u1ea1i n\u00f4ng s\u1ea3n n\u00e0y : D\u1ef1 b\u00e1o \u0111\u1ea1t 110 . 000 t\u1ea5n ni\u00ean v\u1ee5 2026 / 27 , di\u1ec7n t\u00edch tr\u1ed3ng chi\u1ebfm g\u1ea7n 2 / 3 c\u1ee7a th\u1ebf gi\u1edbi",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "kenh14.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.sanook.com/money/962843/",
+            "url_mobile": "",
+            "title": "\u0e23\u0e32\u0e04\u0e32\u0e19\u0e49\u0e33\u0e21\u0e31\u0e19\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 12 / 12 / 69 \u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e19\u0e49\u0e33\u0e21\u0e31\u0e19  \u0e40\u0e1a\u0e19\u0e0b\u0e34\u0e19 - \u0e14\u0e35\u0e40\u0e0b\u0e25 - \u0e41\u0e01\u0e4a\u0e2a\u0e42\u0e0b\u0e2e\u0e2d\u0e25\u0e4c  \u0e25\u0e34\u0e15\u0e23\u0e25\u0e30\u0e01\u0e35\u0e48\u0e1a\u0e32\u0e17",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://s.isanook.com/mn/0/ud/192/962843/new-thumbnail1200x720_v2-20.jpg?ip/crop/w1200h700/q80/jpg",
+            "domain": "sanook.com",
+            "language": "Thai",
+            "sourcecountry": "Thailand"
+          },
+          {
+            "url": "https://www.correiodopovo.com.br/not%c3%adcias/economia/venezuela-recupera-acesso-a-financiamento-do-bid-1.1772527",
+            "url_mobile": "",
+            "title": "Venezuela recupera acesso a financiamento do BID",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.correiodopovo.com.br/image/contentid/policy:1.1770799:1797037239/AFP__20261205__D9L93QH__v1__MidRes__VenezuelaPoliticsReligionOpposition.jpg?a=191%3A100&q=0.6&$p$a$q$w=7e886c7",
+            "domain": "correiodopovo.com.br",
+            "language": "Portuguese",
+            "sourcecountry": "Brazil"
+          },
+          {
+            "url": "https://finance.sina.com.cn/tech/roll/2026-12-12/doc-inkcvpss5536692.shtml",
+            "url_mobile": "",
+            "title": "\u60f3\u7ba1\u8001\u5934\u4e50 \u5148\u5f97\u7ba1\u8001\u5934 \uff1f ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://n.sinaimg.cn/spider20261212/207/w600h407/20261212/070e-25e068d47bc4192610a57d0861200e61.png",
+            "domain": "finance.sina.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.kolesa.ru/news/ford-gotovit-frontline-novuiu-rabocuiu-losadku-dlia-globalnogo-rynka",
+            "url_mobile": "",
+            "title": "Ford \u0433\u043e\u0442\u043e\u0432\u0438\u0442 Frontline \u2013 \u043d\u043e\u0432\u0443\u044e \u00ab \u0440\u0430\u0431\u043e\u0447\u0443\u044e \u043b\u043e\u0448\u0430\u0434\u043a\u0443 \u00bb \u0434\u043b\u044f \u0433\u043b\u043e\u0431\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0440\u044b\u043d\u043a\u0430 - \u041a\u041e\u041b\u0415\u0421\u0410 . \u0440\u0443 \u2013 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c\u043d\u044b\u0439 \u0436\u0443\u0440\u043d\u0430\u043b",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://kolesa-uploads.ru/-/55fb7148-69c6-4d81-9b11-05519d1edc28/ford-frontline-teaser.jpg",
+            "domain": "kolesa.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.etoday.co.kr/news/view/2660010",
+            "url_mobile": "https://m.etoday.co.kr/news/view/2660010",
+            "title": "\ub274\uc695\uc99d\uc2dc , \uae30\uc220\uc8fc \ubc18\ub4f1 \u00b7 \uc5d0\ub108\uc9c0\uc8fc \uae09\ub77d\uc5d0 \ud63c\uc870\u22ef\ub098\uc2a4\ub2e5 1 . 1 % \u2191 [ \uc885\ud569 ] ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://img.etoday.co.kr/pto_db/2026/12/20261202063403_2426902_1200_791.jpg",
+            "domain": "etoday.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://blog.wenxuecity.com/myblog/18964/202612/7513.html",
+            "url_mobile": "",
+            "title": "\u65b0\u5bbf \uff1a \u7126\u571f\u91cd\u751f \uff0c \u5730\u6807\u65b0\u5851 - \u535a\u5ba2",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "blog.wenxuecity.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1884330182085614652",
+            "url_mobile": "",
+            "title": "\u5c71\u4e1c\u91cd\u70b9\u6293\u597d  \u4e94\u4e2a\u805a\u529b \uff0c \u6253\u9020\u5168\u56fd\u5317\u65b9\u533a\u57df\u6027\u5c31\u4e1a\u805a\u96c6\u5730",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baomoi.com/thuc-day-va-lam-sau-sac-quan-he-doi-tac-chien-luoc-toan-dien-viet-nam-hoa-ky-c56736329.epi",
+            "url_mobile": "",
+            "title": "Th\u00fac \u0111\u1ea9y v\u00e0 l\u00e0m s\u00e2u s\u1eafc quan h\u1ec7 \u0110\u1ed1i t\u00e1c Chi\u1ebfn l\u01b0\u1ee3c To\u00e0n di\u1ec7n Vi\u1ec7t Nam - Hoa K\u1ef3",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_12_12_293_56736329/1ced1144a50f4c51151e.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://k.sina.com.cn/article_7879996580_1d5af34a402001yid9.html",
+            "url_mobile": "",
+            "title": "\u786e\u5b9a \uff01 2027\u5e74\u56fd\u8865\u7ee7\u7eed \uff1a \u4e70\u624b\u673a \u3001 \u7535\u52a8\u6c7d\u8f66\u7684\u8981\u5343\u4e07\u6ce8\u610f\u4e86",
+            "seendate": "20261212T013000Z",
+            "socialimage": "http://n.sinaimg.cn/sinakd20261212s/267/w640h427/20261212/a25b-82e82a595a74eaf2fb4b2f255104c17a.jpg",
+            "domain": "k.sina.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.eltiempo.com/economia/sectores/reforma-tributaria-no-para-de-desinflarse-subsidio-al-diesel-y-descuento-en-soat-abren-hueco-adicional-de-hasta-19-billones-3608259",
+            "url_mobile": "",
+            "title": "Reforma tributaria no para de desinflarse : subsidio al di\u00e9sel y descuento en Soat abren hueco adicional de hasta $ 19 billones",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://imagenes2.eltiempo.com/files/og_thumbnail/files/fp/uploads/2026/01/20/696fbba2412b1.r_d.266-142-0.png",
+            "domain": "eltiempo.com",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LDUFQQ2305568W0A.html",
+            "url_mobile": "https://m.163.com/dy/article/LDUFQQ2305568W0A.html",
+            "title": "\u5408\u80a5\u591a\u4e2a\u5730\u5757\u63a7\u89c4\u6279\u524d\u516c\u793a",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-12/12/content_9423110.htm",
+            "url_mobile": "",
+            "title": "\u8336\u56ed\u4e0a\u7a7a\u65e0\u4eba\u673a\u5de1\u9632 \uff0c \u644a\u4f4d\u524d\u804a\u8d77  \u6570\u5b57\u5de5\u5206 \u2026\u2026 \u56fd\u9645\u5609\u5bbe\u8d70\u8fdb\u676d\u5dde\u519c\u6751\u770b\u5230\u4e86\u4ec0\u4e48",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "hznews.hangzhou.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/12/content_9423258.htm",
+            "url_mobile": "",
+            "title": "\u5f84\u5c71\u6751\u5165\u9009\u8054\u5408\u56fd\u65c5\u6e38\u7ec4\u7ec7  \u6700\u4f73\u65c5\u6e38\u4e61\u6751  \u81f3\u6b64\u6211\u7701\u5df2\u67095\u4e2a\u4e61\u6751\u5165\u9009",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "news.hangzhou.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/12/sarawak-urged-to-scrutinise-hydrogen-investments-after-h2ornbill-collapse",
+            "url_mobile": "",
+            "title": "Sarawak urged to scrutinise hydrogen investments after H2ornbill collapse",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=75,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/wp-content/uploads/2024/07/18396317-bintulu-port-pic-170724.webp",
+            "domain": "freemalaysiatoday.com",
+            "language": "English",
+            "sourcecountry": "Malaysia"
+          },
+          {
+            "url": "https://www.ilgiorno.it/milano/politica/massimo-garavaglia-abb74ecc",
+            "url_mobile": "",
+            "title": "Massimo Garavaglia tira dritto :  Non lascio la Lega cerco di metterla a posto . \u00a0Non c  \u00e8 solo la sicurezza  ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.ilgiorno.it/image-service/view/acePublic/alias/contentid/YWViZWUwN2UtM2MzMC00/0/garavaglia.jpg?f=16:9",
+            "domain": "ilgiorno.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          },
+          {
+            "url": "https://www.laverdad.es/murcia/lengua-matematicas-ingles-copan-oferta-plazas-oposiciones-20261211234816-nt.html",
+            "url_mobile": "https://www.laverdad.es/murcia/lengua-matematicas-ingles-copan-oferta-plazas-oposiciones-20261211234816-nt_amp.html",
+            "title": "Lengua , Matem\u00e1ticas e Ingl\u00e9s copan la oferta de plazas de las oposiciones de Secundaria en la Regi\u00f3n de Murcia",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://s2.ppllstatics.com/laverdad/www/multimedia/local/2026/12/11/1513520013-RPtuwB2cyoomnFRZaBOXBXK-1200x840@La%20Verdad.jpg",
+            "domain": "laverdad.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.lnc.nc/article/usine-du-sud-un-accord-a-ete-signe-avec-nbm",
+            "url_mobile": "",
+            "title": "Usine du Sud\u00a0 : un accord a \u00e9t\u00e9 sign\u00e9 avec NBM",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.lnc.nc/sites/default/files/melody/315917/73be99747c1b667be3bbe9v_00138459_0.jpg",
+            "domain": "lnc.nc",
+            "language": "French",
+            "sourcecountry": "New Caledonia"
+          },
+          {
+            "url": "https://www.eltiempo.com/economia/sector-financiero/la-pelea-de-las-aseguradoras-por-llegar-a-mas-colombianos-con-tecnologia-y-mayores-coberturas-3608806",
+            "url_mobile": "https://www.eltiempo.com/amp/economia/sector-financiero/la-pelea-de-las-aseguradoras-por-llegar-a-mas-colombianos-con-tecnologia-y-mayores-coberturas-3608806",
+            "title": "La pelea de las aseguradoras por llegar a m\u00e1s colombianos con tecnolog\u00eda y mayores coberturas",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://imagenes2.eltiempo.com/files/og_thumbnail/files/fp/uploads/2026/07/30/6a6bd399c0b70.r_d.872-585-0.jpeg",
+            "domain": "eltiempo.com",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "https://www.ledevoir.com/culture/musique/1032128/bts-bruno-mars-the-weeknd-ont-fait-tournees-plus-lucratives-2026",
+            "url_mobile": "",
+            "title": "Le groupe iconique de la K - pop , BTS , sest hiss\u00e9 \u00e0 la premi\u00e8re place des dix tourn\u00e9es les plus lucratives de 2026",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://media2.ledevoir.com/image/1032128.jpg?crop=3%3A2%2Csmart&ts=1797032073",
+            "domain": "ledevoir.com",
+            "language": "French",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://baomoi.com/cuoc-dua-moi-tren-cac-long-ho-thuy-dien-vinenergo-ree-va-trung-nam-tung-von-ty-do-c56736207.epi",
+            "url_mobile": "",
+            "title": "Cu\u1ed9c \u0111ua m\u1edbi tr\u00ean c\u00e1c l\u00f2ng h\u1ed3 th\u1ee7y \u0111i\u1ec7n : VinEnergo , REE v\u00e0 Trung Nam tung v\u1ed1n t\u1ef7 \u0111\u00f4",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_12_12_341_56736207/5f60c63a5371ba2fe360.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.abc.com.py/negocios/2026/12/11/quienes-estan-comprando-empresas-en-paraguay-y-que-hay-detras-de-estas-operaciones/",
+            "url_mobile": "https://www.abc.com.py/negocios/2026/12/11/quienes-estan-comprando-empresas-en-paraguay-y-que-hay-detras-de-estas-operaciones/?outputType=amp",
+            "title": " \u00bf Qui\u00e9nes est\u00e1n comprando empresas en Paraguay y qu\u00e9 hay detr\u00e1s de estas operaciones ? - Negocios",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.abc.com.py/resizer/v2/J6XNSSUJAVCTNI4WX4Y3HICMTQ.jpeg?auth=a16e66281c09b206f5f8180cd50d556a3b3c8ecacdcb3f65f2705acd43d67909&smart=true",
+            "domain": "abc.com.py",
+            "language": "Spanish",
+            "sourcecountry": "Paraguay"
+          },
+          {
+            "url": "https://www.abc.com.py/economia/2026/12/11/presidencia-ordeno-ceder-moviles-y-personal-a-la-ande-asi-respondieron-las-instituciones/",
+            "url_mobile": "https://www.abc.com.py/economia/2026/12/11/presidencia-ordeno-ceder-moviles-y-personal-a-la-ande-asi-respondieron-las-instituciones/?outputType=amp",
+            "title": "Presidencia orden\u00f3 ceder m\u00f3viles y personal a la ANDE : as\u00ed respondieron las instituciones - Econom\u00eda",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.abc.com.py/resizer/v2/JSZ2PKC3MNDU5AOAE7RHDZ3XCY.jfif?auth=87180b3f2c75f2d563abd02ebb9df212ccadaec081d7d535e71afd873c9c9071&smart=true",
+            "domain": "abc.com.py",
+            "language": "Spanish",
+            "sourcecountry": "Paraguay"
+          },
+          {
+            "url": "https://www.voachinese.com/a/us-commercial-space-delegation-visited-taiwan-as-island-viewed-space-as-critical-to-its-national-security-20261211/8234061.html",
+            "url_mobile": "https://www.voachinese.com/amp/us-commercial-space-delegation-visited-taiwan-as-island-viewed-space-as-critical-to-its-national-security-20261211/8234061.html",
+            "title": "\u7f8e\u56fd\u52a1\u9662\u592a\u7a7a\u4ea7\u4e1a\u8003\u5bdf\u56e2\u8bbf\u53f0\u5bfb\u5546\u673a \uff0c \u8427\u7f8e\u7434 \uff1a \u592a\u7a7a\u9886\u57df\u6538\u5173\u53f0\u6e7e\u5b89\u5168\u4e0e\u97e7\u6027\u901a\u8baf",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://gdb.voanews.com/1dce92ba-5416-40bd-10e5-08df3f223b28_cx0_cy5_cw0_w1200_h630.jpg",
+            "domain": "voachinese.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baomoi.com/phu-quoc-voi-van-hoa-bien-dao-giau-ban-sac-c56736231.epi",
+            "url_mobile": "",
+            "title": "Ph\u00fa Qu\u1ed1c v\u1edbi v\u0103n h\u00f3a bi\u1ec3n \u0111\u1ea3o gi\u00e0u b\u1ea3n s\u1eafc",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_12_12_131_56736231/6fceb49421dfc88191ce.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://vietq.vn/tu-gia-cong-sang-thiet-ke-nang-suat-nganh-da-giay-thay-doi-the-nao-d245784.html",
+            "url_mobile": "",
+            "title": "T\u1eeb gia c\u00f4ng sang thi\u1ebft k\u1ebf : N\u0103ng su\u1ea5t ng\u00e0nh da gi\u00e0y thay \u0111\u1ed5i th\u1ebf n\u00e0o ? ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://media.vietq.vn/thumb_x500x263/upload/2026/12/09/tu-gia-cong-sang-thiet-ke-nang-suat-nganh-da-giay-thay-doi-the-nao3.jpg",
+            "domain": "vietq.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.acidadeon.com/campinas/cotidiano/eptv-exibe-especial-sobre-vinicolas-nesta-sexta/",
+            "url_mobile": "https://www.acidadeon.com/campinas/cotidiano/eptv-exibe-especial-sobre-vinicolas-nesta-sexta/amp/",
+            "title": "EPTV exibe especial sobre vin\u00edcolas nesta sexta - ACidade ON Campinas",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.acidadeon.com/campinas/wp-content/uploads/sites/5/2026/12/Copia-de-Design-sem-nome-2026-12-11T203215.857.jpg",
+            "domain": "acidadeon.com",
+            "language": "Portuguese",
+            "sourcecountry": "Brazil"
+          },
+          {
+            "url": "https://baomoi.com/phia-sau-ba-tay-la-cau-chuyen-it-ai-biet-tung-muon-cham-het-duoc-ham-tran-vuc-day-c56736253.epi",
+            "url_mobile": "",
+            "title": "Ph\u00eda sau Ba T\u00e2y l\u00e0 c\u00e2u chuy\u1ec7n \u00edt ai bi\u1ebft : T\u1eebng mu\u1ed1n ch\u1ea5m h\u1ebft , \u0111\u01b0\u1ee3c H\u00e0m Tr\u1ea7n v\u1ef1c d\u1eady",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_12_12_176_56736253/9b4afc11695a8004d94b.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.voachinese.com/a/zhuhai-airshow-china-20261211/8234072.html",
+            "url_mobile": "https://www.voachinese.com/amp/zhuhai-airshow-china-20261211/8234072.html",
+            "title": "\u4e2d\u56fd\u73e0\u6d77\u822a\u5c55\u793a\u65b0\u5f0f\u519b\u529b \uff1b \u5206\u6790\u4eba\u58eb \uff1a \u7f8e\u519b\u6b63\u52aa\u529b\u7ef4\u6301\u4f18\u52bf",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://gdb.voanews.com/f9c75f40-942f-4c45-b065-4d31d851824e_cx0_cy7_cw0_w1200_h630.jpg",
+            "domain": "voachinese.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LDUFNK8D052182V3.html",
+            "url_mobile": "https://m.163.com/dy/article/LDUFNK8D052182V3.html",
+            "title": "\u4e00\u4e2a\u5fb7\u56fd\u4eba\u7684\u773c\u6cea \uff0c \u4e00\u4e2a\u7f8e\u56fd\u4eba\u7684\u53cd\u8bbd",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finance.sina.com.cn/tech/roll/2026-12-12/doc-inkcvpss5537014.shtml",
+            "url_mobile": "",
+            "title": "\u73b0\u5728\u7684\u5e74\u8f7b\u4eba \u627e\u5bf9\u8c61\u5230\u5e95\u6709\u591a\u80fd\u88c5 \uff1f ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://n.sinaimg.cn/spider20261212/137/w600h337/20261212/2970-95fd1ecbcc1b63e4e13544d9352ed0c7.png",
+            "domain": "finance.sina.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LDUGPOF605118O8G.html",
+            "url_mobile": "https://m.163.com/dy/article/LDUGPOF605118O8G.html",
+            "title": "\u65e9\u62a5\uff5cGPT - 6 . 3 Astra\u53d1\u5e03 \uff0c \u989d\u5ea6\u7ffb\u4e09\u500d /\u300a \u5f71\u4e4b\u5203\u96f6 \u300b \u83b7TGA\u6700\u4f73\u52a8\u4f5c\u6e38\u620f / OpenAI\u5728\u4e0a\u6d77\u8bbe\u5b50\u516c\u53f8",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "http://russian.news.cn/20261212/13edba14678040a0aa0da69a1164dc0c/c.html",
+            "url_mobile": "",
+            "title": "\u0420\u0430\u0437\u0432\u0438\u0442\u0438\u0435 \u0432 \u0446\u0435\u043d\u0442\u0440\u0435 \u043f\u043e\u0432\u0435\u0441\u0442\u043a\u0438 -- \u0432\u0438\u0434\u0435\u043d\u0438\u0435 \u0421\u0438 \u0426\u0437\u0438\u043d\u044c\u043f\u0438\u043d\u0430 \u0432 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0438 \u0433\u043b\u043e\u0431\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u044d\u043a\u043e\u043d\u043e\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f _ Russian . news . cn",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "russian.news.cn",
+            "language": "Russian",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.novoeste.com/noticias/85619/brasil-tem-8-3-milhoes-de-hectares-de-vegetacao-em-recuperacao",
+            "url_mobile": "",
+            "title": "Brasil tem 8 , 3 milh\u00f5es de hectares de vegetao em recuperao",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.novoeste.com/uploads/800x_0.490310001797020404.jpg",
+            "domain": "novoeste.com",
+            "language": "Portuguese",
+            "sourcecountry": "Brazil"
+          },
+          {
+            "url": "https://www.adndigital.com.py/proponen-ampliar-la-participacion-de-bomberos-voluntarios-en-la-sen/",
+            "url_mobile": "",
+            "title": "Proponen ampliar la participaci\u00f3n de bomberos voluntarios en la SEN",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://adnpy.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/12/whatsapp-image-2026-12-11-at-174606.jpeg",
+            "domain": "adndigital.com.py",
+            "language": "Spanish",
+            "sourcecountry": "Paraguay"
+          },
+          {
+            "url": "https://www.adndigital.com.py/gobierno-habilita-el-desembolso-del-aguinaldo-para-funcionarios-publicos/",
+            "url_mobile": "",
+            "title": "Gobierno habilita el desembolso del aguinaldo para funcionarios p\u00fablicos",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://adnpy.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/11/whatsapp-image-2026-11-15-at-092106.jpeg",
+            "domain": "adndigital.com.py",
+            "language": "Spanish",
+            "sourcecountry": "Paraguay"
+          },
+          {
+            "url": "https://www.midweekherald.co.uk/news/26812419.north-devon-worker-inspires-inclusive-employment-pledges/",
+            "url_mobile": "",
+            "title": "North Devon worker inspires inclusive employment pledges",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.midweekherald.co.uk/resources/images/21835515.jpg?type=og-image",
+            "domain": "midweekherald.co.uk",
+            "language": "English",
+            "sourcecountry": "United Kingdom"
+          },
+          {
+            "url": "https://www.lewistownsentinel.com/news/local-news/2026/12/flagging-to-begin-monday-on-jacksonville-road/",
+            "url_mobile": "",
+            "title": "Flagging to begin Monday on Jacksonville Road",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "lewistownsentinel.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.dire.it/11-12-2026/1298823-manovra-superbollo-nel-2027-si-paghera-solo-sopra-i-200-chilowatt/",
+            "url_mobile": "",
+            "title": "Manovra , superbollo : nel 2027 si pagher\u00e0 solo sopra i 200 chilowatt",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.dire.it/wp-content/uploads/2026/12/auto-canva.jpg",
+            "domain": "dire.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          },
+          {
+            "url": "https://corumhaber.net/orta-doguda-aktorler-degisir-cikarlar-degismez",
+            "url_mobile": "",
+            "title": "Mustafa AYDINLI : ORTA DO\u011eUDA AKT\u00d6RLER DE\u011e\u0130\u015e\u0130R , \u00c7IKARLAR DE\u011e\u0130\u015eMEZ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://corumhabernet.teimg.com/corumhaber-net/images/yazarlar/mustafaaydinli.jpg",
+            "domain": "corumhaber.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.stratfordbeaconherald.com/news/stratford-climate-activists-slam-canadas-new-net-zero-reset/",
+            "url_mobile": "",
+            "title": "Stratford climate activists slam Canada new net - zero reset",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "stratfordbeaconherald.com",
+            "language": "English",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://www.canal26.com/turismo/2026/12/11/fue-proyectado-en-tierras-del-hermano-de-rosas-en-1856-cambio-de-ubicacion-y-homenajea-al-procer-que-perdio-la-voz-tras-la-revolucion-de-mayo/",
+            "url_mobile": "",
+            "title": "Fue proyectado en tierras del hermano de Rosas en 1856 , cambi\u00f3 de ubicaci\u00f3n y homenajea al pr\u00f3cer que perdi\u00f3 la voz tras la Revoluci\u00f3n de Mayo",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.canal26.com/resizer/v2/AHOL4VBFEBBG3E4ROEY5ZGQVI4.jpg?auth=c23d30f2dae1ef65113679f49aa3c8929fa07df51a2f9afb5e0369e6892d372c&quality=70&focal=558%2C1085",
+            "domain": "canal26.com",
+            "language": "Spanish",
+            "sourcecountry": ""
+          },
+          {
+            "url": "https://online-news.it/manovra-2027-accordo-sul-superbollo-esenzione-per-81mila-auto-ma-il-condono-divide-ancora-la-maggioranza/",
+            "url_mobile": "https://online-news.it/manovra-2027-accordo-sul-superbollo-esenzione-per-81mila-auto-ma-il-condono-divide-ancora-la-maggioranza/amp/",
+            "title": "Manovra 2027 , accordo sul superbollo : esenzione per 81mila auto , ma il condono divide ancora la maggioranza",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://online-news.it/wp-content/uploads/2021/07/palazzo-chigi.jpg",
+            "domain": "online-news.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "worldmonitor_operation_id": "ListAirportFlights",
+  "source_name": "OpenSky Network REST API",
+  "source_url": "https://openskynetwork.github.io/opensky-api/rest.html",
+  "retrieved_at": "2026-12-11T23:41:20Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "Anonymous access allowed with daily credit limits; registered accounts get a higher quota. OpenSky data terms apply; license details should be read on the project site.",
+  "confidence": "high",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "opensky_arrivals",
+      "requested_url": "https://opensky-network.org/api/flights/arrival?airport=KJFK&begin=1796853600&end=1796860800",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "network_error: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)",
+      "retrieved_at": "2026-12-11T23:41:20Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "OpenSky historical arrivals for a two-hour window. Not a live gate board.",
+      "sample": null
+    }
+  ]
+}

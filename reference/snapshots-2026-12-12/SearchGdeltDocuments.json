@@ -1,0 +1,34 @@
+{
+  "worldmonitor_operation_id": "SearchGdeltDocuments",
+  "source_name": "GDELT DOC 2.0 API",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-12T01:46:20Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "GDELT DOC 2.0 is a free, no-key public API. The GDELT project describes the data as free and open; confirm current project terms before redistribution. Fair use and attribution to GDELT are expected.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_sanctions",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sanctions&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=sanctions&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-12T01:46:20Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {}
+    }
+  ]
+}

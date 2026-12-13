@@ -134,11 +134,11 @@ _DOCS = [
     ),
     (
         "ANALOGUES.md",
-        "Local analogues report",
+        "Local analogues report (attached)",
         "explained",
         "Already in this repository",
-        ["coverage/ANALOGUES.md"],
-        "Report from the products module. Implemented means the local handler ran.",
+        ["reference/ANALOGUES.md", "coverage/ANALOGUES.md"],
+        "Attached analogues report. Implemented means the local handler ran. It does not mean the body is a WorldMonitor product.",
     ),
 ]
 
@@ -160,6 +160,15 @@ _REPO_DOCS = [
         "",
         ["coverage/COVERAGE.md"],
         "Status counts from the collector run stored in this repository.",
+    ),
+    (
+        "analogues-coverage",
+        "ANALOGUES.md",
+        "Local analogues report generated in this repository",
+        "explained",
+        "Already in this repository",
+        ["coverage/ANALOGUES.md"],
+        "Written by wmcollect.products into coverage/ANALOGUES.md. Implemented means the local handler ran.",
     ),
     (
         "implemented-51",
@@ -227,7 +236,7 @@ def read_document(root: Path, document_id: str) -> dict | None:
 
 
 def _attached(root, filename, title, section, group, repo_paths, note) -> dict:
-    path, source = locate(root, filename, repo_paths)
+    path, source = locate(root, filename, [f"reference/{filename}", *repo_paths])
     present = path is not None
     return {
         "id": _slug(filename),
@@ -279,27 +288,66 @@ def _operation_listing(root: Path) -> dict:
 
 
 def _archive_note(root: Path) -> dict:
-    path, source = locate(root, "full-retest-20261212-snapshots.tar.gz")
-    if path is None:
+    directory = root / "reference" / "snapshots-2026-12-12"
+    names = sorted(path.name for path in directory.glob("*.json")) if directory.is_dir() else []
+    tar_path, tar_source = locate(root, "full-retest-20261212-snapshots.tar.gz")
+    if names:
+        dates = _retrieval_days(directory)
+        date_text = ", ".join(f"{count} retrieved {day}" for day, count in sorted(dates.items()))
+        note = (
+            f"{len(names)} JSON files from full-retest-20261212-snapshots.tar.gz are stored as run retest-2026-12-12. "
+            f"Retrieval dates inside those files: {date_text}. "
+            "The 117 files in coverage/snapshots were retrieved on 10 December 2026 and stay that run."
+        )
+        return {
+            "id": "snapshot-archive",
+            "section": "explained",
+            "group": "12 December 2026 snapshots",
+            "title": "12 December 2026 snapshot archive",
+            "filename": "full-retest-20261212-snapshots.tar.gz",
+            "missing": False,
+            "source": "repository",
+            "path": "reference/snapshots-2026-12-12",
+            "note": note,
+            "format": "text",
+        }
+    if tar_path is None:
         note = (
             "full-retest-20261212-snapshots.tar.gz was not in uploads/ and is not in the repository. "
             "The studio keeps the 117 collector snapshots already in coverage/snapshots. "
             "Their retrieved_at dates are 10 December 2026. That set is not relabeled as the 12 December retest."
         )
+        source = "absent"
+        stored = None
     else:
-        note = f"The archive is on disk at {path}. The studio imports its JSON files as their own stored run."
+        note = f"The archive is on disk at {tar_path}. The studio imports its JSON files as their own stored run."
+        source = tar_source
+        stored = tar_path
     return {
         "id": "snapshot-archive",
         "section": "explained",
         "group": "12 December 2026 snapshots",
         "title": "12 December 2026 snapshot archive",
         "filename": "full-retest-20261212-snapshots.tar.gz",
-        "missing": path is None,
+        "missing": tar_path is None,
         "source": source,
-        "path": _relative(root, path),
+        "path": _relative(root, stored),
         "note": note,
         "format": "text",
     }
+
+
+def _retrieval_days(directory: Path) -> dict[str, int]:
+    import re
+    from collections import Counter
+
+    counts: Counter[str] = Counter()
+    for path in directory.glob("*.json"):
+        head = path.read_bytes()[:1200].decode("utf-8", "replace")
+        match = re.search(r'"retrieved_at": "([^"]+)"', head)
+        day = match.group(1)[:10] if match else "unknown"
+        counts[day] += 1
+    return dict(counts)
 
 
 def _load(root: Path, doc: dict) -> dict:
@@ -315,6 +363,11 @@ def _load(root: Path, doc: dict) -> dict:
     path = Path(doc["path"])
     if not path.is_absolute():
         path = root / path
+    if path.is_dir():
+        names = sorted(item.name for item in path.glob("*.json"))
+        payload["text"] = "\n".join(names)
+        payload["missing"] = not names
+        return payload
     if not path.is_file():
         payload["missing"] = True
         payload["text"] = ""

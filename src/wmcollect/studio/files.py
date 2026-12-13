@@ -16,7 +16,12 @@ def locate(root: Path, filename: str, repo_paths: list[str] | None = None) -> tu
     for path in uploads:
         if path.is_file():
             return path, "upload"
-    for relative in repo_paths or []:
+    search = list(repo_paths) if repo_paths else [f"reference/{filename}"]
+    seen: set[str] = set()
+    for relative in search:
+        if relative in seen:
+            continue
+        seen.add(relative)
         path = root / relative
         if path.is_file():
             return path, "repository"

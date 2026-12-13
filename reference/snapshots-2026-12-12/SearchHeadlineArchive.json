@@ -1,0 +1,2537 @@
+{
+  "worldmonitor_operation_id": "SearchHeadlineArchive",
+  "source_name": "GDELT DOC 2.0 (multi-day / full-year search)",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-12T03:15:32Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "GDELT open; longer windows are supported in current DOC 2.0 (see GDELT blog updates on full-year searching).",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_inflation_30d",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=ArtList&format=json&timespan=30d&maxrecords=250",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=ArtList&format=json&timespan=30d&maxrecords=250",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 121398,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-12T03:15:32Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": [
+          {
+            "url": "https://www.memurlar.net/haber/1185621/memur-ve-emekli-zamminda-4-farkli-senaryo.html",
+            "url_mobile": "",
+            "title": "Memur Ve Emekli Zamm\u00fdnda 4 Farkl\u00fd Senaryo",
+            "seendate": "20261129T161500Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1185621/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.haberturk.com/bilgi/foto/enflasyon-ne-zaman-aciklanacak-saat-kacta-tuik-2026-kasim-enflasyon-beklentisi-ne-yonde-3931054",
+            "url_mobile": "",
+            "title": "Enflasyon ne zaman a\u00e7\u0131klanacak , saat ka\u00e7ta ? T\u00dc\u0130K 2026 Kas\u0131m enflasyon beklentisi ne y\u00f6nde ? ",
+            "seendate": "20261129T193000Z",
+            "socialimage": "",
+            "domain": "haberturk.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=01121766645650968&mediaCodeNo=257",
+            "url_mobile": "https://m.edaily.co.kr/News/Read?newsId=01121766645650968 eNo=257",
+            "title": "  11\uc6d4 \ubb3c\uac00 \uc0c1\uc2b9\ub960 2 . 7 % \ub85c \ub454\ud654 \u2026 \uadfc\uc6d0\ubb3c\uac00\ub294 \ub418\ub808 3 % \uc721\ubc15\ud560 \ub4ef [ \ubb3c\uac00\ud3f4 ] ",
+            "seendate": "20261129T203000Z",
+            "socialimage": "https://image.edaily.co.kr/images/Photo/files/NP/S/2026/11/PS26113000018.jpg",
+            "domain": "edaily.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=02164806645649656&mediaCodeNo=257",
+            "url_mobile": "https://m.edaily.co.kr/News/Read?newsId=02164806645649656 eNo=257",
+            "title": " [ \uc18d\ubcf4 ] \ud55c\uc740 , \ub0b4\ub144 \ubb3c\uac00\uc0c1\uc2b9\ub960 \uc804\ub9dd 2 . 3\u21922 . 4 %\u2026 \uc62c\ud574 2 . 7 % \uc720\uc9c0",
+            "seendate": "20261126T014500Z",
+            "socialimage": "https://image.edaily.co.kr/images/Photo/files/NP/S/2026/11/PS26112600497.jpg",
+            "domain": "edaily.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-flags-rising-inflation-says-economist-on-firm-footing/articleshow/136175946.cms",
+            "url_mobile": "https://timesofindia.indiatimes.com/business/india-business/rbi-flags-rising-inflation-says-economist-on-firm-footing/amp_articleshow/136175946.cms",
+            "title": "RBI flags rising inflation , says economist on firm footing",
+            "seendate": "20261126T021500Z",
+            "socialimage": "https://static.toiimg.com/thumb/msid-136176036,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
+            "domain": "timesofindia.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.birgun.net/haber/iki-ileri-bir-geri-enflasyon-yeniden-yuzde-30-u-asti-750014%20class=",
+            "url_mobile": "",
+            "title": "\u0130ki ileri bir geri : Enflasyon yeniden y\u00fczde 30  u a\u015ft\u0131",
+            "seendate": "20261204T043000Z",
+            "socialimage": "",
+            "domain": "birgun.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.haberturk.com/ekonomi/imfden-emekli-ayligina-vergi-onerisi-3931000",
+            "url_mobile": "",
+            "title": "IMFden emekli ayl\u0131\u011f\u0131na vergi \u00f6nerisi",
+            "seendate": "20261130T044500Z",
+            "socialimage": "",
+            "domain": "haberturk.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.philstar.com/business/2026/12/04/2574575/inflation-eases-74-november-2026",
+            "url_mobile": "https://www.philstar.com/business/2026/12/04/2574575/inflation-eases-74-november-2026/amp/",
+            "title": "Inflation eases to 7 . 4 % in November 2026",
+            "seendate": "20261204T023000Z",
+            "socialimage": "https://media.philstar.com/photos/2026/11/06/motorists-lineup-fuel_2026-11-06_10-37-41.jpg",
+            "domain": "philstar.com",
+            "language": "English",
+            "sourcecountry": "Philippines"
+          },
+          {
+            "url": "https://www.memurlar.net/haber/1185575/karahan-kira-enflasyonu-yuzde-66-dan-yuzde-40-a-geriledi.html",
+            "url_mobile": "",
+            "title": "Karahan : Kira Enflasyonu Y\u00fczde 66  Dan Y\u00fczde 40  A Geriledi",
+            "seendate": "20261129T071500Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1185575/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.livehindustan.com/business/wholesale-price-index-crossed-12-percent-in-october-2026-can-rbi-raise-repo-rate-201794813673615.html",
+            "url_mobile": "https://www.livehindustan.com/business/wholesale-price-index-crossed-12-percent-in-october-2026-can-rbi-raise-repo-rate-201794813673615.amp.html",
+            "title": "\u0925\u094b\u0915 \u092e\u0939\u0902\u0917\u093e\u0908 \u0928\u0947 \u0915\u093f\u092f\u093e \u092a\u0930\u0947\u0936\u093e\u0928 , \u0905\u0915\u094d\u091f\u0942\u092c\u0930 \u0915\u0947 \u092e\u0939\u0940\u0928\u0947 \u092e\u0947\u0902 12 % \u0915\u0947 \u092a\u093e\u0930 WPI ; \u0915\u094d\u092f\u093e \u0930\u0947\u092a\u094b - \u0930\u0947\u091f \u092e\u0947\u0902 \u0939\u094b\u0917\u093e \u0907\u091c\u093e\u092b\u093e",
+            "seendate": "20261116T081500Z",
+            "socialimage": "",
+            "domain": "livehindustan.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://wallstreetcn.com/articles/3786318",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u5b98\u5458\u518d\u653e\u9e70 \uff0c Goolsbee \uff1a \u901a\u80c0\u5c45\u9ad8\u4e0d\u4e0b \uff0c \u4e0d\u6392\u9664\u5355\u6b21\u52a0\u606f\u8d85\u5e38\u89c4\u53ef\u80fd",
+            "seendate": "20261120T001500Z",
+            "socialimage": "https://wpimg-wscn.awtmt.com/6ddf64ee-dbd7-40a8-971a-bbe9bea32dbb.jpeg",
+            "domain": "wallstreetcn.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://hindi.moneycontrol.com/economy/wholesale-inflation-rose-to-12-29-per-cent-in-october-on-higher-prices-of-fuel-and-power-food-articles-minerals-non-food-items-article-2468010.html",
+            "url_mobile": "https://hindi.moneycontrol.com/economy/wholesale-inflation-rose-to-12-29-per-cent-in-october-on-higher-prices-of-fuel-and-power-food-articles-minerals-non-food-items-article-2468010.html/amp",
+            "title": "Wholesale Inflation : \u0916\u0941\u0926\u0930\u093e \u0915\u0947 \u092c\u093e\u0926 \u0905\u092c \u0925\u094b\u0915 \u092e\u0939\u0902\u0917\u093e\u0908 \u0915\u0947 \u092e\u094b\u0930\u094d\u091a\u0947 \u092a\u0930 \u091d\u091f\u0915\u093e , \u0905\u0915\u094d\u091f\u0942\u092c\u0930 \u092e\u0947\u0902 \u092c\u0922\u093c\u0915\u0930 \u0939\u0941\u0908 12 . 29 % ",
+            "seendate": "20261116T081500Z",
+            "socialimage": "https://images.moneycontrol.com/static-hindinews/2026/11/wpi.jpg",
+            "domain": "hindi.moneycontrol.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.moneycontrol.com/news/business/banks/nomura-now-sees-50-bps-rbi-rate-hike-in-december-repo-rate-at-6-as-inflation-risks-mount-14091537.html",
+            "url_mobile": "https://www.moneycontrol.com/news/business/banks/nomura-now-sees-50-bps-rbi-rate-hike-in-december-repo-rate-at-6-as-inflation-risks-mount-14091537.html/amp",
+            "title": "Nomura now sees 50 bps RBI rate hike in December , repo rate at 6 % as inflation risks mount",
+            "seendate": "20261130T054500Z",
+            "socialimage": "https://images.moneycontrol.com/static-mcnews/2026/08/20260828090647_RBI-markets.jpg",
+            "domain": "moneycontrol.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://world.qianlong.com/2026/1201/8757537.shtml",
+            "url_mobile": "",
+            "title": "\u5fb7\u56fd11\u6708\u901a\u80c0\u7387\u964d\u81f32 . 6 % \u660e\u5e74\u521d\u6216\u660e\u663e\u56de\u5347",
+            "seendate": "20261130T223000Z",
+            "socialimage": "",
+            "domain": "world.qianlong.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.ahaber.com.tr/galeri/ekonomi/emekli-zamminda-meclis-maratonu-basliyor-milyonlarin-maas-hesabi-degisecek",
+            "url_mobile": "",
+            "title": "Emekli zamm\u0131nda Meclis maratonu ba\u015fl\u0131yor ! Ya\u015f ve prim g\u00fcn\u00fc detay\u0131 : Milyonlar\u0131n maa\u015f hesab\u0131 de\u011fi\u015fecek",
+            "seendate": "20261129T164500Z",
+            "socialimage": "https://iahbr.tmgrup.com.tr/album/2026/11/29/emekli-zamminda-meclis-maratonu-basliyor-milyonlarin-maas-hesabi-degisecek-1795960435967.jpeg",
+            "domain": "ahaber.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.cna.com.tw:443/news/aopl/202611200041.aspx",
+            "url_mobile": "",
+            "title": "\u65e5\u672c10\u6708\u6838\u5fc3\u901a\u81a8\u5347\u81f32 . 2 % \u5f37\u5316\u65e5\u928012\u6708\u5347\u606f\u9810\u671f | \u570b\u969b",
+            "seendate": "20261120T023000Z",
+            "socialimage": "",
+            "domain": "cna.com.tw",
+            "language": "Chinese",
+            "sourcecountry": "Taiwan"
+          },
+          {
+            "url": "https://www.cna.com.tw/news/aopl/202611200041.aspx",
+            "url_mobile": "",
+            "title": "\u65e5\u672c10\u6708\u6838\u5fc3\u901a\u81a8\u5347\u81f32 . 2 % \u5f37\u5316\u65e5\u928012\u6708\u5347\u606f\u9810\u671f | \u570b\u969b",
+            "seendate": "20261120T033000Z",
+            "socialimage": "",
+            "domain": "cna.com.tw",
+            "language": "Chinese",
+            "sourcecountry": "Taiwan"
+          },
+          {
+            "url": "https://www.oneindia.com/india/wpi-inflation-rises-to-12-29-in-october-on-costlier-food-fuel-8260795.html",
+            "url_mobile": "",
+            "title": "WPI Inflation Rises to 12 . 29 % in October on Costlier Food , Fuel",
+            "seendate": "20261116T081500Z",
+            "socialimage": "https://imagesvs.oneindia.com/img/2026/11/onionprices-73731794815215.jpg",
+            "domain": "oneindia.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+            "url_mobile": "https://www.cnbc.com/amp/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+            "title": "Bank of Japan flags monthly core inflation could exceed 3 % in 2027",
+            "seendate": "20261130T024500Z",
+            "socialimage": "https://image.cnbcfm.com/api/v1/image/108243978-1766106767166-gettyimages-2247129723-JAPAN_BOJ.jpeg?v=1766106864",
+            "domain": "cnbc.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://allafrica.com/stories/202611200187.html",
+            "url_mobile": "",
+            "title": "Nigeria : CPPE Applauds Tinubu , CBN Over Inflation Decline , Calls for Lower Living Costs",
+            "seendate": "20261120T063000Z",
+            "socialimage": "",
+            "domain": "allafrica.com",
+            "language": "English",
+            "sourcecountry": "Nigeria"
+          },
+          {
+            "url": "https://hnonline.sk/finweb/zahranicna-ekonomika/96316222-slovensko-malo-v-novembri-najnizsiu-inflaciu-v-celej-eurozone-ceny-rastli-najrychlejsie-v-litve",
+            "url_mobile": "",
+            "title": "Slovensko malo v novembri najni\u017e\u0161iu infl\u00e1ciu v celej euroz\u00f3ne . Ceny r\u00e1stli najr\u00fdchlej\u0161ie v Litve",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://static.hnonline.sk/images/slike/2026/12/01/7676464.jpg",
+            "domain": "hnonline.sk",
+            "language": "Slovak",
+            "sourcecountry": "Slovak Republic"
+          },
+          {
+            "url": "https://economictimes.indiatimes.com/news/economy/policy/50-bps-rbi-hike-on-the-cards-inflation-and-growth-fuel-debate/articleshow/136275249.cms",
+            "url_mobile": "https://m.economictimes.com/news/economy/policy/50-bps-rbi-hike-on-the-cards-inflation-and-growth-fuel-debate/amp_articleshow/136275249.cms",
+            "title": "50 - bps RBI hike on the cards ? Inflation and growth fuel debate",
+            "seendate": "20261130T011500Z",
+            "socialimage": "https://img.etimg.com/thumb/msid-136275256,width-1200,height-900,imgsize-94626,overlay-economictimes/articleshow.jpg",
+            "domain": "economictimes.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://economictimes.indiatimes.com/markets/stocks/news/50-bps-rbi-hike-on-the-cards-inflation-and-growth-fuel-debate/articleshow/136278706.cms",
+            "url_mobile": "",
+            "title": "50 - bps RBI hike on the cards ? Inflation and growth fuel debate",
+            "seendate": "20261130T033000Z",
+            "socialimage": "https://img.etimg.com/thumb/msid-136275256,width-1200,height-900,imgsize-94626,overlay-etmarkets/articleshow.jpg",
+            "domain": "economictimes.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.manilatimes.net/2026/11/30/business/top-business/inflation-likely-hit-76-in-november/2479674",
+            "url_mobile": "https://www.manilatimes.net/2026/11/30/business/top-business/inflation-likely-hit-76-in-november/2479674/amp",
+            "title": "Inflation likely hit 7 . 6 % in November",
+            "seendate": "20261129T214500Z",
+            "socialimage": "https://www.manilatimes.net/manilatimes/uploads/images/2026/11/30/1328771.jpg",
+            "domain": "manilatimes.net",
+            "language": "English",
+            "sourcecountry": "Philippines"
+          },
+          {
+            "url": "https://koran-jakarta.com/2026-11-20/menjaga-harga-merawat-daya-beli-strategi-melindungi-ekonomi-masyarakat",
+            "url_mobile": "https://koran-jakarta.com/2026-11-20/menjaga-harga-merawat-daya-beli-strategi-melindungi-ekonomi-masyarakat/amp",
+            "title": "Menjaga Harga , Merawat Daya Beli : Strategi Melindungi Ekonomi Masyarakat . ",
+            "seendate": "20261120T034500Z",
+            "socialimage": "https://media.koran-jakarta.com/images/image-article/2026-11/20/menjaga-harga-merawat-daya-beli-strategi-melindungi-ekonomi-masyarakat-6affb330092a1.jpg",
+            "domain": "koran-jakarta.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://economictimes.indiatimes.com/et-front/calls-for-50-bps-rate-hike-grow-to-tame-inflation/articleshow/136275945.cms",
+            "url_mobile": "",
+            "title": "Calls for 50 bps Rate Hike Grow to Tame Inflation",
+            "seendate": "20261130T011500Z",
+            "socialimage": "https://img.etimg.com/thumb/msid-136277646,width-1200,height-900,imgsize-293514,overlay-economictimes/articleshow.jpg",
+            "domain": "economictimes.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.aksam.com.tr/yazarlar/okan-guray-bulbul/emekli-zamminda-yeni-senaryolar-masada/haber-1718200",
+            "url_mobile": "https://m.aksam.com.tr/yazarlar/okan-guray-bulbul/emekli-zamminda-yeni-senaryolar-masada/haber-1718200",
+            "title": "EMEKL\u00dd ZAMMINDA YEN\u00dd SENARYOLAR MASADA - Okan G\u00fcray B\u00fclb\u00fcl",
+            "seendate": "20261129T051500Z",
+            "socialimage": "https://img3.aksam.com.tr/fotogaleri/yazar/twitter/okan-guray-bulbul-3.jpg",
+            "domain": "aksam.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://forbes.kz/articles/natsbank-kazahstana-sohranil-bazovuyu-stavku-5caee1",
+            "url_mobile": "https://forbes.kz/articles/natsbank-kazahstana-sohranil-bazovuyu-stavku-5caee1/amp",
+            "title": "\u041d\u0430\u0446\u0431\u0430\u043d\u043a \u041a\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043d\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u043b \u0431\u0430\u0437\u043e\u0432\u0443\u044e \u0441\u0442\u0430\u0432\u043a\u0443",
+            "seendate": "20261204T110000Z",
+            "socialimage": "https://img.forbes.kz/forbes-photobank/media/2024-11-06/2ec14579-8e87-4d7d-8de7-0d7dfd12abc4.jpeg",
+            "domain": "forbes.kz",
+            "language": "Russian",
+            "sourcecountry": "Kazakhstan"
+          },
+          {
+            "url": "https://www.dnevnik.ba/vijesti/njemacka-bi-u-novu-godinu-mogla-uci-sa-znatno-visom-inflacijom/",
+            "url_mobile": "",
+            "title": "Njema\u010dka bi u novu godinu mogla u\u0107i sa znatno vi\u0161om inflacijom",
+            "seendate": "20261119T171500Z",
+            "socialimage": "https://www.dnevnik.ba/media/2026/11/19/213000/H-213000-1024.webp",
+            "domain": "dnevnik.ba",
+            "language": "Croatian",
+            "sourcecountry": "Bosnia-Herzegovina"
+          },
+          {
+            "url": "https://iz.ru/2211290/2026-12-01/nabiullina-dopustila-otkaz-ot-povysheniia-kliuchevoi-stavki-pri-snizhenii-infliatcii",
+            "url_mobile": "",
+            "title": "\u0421\u043d\u0438\u0436\u0435\u043d\u0438\u0435 \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u0438 \u0432 \u0420\u043e\u0441\u0441\u0438\u0438 : \u0437\u0430\u044f\u0432\u043b\u0435\u043d\u0438\u0435 \u041d\u0430\u0431\u0438\u0443\u043b\u043b\u0438\u043d\u043e\u0439",
+            "seendate": "20261201T113000Z",
+            "socialimage": "http://cdn.iz.ru/sites/default/files/styles/900x506/public/default_images/economy.png.jpg?itok=dV-Za_oJ",
+            "domain": "iz.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.fool.com/investing/2026/11/23/if-inflation-stays-hot-these-5-etfs-could-be-smart-buys/",
+            "url_mobile": "",
+            "title": "If Inflation Stays Hot , These 5 ETFs Could Be Smart Buys",
+            "seendate": "20261123T213000Z",
+            "socialimage": "https://cdn.content.foolcdn.com/images/1umn9qeh/production/5bb12f744147ddd1dcebe3f9cb33e1406f1ce561-1280x720.jpg",
+            "domain": "fool.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.thehindubusinessline.com/opinion/japans-inflation-mindset/article71770145.ece",
+            "url_mobile": "https://www.thehindubusinessline.com/opinion/japans-inflation-mindset/article71770145.ece/amp/",
+            "title": "Japan inflation mindset - The HinduBusinessLine",
+            "seendate": "20261203T023000Z",
+            "socialimage": "https://bl-i.thgim.com/public/incoming/5won0h/article71770144.ece/alternates/LANDSCAPE_1200/2026-10-23T082126Z_1857736131_RC2U8OA3BL3E_RTRMADP_3_JAPAN-ECONOMY-INFLATION.JPG",
+            "domain": "thehindubusinessline.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://theconversation.com/inflation-jumps-to-4-9-as-fuel-prices-surge-but-the-rba-should-hold-rates-steady-297288",
+            "url_mobile": "",
+            "title": "Inflation jumps to 4 . 9 % as fuel prices surge , but the RBA should hold rates steady",
+            "seendate": "20261125T033000Z",
+            "socialimage": "https://images.theconversation.com/files/774082/original/file-20261125-62-c2j1cs.jpg?ixlib=rb-4.1.1&rect=0%2C716%2C6825%2C3412&q=45&auto=format&fit=crop",
+            "domain": "theconversation.com",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://baijiahao.baidu.com/s?id=1883337751706841672",
+            "url_mobile": "",
+            "title": "\u5fb7\u56fd11\u6708\u901a\u80c0\u7387\u964d\u81f32 . 6 % ",
+            "seendate": "20261201T023000Z",
+            "socialimage": "",
+            "domain": "baijiahao.baidu.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202612033946237885.html",
+            "url_mobile": "",
+            "title": "\u6b27\u6d32\u592e\u884c\u8fde\u6069 \uff1a \u901a\u80c0\u5cf0\u503c\u660e\u5e74\u624d\u73b0 12\u6708\u52a0\u606f25\u4e2a\u57fa\u70b9\u662f\u5ba1\u614e\u4e4b\u4e3e _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261203T023000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.thehindubusinessline.com/economy/mpc-fires-bazooka-at-retail-inflation-increases-policy-repo-rate-by-50-bps/article71775838.ece",
+            "url_mobile": "https://www.thehindubusinessline.com/economy/mpc-fires-bazooka-at-retail-inflation-increases-policy-repo-rate-by-50-bps/article71775838.ece/amp/",
+            "title": "RBI MPC fires bazooka at retail inflation , increases repo rate by 50 bps",
+            "seendate": "20261204T061500Z",
+            "socialimage": "https://bl-i.thgim.com/public/incoming/q97m6u/article71775845.ece/alternates/LANDSCAPE_1200/2026-10-21T131820Z_1815523608_RC2V80A88Y0T_RTRMADP_3_INDIA-ECONOMY-RATES-MINUTES.JPG",
+            "domain": "thehindubusinessline.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "http://fund.cnfol.com/jijindongtai/20261124/32430544.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8  \u4e09\u628a\u624b  \u653e\u8bdd \uff1a \u901a\u80c0\u6301\u7eed\u8fc7\u9ad8 \u5fc5\u8981\u65f6\u6216\u8fde\u7eed\u52a0\u606f \uff01_ \u57fa\u91d1\u52a8\u6001 _ \u57fa\u91d1 _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261124T024500Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "fund.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://tribune.com.pk/story/2643395/inflation-stays-at-97-on-high-wheat-prices",
+            "url_mobile": "",
+            "title": "Inflation stays at 9 . 7 % on high wheat prices",
+            "seendate": "20261202T063000Z",
+            "socialimage": "https://i.tribune.com.pk/media/images/331781040756-3/331781040756-3-640x480.webp",
+            "domain": "tribune.com.pk",
+            "language": "English",
+            "sourcecountry": "Pakistan"
+          },
+          {
+            "url": "https://biz.chosun.com/policy/policy_sub/2026/12/02/RZGGBJJIPBHQFG7EJRLYS4FZFM/",
+            "url_mobile": "https://biz.chosun.com/policy/policy_sub/2026/12/02/RZGGBJJIPBHQFG7EJRLYS4FZFM/?outputType=amp",
+            "title": "\ud55c\uad6d\uc740\ud589  12\uc6d4 \uadfc\uc6d0 \ubb3c\uac00 , 3 % \ub0b4\uc678 \ub192\uc740 \uc624\ub984\uc138 \uc608\uc0c1  ",
+            "seendate": "20261202T023000Z",
+            "socialimage": "https://biz.chosun.com/resizer/v2/MI4TENZUME3TGZRZG42WEZJZGU.jpg?auth=7b7b5cbef945ea4062bff1fdba75e645f6be52b2f688216c16fef75d7e5ead8e&smart=true",
+            "domain": "biz.chosun.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261124000094.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8  \u4e09\u628a\u624b \uff1a \u901a\u80c0\u4ecd\u672a\u8fbe\u6807 \uff0c \u9700\u9010\u6b65\u91c7\u53d6\u884c\u52a8 \uff0c \u4e0d\u6392\u9664\u8fde\u7eed\u52a0\u606f\u7684\u53ef\u80fd - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261124T003000Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611243938160185.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8  \u4e09\u628a\u624b  \u653e\u8bdd \uff1a \u901a\u80c0\u6301\u7eed\u8fc7\u9ad8 \u5fc5\u8981\u65f6\u6216\u8fde\u7eed\u52a0\u606f \uff01 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261124T023000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611263940884859.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u901a\u80c0\u518d\u8d85\u9884\u671f 12\u6708\u4efd\u7f8e\u8054\u50a8\u52a0\u606f\u51e0\u6210\u5b9a\u5c40 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261127T011500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finans.mynet.com/haber/detay/ekonomi/2027-de-emekli-memur-ve-asgari-ucretlinin-maasi-ne-kadar-olacak-iste-zam-senaryolari/585101/",
+            "url_mobile": "",
+            "title": "2027  de emekli , memur ve asgari \u00fccretlinin maa\u015f\u0131 ne kadar olacak ? \u0130\u015fte zam senaryolar\u0131",
+            "seendate": "20261125T064500Z",
+            "socialimage": "https://imgrosetta.mynet.com.tr/file/27240533/27240533-1200x675.jpg",
+            "domain": "finans.mynet.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://mwnation.com/businesses-fear-inflation-rebound/",
+            "url_mobile": "",
+            "title": "Businesses fear inflation rebound - Nation Online",
+            "seendate": "20261128T014500Z",
+            "socialimage": "https://mwnation.com/wp-content/uploads/2026/11/Inflation-Graph-MCCCI.jpg",
+            "domain": "mwnation.com",
+            "language": "English",
+            "sourcecountry": "Malawi"
+          },
+          {
+            "url": "https://www.investmentwatchblog.com/inflation-rose-to-3-8-in-october-nearly-double-the-feds-2-target/",
+            "url_mobile": "",
+            "title": "Inflation rose to 3 . 8 % in October , nearly DOUBLE the Fed 2 % target . ",
+            "seendate": "20261126T221500Z",
+            "socialimage": "",
+            "domain": "investmentwatchblog.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.mikrometoxos.gr/plithorismos-ypochorise-sto-45-stin-ellada-ton-noemvrio-sto-37-stin-evrozoni/",
+            "url_mobile": "",
+            "title": "\u03a0\u03bb\u03b7\u03b8\u03c9\u03c1\u03b9\u03c3\u03bc\u03cc\u03c2 : \u03a5\u03c0\u03bf\u03c7\u03ce\u03c1\u03b7\u03c3\u03b5 \u03c3\u03c4\u03bf 4 , 5 % \u03c3\u03c4\u03b7\u03bd \u0395\u03bb\u03bb\u03ac\u03b4\u03b1 \u03c4\u03bf\u03bd \u039d\u03bf\u03ad\u03bc\u03b2\u03c1\u03b9\u03bf \u2013 \u03a3\u03c4\u03bf 3 , 7 % \u03c3\u03c4\u03b7\u03bd \u0395\u03c5\u03c1\u03c9\u03b6\u03ce\u03bd\u03b7",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://www.mikrometoxos.gr/wp-content/uploads/2025/01/plithorismos-trofima.png",
+            "domain": "mikrometoxos.gr",
+            "language": "Greek",
+            "sourcecountry": "Greece"
+          },
+          {
+            "url": "https://www.portafolio.co/economia/finanzas/banco-de-la-republica-espera-que-la-inflacion-baje-de-5-en-2027-y-alcance-su-meta-de-3-durante-el-ano-507433",
+            "url_mobile": "https://www.portafolio.co/amp/economia/finanzas/banco-de-la-republica-espera-que-la-inflacion-baje-de-5-en-2027-y-alcance-su-meta-de-3-durante-el-ano-507433",
+            "title": "Banco de la Rep\u00fablica espera que la inflaci\u00f3n baje de 5 % en 2027 y alcance su meta de 3 % durante el a\u00f1o 2028",
+            "seendate": "20261130T214500Z",
+            "socialimage": "https://imagenes.portafolio.co/files/og_thumbnail/uploads/2024/12/04/675094eb4784a.png",
+            "domain": "portafolio.co",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "https://www.turktime.com/haber/destici-den-asgari-ucret-teklifi/759408",
+            "url_mobile": "",
+            "title": "Desticiden asgari \u00fccret teklifi \u2013 G\u00fcncel Haberler , Son Dakika Haberleri , Turktime Haber Portal\u0131",
+            "seendate": "20261129T173000Z",
+            "socialimage": "https://www.turktime.com/haber_resim/asgariucreteedsticimn1_tepe.jpg",
+            "domain": "turktime.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://wallstreetcn.com/articles/3786554",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8  \u4e09\u628a\u624b \uff1a \u901a\u80c0\u4ecd\u672a\u8fbe\u6807 \uff0c \u9700\u9010\u6b65\u91c7\u53d6\u884c\u52a8 \uff0c \u4e0d\u6392\u9664\u8fde\u7eed\u52a0\u606f\u7684\u53ef\u80fd",
+            "seendate": "20261124T003000Z",
+            "socialimage": "https://wpimg-wscn.awtmt.com/27ac52e8-33a3-4094-afaf-0a07c0a54f98.jpeg",
+            "domain": "wallstreetcn.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.kommersant.ru/doc/9131671",
+            "url_mobile": "",
+            "title": "\u0413\u043e\u0434\u043e\u0432\u0430\u044f \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u044f \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 7 % ",
+            "seendate": "20261126T223000Z",
+            "socialimage": "https://im2.kommersant.ru/SocialPics/9131671_49_3261377_784375144",
+            "domain": "kommersant.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://mg.co.za/news/south-africa/2026-11-19-reserve-bank-holds-rates-at-7-25-as-mpc-split-over-possible-hike/",
+            "url_mobile": "",
+            "title": "Reserve Bank holds rates at 7 . 25 % as MPC split over possible hike",
+            "seendate": "20261119T193000Z",
+            "socialimage": "https://images.newsteam.io/image/400/GbSdY1y2zdN4p55ebxg8topap6LVkE2uUp7acxd3M6By7bv14UM8EMbumkkxo6eNcHt1txSC9iJuiduzvWm9BY8kRKLudZcaXAMV5hUkiscZWpV8Sbkqyj5wVEpTrMRVb4REyaqL14GHNswbAH6UJ",
+            "domain": "mg.co.za",
+            "language": "English",
+            "sourcecountry": "South Africa"
+          },
+          {
+            "url": "https://www.moneycontrol.com/news/commodities/crude-oil/strait-of-hormuz-risks-may-add-to-inflationary-pressures-finance-ministry-14090762.html",
+            "url_mobile": "https://www.moneycontrol.com/news/commodities/crude-oil/strait-of-hormuz-risks-may-add-to-inflationary-pressures-finance-ministry-14090762.html/amp",
+            "title": "Strait of Hormuz risks may add to inflationary pressures : Finance Ministry",
+            "seendate": "20261128T094500Z",
+            "socialimage": "https://images.moneycontrol.com/static-mcnews/2026/11/20261107062855_474208329-scaled.jpg",
+            "domain": "moneycontrol.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/2027-2031-monetary-policy-framework-governing-councils-statement/",
+            "url_mobile": "",
+            "title": "2027 - 2031 Monetary Policy Framework \u2013 Governing Council Statement",
+            "seendate": "20261126T223000Z",
+            "socialimage": "https://www.bankofcanada.ca/wp-content/uploads/2022/01/default-og-image.jpg",
+            "domain": "bankofcanada.ca",
+            "language": "English",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://www.sozcu.com.tr/emekli-zamminda-alisilmis-sistem-degisiyor-en-dusuk-aylik-icin-ilk-kez-o-rakam-telaffuz-edildi-p381797",
+            "url_mobile": "https://www.sozcu.com.tr/amp/emekli-zamminda-alisilmis-sistem-degisiyor-en-dusuk-aylik-icin-ilk-kez-o-rakam-telaffuz-edildi-p381797",
+            "title": "Emekli zamm\u0131nda al\u0131\u015f\u0131lm\u0131\u015f sistem de\u011fi\u015fiyor : En d\u00fc\u015f\u00fck ayl\u0131k i\u00e7in ilk kez o rakam telaffuz edildi",
+            "seendate": "20261116T081500Z",
+            "socialimage": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/11/emekli-maasi-zamjpg-su_UGQOrX0yuXzER0TxawA.jpg?&mode=crop&scale=both",
+            "domain": "sozcu.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.vedomosti.ru/economics/articles/2026/12/01/1416934-povishenie-stavki",
+            "url_mobile": "",
+            "title": "\u041d\u0430\u0431\u0438\u0443\u043b\u043b\u0438\u043d\u0430 \u043d\u0430\u0437\u0432\u0430\u043b\u0430 \u0444\u0430\u043a\u0442\u043e\u0440\u044b , \u043f\u0440\u0438 \u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u043d\u0435 \u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u0441\u0442\u0430\u0432\u043a\u0438",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://sharing.vedomosti.ru/1796123751/vedomosti.ru/economics/articles/2026/12/01/1416934-povishenie-stavki.jpg",
+            "domain": "vedomosti.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://aif.ru/money/reshetnikov-inflyaciya-v-rf-nahoditsya-v-ramkah-prognoznoy-traektorii",
+            "url_mobile": "",
+            "title": "\u0420\u0435\u0448\u0435\u0442\u043d\u0438\u043a\u043e\u0432 : \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u044f \u0432 \u0420\u0424 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u0440\u0430\u043c\u043a\u0430\u0445 \u043f\u0440\u043e\u0433\u043d\u043e\u0437\u043d\u043e\u0439 \u0442\u0440\u0430\u0435\u043a\u0442\u043e\u0440\u0438\u0438",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://aif-s3.aif.ru/images/048/857/4ad8d0bb99c7c841e22bd72706bed0a5.webp",
+            "domain": "aif.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.globovision.com/economia/65501/christiam-hernandez-proyecta-inflacion-de-dos-digitos-para-2027-tras-senalar-nivel-cercano-al-300",
+            "url_mobile": "",
+            "title": "Gobierno proyecta bajar la inflaci\u00f3n a dos d\u00edgitos en 2027 para proteger los ingresos de los trabajadores",
+            "seendate": "20261202T030000Z",
+            "socialimage": "https://gbvm.knoios.com/mmedia/20789/christiam-hernandez-proyecta-inflacion-de-dos-digitos-para-2027-73117.jpeg",
+            "domain": "globovision.com",
+            "language": "Spanish",
+            "sourcecountry": "Venezuela"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LC5VVQSV0519IGF7.html",
+            "url_mobile": "https://m.163.com/dy/article/LC5VVQSV0519IGF7.html",
+            "title": "\u5b59\u660e\u6625 \uff1a AI\u5bf9\u901a\u80c0\u7684\u6f5c\u5728\u5f71\u54cd\u6709\u591a\u5927 \uff1f ",
+            "seendate": "20261120T023000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261127000112.html",
+            "url_mobile": "",
+            "title": "\u6b27\u592e\u884c10\u6708\u4f1a\u8bae\u7eaa\u8981 \uff1a \u901a\u80c0\u524d\u666f\u6076\u5316 \uff0c \u672a\u6765\u6216\u9700\u8fdb\u4e00\u6b65\u52a0\u606f - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261127T011500Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.livemint.com/economy/rbi-seen-raising-rates-by-25-bps-but-inflation-risks-keep-bigger-hike-on-table-11795943971852.html",
+            "url_mobile": "https://www.livemint.com/economy/rbi-seen-raising-rates-by-25-bps-but-inflation-risks-keep-bigger-hike-on-table/amp-11795943971852.html",
+            "title": "RBI seen raising rates by 25 bps , but inflation risks keep bigger hike on table",
+            "seendate": "20261130T011500Z",
+            "socialimage": "https://www.livemint.com/lm-img/img/2026/11/29/600x338/PTI08-06-2025-000137A-0_1759491574933_175949159060_1795956771444_0k1G_1795956771619_FCx7_bebf4b7e-579c-4e0c-867e-932b13476ffc_feVg.jpg",
+            "domain": "livemint.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://baomoi.com/cac-ngan-hang-trung-uong-lon-duoc-du-bao-tiep-tuc-tang-lai-suat-c56634421.epi",
+            "url_mobile": "",
+            "title": "C\u00e1c ng\u00e2n h\u00e0ng trung \u01b0\u01a1ng l\u1edbn \u0111\u01b0\u1ee3c d\u1ef1 b\u00e1o ti\u1ebfp t\u1ee5c t\u0103ng l\u00e3i su\u1ea5t",
+            "seendate": "20261130T054500Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_11_30_3_56634421/af1c6393fbd812864bc9.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.memurlar.net/haber/1185569/kok-aylik-formulu-masada-emekli-maasina-nasil-zam-yapilacak.html",
+            "url_mobile": "",
+            "title": "K\u00f6k Ayl\u00fdk Form\u00fcl Masada : Emekli Maana Nas\u00fdl Zam Yap\u00fdlacak ? ",
+            "seendate": "20261129T071500Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1185569/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.memurlar.net/haber/1185637/gozler-tuik-in-kasim-ayi-enflasyon-verilerinde.html",
+            "url_mobile": "",
+            "title": "G\u00f6zler TKin Kas\u00fdm Ay\u00fd Enflasyon Verilerinde",
+            "seendate": "20261130T054500Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1185637/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261204000417.html",
+            "url_mobile": "",
+            "title": "\u65e5\u672c\u592e\u884c\u8b66\u793a\u660e\u5e74\u901a\u80c0\u4e0a\u884c\u98ce\u9669 \u6216\u52a0\u606f\u529b\u5ea6\u8d85\u9884\u671f - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261204T063000Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=02725686645647688&mediaCodeNo=257",
+            "url_mobile": "https://m.edaily.co.kr/News/Read?newsId=02725686645647688 eNo=257",
+            "title": "\u65e5 10\uc6d4 CPI 2 . 2 % \u2191 \u2026 12\uc6d4 \uae08\ub9ac \uc778\uc0c1 \uac00\ub2a5\uc131 \ucee4\uc838",
+            "seendate": "20261120T024500Z",
+            "socialimage": "https://image.edaily.co.kr/images/Photo/files/NP/S/2026/11/PS26112000691.jpg",
+            "domain": "edaily.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.thehindu.com/business/Economy/air-passenger-services-see-35-inflation-in-q2-banking-securities-transaction-witness-deflation/article71741711.ece",
+            "url_mobile": "https://www.thehindu.com/business/Economy/air-passenger-services-see-35-inflation-in-q2-banking-securities-transaction-witness-deflation/article71741711.ece/amp/",
+            "title": "Air passenger services see 35 % inflation in Q2 ; banking , securities transaction witness deflation",
+            "seendate": "20261125T093000Z",
+            "socialimage": "https://th-i.thgim.com/public/incoming/4bjk3g/article71656295.ece/alternates/LANDSCAPE_1200/PTI06_15_2026_000027B.jpg",
+            "domain": "thehindu.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.mathrubhumi.com/news/kerala/sadya-biriyani-price-increase-kerala-catering-akslk2cw",
+            "url_mobile": "https://www.mathrubhumi.com/amp/news/kerala/sadya-biriyani-price-increase-kerala-catering-akslk2cw",
+            "title": "\u0d38\u0d26\u0d4d\u0d2f\u0d2f\u0d4d\u0d15\u0d4d\u0d15\u0d4d \u0d1a\u0d46\u0d32\u0d35\u0d47\u0d31\u0d41\u0d02 , \u0d2c\u0d3f\u0d30\u0d3f\u0d2f\u0d3e\u0d23\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d02 ; \u0d28\u0d3f\u0d30\u0d15\u0d4d\u0d15\u0d4d \u0d15\u0d42\u0d1f\u0d4d\u0d1f\u0d3e\u0d28\u0d4a\u0d30\u0d41\u0d19\u0d4d\u0d19\u0d3f \u0d15\u0d3e\u0d31\u0d4d\u0d31\u0d31\u0d3f\u0d19\u0d4d \u0d05\u0d38\u0d4b\u0d38\u0d3f\u0d2f\u0d47\u0d37\u0d28\u0d41\u0d15\u0d7e",
+            "seendate": "20261126T023000Z",
+            "socialimage": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vd1qz6yte878hhxwlk/1/biriyani-new-a-a.jpeg?$p=f162f31&f=16%3A9&q=1",
+            "domain": "mathrubhumi.com",
+            "language": "Malayalam",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.haberturk.com/bilgi/foto/memur-zammi-son-dakika-6-aylik-enflasyon-farkina-gore-2027-ocak-ta-en-dusuk-memur-maasi-ne-kadar-olacak-kac-tl-zamlanacak-3931081",
+            "url_mobile": "",
+            "title": "MEMUR ZAMMI SON DAK\u0130KA : 6 ayl\u0131k enflasyon fark\u0131na g\u00f6re 2027 Ocakta en d\u00fc\u015f\u00fck memur maa\u015f\u0131 ne kadar olacak , ka\u00e7 TL zamlanacak ? - Son Dakika Haberleri",
+            "seendate": "20261129T214500Z",
+            "socialimage": "",
+            "domain": "haberturk.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://navbharattimes.indiatimes.com/business/business-news/rbi-mpc-likely-to-raise-repo-rate-by-50-bps-to-tame-inflation/articleshow/136279776.cms",
+            "url_mobile": "https://navbharattimes.indiatimes.com/business/business-news/rbi-mpc-likely-to-raise-repo-rate-by-50-bps-to-tame-inflation/amp_articleshow/136279776.cms",
+            "title": "\u0930\u0947\u092a\u094b \u0930\u0947\u091f \u092e\u0947\u0902 \u091a\u093e\u0930 \u0938\u093e\u0932 \u092c\u093e\u0926 \u0939\u094b \u0938\u0915\u0924\u0940 \u0939\u0948 \u0907\u0924\u0928\u0940 \u092c\u0921\u093c\u0940 \u092c\u0922\u093c\u094b\u0924\u0930\u0940 , \u091c\u093e\u0928 \u0932\u0940\u091c\u093f\u090f \u0935\u091c\u0939",
+            "seendate": "20261130T043000Z",
+            "socialimage": "https://static.langimg.com/nbt/thumb/136279960/rbi.jpg?imgsize=708437&resizemode=75",
+            "domain": "navbharattimes.indiatimes.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.vecernji.hr/vijesti/ukupna-inflacija-pala-na-4-cijene-hrane-energenata-i-usluga-nastavile-rasti-2018735",
+            "url_mobile": "https://www.vecernji.hr/amp/vijesti/ukupna-inflacija-pala-na-4-cijene-hrane-energenata-i-usluga-nastavile-rasti-2018735",
+            "title": "Stopa inflacije pala , no ne zna\u010di da poskupljenja nema : U studenom su bila najizra\u017eenija u najosjetljivijem segmentu",
+            "seendate": "20261201T213000Z",
+            "socialimage": "https://www.vecernji.hr/media/img/1d/12/baff386539c09b99ce4b.jpeg",
+            "domain": "vecernji.hr",
+            "language": "Croatian",
+            "sourcecountry": "Croatia"
+          },
+          {
+            "url": "https://www.aa.com.tr/tr/ekonomi/ecb-baskani-lagardedan-enflasyon-ve-buyume-uyarisi/4143358",
+            "url_mobile": "",
+            "title": "ECB Ba\u015fkan\u0131 Lagardedan enflasyon ve b\u00fcy\u00fcme uyar\u0131s\u0131",
+            "seendate": "20261130T214500Z",
+            "socialimage": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/01/thumbs_b_c_c65e2f4abbc3b04c993fe112d5c240c4.jpg",
+            "domain": "aa.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.nzherald.co.nz/business/inflation-will-get-worse-before-it-improves-asb-warns/F2QBJGBQLRD65A5SAGPF53Z6FA/",
+            "url_mobile": "",
+            "title": "Inflation will get worse before it improves , ASB warns",
+            "seendate": "20261201T213000Z",
+            "socialimage": "https://www.nzherald.co.nz/resizer/v2/SPWYDWU45ZBH3CND2UAKF3XZXM.jpg?auth=58395530d4e620bb7e81ed53c85f60ef213b1a960d004eec3ac21746fac46bae&quality=70&focal=563%2C228&smart=false",
+            "domain": "nzherald.co.nz",
+            "language": "English",
+            "sourcecountry": "New Zealand"
+          },
+          {
+            "url": "http://fund.cnfol.com/jijindongtai/20261127/32433585.shtml",
+            "url_mobile": "",
+            "title": "\u8fd9\u6b21\u4e0d\u4e00\u6837 \uff1f \u65bd\u7f57\u5fb7\u6295\u8d44 \uff1a \u7f8e\u8054\u50a8\u6216\u56e0\u7f8e\u80a1\u66b4\u8dcc\u8f6c\u5411\u5bbd\u677e \u4f46\u53cd\u5f39\u6050\u96be\u6301\u7eed _ \u57fa\u91d1\u52a8\u6001 _ \u57fa\u91d1 _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261127T003000Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "fund.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.beritasatu.com/ekonomi/3043317/bi-waspadai-kenaikan-harga-cabai-dan-tomat-jelang-natal-dan-tahun-baru",
+            "url_mobile": "",
+            "title": "BI Waspadai Kenaikan Harga Cabai dan Tomat Jelang Natal dan Tahun Baru",
+            "seendate": "20261124T003000Z",
+            "socialimage": "https://img2.beritasatu.com/cache/beritasatu/960x620-w/2026/11/1794201746-4032x3024.webp",
+            "domain": "beritasatu.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://defimedia.info/hausse-des-prix-linflation-pourrait-depasser-le-seuil-de-6-au-premier-semestre-2027",
+            "url_mobile": "",
+            "title": "Hausse des prix : linflation pourrait d\u00e9passer le seuil de 6 % au premier semestre 2027",
+            "seendate": "20261126T051500Z",
+            "socialimage": "https://media.defimedia.info/sites/default/files/2026-11/251126-inflation.jpg",
+            "domain": "defimedia.info",
+            "language": "French",
+            "sourcecountry": "Mauritius"
+          },
+          {
+            "url": "https://www.livemint.com/opinion/online-views/its-time-for-monetary-policy-in-india-to-act-and-contain-inflationary-expectations-11795361112974.html",
+            "url_mobile": "https://www.livemint.com/opinion/online-views/its-time-for-monetary-policy-in-india-to-act-and-contain-inflationary-expectations/amp-11795361112974.html",
+            "title": "It time for monetary policy in India to act and contain inflationary expectations",
+            "seendate": "20261123T033000Z",
+            "socialimage": "https://www.livemint.com/lm-img/img/2026/11/22/600x338/2-0-77181716-Computer-Shop-5C--0_1681475130656_1795361314269_bHK1_0bb8931b-8715-4d40-a421-2a788fbfc489_Imcw.jpg",
+            "domain": "livemint.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.punjabkesari.in/business/news/risk-of-rising-inflation-in-the-coming-months-due-to-increased-demand-during-2404039",
+            "url_mobile": "https://m.punjabkesari.in/business/news/risk-of-rising-inflation-in-the-coming-months-due-to-increased-demand-during-2404039?amp",
+            "title": "\u0936\u093e\u0926\u093f\u092f\u094b\u0902 , \u0924\u094d\u092f\u094b\u0939\u093e\u0930\u094b\u0902 \u0915\u0940 \u092e\u093e\u0902\u0917 \u0924\u0947\u091c \u0939\u094b\u0928\u0947 \u0938\u0947 \u0906\u0928\u0947 \u0935\u093e\u0932\u0947 \u092e\u0939\u0940\u0928\u094b\u0902 \u092e\u0947\u0902 \u092e\u0939\u0902\u0917\u093e\u0908 \u092c\u0922\u093c\u0928\u0947 \u0915\u093e \u091c\u094b\u0916\u093f\u092e : \u0935\u093f\u0924\u094d\u0924 \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f - risk of rising inflation in the coming months due to increased demand during",
+            "seendate": "20261128T161500Z",
+            "socialimage": "https://img.punjabkesari.in/multimedia/914/0/0X0/0/static.punjabkesari.in/2026_11image_17_54_468730847financeministry.jpg",
+            "domain": "punjabkesari.in",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LC5VVD480519IGF7.html",
+            "url_mobile": "https://m.163.com/dy/article/LC5VVD480519IGF7.html",
+            "title": "\u7a0b\u5f3a \uff1a \u52a0\u606f\u9884\u671f\u5347\u6e29 \uff0c AI\u6295\u8d44\u6210\u4e3a\u65b0\u53d8\u91cf 10\u6708FOMC\u4f1a\u8bae\u7eaa\u8981\u70b9\u8bc4",
+            "seendate": "20261120T023000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.reflex.cz/clanek/rozhovory/139432/eva-zamrazilova-levnejsi-hypoteky-babis-riskuje-ze-znovu-rozpouta-inflaci.html",
+            "url_mobile": "",
+            "title": "Eva Zamrazilov\u00e1 : Levn\u011bj\u0161\u00ed hypot\u00e9ky ? Babi\u0161 riskuje , \u017ee znovu rozpout\u00e1 inflaci",
+            "seendate": "20261122T053000Z",
+            "socialimage": "https://1884403144.rsc.cdn77.org/foto/rozhovor-rx472026-eva-zamrazilova/MTIwMHg2MzAvZmlsdGVyczpub191cHNjYWxlKDEpOndhdGVybWFyayhodHRwczovL2ltZy5jbmNlbnRlci5jei9kaXN0L2Fzc2V0cy9yZWZsZXgvd2F0ZXJtYXJrLXJlZmxleC5wbmcsLTEwLDEwLDApOmZvY2FsKDF4MTY2OjE2MDB4MTA2NikvaW1n/10032981.jpg?v=0&st=dKqUcvKJjiZtMvwN4ZPdM_A9_ROhgzCyGajy5suU6kg&ts=1600812000&e=0",
+            "domain": "reflex.cz",
+            "language": "Czech",
+            "sourcecountry": "Czech Republic"
+          },
+          {
+            "url": "https://www.jagranjosh.com/general-knowledge/rbi-repo-rate-hike-2026-rbi-raises-interest-rate-by-50-basis-points-to-6-check-key-details-and-how-it-will-affect-you-1820014444-1",
+            "url_mobile": "https://www.jagranjosh.com/lite/general-knowledge/rbi-repo-rate-hike-2026-rbi-raises-interest-rate-by-50-basis-points-to-6-check-key-details-and-how-it-will-affect-you-1820014444-1",
+            "title": "RBI Repo Rate Hike 2026 : RBI Raises Interest Rate by 50 Basis Points to 6 %; Check Key Details and How It Will Affect You",
+            "seendate": "20261204T063000Z",
+            "socialimage": "https://img.jagranjosh.com/images/2026/12/04/template/image/RBI-MPC-Meeting-2026-Live-Updates-(1)-1796359096854.webp",
+            "domain": "jagranjosh.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://sbr.com.sg/in-focus/banks-cut-singapore-inflation-forecasts-2027-mas-hold-expected",
+            "url_mobile": "",
+            "title": "Banks cut Singapore inflation forecasts for 2027 as MAS hold expected",
+            "seendate": "20261125T004500Z",
+            "socialimage": "https://sbr.com.sg/s3/files/styles/opengraph/public/2026-11/pexels-utpal-sarkar-3387216-5956580-2.jpg?a5d6f&itok=DSqCpwmd",
+            "domain": "sbr.com.sg",
+            "language": "English",
+            "sourcecountry": "Singapore"
+          },
+          {
+            "url": "https://www.vedomosti.ru/economics/news/2026/11/18/1413102-inflyatsiya-uskorilas",
+            "url_mobile": "",
+            "title": "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u044f \u0432 \u0420\u043e\u0441\u0441\u0438\u0438 \u0443\u0441\u043a\u043e\u0440\u0438\u043b\u0430\u0441\u044c \u0434\u043e 0 , 19 % ",
+            "seendate": "20261118T173000Z",
+            "socialimage": "https://sharing.vedomosti.ru/1795019318/vedomosti.ru/economics/news/2026/11/18/1413102-inflyatsiya-uskorilas.jpg",
+            "domain": "vedomosti.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.nzherald.co.nz/business/sharp-rise-in-business-confidence-as-recovery-takes-hold-nzier-survey/premium/OQHVVCLRIRCLHBNTVSRDSBPJ2A/",
+            "url_mobile": "",
+            "title": "Sharp rise in business confidence as recovery takes hold - NZIER survey",
+            "seendate": "20261124T021500Z",
+            "socialimage": "https://www.nzherald.co.nz/resizer/v2/RPBHC3PYT3R4MJ56P3QLJ6A3VE.jpg?auth=e518b5748693d1abab6118daaea5659f169bd2b4587aa7853faa0265c5016cf3&quality=70&focal=690%2C687&smart=false",
+            "domain": "nzherald.co.nz",
+            "language": "English",
+            "sourcecountry": "New Zealand"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611263940197434.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u62df\u52a0\u5f81\u5173\u7a0e\u5f71\u54cd\u51e0\u4f55 \uff1f \u7ecf\u6d4e\u5b66\u5bb6 \uff1a \u7f8e\u8054\u50a8\u9ad8\u5229\u7387\u6050\u7ef4\u6301\u66f4\u957f\u65f6\u95f4 \uff01 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261126T011500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baomoi.com/fed-se-tang-lai-suat-trong-thang-12-khong-phai-khi-nao-ma-la-bao-nhieu-c56578892.epi",
+            "url_mobile": "",
+            "title": "Fed s\u1ebd t\u0103ng l\u00e3i su\u1ea5t trong th\u00e1ng 12 : Kh\u00f4ng ph\u1ea3i khi n\u00e0o , m\u00e0 l\u00e0 bao nhi\u00eau ? ",
+            "seendate": "20261123T023000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_11_23_59_56578892/5a21407b0e30e76ebe21.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "http://futures.cnfol.com/qishidongtai/20261124/32430788.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u8981\u52a0\u606f\u4e09\u6b21 \uff1f \u8d1d\u83b1\u5fb7 \uff1a \u5e02\u573a\u60f3\u591a\u4e86 _ \u671f\u5e02\u52a8\u6001 _ \u671f\u8d27 _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261124T074500Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "futures.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.semana.com/economia/macroeconomia/articulo/salario-minimo-no-deberia-estar-por-encima-del-7-la-propuesta-del-presidente-de-asofondos/202604/",
+            "url_mobile": "https://www.semana.com/amp/economia/macroeconomia/articulo/salario-minimo-no-deberia-estar-por-encima-del-7-la-propuesta-del-presidente-de-asofondos/202604/",
+            "title": "  Salario m\u00ednimo no deber\u00eda estar por encima del 7 %: la propuesta del presidente de Asofondos",
+            "seendate": "20261127T013000Z",
+            "socialimage": "https://www.semana.com/resizer/v2/HS35OUZCCNDVRFBKZ66UUX5HCY.png?auth=1bbe6936d5410857ebcbc165801012887cb5364a52427c7f6d95db07e29ed6a0&smart=true&quality=75",
+            "domain": "semana.com",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "http://news.cnfol.com/guojicaijing/20261126/32432584.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u62df\u52a0\u5f81\u5173\u7a0e\u5f71\u54cd\u51e0\u4f55 \uff1f \u7ecf\u6d4e\u5b66\u5bb6 \uff1a \u7f8e\u8054\u50a8\u9ad8\u5229\u7387\u6050\u7ef4\u6301\u66f4\u957f\u65f6\u95f4 \uff01_ \u56fd\u9645\u8d22\u7ecf _ \u8d22\u7ecf _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261126T023000Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "news.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.moneycontrol.com/news/opinion/inflation-first-rbi-signals-resolve-to-contain-inflation-14096102.html",
+            "url_mobile": "https://www.moneycontrol.com/news/opinion/inflation-first-rbi-signals-resolve-to-contain-inflation-14096102.html/amp",
+            "title": "Inflation first : RBI signals resolve to contain inflation",
+            "seendate": "20261204T110000Z",
+            "socialimage": "https://images.moneycontrol.com/static-mcnews/2025/08/20250806054020_reserve-bank-of-india-RBI.jpg",
+            "domain": "moneycontrol.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://ekbis.sindonews.com/read/1778299/33/indonesia-deflasi-004-pada-november-2026-daging-ayam-jadi-biang-kerok-1796098350",
+            "url_mobile": "https://ekbis.sindonews.com/newsread/1778299/33/indonesia-deflasi-004-pada-november-2026-daging-ayam-jadi-biang-kerok-1796098350",
+            "title": "Indonesia Deflasi 0 , 04 % pada November 2026 , Daging Ayam Jadi Biang Kerok",
+            "seendate": "20261201T063000Z",
+            "socialimage": "https://pict.sindonews.com/dyn/850/pena/news/2026/12/01/33/1778299/indonesia-deflasi-004-pada-november-2026-daging-ayam-jadi-biang-kerok-oyi.jpeg",
+            "domain": "ekbis.sindonews.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://www.ahaber.com.tr/ozel-haberler/2026/11/25/milyonlarin-gozu-aralik-ayinda-asgari-ucret-masasi-kuruluyor",
+            "url_mobile": "",
+            "title": "Milyonlar\u0131n g\u00f6z\u00fc aral\u0131k ay\u0131nda ! Asgari \u00fccret masas\u0131 kuruluyor : \u0130\u015fte masadaki 3 farkl\u0131 form\u00fcl",
+            "seendate": "20261125T001500Z",
+            "socialimage": "https://iahbr.tmgrup.com.tr/2026/11/25/milyonlarin-gozu-aralik-ayinda-asgari-ucret-icin-kader-masasi-kuruluyor-iste-masadaki-5-farkli-senaryo-1795556134591.jpeg",
+            "domain": "ahaber.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.lostiempos.com/actualidad/economia/20261124/banco-central-proyecta-inflacion-del-92-cierre-2026",
+            "url_mobile": "",
+            "title": "Banco Central proyecta una inflaci\u00f3n del 9 , 2 % para el cierre de 2026",
+            "seendate": "20261125T051500Z",
+            "socialimage": "https://www.lostiempos.com/sites/default/files/media_imagen/2026/11/24/banco.jpg",
+            "domain": "lostiempos.com",
+            "language": "Spanish",
+            "sourcecountry": "Bolivia"
+          },
+          {
+            "url": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/tuketici-bekliyor-oranlar-dusmuyor-300-bin-tlnin-geri-odemesi-kac-tl-1829598",
+            "url_mobile": "",
+            "title": "T\u00fcketici bekliyor , oranlar d\u00fc\u015fm\u00fcyor ! 300 bin TLnin geri \u00f6demesi ka\u00e7 TL ? | Tasarruf Orta\u011f\u0131m",
+            "seendate": "20261116T081500Z",
+            "socialimage": "https://i.turkiyegazetesi.com.tr/images/2026/11/16/tuketici-bekliyor-oranlar-dusmuyor-300-bin-tlnin-geri-odemesi-kac-tl-1829598_20261116091642.jpg",
+            "domain": "turkiyegazetesi.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261126000213.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u62df\u52a0\u5f81\u5173\u7a0e\u5f71\u54cd\u51e0\u4f55 \uff1f \u7ecf\u6d4e\u5b66\u5bb6 \uff1a \u7f8e\u8054\u50a8\u9ad8\u5229\u7387\u6050\u7ef4\u6301\u66f4\u957f\u65f6\u95f4 \uff01- CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261126T023000Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.ledevoir.com/economie/1027427/gouverneur-banque-canada-admet-messages-inflation-ont-prete-confusion",
+            "url_mobile": "",
+            "title": "Le gouverneur de la Banque du Canada , Tiff Macklem , reconna\u00eet que des messages sur linflation fondamentale ont pr\u00eat\u00e9 \u00e0 confusion",
+            "seendate": "20261124T214500Z",
+            "socialimage": "https://media1.ledevoir.com/image/1027427.jpg?crop=3%3A2%2Csmart&ts=1795546837",
+            "domain": "ledevoir.com",
+            "language": "French",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms",
+            "url_mobile": "https://m.economictimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/amp_articleshow/136361034.cms",
+            "title": "RBI MPC begins repo rate review as growth , inflation test policy stance",
+            "seendate": "20261202T063000Z",
+            "socialimage": "https://img.etimg.com/thumb/msid-136361259,width-1200,height-900,imgsize-102174,overlay-economictimes/articleshow.jpg",
+            "domain": "economictimes.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.foxbusiness.com/economy/october-2026-pce-inflation",
+            "url_mobile": "https://www.foxbusiness.com/economy/october-2026-pce-inflation.amp",
+            "title": "October PCE : Inflation gauge moves higher ahead of Fed meeting",
+            "seendate": "20261125T141500Z",
+            "socialimage": "https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2024/11/0/0/shopper-grocery-store.jpg?ve=1&tl=1",
+            "domain": "foxbusiness.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.fnnews.com/news/202611270647438079",
+            "url_mobile": "",
+            "title": "\ubb3c\uac00 \ub6f0\ub294\ub370 \ud2b8\ub7fc\ud504 \uad00\uc138  \ubd80\ucc44\uc9c8 \u2026 \ucd5c\uc545 \uc2dc\uae30 \uacbd\uc81c\uc801 \uc790\ud574  ",
+            "seendate": "20261126T223000Z",
+            "socialimage": "https://image.fnnews.com/resource/media/image/2026/11/26/202611261417275995_e.jpg",
+            "domain": "fnnews.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html",
+            "url_mobile": "https://www.cnbc.com/amp/2026/11/20/japan-inflation-cpi-october.html",
+            "title": "Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices",
+            "seendate": "20261120T001500Z",
+            "socialimage": "https://image.cnbcfm.com/api/v1/image/108555014-1795079642832-gettyimages-2215845730-AFP_47TW9CP.jpeg?v=1795079673",
+            "domain": "cnbc.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=03263606645675240&mediaCodeNo=257",
+            "url_mobile": "",
+            "title": "\uc778\ub3c4  \ube45\uc2a4\ud15d \u2026 \ubb3c\uac00 6 % \ub6ab\ub9ac\uc790 \uae08\ub9ac \uc608\uc0c1 2\ubc30 \uc62c\ub838\ub2e4",
+            "seendate": "20261204T063000Z",
+            "socialimage": "https://image.edaily.co.kr/images/Photo/files/NP/S/2026/12/PS26120400985.jpg",
+            "domain": "edaily.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.setn.com/news/1947101",
+            "url_mobile": "https://www.setn.com/ampnews/1947101",
+            "title": "\u57fa\u672c\u5de5\u8cc7\u8abf\u6f32 \u5927\u901a\u81a8\u8b66\u8a0a\u5c07\u81f3 \uff1f | \u8ca1\u7d93 | \u4e09\u7acb\u65b0\u805e\u7db2 SETN . COM",
+            "seendate": "20261130T024500Z",
+            "socialimage": "https://attach.setn.com/newsimages/2026/11/30/5808622-PH.jpg",
+            "domain": "setn.com",
+            "language": "Chinese",
+            "sourcecountry": "Taiwan"
+          },
+          {
+            "url": "https://www.bnnbloomberg.ca/business/economics/2026/11/24/macklem-says-inflation-forecast-is-lower-but-oil-price-pressures-are-lingering/",
+            "url_mobile": "",
+            "title": "Macklem says oil price pressures are lingering on inflation forecast",
+            "seendate": "20261124T234500Z",
+            "socialimage": "https://www.bnnbloomberg.ca/resizer/v2/XDEEBJ75UTIWNS6MRCQZZP4T7U.jpg?smart=true&auth=1d68eef2a5da4d8ad29d4b3800198955194b68e13dc7e40666d4a166259b6277",
+            "domain": "bnnbloomberg.ca",
+            "language": "English",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611253939342680.html",
+            "url_mobile": "",
+            "title": "100 %\uff01 \u7f8e\u8054\u50a8\u52a0\u606f\u5927\u6d88\u606f \uff01 \u534e\u5c14\u8857\u4e4b\u72fc  \u53d1\u51fa\u8b66\u544a _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261125T021500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://guba.eastmoney.com/o/news,cjpl,1800967921.html",
+            "url_mobile": "",
+            "title": "100 %\uff01 \u7f8e\u8054\u50a8\u52a0\u606f\u5927\u6d88\u606f \uff01 \u534e\u5c14\u8857\u4e4b\u72fc  \u53d1\u51fa\u8b66\u544a _ \u8d22\u7ecf\u8bc4\u8bba ( cjpl ) \u80a1\u5427 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51\u80a1\u5427",
+            "seendate": "20261125T024500Z",
+            "socialimage": "",
+            "domain": "guba.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://sud.ua/uk/news/ukraine/379194-nbu-pohirshyv-prohnoz-infliatsii-naprykintsi-2026-roku-tsiny-mozhut-zrosty-na-125",
+            "url_mobile": "",
+            "title": "\u041d\u0411\u0423 \u043f\u043e\u0433\u0456\u0440\u0448\u0438\u0432 \u043f\u0440\u043e\u0433\u043d\u043e\u0437 \u0456\u043d\u0444\u043b\u044f\u0446\u0456\u0457 : \u043d\u0430\u043f\u0440\u0438\u043a\u0456\u043d\u0446\u0456 2026 \u0440\u043e\u043a\u0443 \u0446\u0456\u043d\u0438 \u043c\u043e\u0436\u0443\u0442\u044c \u0437\u0440\u043e\u0441\u0442\u0438 \u043d\u0430 12 , 5 % ",
+            "seendate": "20261201T203000Z",
+            "socialimage": "https://sud.ua/uploads/news/2026/12/01/nbu-pohirshyv-prohnoz-infliatsii-naprykintsi-2026-roku-tsiny-mozhut-zrosty-na-125-b4f5b2.webp",
+            "domain": "sud.ua",
+            "language": "Ukrainian",
+            "sourcecountry": "Ukraine"
+          },
+          {
+            "url": "https://www.perthnow.com.au/news/business/economy/canberra-responds-to-inflation-jump-as-pressure-mounts-on-treasurer-jim-chalmers-c-23210465",
+            "url_mobile": "",
+            "title": "Inflation jumps to 4 . 9 per cent as Jane Hume attacks Labor over rising prices",
+            "seendate": "20261125T031500Z",
+            "socialimage": "https://images.perthnow.com.au/publication/C-23210465/7915a9ca565295486a78de91957954c9f1661de0-16x9-x237y0w1522h856.jpg?imwidth=1200",
+            "domain": "perthnow.com.au",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://koran-jakarta.com/2026-11-30/ihsg-haari-ini-berpeluang-lanjut-menguat-cermati-tarif-as-dan-inflasi",
+            "url_mobile": "https://koran-jakarta.com/2026-11-30/ihsg-haari-ini-berpeluang-lanjut-menguat-cermati-tarif-as-dan-inflasi/amp",
+            "title": "IHSG Hari Ini Berpeluang Lanjut Menguat , Cermati Tarif AS dan Inflasi",
+            "seendate": "20261130T054500Z",
+            "socialimage": "https://media.koran-jakarta.com/images/image-article/2026-11/19/ihsg-hari-ini-kehilangan-tenaga-bunga-tinggi-ubah-strategi-investor-6afed3cf78047.jpg",
+            "domain": "koran-jakarta.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "http://www.akilanews.com/main-news-detail/a-sign-rising-inflation-due-festive-season",
+            "url_mobile": "",
+            "title": "\u0ab2\u0a97\u0acd\u0aa8\u0a97\u0abe\u0ab3\u0acb \u0aa4\u0ab9\u0ac7\u0ab5\u0abe\u0ab0\u0acb\u0aa8\u0ac0 \u0ab8\u0abf\u0a9d\u0aa8\u0aa8\u0ac7 \u0a95\u0abe\u0ab0\u0aa3\u0ac7 \u0aae\u0acb\u0a82\u0a98\u0ab5\u0abe\u0ab0\u0ac0 \u0ab5\u0aa7\u0ab5\u0abe\u0aa8\u0abe \u0ab8\u0a82\u0a95\u0ac7\u0aa4",
+            "seendate": "20261130T054500Z",
+            "socialimage": "https://api.akilanews.com/main_news/9139_1796013714185lgn.jpg",
+            "domain": "akilanews.com",
+            "language": "Gujarati",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://n.yam.com/Article/20261126237772",
+            "url_mobile": "",
+            "title": "\u6a19\u666e\u8abf\u964d\u83f2\u5f8b\u8cd3\u4eca\u5e74\u7d93\u6fdf\u6210\u9577\u81f32 . 4 % \u6050\u6dea\u6771\u5357\u4e9e\u588a\u5e95",
+            "seendate": "20261126T024500Z",
+            "socialimage": "https://ni.yam.com/20261126/6957f515-4790-4f1b-9d3d-7ac76491d985-39162870533e1db8.webp",
+            "domain": "n.yam.com",
+            "language": "Chinese",
+            "sourcecountry": "Taiwan"
+          },
+          {
+            "url": "https://www.sabah.com.tr/yazarlar/erdem/2026/11/26/emekliye-yapilacak-zam-asgari-ucrete-yansiyacak",
+            "url_mobile": "https://www.sabah.com.tr/yazarlar/erdem/2026/11/26/emekliye-yapilacak-zam-asgari-ucrete-yansiyacak/amp",
+            "title": "Emekliye yap\u0131lacak zam asgari \u00fccrete yans\u0131yacak",
+            "seendate": "20261126T043000Z",
+            "socialimage": "https://isbh.tmgrup.com.tr/sbh/2026/11/25/emekliye-yapilacak-zam-asgari-ucrete-yansiyacak-1795630484059.jpeg",
+            "domain": "sabah.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.dailysabah.com/business/economy/global-central-banks-pushed-back-into-rate-hikes-amid-energy-crisis",
+            "url_mobile": "https://www.dailysabah.com/business/economy/global-central-banks-pushed-back-into-rate-hikes-amid-energy-crisis/amp",
+            "title": "Global central banks pushed back into rate hikes amid energy crisis",
+            "seendate": "20261129T131500Z",
+            "socialimage": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/11/29/thumbs/1200x675/472422.jpg",
+            "domain": "dailysabah.com",
+            "language": "English",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.theguardian.com/business/2026/nov/24/mid-year-budget-cuts-recession-inflation-unemployment-australia-jim-chalmers",
+            "url_mobile": "",
+            "title": "A slash - and - burn budget update could push Australia into a recession . Jim Chalmers has a fine line to tread | Patrick Commins",
+            "seendate": "20261124T021500Z",
+            "socialimage": "https://i.guim.co.uk/img/media/740207e762a0e6474f203fe1320eda48209a8150/2525_1241_3684_2947/master/3684.jpg?&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=990bf43c86f73221b7cbb62aacfd2236",
+            "domain": "theguardian.com",
+            "language": "English",
+            "sourcecountry": "United Kingdom"
+          },
+          {
+            "url": "https://pulsoslp.com.mx/opinion/la-inflacion-en-mexico/2113383",
+            "url_mobile": "https://pulsoslp.com.mx/amp/opinion/la-inflacion-en-mexico/2113383",
+            "title": "La inflaci\u00f3n en M\u00e9xico",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://pulsoslp.com.mx/images/tn/600/315/1/1/600/315/2019/03/07/puenteestrada2.jpg",
+            "domain": "pulsoslp.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://www.smh.com.au/politics/federal/inflation-hits-highest-level-since-start-of-iran-war-20261125-p61h0s.html",
+            "url_mobile": "",
+            "title": "October inflation : Annual inflation hits 4 . 9 per cent , highest level since start of Iran war",
+            "seendate": "20261125T011500Z",
+            "socialimage": "https://static.ffx.io/images/$zoom_0.1791%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_54/t_crop_custom/q_86%2Cf_auto/b964e6111097bb491d53d5a9c5a5966d53f59abd",
+            "domain": "smh.com.au",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://baomoi.com/my-nang-muc-tang-truong-gdp-quy-iii-len-4-3-c56602096.epi",
+            "url_mobile": "",
+            "title": "M\u1ef9 n\u00e2ng m\u1ee9c t\u0103ng tr\u01b0\u1edfng GDP qu\u00fd III l\u00ean 4 , 3 % ",
+            "seendate": "20261126T021500Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_11_26_318_56602096/49284767d92c3072693d.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.realestate.com.au/news/australian-borrowers-face-threat-of-further-rate-hikes-before-relief-in-late-2027/",
+            "url_mobile": "",
+            "title": "Australian borrowers face threat of further rate hikes before relief in late 2027",
+            "seendate": "20261123T023000Z",
+            "socialimage": "https://www.realestate.com.au/news/wp-content/uploads/2026/11/capi_a527d1cdcdaf95268468fa9a9a64b2e8_b5cb47063477a997f3f2f42b05a61029.jpeg",
+            "domain": "realestate.com.au",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://www.chinatimes.com/realtimenews/20261126002580-260410",
+            "url_mobile": "",
+            "title": " \u300a \u570b\u969b\u7d93\u6fdf \u300b \u82f1\u592e\u884c\u9577 \uff1a \u80fd\u6e90\u50f9\u683c\u6301\u7a69 \u901a\u81a8\u9810\u671f\u5c07\u4e0b\u964d - \u8ca1\u7d93",
+            "seendate": "20261126T041500Z",
+            "socialimage": "",
+            "domain": "chinatimes.com",
+            "language": "Chinese",
+            "sourcecountry": "Taiwan"
+          },
+          {
+            "url": "https://elintransigente.com/2026/11/11/inflacion-octubre-consultoras-estimaron-suba-17-21/",
+            "url_mobile": "",
+            "title": "Inflaci\u00f3n de octubre : las consultoras estimaron una suba de entre 1 , 7 % y 2 , 1 % ",
+            "seendate": "20261112T034500Z",
+            "socialimage": "https://i0.wp.com/elintransigente.com/wp-content/uploads/2026/11/fotos20diario20-202026-11-11T235600.719.webp?fit=1200%2C675&quality=95&ssl=1",
+            "domain": "elintransigente.com",
+            "language": "Spanish",
+            "sourcecountry": "Argentina"
+          },
+          {
+            "url": "https://focus.ua/economics/776777-inflyaciya-v-ukraine-kak-izmenitsya-situaciya-do-konca-goda-prognoz-nbu",
+            "url_mobile": "https://focus.ua/amp/economics/776777-inflyaciya-v-ukraine-kak-izmenitsya-situaciya-do-konca-goda-prognoz-nbu",
+            "title": "\u0418\u043d\u0444\u043b\u044f\u0446\u0438\u044f \u0432 \u0423\u043a\u0440\u0430\u0438\u043d\u0435 \u043a\u0430\u043a \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u0441\u044f \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044f \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u0433\u043e\u0434\u0430 \u043f\u0440\u043e\u0433\u043d\u043e\u0437 \u041d\u0411\u0423",
+            "seendate": "20261201T223000Z",
+            "socialimage": "https://focus.ua/static/storage/thumbs/1200x630/a/eb/zupsft-31b468fea9e8f9793de3c206dc6abeba.jpg?v=8317_1",
+            "domain": "focus.ua",
+            "language": "Russian",
+            "sourcecountry": "Ukraine"
+          },
+          {
+            "url": "https://baotintuc.vn/chu-tich-bundesbank-du-bao-ecb-co-the-tiep-tuc-tang-lai-suat-post1406681.html",
+            "url_mobile": "",
+            "title": "Ch\u1ee7 t\u1ecbch Bundesbank d\u1ef1 b\u00e1o ECB c\u00f3 th\u1ec3 ti\u1ebfp t\u1ee5c t\u0103ng l\u00e3i su\u1ea5t",
+            "seendate": "20261128T133000Z",
+            "socialimage": "https://media3.baotintuc.vn/images/JQoPFRNPPTA1Y0eS_o1V7_VW6bs8bKYbolJUara0QkJXZ1fwPz8q0cxL3dXwGQnC1gUad0OFUmXpA57LVBcOng/1795871527696.jpg.webp",
+            "domain": "baotintuc.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.aol.com/articles/fed-trigger-recession-more-interest-223305000.html",
+            "url_mobile": "",
+            "title": "Will the Fed trigger a recession with more interest rate hikes ? ",
+            "seendate": "20261125T023000Z",
+            "socialimage": "https://hermes.media.static.aol.com/media/2026/11/25/3238dd6d-9a1b-3157-a30d-d9b61f00f3e8/ea9ea81f-7387-4093-8848-870cc1534ef1.jpg",
+            "domain": "aol.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.freemalaysiatoday.com/category/business/2026/11/20/japan-s-core-october-inflation-accelerates-to-2-2",
+            "url_mobile": "",
+            "title": "Japan core October inflation accelerates to 2 . 2 % ",
+            "seendate": "20261120T024500Z",
+            "socialimage": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=75,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/wp-content/uploads/2026/07/6ecf50aa-source-epa-images-japan-flag-law-17072026.webp",
+            "domain": "freemalaysiatoday.com",
+            "language": "English",
+            "sourcecountry": "Malaysia"
+          },
+          {
+            "url": "https://oilprice.com/Energy/Oil-Prices/Global-Central-Banks-Hike-Interest-Rates-Amid-High-Energy-Prices.html",
+            "url_mobile": "https://oilprice.com/Energy/Oil-Prices/Global-Central-Banks-Hike-Interest-Rates-Amid-High-Energy-Prices.amp.html",
+            "title": "Global Central Banks Hike Interest Rates Amid High Energy Prices",
+            "seendate": "20261201T033000Z",
+            "socialimage": "https://d32r1sh890xpii.cloudfront.net/article/1200x675/2026-11-30_udaivnrymt.jpg",
+            "domain": "oilprice.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.livemint.com/economy/protein-prices-food-inflation-meat-eggs-pulses-indian-households-11795085417616.html",
+            "url_mobile": "https://www.livemint.com/economy/protein-prices-food-inflation-meat-eggs-pulses-indian-households/amp-11795085417616.html",
+            "title": "Protein prices bite as food inflation squeezes Indian households",
+            "seendate": "20261123T033000Z",
+            "socialimage": "https://www.livemint.com/lm-img/img/2026/11/22/600x338/eggs_1704697105940_1795348684696_QLMr_44528db1-33db-4055-a6ca-f1deddb704cd_cjUd.jpg",
+            "domain": "livemint.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.20minutos.es/lainformacion/economia-y-finanzas/espana-acumula-casi-tres-puntos-mas-inflacion-que-eurozona-desde-2023-pierde-competitividad_7068388_0.html",
+            "url_mobile": "",
+            "title": "Espa\u00f1a acumula casi tres puntos m\u00e1s de inflaci\u00f3n que la eurozona desde 2023 y pierde competitividad",
+            "seendate": "20261202T053000Z",
+            "socialimage": "https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2026/12/01/6b0f1191a8b009-53527937.jpeg",
+            "domain": "20minutos.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.sozcu.com.tr/meclis-mesaisi-basliyor-emekli-maaslarinda-yeni-zam-modeli-masada-p385846",
+            "url_mobile": "https://www.sozcu.com.tr/amp/meclis-mesaisi-basliyor-emekli-maaslarinda-yeni-zam-modeli-masada-p385846",
+            "title": "Meclis mesaisi ba\u015fl\u0131yor : Emekli maa\u015flar\u0131nda yeni zam modeli masada",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/geminigeneratedimage3c362d3c362d3c36jpeg-R69oZWx0AEuM1P76mIznqQ.jpeg?&mode=crop&scale=both",
+            "domain": "sozcu.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://defimedia.info/defixplik-maurice-face-au-risque-dune-inflation-plus-elevee-ces-scenarios-pour-comprendre-ce-qui",
+            "url_mobile": "",
+            "title": " [ D\u00e9fiXplik ] Maurice face au risque dune inflation plus \u00e9lev\u00e9e : ces sc\u00e9narios pour comprendre ce qui pourrait d\u00e9raper en 2027",
+            "seendate": "20261128T191500Z",
+            "socialimage": "https://media.defimedia.info/sites/default/files/2026-11/Tensions%20geopolitique.jpg",
+            "domain": "defimedia.info",
+            "language": "French",
+            "sourcecountry": "Mauritius"
+          },
+          {
+            "url": "https://www.elconfidencial.com/economia/2026-11-29/gonzalo-bernardos-economista-pago-tipo-interes-hipoteca-inferior-inflacion-gano-poder-adquisitivo-1qrt_4404025/",
+            "url_mobile": "",
+            "title": "Gonzalo Bernardos , economista :  Si lo que pago de tipos de inter\u00e9s en la hipoteca es inferior al importe de la inflaci\u00f3n , gano poder adquisitivo  ",
+            "seendate": "20261129T124500Z",
+            "socialimage": "https://images.ecestaticos.com/6Jktr7c-xqKbMKDBs1-s9GqmIes=/0x0:785x713/600x315/filters:fill(white):format(jpg):quality(99):watermark(f.elconfidencial.com/file/65c/43d/0ca/65c43d0ca5dbd5ff8f19b44167343db9.png,0,275,1)/f.elconfidencial.com/original/908/bd1/2ad/908bd12ad4152fa91ab1ad8c39892bc0.jpg",
+            "domain": "elconfidencial.com",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.thehindubusinessline.com/money-and-banking/businessline-poll-rbi-seen-raising-repo-rate-by-25-bps-on-dec-4-as-inflation-breaches-comfort-zone/article71754303.ece",
+            "url_mobile": "https://www.thehindubusinessline.com/money-and-banking/businessline-poll-rbi-seen-raising-repo-rate-by-25-bps-on-dec-4-as-inflation-breaches-comfort-zone/article71754303.ece/amp/",
+            "title": "businessline poll : RBI seen raising repo rate by 25 bps on Dec 4 as inflation breaches comfort zone",
+            "seendate": "20261129T163000Z",
+            "socialimage": "https://bl-i.thgim.com/public/incoming/jm2sas/article71757343.ece/alternates/LANDSCAPE_1200/2026-11-27T093609Z_221605581_RC2V80A69HA9_RTRMADP_3_INDIA-DEBT-BORROWINGS.JPG",
+            "domain": "thehindubusinessline.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.businesstoday.in/world/story/fomc-meet-why-bill-ackman-wants-the-fed-to-abandon-its-outdated-2-inflation-target-now-568967-2026-11-23",
+            "url_mobile": "https://www.businesstoday.in/amp/world/story/fomc-meet-why-bill-ackman-wants-the-fed-to-abandon-its-outdated-2-inflation-target-now-568967-2026-11-23",
+            "title": "FOMC meet : Why Bill Ackman wants the Fed to abandon its outdated 2 % inflation target now",
+            "seendate": "20261123T033000Z",
+            "socialimage": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202611/6b03a06f8ca0b-in-a-pointed-post-on-x-formerly-twitter--ackman-argued-that-financial-conditions-have-already-tigh-230950164-16x9.jpg",
+            "domain": "businesstoday.in",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.businesstoday.in/india/story/rbi-mpc-central-bank-lifts-fy27-inflation-forecast-to-5-3-sees-cpi-near-6-for-three-quarters-571190-2026-12-04",
+            "url_mobile": "https://www.businesstoday.in/amp/india/story/rbi-mpc-central-bank-lifts-fy27-inflation-forecast-to-5-3-sees-cpi-near-6-for-three-quarters-571190-2026-12-04",
+            "title": "RBI MPC : Central bank lifts FY27 inflation forecast to 5 . 3 %, delivers second straight rate hike",
+            "seendate": "20261204T063000Z",
+            "socialimage": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b1246997ec9f-rbi-governor-sanjay-malhotra-flagged-several-upside-risks-to-the-inflation-trajectory--including-ele-045032863-16x9.jpg",
+            "domain": "businesstoday.in",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://hnonline.sk/komentare/komentare/96315464-ceny-ropy-klesli-sadzby-ecb-vsak-este-pojdu-nahor",
+            "url_mobile": "",
+            "title": "Ceny ropy klesli , sadzby ECB v\u0161ak e\u0161te p\u00f4jdu nahor",
+            "seendate": "20261127T004500Z",
+            "socialimage": "https://static.hnonline.sk/images/slike/2026/11/26/2269959.jpg",
+            "domain": "hnonline.sk",
+            "language": "Slovak",
+            "sourcecountry": "Slovak Republic"
+          },
+          {
+            "url": "https://www.antena3.ro/externe/uniunea-europeana/bce-pregateste-o-noua-majorare-a-dobanzilor-chiar-inainte-de-craciun-inflatia-din-zona-euro-va-continua-sa-creasca-813029.html",
+            "url_mobile": "https://www.antena3.ro/amp/bce-pregateste-o-noua-majorare-a-dobanzilor-chiar-inainte-de-craciun-inflatia-din-zona-euro-va-continua-sa-creasca-813029.html",
+            "title": "BCE preg\u0103te\u0219te o nou\u0103 majorare a dob\u00e2nzilor chiar \u00eenainte de Cr\u0103ciun . Infla\u021bia din zona euro va continua s\u0103 creasc\u0103",
+            "seendate": "20261129T121500Z",
+            "socialimage": "https://www.antena3.ro/thumbs/amp/2026/11/29/bce-pregateste-o-noua-majorare-a-dobanzilor-chiar-inainte-de-craciun-inflatia-din-zona-euro-va-continua-sa-creasca-1123196.webp",
+            "domain": "antena3.ro",
+            "language": "Romanian",
+            "sourcecountry": "Romania"
+          },
+          {
+            "url": "https://www.haberler.com/guncel/cevdet-yilmazdan-emekli-zammi-aciklamasi-20456075-haberi/",
+            "url_mobile": "https://www.haberler.com/amp/cevdet-yilmazdan-emekli-zammi-aciklamasi-20456075-haberi/",
+            "title": "Cevdet Y\u0131lmazdan emekli zamm\u0131 a\u00e7\u0131klamas\u0131 : Enflasyonun \u00fczerinde art\u0131\u015f yapaca\u011f\u0131z",
+            "seendate": "20261124T074500Z",
+            "socialimage": "https://foto.haberler.com/haber/2026/07/03/son-dakika_amp.jpg",
+            "domain": "haberler.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.perfil.com/mas-perfil/rdeco-por-que-la-inflacion-podria-mantenerse-cerca-del-2-mensual-aghbw1h9jIft",
+            "url_mobile": "https://www.perfil.com/noticias/amp/mas-perfil/rdeco-por-que-la-inflacion-podria-mantenerse-cerca-del-2-mensual-aghbw1h9jIft.phtml",
+            "title": "RDEco : por qu\u00e9 la inflaci\u00f3n podr\u00eda mantenerse cerca del 2 % mensual",
+            "seendate": "20261119T233000Z",
+            "socialimage": "https://media.perfil.com/prod/images/hero/a8f7406c383b-supermercados-2181715.webp",
+            "domain": "perfil.com",
+            "language": "Spanish",
+            "sourcecountry": "Argentina"
+          },
+          {
+            "url": "https://www.ng.ru/economics/2026-11-22/1_9629_concept.html",
+            "url_mobile": "",
+            "title": "\u041a \u0426\u0435\u043d\u0442\u0440\u043e\u0431\u0430\u043d\u043a\u0443 \u043f\u0440\u0438\u043c\u0435\u043d\u0438\u043b\u0438 \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044e  \u043d\u0435\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0439 \u0442\u0440\u043e\u0438\u0446\u044b  / \u042d\u043a\u043e\u043d\u043e\u043c\u0438\u043a\u0430 / \u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u0430\u044f \u0433\u0430\u0437\u0435\u0442\u0430",
+            "seendate": "20261122T190000Z",
+            "socialimage": "",
+            "domain": "ng.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.star.com.tr/ekonomi/cumhurbaskani-yardimcisi-yilmazdan-emekli-zammi-mesaji-amacimiz-enflasyon-uzeri-bir-iyilestirme-haber-2055360/",
+            "url_mobile": "https://m.star.com.tr/amp/ekonomi/cumhurbaskani-yardimcisi-yilmazdan-emekli-zammi-mesaji-amacimiz-enflasyon-uzeri-bir-iyilestirme-haber-2055360/",
+            "title": "Cumhurba\u00fekan\u00fd Yard\u00fdmc\u00fds\u00fd Y\u00fdlmazdan emekli zamm\u00fd mesaj\u00fd : Amac\u00fdm\u00fdz enflasyon \u00fczeri bir iyile\u00fetirme",
+            "seendate": "20261124T074500Z",
+            "socialimage": "https://imgs.stargazete.com/imgsdisk/2026/11/24/cumhurbaskani-yardimcisi--258_2-41.jpg",
+            "domain": "star.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.segye.com:443/newsView/20261126507219",
+            "url_mobile": "https://m.segye.com/ampView/20261126507219",
+            "title": "\ud55c\uc740 \uae30\uc900\uae08\ub9ac 3 . 25 % \ub85c \uc0c1\ud5a5 \u2026 \uace0\uc131\uc7a5 \u00b7 \uace0\ubb3c\uac00\uc5d0 \uc720\ub3d9\uc131 \uace0\uc090 \uc8d8\ub2e4",
+            "seendate": "20261126T043000Z",
+            "socialimage": "https://www.segye.com/content/image/2026/11/26/20261126510052.jpg",
+            "domain": "segye.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://vestikavkaza.ru/news/nacbank-kazahstana-ostavil-bez-izmenenij-bazovuu-stavku.html",
+            "url_mobile": "https://vestikavkaza.ru/amp/497425",
+            "title": "\u041d\u0430\u0446\u0431\u0430\u043d\u043a \u041a\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043d\u0430 \u043e\u0441\u0442\u0430\u0432\u0438\u043b \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439 \u0431\u0430\u0437\u043e\u0432\u0443\u044e \u0441\u0442\u0430\u0432\u043a\u0443",
+            "seendate": "20261204T110000Z",
+            "socialimage": "https://vestikavkaza.ru/upload/2026-12-04/17963712906b12735a51fea3.57716044.jpg",
+            "domain": "vestikavkaza.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.hankookilbo.com/news/article/A2026120211060001378",
+            "url_mobile": "https://www.hankookilbo.com/news/article/amp/A2026120211060001378",
+            "title": "\uc18c\ube44\uc790 \ubb3c\uac00 \uc11d \ub2ec\uc9f8 2 % \ub300 \ud6c4\ubc18 \u2026 \uac00\uacf5\uc2dd\ud488 1\ub144 \ub9cc \ucd5c\ub300 \ud3ed \uc0c1\uc2b9 - \uacbd\uc81c\u3163\ud55c\uad6d\uc77c\ubcf4",
+            "seendate": "20261202T033000Z",
+            "socialimage": "https://newsimg.hankookilbo.com/2026/12/02/73b956e8-590e-4997-a2da-1c92847ce88c.jpg",
+            "domain": "hankookilbo.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.businessworld.in/article/nomura-sees-60-chance-of-50-bps-rbi-rate-hike-635664",
+            "url_mobile": "",
+            "title": "Nomura Sees 60 % Chance of 50 - Bps RBI Rate Hike",
+            "seendate": "20261128T194500Z",
+            "socialimage": "https://static.businessworld.in/RBI40%20(1)_20260626170645_ogImage_35.jpg",
+            "domain": "businessworld.in",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611133930092244.html",
+            "url_mobile": "",
+            "title": "21\u8bc4\u8bba\u4e28\u7f8e\u56fd\u901a\u80c0\u60ef\u6027\u589e\u5f3a \uff0c \u52a0\u606f\u6982\u7387\u4e0a\u5347 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261113T004500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.finanzen.ch/nachrichten/zinsen/india-central-bank-surprises-with-50-bps-rate-hike-as-inflation-strengthens-1036823829",
+            "url_mobile": "",
+            "title": "India Central Bank Surprises With 50 Bps Rate Hike As Inflation Strengthens",
+            "seendate": "20261204T063000Z",
+            "socialimage": "",
+            "domain": "finanzen.ch",
+            "language": "English",
+            "sourcecountry": "Switzerland"
+          },
+          {
+            "url": "https://www.storm.mg/article/11184625",
+            "url_mobile": "",
+            "title": "\u8b66\u544a\u518d\u5347\u606f\u53ef\u80fd\u8b93\u5168\u7403\u7d93\u6fdf\u8870\u9000 \u6f58\u8208\u5ee3\u5834\u57fa\u91d1\u5275\u8fa6\u4eba \uff1a \u4e16\u754c\u5df2\u8207\u8a2d\u5b9a2 % \u901a\u81a8\u76ee\u6a19\u6642\u5927\u4e0d\u540c | \u8b1d\u99d2\u8565 | \u65b0\u805e",
+            "seendate": "20261124T071500Z",
+            "socialimage": "https://images.storm.mg/cloud/d48208352bcb1612e9d284a0f604b09bb920a333.jpg?url=s3%3A%2F%2Fnew-storm-public-resource%2Fgallery%2F2054588%2FXkZt69EDOk8mEXeXnWcvjZUChPNew7o7wt7vY3Gc.jpg&g=fp",
+            "domain": "storm.mg",
+            "language": "Chinese",
+            "sourcecountry": "Madagascar"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611203935948592.html",
+            "url_mobile": "",
+            "title": "\u65e5\u672c10\u6708\u6838\u5fc3\u901a\u80c0\u98d9\u5347\u81f3\u5e74\u5185\u6700\u9ad8 12\u6708\u52a0\u606f\u5df2\u7ecf\u677f\u4e0a\u9489\u9489 \uff1f _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261120T033000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LD064EVB05198NMR.html",
+            "url_mobile": "https://m.163.com/dy/article/LD064EVB05198NMR.html",
+            "title": "\u5f3a\u70c8\u6697\u793a12\u6708\u52a0\u606f \uff01 \u65e5\u672c\u592e\u884c\u884c\u957f\u8b66\u544a  \u6838\u5fc3CPI\u6216\u78343 % |cpi|\u8d27\u5e01\u653f\u7b56",
+            "seendate": "20261130T064500Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.vedomosti.ru/economics/news/2026/12/01/1416968-reshetnikov-rasskazal",
+            "url_mobile": "",
+            "title": "\u0420\u0435\u0448\u0435\u0442\u043d\u0438\u043a\u043e\u0432 \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u0430\u043b \u043e \u0444\u0430\u043a\u0442\u043e\u0440\u0430\u0445 , \u0432\u043b\u0438\u044f\u044e\u0449\u0438\u0445 \u043d\u0430 \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u044e",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://sharing.vedomosti.ru/1796123124/vedomosti.ru/economics/news/2026/12/01/1416968-reshetnikov-rasskazal.jpg",
+            "domain": "vedomosti.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.glas-slavonije.hr/novosti/ekonomija/2026/12/02/i-dalje-su-najvise-rasle-cijene-energije-i-usluga-801261/",
+            "url_mobile": "",
+            "title": "Novotny : Rast cijena dosegnuo je svojevrsni vrhunac , cijene ne\u0107e padati , ali ne\u0107e ni toliko brzo rasti",
+            "seendate": "20261202T063000Z",
+            "socialimage": "https://www.glas-slavonije.hr/media/2026/12/01/16142866/S-HN20261127104206-970.webp",
+            "domain": "glas-slavonije.hr",
+            "language": "Croatian",
+            "sourcecountry": "Croatia"
+          },
+          {
+            "url": "https://www.bostonherald.com/2026/11/22/ticker-key-inflation-report-due-this-week/",
+            "url_mobile": "",
+            "title": "Ticker : Key inflation report due this week",
+            "seendate": "20261122T223000Z",
+            "socialimage": "https://www.bostonherald.com/wp-content/uploads/2026/08/CTC-BIZ-INFLATION-CONSUMER-PRICES-FILEPIC-GET_264844973.jpg",
+            "domain": "bostonherald.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.elpais.com.uy/economia-y-mercado/bajar-la-meta-de-inflacion-es-momento",
+            "url_mobile": "",
+            "title": "Bajar la meta de inflaci\u00f3n : \u00bf es momento ? ",
+            "seendate": "20261116T081500Z",
+            "socialimage": "https://el-pais-uruguay-production-web.s3.us-east-1.amazonaws.com/brightspot/51/55/0dedc88849e4aa6331a208b40ff0/solapa.jpg",
+            "domain": "elpais.com.uy",
+            "language": "Spanish",
+            "sourcecountry": "Uruguay"
+          },
+          {
+            "url": "https://ktok.iheart.com/featured/ktok-top-stories/content/2026-12-03-oklahoma-paychecks-outpace-inflation-this-year/",
+            "url_mobile": "",
+            "title": "Oklahoma Paychecks Edge Out The Grinch | NewsRadio 1000 KTOK",
+            "seendate": "20261203T213000Z",
+            "socialimage": "https://i.iheart.com/v3/re/assets.getty/5f919eeb85fe21e085ff3e7d?ops=gravity(%22north%22),fit(1200,675),quality(65)",
+            "domain": "ktok.iheart.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.thedailystar.net/business/global-economy/news/india-hikes-rates-sharply-inflation-risks-mount-4353621",
+            "url_mobile": "",
+            "title": "India hikes rates sharply as inflation risks mount",
+            "seendate": "20261205T213000Z",
+            "socialimage": "",
+            "domain": "thedailystar.net",
+            "language": "English",
+            "sourcecountry": "Bangladesh"
+          },
+          {
+            "url": "https://www.beritasatu.com/ekonomi/3042448/ihsg-hari-ini-berpotensi-uji-level-support-5100",
+            "url_mobile": "",
+            "title": "IHSG Hari Ini Berpotensi Uji Level Support 5 . 100",
+            "seendate": "20261120T011500Z",
+            "socialimage": "https://img2.beritasatu.com/cache/beritasatu/960x620-w/2026/11/1794833723-4997x3334.webp",
+            "domain": "beritasatu.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://www.lesaffaires.com/bourse/economie/tiff-macklem-prevoit-une-inflation-inferieure-aux-previsions-doctobre/",
+            "url_mobile": "",
+            "title": "Tiff Macklem pr\u00e9voit une inflation inf\u00e9rieure aux pr\u00e9visions doctobre",
+            "seendate": "20261125T003000Z",
+            "socialimage": "",
+            "domain": "lesaffaires.com",
+            "language": "French",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://www.newspim.com/news/view/20261127000849",
+            "url_mobile": "https://m.newspim.com/news/view/20261127000849",
+            "title": "\u97d3 \uc7a5\uae30\uae08\ub9ac , \u7f8e \u00b7 G7\ubcf4\ub2e4 \ub354 \ub6f0\uc5c8\ub2e4 \u2026 \uc608\uc815\ucc98  \uad6d\ucc44 \uc218\uae09 \ubd80\ub2f4 \uc9c0\uc18d  ",
+            "seendate": "20261127T053000Z",
+            "socialimage": "https://img.newspim.com/news/2026/11/26/261126100512914_485_tc.jpg",
+            "domain": "newspim.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.duluthnewstribune.com/opinion/columns/pro-con-feds-numbers-show-trumps-tariffs-not-causing-inflation",
+            "url_mobile": "",
+            "title": "Pro / Con : Fed numbers show Trump tariffs not causing inflation",
+            "seendate": "20261129T193000Z",
+            "socialimage": "https://forum-communications-production-web.s3.us-west-2.amazonaws.com/brightspot/4b/95/85df0c574964a57cdb2713398358/113026-op-dnt-rechtoon.jpg",
+            "domain": "duluthnewstribune.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.ahaber.com.tr/yazarlar/faruk-erdem/2026/11/26/emekliye-yapilacak-zam-asgari-ucrete-yansiyacak",
+            "url_mobile": "",
+            "title": "Emekliye yap\u0131lacak zam asgari \u00fccrete yans\u0131yacak",
+            "seendate": "20261126T061500Z",
+            "socialimage": "https://iahbr.tmgrup.com.tr/2026/02/19/1771493349593.jpg",
+            "domain": "ahaber.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.kathimerini.gr/economy/564618961/plithoristiki-aposympiesi/",
+            "url_mobile": "",
+            "title": "\u03a0\u03bb\u03b7\u03b8\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ae \u03b1\u03c0\u03bf\u03c3\u03c5\u03bc\u03c0\u03af\u03b5\u03c3\u03b7",
+            "seendate": "20261128T094500Z",
+            "socialimage": "https://www.kathimerini.gr/wp-content/uploads/2026/11/swm-76b200d85ffc735bee72bbf068048a69_stockBORSE-1-1-1-1-1200x630.jpg",
+            "domain": "kathimerini.gr",
+            "language": "Greek",
+            "sourcecountry": "Greece"
+          },
+          {
+            "url": "https://www.elfinanciero.com.mx/economia/2026/11/19/salario-minimo-y-depreciacion-del-peso-amenazan-la-baja-de-la-inflacion-heath/",
+            "url_mobile": "",
+            "title": "Salario m\u00ednimo y depreciaci\u00f3n del peso amenazan la baja de la inflaci\u00f3n : Heath",
+            "seendate": "20261120T023000Z",
+            "socialimage": "https://www.elfinanciero.com.mx/resizer/v2/CK64DP77XVCSPDN2HC6GTVXXCI.jpg?smart=true&auth=a8620babc400f44c294004ca14709167c092ea70af6efa73ef86ba2948216a08",
+            "domain": "elfinanciero.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70254994-sinkt-die-inflationsrate-weiter-erste-zahlen-fuer-november-016.htm",
+            "url_mobile": "",
+            "title": "Sinkt die Inflationsrate weiter ? Erste Zahlen f\u00fcr November",
+            "seendate": "20261130T053000Z",
+            "socialimage": "https://www.finanznachrichten.de/content/g/fb.png",
+            "domain": "finanznachrichten.de",
+            "language": "German",
+            "sourcecountry": "Germany"
+          },
+          {
+            "url": "https://mebpersonel.com/meb-personel/25-30-ve-35-yillik-ogretmenlerin-2027-ocak-zammiyla-emekli-h144971.html",
+            "url_mobile": "",
+            "title": "25 , 30 ve 35 Y\u0131ll\u0131k \u00d6\u011fretmenlerin 2027 Ocak Zamm\u0131yla Emekli \u0130kramiyeleri Ne Kadar Olacak ? ",
+            "seendate": "20261129T103000Z",
+            "socialimage": "https://mebpersonel.com/d/news/62789.jpg",
+            "domain": "mebpersonel.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.newspim.com/news/view/20261201000580",
+            "url_mobile": "https://m.newspim.com/news/view/20261201000580",
+            "title": "\ubd81\ud55c \ubb3c\uac00 63 %\u00b7 \ud658\uc728 120 % \uae09\ub4f1 \u2026 \ud55c\uc740  \uacbd\uc81c\uad00\ub9ac\uccb4\uacc4 \uac1c\ud3b8 \uc601\ud5a5  ",
+            "seendate": "20261201T033000Z",
+            "socialimage": "https://img.newspim.com/news/2026/12/01/2612011103546710_540_tc.jpg",
+            "domain": "newspim.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.abc.es/economia/cuentas-corrientes/tercio-espanoles-puede-afrontar-gasto-imprevisto-inflacion-20261118012720-nt.html",
+            "url_mobile": "https://www.abc.es/economia/cuentas-corrientes/tercio-espanoles-puede-afrontar-gasto-imprevisto-inflacion-20261118012720-nt_amp.html",
+            "title": "Un tercio de los espa\u00f1oles no puede afrontar un gasto imprevisto con la inflaci\u00f3n al acecho",
+            "seendate": "20261118T011500Z",
+            "socialimage": "https://s1.abcstatics.com/abc/www/multimedia/economia/2026/11/18/factura-k4KC--1200x630@diario_abc.jpg",
+            "domain": "abc.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.koreatimes.com/article/11633000",
+            "url_mobile": "https://m.koreatimes.com/article/11633000",
+            "title": "\ubb3c\uac00 \ub6f0\ub294\ub370 \ud2b8\ub7fc\ud504 \uad00\uc138  \ubd80\ucc44\uc9c8 \u2026 \ucd5c\uc545 \uc2dc\uae30 \uacbd\uc81c\uc801 \uc790\ud574  ",
+            "seendate": "20261126T223000Z",
+            "socialimage": "https://wimg.koreatimes.com/news/cms/2026/11/26/news-a.v1.20261126.7234355e26904e379ef6801e4fc30d93_T1.jpg",
+            "domain": "koreatimes.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.livehindustan.com/business/8th-pay-commission-latest-will-higher-salaries-of-government-employees-fuel-inflation-201796378495808.html",
+            "url_mobile": "https://www.livehindustan.com/business/8th-pay-commission-latest-will-higher-salaries-of-government-employees-fuel-inflation-201796378495808.amp.html",
+            "title": "8\u0935\u0947\u0902 \u0935\u0947\u0924\u0928 \u0906\u092f\u094b\u0917 \u0915\u0947 \u092c\u093e\u0926 \u092e\u0939\u0902\u0917\u093e\u0908 \u0915\u093e \u0906\u090f\u0917\u093e \u0928\u092f\u093e \u0926\u094c\u0930 ? \u092c\u0922\u093c\u0940 \u0938\u0948\u0932\u0930\u0940 \u0938\u0947 RBI \u0915\u0940 \u092c\u0922\u093c\u0947\u0917\u0940 \u091f\u0947\u0902\u0936\u0928 ! ",
+            "seendate": "20261204T110000Z",
+            "socialimage": "",
+            "domain": "livehindustan.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://247wallst.com/personal-finance/2026/11/28/72-of-americans-55-and-older-answered-a-basic-inflation-question-correctly-unchanged-since-2021-among-adults-under-35-it-rose-from-34-to-44/",
+            "url_mobile": "",
+            "title": "72 % of Americans 55 and Older Answered a Basic Inflation Question Correctly , Unchanged Since 2021 . Among Adults Under 35 , It Rose From 34 % to 44 % ",
+            "seendate": "20261128T221500Z",
+            "socialimage": "https://247wallst.com/wp-content/uploads/2019/08/imageforentry22-sep.jpg",
+            "domain": "247wallst.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=02545286645649656&mediaCodeNo=257",
+            "url_mobile": "",
+            "title": "  \uae08\ub9ac\uc778\uc0c1 \ub05d\ub0ac\ub098 \ud588\ub354\ub2c8 \u2026 \ud55c\uc740 ,  \uc18d\ub3c4  \ube90\uc9c0\ub9cc \ucd94\uac00 \uc778\uc0c1 \uc5ec\uc9c0",
+            "seendate": "20261126T030000Z",
+            "socialimage": "https://image.edaily.co.kr/images/Photo/files/NP/S/2026/11/PS26112600658.jpg",
+            "domain": "edaily.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "http://news.cnfol.com/guojicaijing/20261203/32438205.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u4e0b\u5468\u52a0\u606f\u51e0\u6210\u5b9a\u5c40 \uff1f \u534e\u5c14\u8857\u5927\u4f6c\u63a5\u8fde\u8b66\u544a \uff1a \u6b64\u4e3e\u6216\u94f8\u6210\u5927\u9519 \uff01_ \u56fd\u9645\u8d22\u7ecf _ \u8d22\u7ecf _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261203T023000Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "news.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "http://fund.cnfol.com/jijindongtai/20261203/32438213.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u4e0b\u5468\u52a0\u606f\u51e0\u6210\u5b9a\u5c40 \uff1f \u534e\u5c14\u8857\u5927\u4f6c\u63a5\u8fde\u8b66\u544a \uff1a \u6b64\u4e3e\u6216\u94f8\u6210\u5927\u9519 \uff01_ \u57fa\u91d1\u52a8\u6001 _ \u57fa\u91d1 _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261203T023000Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "fund.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://bdnews24.com/bangladesh/5xfjmib4ef",
+            "url_mobile": "",
+            "title": "Bangladesh faces South Asia highest food insecurity risk : World Bank",
+            "seendate": "20261130T213000Z",
+            "socialimage": "https://media.assettype.com/bdnews24-english/2026-08-19/v2z58b9u/bdnews24_default_social_strip.jpg",
+            "domain": "bdnews24.com",
+            "language": "English",
+            "sourcecountry": "Bangladesh"
+          },
+          {
+            "url": "https://www.orlandosentinel.com/2026/11/13/wholesale-inflation-declined-october/",
+            "url_mobile": "",
+            "title": "Wholesale inflation declined in October yet remains elevated",
+            "seendate": "20261113T180000Z",
+            "socialimage": "https://www.orlandosentinel.com/wp-content/uploads/2026/11/Producer_Prices_91358-2.jpg",
+            "domain": "orlandosentinel.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261212000247.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u8054\u50a8\u518d\u52a0\u606f\u540e \u53e4\u5c14\u65af\u6bd4\u62c5\u5fc3\u5e94\u5bf9\u901a\u80c0\u7684\u6b65\u4f10\u4ecd\u53ef\u80fd\u843d\u540e - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://punchng.com/single-digit-test-of-dropping-inflation/",
+            "url_mobile": "https://punchng.com/single-digit-test-of-dropping-inflation/?amp",
+            "title": "Single - digit inflation : Nigeria test after 14 . 06 % October",
+            "seendate": "20261123T033000Z",
+            "socialimage": "",
+            "domain": "punchng.com",
+            "language": "English",
+            "sourcecountry": "Nigeria"
+          },
+          {
+            "url": "https://www.zeri.info/ekonomia/647297/gjendja-ekonomike-inflacioni-rendon-jeten-e-qytetareve/",
+            "url_mobile": "https://zeri.info/amp/index.php?id=647297",
+            "title": "Gjendja ekonomike : Inflacioni r\u00ebndon jet\u00ebn e qytetar\u00ebve",
+            "seendate": "20261122T223000Z",
+            "socialimage": "https://zeri.info/uploads/zeri.info/images/2026/November/19/auto_auto_auto_auto_market-inflacion1676968524176397356917733462071795118244.jpg",
+            "domain": "zeri.info",
+            "language": "Albanian",
+            "sourcecountry": "Kosovo"
+          },
+          {
+            "url": "https://www.philstar.com/business/2026/11/12/2569657/philippines-faces-difficult-mix-high-inflation-sluggish-growth-bsp",
+            "url_mobile": "https://www.philstar.com/business/2026/11/12/2569657/philippines-faces-difficult-mix-high-inflation-sluggish-growth-bsp/amp/",
+            "title": "Philippines faces difficult mix of high inflation , sluggish growth \u00e2\u20ac  BSP",
+            "seendate": "20261112T034500Z",
+            "socialimage": "https://media.philstar.com/photos/2026/03/06/12_2026-03-06_22-28-07.jpg",
+            "domain": "philstar.com",
+            "language": "English",
+            "sourcecountry": "Philippines"
+          },
+          {
+            "url": "https://www.sabah.com.tr/yazarlar/ozlemdoganer/2026/11/30/yilin-son-ayina-nasil-giriyoruz",
+            "url_mobile": "https://www.sabah.com.tr/yazarlar/ozlemdoganer/2026/11/30/yilin-son-ayina-nasil-giriyoruz/amp",
+            "title": "Y\u0131l\u0131n son ay\u0131na nas\u0131l giriyoruz ? - \u00d6ZLEM DO\u011eANER",
+            "seendate": "20261130T043000Z",
+            "socialimage": "https://isbh.tmgrup.com.tr/sbh/2023/06/01/1685615314516.jpg",
+            "domain": "sabah.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://lenta.ru/news/2026/12/04/khvatit/",
+            "url_mobile": "https://lenta.ru/news/2026/12/04/khvatit/amp/",
+            "title": "\u0412 \u0426\u0435\u043d\u0442\u0440\u043e\u0431\u0430\u043d\u043a\u0435 \u043f\u043e\u043f\u0440\u043e\u0441\u0438\u043b\u0438 \u0438\u0437\u0431\u0430\u0432\u0438\u0442\u044c \u0438\u0445 \u043e\u0442 \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432 \u043f\u043e \u0441\u0442\u0430\u0432\u043a\u0435",
+            "seendate": "20261204T110000Z",
+            "socialimage": "",
+            "domain": "lenta.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.smh.com.au/business/markets/focus-on-inflation-or-the-ai-boom-fed-s-good-family-fight-could-turn-ugly-20261201-p61in3.html",
+            "url_mobile": "",
+            "title": "Focus on inflation , or the AI boom ? Fed  good family fight  could turn ugly",
+            "seendate": "20261201T013000Z",
+            "socialimage": "https://static.ffx.io/images/$zoom_0.7037%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_267%2C$y_42/t_crop_custom/q_86%2Cf_auto/t_metro_opinion_no_age_social_wm/bac21869d1a21bcb2e37542d68e5d1fb8d4f9360",
+            "domain": "smh.com.au",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://www.bhaskar.com/g/business/news/rbi-monetary-policy-decision-repo-rate-hike-sanjay-malhotra-139879633.html",
+            "url_mobile": "https://www.bhaskar.com/amp/g/business/news/rbi-monetary-policy-decision-repo-rate-hike-sanjay-malhotra-139879633.html",
+            "title": "RBI \u0932\u0917\u093e\u0924\u093e\u0930 \u0926\u0942\u0938\u0930\u0940 \u092c\u0948\u0920\u0915 \u092e\u0947\u0902 \u092c\u0922\u093c\u093e \u0938\u0915\u0924\u093e \u0939\u0948 \u092c\u094d\u092f\u093e\u091c \u0926\u0930 : \u0938\u0941\u092c\u0939 10 \u092c\u091c\u0947 \u0906\u090f\u0917\u093e \u092b\u0948\u0938\u0932\u093e ; \u0930\u0947\u092a\u094b \u0930\u0947\u091f 5 . 75 % \u092a\u0939\u0941\u0902\u091a\u0928\u0947 \u0915\u093e \u0905\u0928\u0941\u092e\u093e\u0928 , \u092e\u0939\u0902\u0917\u093e\u0908 \u0905\u0939\u092e \u0935\u091c\u0939 - RBI Monetary Policy Decision | Repo Rate Hike Likely",
+            "seendate": "20261204T023000Z",
+            "socialimage": "",
+            "domain": "bhaskar.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/finanza/dettaglio/macroeconomia-agenda-settimanale-e-rilevanza-dei-market-movers-2-nRC_20112026_2000_628917094.html",
+            "url_mobile": "",
+            "title": "Macroeconomia : agenda settimanale e rilevanza dei market movers - 2 - ",
+            "seendate": "20261121T003000Z",
+            "socialimage": "",
+            "domain": "borsaitaliana.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          },
+          {
+            "url": "https://zdnet.co.kr/view/?no=20261126125222",
+            "url_mobile": "",
+            "title": "\uc2e0\ud604\uc1a1 \ud55c\uc740 \ucd1d\uc7ac , \ucd94\uac00 \uae08\ub9ac\uc778\uc0c1 \uc2dc\uc0ac \u2026 \ubb3c\uac00 \uc548\uc815 \ud655\uc2e0 \ub4e4 \ub54c\uae4c\uc9c0  ",
+            "seendate": "20261126T041500Z",
+            "socialimage": "https://image.zdnet.co.kr/2026/11/26/79a18d43e421d17d1f78f982931821b6.jpg",
+            "domain": "zdnet.co.kr",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.memurlar.net/haber/1185508/imf-turkiye-kararli-politikalarla-enflasyon-riskini-sinirladi.html",
+            "url_mobile": "",
+            "title": "IMF : T\u00fcrkiye , Kararl\u00fd Politikalarla Enflasyon Riskini S\u00fdn\u00fdrlad\u00fd",
+            "seendate": "20261128T104500Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1185508/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://vnexpress.net/gia-vang-the-gioi-tang-tro-lai-sau-khi-mat-moc-3-500-usd-5148917.html",
+            "url_mobile": "",
+            "title": "Gi\u00e1 v\u00e0ng h\u00f4m nay ng\u00e0y 25 / 11 : Gi\u00e1 v\u00e0ng th\u1ebf gi\u1edbi m\u1ea5t m\u1ed1c 3 . 500 USD",
+            "seendate": "20261126T024500Z",
+            "socialimage": "https://vcdn1-kinhdoanh.vnecdn.net/2026/11/25/goldsilverreuters-1795617944-7061-1795617954.jpg?&q=100&dpr=1&fit=crop&s=tQM8zAX6SodtmejXWGdH-g",
+            "domain": "vnexpress.net",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.sozcu.com.tr/imfden-turkiyeye-aciklamasi-p385004",
+            "url_mobile": "https://www.sozcu.com.tr/amp/imfden-turkiyeye-aciklamasi-p385004",
+            "title": "IMFden T\u00fcrkiyeye a\u00e7\u0131klamas\u0131",
+            "seendate": "20261128T014500Z",
+            "socialimage": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/11/s14muratsonfotoimfjpgdtdorp6buuoo3xuvkjxkqjpg-5OfGttyjSUaIYu0OfXyBjw.jpg?&mode=crop&scale=both",
+            "domain": "sozcu.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.bfmtv.com/economie/international/les-produits-alimentaires-coutent-de-plus-en-plus-cher-au-japon-l-inflation-accelere-legerement-a-2-2-en-octobre_AD-202611200148.html",
+            "url_mobile": "",
+            "title": "Les produits alimentaires co\u00fbtent de plus en plus cher : au Japon , linflation acc\u00e9l\u00e8re l\u00e9g\u00e8rement \u00e0 2 , 2 % en octobre",
+            "seendate": "20261120T054500Z",
+            "socialimage": "https://io-fsly-bfmtv.cdn.nextradiotv.com/h1KwWMlUheZdtozsEhEos7RgCpI=/0x106:2048x1258/2048x0/images/Japon-drapeau-2124658.jpg",
+            "domain": "bfmtv.com",
+            "language": "French",
+            "sourcecountry": "France"
+          },
+          {
+            "url": "https://wallstreetcn.com/articles/3786802",
+            "url_mobile": "",
+            "title": "\u5371\u673a\u9891\u53d1\u4e4b\u9645 \uff0c \u6b27\u6d32\u592e\u884c\u65b0\u9886\u5bfc\u5c42\u6d6e\u73b0 \uff1a \u9e3d\u6d3e\u8001\u5c06 \u3001 \u91d1\u878d\u5b66\u8005\u4e0e\u5e02\u573a\u4e13\u5bb6\u5c06\u5982\u4f55\u5e94\u5bf9\u4e0b\u4e00\u573a\u98ce\u66b4 \uff1f ",
+            "seendate": "20261126T221500Z",
+            "socialimage": "https://wpimg-wscn.awtmt.com/b9b7bda2-f0b2-4e07-88f5-e80b1a7c96a0.png",
+            "domain": "wallstreetcn.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.indiainfoline.com/news/economy/rbi-hikes-repo-rate-by-50-basis-points-key-highlights-inflation-and-home-loan-emi-impact",
+            "url_mobile": "",
+            "title": "RBI Hikes Repo Rate by 50 Basis Points : Key Highlights , Inflation and Home Loan EMI Impact",
+            "seendate": "20261204T063000Z",
+            "socialimage": "https://iiflcapprodinfolinestg.blob.core.windows.net/uploads/2025/08/RBI-policy-and-interest-rates-primer-768x432.jpg?wsr",
+            "domain": "indiainfoline.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.inewsgr.com/379/sti-vouli-o-neos-proypologismos-sto-4-o-plithorismos-sto-23-o-pichis-tis-anaptyxis.htm",
+            "url_mobile": "https://www.inewsgr.com/379/sti-vouli-o-neos-proypologismos-sto-4-o-plithorismos-sto-23-o-pichis-tis-anaptyxis.htm.amp",
+            "title": "\u03a3\u03c4\u03b7 \u0392\u03bf\u03c5\u03bb\u03ae \u03bf \u03bd\u03ad\u03bf\u03c2 \u03c0\u03c1\u03bf\u03cb\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03cc\u03c2 : \u03a3\u03c4\u03bf 4 % \u03bf \u03c0\u03bb\u03b7\u03b8\u03c9\u03c1\u03b9\u03c3\u03bc\u03cc\u03c2 , \u03c3\u03c4\u03bf 2 , 3 % \u03bf \u03c0\u03ae\u03c7\u03b7\u03c2 \u03c4\u03b7\u03c2 \u03b1\u03bd\u03ac\u03c0\u03c4\u03c5\u03be\u03b7\u03c2",
+            "seendate": "20261120T064500Z",
+            "socialimage": "https://images32.inewsgr.com/6087/60876935/1.jpg",
+            "domain": "inewsgr.com",
+            "language": "Greek",
+            "sourcecountry": "Greece"
+          },
+          {
+            "url": "https://www.prensalibre.com/economia/guatemala-cerrara-el-2026-con-una-tasa-de-interes-lider-de-3-50-y-una-inflacion-proyectada-de-4-25/",
+            "url_mobile": "",
+            "title": "Guatemala cerrar\u00e1 el 2026 con una tasa de inter\u00e9s l\u00edder de 3 . 50 % y una inflaci\u00f3n proyectada de 4 . 25 % ",
+            "seendate": "20261126T030000Z",
+            "socialimage": "https://www.prensalibre.com/wp-content/uploads/2026/11/Eddy-Carpio-Sam-Tasa-lider.jpeg",
+            "domain": "prensalibre.com",
+            "language": "Spanish",
+            "sourcecountry": "Guatemala"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611243938324419.html",
+            "url_mobile": "",
+            "title": "\u9ec4\u4ec1\u52cb\u56de\u5f52\u540e \u7f8e\u8054\u50a812\u6708\u66b4\u529b\u52a0\u606f\u53ef\u80fd\u6027\u6084\u7136\u6d6e\u73b0 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261124T063000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.afr.com/politics/federal/labor-s-consultant-cuts-swamped-by-wages-blowout-20261124-p61g9s",
+            "url_mobile": "",
+            "title": "Albanese government budget blowout in public service wages is casting doubt on inflation - taming savings",
+            "seendate": "20261124T221500Z",
+            "socialimage": "https://static.ffx.io/images/$zoom_0.7304%2C$multiply_2%2C$ratio_1.777778%2C$width_1059%2C$x_665%2C$y_0/t_crop_custom/c_scale%2Cw_800%2Cq_88%2Cf_jpg/t_afr_no_label_no_age_social_wm/0a80d879f13e2aa33fd2540255c05327d27ba12e",
+            "domain": "afr.com",
+            "language": "English",
+            "sourcecountry": "Australia"
+          },
+          {
+            "url": "https://manado.antaranews.com/berita/328759/bi-harap-pemerintah-kembangkan-bumd-pangan-jaga-inflasi-sulut",
+            "url_mobile": "https://manado.antaranews.com/amp/berita/328759/bi-harap-pemerintah-kembangkan-bumd-pangan-jaga-inflasi-sulut",
+            "title": "BI harap pemerintah kembangkan BUMD pangan jaga inflasi Sulut",
+            "seendate": "20261203T233000Z",
+            "socialimage": "https://cdn.antaranews.com/cache/1200x800/2026/12/03/Resize_20260831_154859_9074.jpg",
+            "domain": "manado.antaranews.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://glavcom.ua/country/incidents/natsbank-pridbav-korporativnij-dostup-do-chatgpt-za-63-tis-1157792.html",
+            "url_mobile": "https://glavcom.ua/amp/country/incidents/natsbank-pridbav-korporativnij-dostup-do-chatgpt-za-63-tis-1157792.html",
+            "title": "\u041d\u0430\u0446\u0431\u0430\u043d\u043a \u043f\u0440\u0438\u0434\u0431\u0430\u0432 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u0438\u0439 \u0434\u043e\u0441\u0442\u0443\u043f \u0434\u043e ChatGPT \u0437\u0430 $63 \u0442\u0438\u0441 . ",
+            "seendate": "20261124T213000Z",
+            "socialimage": "",
+            "domain": "glavcom.ua",
+            "language": "Ukrainian",
+            "sourcecountry": "Ukraine"
+          },
+          {
+            "url": "https://www.inewsgr.com/500/i-germania-vlepei-anagkastiki-afxisi-epitokion-apo-tin-ekt-ton-dekemvrio.htm",
+            "url_mobile": "https://www.inewsgr.com/500/i-germania-vlepei-anagkastiki-afxisi-epitokion-apo-tin-ekt-ton-dekemvrio.htm.amp",
+            "title": "\u0397 \u0393\u03b5\u03c1\u03bc\u03b1\u03bd\u03af\u03b1 \u03b2\u03bb\u03ad\u03c0\u03b5\u03b9 \u00ab \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03ae \u00bb \u03b1\u03cd\u03be\u03b7\u03c3\u03b7 \u03b5\u03c0\u03b9\u03c4\u03bf\u03ba\u03af\u03c9\u03bd \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u0395\u039a\u03a4 \u03c4\u03bf\u03bd \u0394\u03b5\u03ba\u03ad\u03bc\u03b2\u03c1\u03b9\u03bf",
+            "seendate": "20261127T223000Z",
+            "socialimage": "https://images32.inewsgr.com/6094/60942405/1.jpg",
+            "domain": "inewsgr.com",
+            "language": "Greek",
+            "sourcecountry": "Greece"
+          },
+          {
+            "url": "https://biz.chosun.com/international/international_general/2026/12/10/SD3YMGGRMNEGRP4FYREE2CBWFI/",
+            "url_mobile": "https://biz.chosun.com/international/international_general/2026/12/10/SD3YMGGRMNEGRP4FYREE2CBWFI/?outputType=amp",
+            "title": "\uae08\ub9ac \uc778\uc0c1 \ub2a6\uc5c8\ub2e4\ub294 \uc9c0\uc801\uc5d0 \u2026 \uc6cc\uc2dc  \uc778\ud50c\ub808\uc774\uc158 \ub0ae\ucd9c \uc900\ube44\ub410\ub2e4  ",
+            "seendate": "20261209T234500Z",
+            "socialimage": "https://biz.chosun.com/resizer/v2/CU7T6JKODBMTPAM7VRRCR3Z2OM.jpg?auth=4447c1e24ec18ee6fbcf8d3f26385096dc9f1042752dce64bb319d2510baa35a&smart=true",
+            "domain": "biz.chosun.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.kibrispostasi.com/c50-EKONOMI/n621169-ecb-tutanaklarinda-kalici-enflasyon-baskisi-uyarisi",
+            "url_mobile": "",
+            "title": "ECB tutanaklar\u0131nda  kal\u0131c\u0131 enflasyon bask\u0131s\u0131  uyar\u0131s\u0131",
+            "seendate": "20261126T194500Z",
+            "socialimage": "https://www.kibrispostasi.com/upload/news/v/v2/v2ekonomiaa_1673526140.jpg",
+            "domain": "kibrispostasi.com",
+            "language": "Turkish",
+            "sourcecountry": "Cyprus"
+          },
+          {
+            "url": "https://www.memurlar.net/haber/1186088/ekonomi-gundemi-yogun-emekli-ve-asgari-ucret-one-cikiyor.html",
+            "url_mobile": "",
+            "title": "Ekonomi G\u00fcndemi Yo\u00f0un : Emekli Ve Asgari \u00dccret \u00d6ne k\u00fdyor",
+            "seendate": "20261204T063000Z",
+            "socialimage": "https://www.memurlar.net/common/news/images/1186088/headline.jpg",
+            "domain": "memurlar.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611253939368857.html",
+            "url_mobile": "",
+            "title": "\u6fb3\u5927\u5229\u4e9a10\u6708CPI\u540c\u6bd4\u4e0a\u6da84 . 9 % \u8d85\u51fa\u5e02\u573a\u9884\u671f _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261125T024500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://baomoi.com/my-lam-phat-tang-len-3-8-trong-thang-10-2026-c56602790.epi",
+            "url_mobile": "",
+            "title": "M\u1ef9 : L\u1ea1m ph\u00e1t t\u0103ng l\u00ean 3 , 8 % trong th\u00e1ng 10 / 2026",
+            "seendate": "20261126T031500Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_11_26_294_56602790/7a75ab233568dc368579.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.libyaakhbar.com/libya-news/2928868.html",
+            "url_mobile": "",
+            "title": "\u0623\u0633\u062a\u0627\u0630 \u0627\u0642\u062a\u0635\u0627\u062f \u064a\u062d\u0630\u0631 \u0645\u0646 \u0627\u062a\u0633\u0627\u0639 \u0627\u0644\u0641\u062c\u0648\u0629 \u0628\u064a\u0646 \u0627\u0644\u062f\u062e\u0644 \u0648\u062a\u0643\u0627\u0644\u064a\u0641 \u0627\u0644\u0645\u0639\u064a\u0634\u0629",
+            "seendate": "20261129T121500Z",
+            "socialimage": "https://www.libyaakhbar.com/wp-content/uploads/2026/11/1795952363_prices2.jpg",
+            "domain": "libyaakhbar.com",
+            "language": "Arabic",
+            "sourcecountry": "Libya"
+          },
+          {
+            "url": "https://aa.com.tr/en/economy/eyes-turn-to-fed-rate-decision-after-surprise-us-job-losses/4148756",
+            "url_mobile": "",
+            "title": "Eyes turn to Fed rate decision after surprise US job losses",
+            "seendate": "20261205T123000Z",
+            "socialimage": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_bb157c9bdb7a1b3318677280b6719a84.jpg",
+            "domain": "aa.com.tr",
+            "language": "English",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.livehindustan.com/business/rbi-mpc-live-fear-of-an-increase-in-your-emi-repo-rate-expected-to-rise-by-50-basis-points-201796349264695.html",
+            "url_mobile": "https://www.livehindustan.com/business/rbi-mpc-live-fear-of-an-increase-in-your-emi-repo-rate-expected-to-rise-by-50-basis-points-201796349264695.amp.html",
+            "title": "RBI MPC : \u0906\u092a\u0915\u0940 EMI \u092c\u0922\u093c\u0928\u0947 \u0915\u0940 \u0906\u0936\u0902\u0915\u093e ? \u0930\u0947\u092a\u094b \u0930\u0947\u091f 50 \u092c\u0947\u0938\u093f\u0938 \u092a\u0949\u0907\u0902\u091f \u092c\u0922\u093c\u093e \u0938\u0915\u0924\u093e \u0939\u0948 \u0930\u093f\u091c\u0930\u094d\u0935 \u092c\u0948\u0902\u0915 , Business Hindi News",
+            "seendate": "20261204T033000Z",
+            "socialimage": "",
+            "domain": "livehindustan.com",
+            "language": "Hindi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.yeniasir.com.tr/ekonomi/2026/11/26/asgari-ucret-zamminda-4-formul",
+            "url_mobile": "",
+            "title": "Asgari \u00fccret zamm\u0131nda 4 form\u00fcl",
+            "seendate": "20261126T041500Z",
+            "socialimage": "https://iysr.tmgrup.com.tr/2026/11/25/asgari-ucret-zamminda-4-formul-1795632245203.jpeg",
+            "domain": "yeniasir.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.arthosuchak.com/archives/984510/%E0%A6%AE%E0%A7%82%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%B8%E0%A7%8D%E0%A6%AB%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%B0-%E0%A6%9A%E0%A6%BE%E0%A6%AA%E0%A7%87-%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%BF%E0%A6%95/",
+            "url_mobile": "",
+            "title": "\u09ae\u09c2\u09b2\u09cd\u09af\u09b8\u09cd\u09ab\u09c0\u09a4\u09bf\u09b0 \u099a\u09be\u09aa\u09c7 \u09b6\u09cd\u09b0\u09ae\u09bf\u0995\u09a6\u09c7\u09b0 \u09ac\u09bf\u0995\u09cd\u09b7\u09cb\u09ad \u0993 \u0985\u09b8\u09a8\u09cd\u09a4\u09cb\u09b7 \u09ac\u09be\u09dc\u099b\u09c7 : \u0985\u09b0\u09cd\u09a5\u09ae\u09a8\u09cd\u09a4\u09cd\u09b0\u09c0",
+            "seendate": "20261128T153000Z",
+            "socialimage": "https://www.arthosuchak.com/wp-content/uploads/2026/05/Finance-minister-Amir-Khashru.jpg",
+            "domain": "arthosuchak.com",
+            "language": "Bengali",
+            "sourcecountry": "Bangladesh"
+          },
+          {
+            "url": "https://www.bursadabugun.com/haber/market-posetlerinde-fiyat-degisikligi-kapida-iste-konusulan-yeni-ucret-1967417.html",
+            "url_mobile": "https://m.bursadabugun.com/haber/amp-market-posetlerinde-fiyat-degisikligi-kapida-iste-konusulan-yeni-ucret-1967417.html",
+            "title": "Market po\u015fetlerinde fiyat de\u011fi\u015fikli\u011fi kap\u0131da ! \u0130\u015fte konu\u015fulan yeni \u00fccret",
+            "seendate": "20261130T223000Z",
+            "socialimage": "https://images.bursadabugun.com/haber/2026/11/30/1967417-market-posetlerinde-fiyat-degisikligi-kapida-iste-konusulan-yeni-ucret-6b0ddd3c16739.webp",
+            "domain": "bursadabugun.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.businessworld.in/article/inflationary-pressures-spread-across-states-consumer-categories-rbi-paper-635236",
+            "url_mobile": "",
+            "title": "Inflationary Pressures Spread Across States , Consumer Categories : RBI Paper",
+            "seendate": "20261126T054500Z",
+            "socialimage": "https://static.businessworld.in/1692287082_0EAp3R_inflation.png",
+            "domain": "businessworld.in",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611253938902416.html",
+            "url_mobile": "",
+            "title": "\u6cb9\u4ef7\u56de\u843d\u4e3b\u5bfc\u503a\u5e02\u60c5\u7eea \u7f8e\u503a\u6536\u76ca\u7387\u66f2\u7ebf\u8d70\u52bf\u7ee7\u7eed _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261125T011500Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202612023945170874.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u901a\u80c0\u6216\u5df2\u89c1\u9876 \uff1f \u963f\u6ce2\u7f57\u9996\u5e2d  \u6495\u62a5\u544a \uff1a \u7f8e\u8054\u50a8\u4e0b\u5468\u52a0\u606f\u6050\u72af\u9519 \uff01 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261202T030000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://avn.info.ve/presidente-del-bcv-reitera-desaceleracion-de-la-inflacion-en-venezuela/",
+            "url_mobile": "",
+            "title": "Presidente del BCV reitera desaceleraci\u00f3n de la inflaci\u00f3n en Venezuela - Agencia Venezolana de Noticias",
+            "seendate": "20261204T033000Z",
+            "socialimage": "https://avn.info.ve/wp-content/uploads/2026/12/IMG_8003.jpeg",
+            "domain": "avn.info.ve",
+            "language": "Spanish",
+            "sourcecountry": "Venezuela"
+          },
+          {
+            "url": "https://www.haberler.com/ekonomi/dolar-tl-gune-yukselisle-basladi-50-2570-20419214-haberi/",
+            "url_mobile": "https://www.haberler.com/amp/dolar-tl-gune-yukselisle-basladi-50-2570-20419214-haberi/",
+            "title": "Dolar / TL g\u00fcne y\u00fckseli\u015fle ba\u015flad\u0131 , 50 , 2570 seviyesinden i\u015flem g\u00f6r\u00fcyor",
+            "seendate": "20261112T064500Z",
+            "socialimage": "",
+            "domain": "haberler.com",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.aa.com.tr/tr/ekonomi/almanya-da-ithalat-fiyatlarinda-enerji-maliyetlerinin-etkisiyle-4-yilin-en-hizli-artisi-goruldu/4143347",
+            "url_mobile": "",
+            "title": "Almanyada ithalat fiyatlar\u0131nda enerji maliyetlerinin etkisiyle 4 y\u0131l\u0131n en h\u0131zl\u0131 art\u0131\u015f\u0131 g\u00f6r\u00fcld\u00fc",
+            "seendate": "20261130T214500Z",
+            "socialimage": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_b20d4445ec654c4d2570b0235ae154cf.jpg",
+            "domain": "aa.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.tarunbharat.com/aap-mhargai-mukti-yatra-cuncolim-shabu-babani-dessai-valmiki-naik/",
+            "url_mobile": "https://m.tarunbharat.com/article/aap-mhargai-mukti-yatra-cuncolim-shabu-babani-dessai-valmiki-naik/1658743/amp",
+            "title": "\u0915\u0941\u0902\u0915\u0933\u094d\u0933\u0940\u0924  \u0906\u092a  \u091a\u094d\u092f\u093e \u092e\u0939\u093e\u0917\u093e\u0908 \u092e\u0941\u0915\u094d\u0924\u0940 \u092f\u093e\u0924\u094d\u0930\u0947\u0932\u093e \u092a\u094d\u0930\u093e\u0930\u0902\u092d ; \u0938\u094d\u0935\u093e\u0924\u0902\u0924\u094d\u0930\u094d\u092f\u0938\u0948\u0928\u093f\u0915 \u0936\u093e\u092c\u0942 \u092c\u093e\u092c\u0923\u0940 \u0926\u0947\u0938\u093e\u0908 \u092f\u093e\u0902\u0928\u093e \u0905\u092d\u093f\u0935\u093e\u0926\u0928",
+            "seendate": "20261128T151500Z",
+            "socialimage": "https://www-tarunbharat-com.imagibyte.sortdcdn.net/wp-content/uploads/2026/11/927895131_1487688706610971_434130764551613363_n.jpg",
+            "domain": "tarunbharat.com",
+            "language": "Marathi",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.sozcu.com.tr/emekli-maaslari-ve-bayram-ikramiyesi-icin-masadaki-dort-yeni-senaryo-p382922",
+            "url_mobile": "https://www.sozcu.com.tr/amp/emekli-maaslari-ve-bayram-ikramiyesi-icin-masadaki-dort-yeni-senaryo-p382922",
+            "title": "Emekli maa\u015flar\u0131 ve bayram ikramiyesi i\u00e7in masadaki d\u00f6rt yeni senaryo",
+            "seendate": "20261120T061500Z",
+            "socialimage": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/11/emekli-maasijpg-328sJctzUE6Pyb35x_yPtg.jpg?&mode=crop&scale=both",
+            "domain": "sozcu.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.ibtimes.co.uk/netizens-brand-trump-compulsive-liar-over-inflation-claim-new-tariffs-target-14-economies-1835369",
+            "url_mobile": "",
+            "title": "Netizens Brand Trump a  Compulsive Liar  Over Inflation Claim as New Tariffs Target 14 Economies",
+            "seendate": "20261128T144500Z",
+            "socialimage": "https://d.ibtimes.co.uk/en/full/1844019/donald-trump.png",
+            "domain": "ibtimes.co.uk",
+            "language": "English",
+            "sourcecountry": "United Kingdom"
+          },
+          {
+            "url": "https://tienphong.vn/bo-truong-tai-chinh-thong-tin-ve-muc-thue-hang-xuat-my-post1898552.tpo",
+            "url_mobile": "",
+            "title": "B\u1ed9 tr\u01b0\u1edfng T\u00e0i ch\u00ednh th\u00f4ng tin v\u1ec1 m\u1ee9c thu\u1ebf h\u00e0ng xu\u1ea5t M\u1ef9",
+            "seendate": "20261129T103000Z",
+            "socialimage": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiyz5sK8LKQJrX7TxZolh0inl_PuFidIQiyRaAYGsp8IP-/bt3.jpg.webp",
+            "domain": "tienphong.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "http://www.zerohedge.com/markets/lacalle-december-hike-would-be-stubbornness-disguised-credibility",
+            "url_mobile": "",
+            "title": "Lacalle : A December Hike Would Be  Stubbornness Disguised As Credibility  ",
+            "seendate": "20261128T173000Z",
+            "socialimage": "https://cms.zerohedge.com/sites/default/files/styles/16_9_max_700/public/2026-11/6059-1-id6088487-Kevin-Warsh-GettyImages-2295045438-1080x720.jpg?itok=7V3eJoGL",
+            "domain": "zerohedge.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.zerohedge.com/markets/lacalle-december-hike-would-be-stubbornness-disguised-credibility",
+            "url_mobile": "",
+            "title": "Lacalle : A December Hike Would Be  Stubbornness Disguised As Credibility  ",
+            "seendate": "20261128T181500Z",
+            "socialimage": "https://cms.zerohedge.com/sites/default/files/styles/16_9_max_700/public/2026-11/6059-1-id6088487-Kevin-Warsh-GettyImages-2295045438-1080x720.jpg?itok=7V3eJoGL",
+            "domain": "zerohedge.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/avro-bolgesinde-yillik-enflasyon-kasimda-yuzde-3-7-oldu-7711818",
+            "url_mobile": "",
+            "title": "Avro B\u00f6lgesinde y\u0131ll\u0131k enflasyon kas\u0131mda y\u00fczde 3 , 7 oldu",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://image.milimaj.com/i/milliyet/75/0x0/6b0ea1c8c00aca18cb4b2dfb.jpg",
+            "domain": "uzmanpara.milliyet.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://1prime.ru/20261208/tsb-875868659.html",
+            "url_mobile": "",
+            "title": "\u0418\u043d\u0444\u043b\u044f\u0446\u0438\u043e\u043d\u043d\u044b\u0435 \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u044f \u0440\u043e\u0441\u0441\u0438\u044f\u043d \u043f\u043e\u043a\u0430 \u043e\u0449\u0443\u0442\u0438\u043c\u043e \u043d\u0435 \u0441\u043d\u0438\u0436\u0430\u044e\u0442\u0441\u044f , \u0437\u0430\u044f\u0432\u0438\u043b\u0438 \u0432 \u0426\u0411",
+            "seendate": "20261208T171500Z",
+            "socialimage": "https://img.cdn1prime.ru/images/sharing/article/rus/875868659.jpg",
+            "domain": "1prime.ru",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-10/doc-inkcsifz3680149.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fdCPI\u81ea7\u6708\u4ee5\u6765\u9996\u6b21\u5168\u9762\u7b26\u5408\u9884\u671f \uff0c \u4f46\u7f8e\u8054\u50a8\u52a0\u606f\u8def\u5f84\u6599\u96be\u6539\u53d8",
+            "seendate": "20261210T150000Z",
+            "socialimage": "https://n.sinaimg.cn/tech/transform/158/w550h408/20261210/d5ed-fe825fd9a7ce7437dd75cb38eaac0b0e.jpg",
+            "domain": "finance.sina.com.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "http://news.cnfol.com/guojicaijing/20261126/32432482.shtml",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u6838\u5fc3PCE\u540c\u6bd4\u6da8\u5e45\u521b\u8fd1\u4e09\u5e74\u65b0\u9ad8 \u9501\u5b9a\u7f8e\u8054\u50a812\u6708\u518d\u52a0\u606f\u524d\u666f _ \u56fd\u9645\u8d22\u7ecf _ \u8d22\u7ecf _ \u4e2d\u91d1\u5728\u7ebf",
+            "seendate": "20261126T023000Z",
+            "socialimage": "http://images.cnfol.com/wx.jpg",
+            "domain": "news.cnfol.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://forbes.com.mx/alza-al-salario-minimo-de-doble-digito-dificultara-que-la-inflacion-ceda-heath/",
+            "url_mobile": "",
+            "title": "Alza al salario m\u00ednimo de doble d\u00edgito dificultar\u00e1 que la inflaci\u00f3n ceda : Heath",
+            "seendate": "20261120T024500Z",
+            "socialimage": "https://cdn.forbes.com.mx/2026/11/IMG-20261119-WA0058.jpg",
+            "domain": "forbes.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://elnacional.com.do/nacionales/fuerza-pueblo-critica-politica-monetaria-afirma-logro-frenar-inflacion_587231.html",
+            "url_mobile": "https://elnacional.com.do/nacionales/fuerza-pueblo-critica-politica-monetaria-afirma-logro-frenar-inflacion_587231_amp.html",
+            "title": "Fuerza del Pueblo critica pol\u00edtica monetaria y afirma que no logr\u00f3 frenar la inflaci\u00f3n",
+            "seendate": "20261126T033000Z",
+            "socialimage": "https://imagenes.elnacional.com.do/files/og_thumbnail/files/fp/uploads/2026/11/25/6b078e1911eb4.r_d.2080-1387-2884.jpeg",
+            "domain": "elnacional.com.do",
+            "language": "Spanish",
+            "sourcecountry": "Dominican Republic"
+          },
+          {
+            "url": "https://www.viva.co.id/bisnis/1947609-rupiah-makin-loyo-di-awal-desember-dolar-as-hampir-tembus-rp18400",
+            "url_mobile": "https://www.viva.co.id/amp/bisnis/1947609-rupiah-makin-loyo-di-awal-desember-dolar-as-hampir-tembus-rp18400",
+            "title": "Rupiah Makin Loyo di Awal Desember , Dolar AS Hampir Tembus Rp18 . 400",
+            "seendate": "20261201T033000Z",
+            "socialimage": "https://thumb.viva.co.id/media/frontend/thumbs3/2013/06/11/209231_rupiah-anjlok_1265_711.jpg",
+            "domain": "viva.co.id",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://baomoi.com/co-phieu-ai-bi-ban-thao-co-ngan-duoc-quyet-tam-tang-lai-suat-cua-fed-c56613638.epi",
+            "url_mobile": "",
+            "title": "C\u1ed5 phi\u1ebfu AI b\u1ecb b\u00e1n th\u00e1o c\u00f3 ng\u0103n \u0111\u01b0\u1ee3c quy\u1ebft t\u00e2m t\u0103ng l\u00e3i su\u1ea5t c\u1ee7a Fed ? ",
+            "seendate": "20261127T063000Z",
+            "socialimage": "https://baomoi-photo-fbcrawler.bmcdn.me/w1200_r16x9/2026_11_27_3_56613638/2383b2252d6ec4309d7f.jpg",
+            "domain": "baomoi.com",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.turkiyegazetesi.com.tr/dunya/washington-tahrani-parayla-vurdu-dolar-firladi-enflasyon-uctu-1832505",
+            "url_mobile": "",
+            "title": "Washington , Tahran  \u0131 parayla vurdu ! Dolar f\u0131rlad\u0131 , enflasyon u\u00e7tu",
+            "seendate": "20261129T183000Z",
+            "socialimage": "https://i.turkiyegazetesi.com.tr/images/2026/11/29/washington-tahrani-parayla-vurdu-dolar-firladi-enflasyon-uctu-1832505_20261129201620.jpg",
+            "domain": "turkiyegazetesi.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://ura.news/news/1053148993",
+            "url_mobile": "",
+            "title": "\u041a\u043b\u044e\u0447\u0435\u0432\u0430\u044f \u0441\u0442\u0430\u0432\u043a\u0430 \u0432 \u0420\u043e\u0441\u0441\u0438\u0438 : \u0428\u043e\u0445\u0438\u043d \u0434\u043e\u043f\u0443\u0441\u0442\u0438\u043b \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u0432 \u0434\u0435\u043a\u0430\u0431\u0440\u0435 \u043f\u043e\u0441\u043b\u0435 \u0437\u0430\u0441\u0435\u0434\u0430\u043d\u0438\u044f \u0426\u0435\u043d\u0442\u0440\u043e\u0431\u0430\u043d\u043a\u0430",
+            "seendate": "20261201T113000Z",
+            "socialimage": "https://cdn-img.ura.news/219/171/a2412488-07cc-4806-8d40-074bb88f3b4d/hw4mas/L-1200.1.9.jpg",
+            "domain": "ura.news",
+            "language": "Russian",
+            "sourcecountry": "Russia"
+          },
+          {
+            "url": "https://www.prokerala.com/news/articles/a1841185.html",
+            "url_mobile": "",
+            "title": "US inflation rises to 3 . 8 pc as spending stalls",
+            "seendate": "20261126T024500Z",
+            "socialimage": "",
+            "domain": "prokerala.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.businesstimes.com.sg/international/asean/thai-november-headline-cpi-rises-3-13-year-below-forecast",
+            "url_mobile": "",
+            "title": "Thai November headline CPI rises 3 . 13 % on year , below forecast",
+            "seendate": "20261204T053000Z",
+            "socialimage": "https://cassette.sphdigital.com.sg/image/businesstimes/791c476c76d511ef50d9b6baddd79f1bc26beed7f51b328d1e25292fa7a64910?t=og&f=webp",
+            "domain": "businesstimes.com.sg",
+            "language": "English",
+            "sourcecountry": "Singapore"
+          },
+          {
+            "url": "https://berita.liputan6.com/peristiwa/read/8338746/mendagri-raih-penghargaan-tokoh-peningkatan-layanan-publik-dan-pengendalian-inflasi-daerah",
+            "url_mobile": "https://berita.liputan6.com/amp/8338746/mendagri-raih-penghargaan-tokoh-peningkatan-layanan-publik-dan-pengendalian-inflasi-daerah",
+            "title": "Mendagri Raih Penghargaan Tokoh Peningkatan Layanan Publik dan Pengendalian Inflasi Daerah",
+            "seendate": "20261120T011500Z",
+            "socialimage": "https://cdn1-production-images-kly.akamaized.net/yUuXWR2APdVlrdtWjswN3nsX9F0=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/9401594/original/010198200_1795134919-8ae5867a-8f2c-41e3-b809-4b111af83db7.jpg",
+            "domain": "berita.liputan6.com",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://www.newspim.com/news/view/20261126000515",
+            "url_mobile": "https://m.newspim.com/news/view/20261126000515",
+            "title": "\uae30\uc900\uae08\ub9ac 3 . 25 % \uc778\uc0c1\uc5d0  \ub3d9\uacb0  2\uba85 \u2026 \uc810\ub3c4\ud45c \uc911\uac04\uac12 3 . 50 % \ub85c \uc0c1\ud5a5",
+            "seendate": "20261126T043000Z",
+            "socialimage": "https://img.newspim.com/news/2026/11/26/2611261036504880_340_tc.jpg",
+            "domain": "newspim.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://en.shafaqna.com/494390/gold-ticks-higher-as-buyers-return/",
+            "url_mobile": "",
+            "title": "Gold ticks higher as buyers return - Shafaqna English | International Shia News & Fatwas",
+            "seendate": "20261124T033000Z",
+            "socialimage": "https://en.shafaqna.com/wp-content/uploads/2026/01/en.shafaqna-Gold-prices-fell-on-Fed%E2%80%91related-developments0.jpg",
+            "domain": "en.shafaqna.com",
+            "language": "English",
+            "sourcecountry": "Saudi Arabia"
+          },
+          {
+            "url": "https://finance.eastmoney.com/a/202611263940455239.html",
+            "url_mobile": "",
+            "title": "\u97e9\u56fd\u592e\u884c\u91cd\u542f\u52a0\u606f \uff1a AI\u70ed\u6f6e\u5f15\u7206\u7ecf\u6d4e \uff01 _ \u4e1c\u65b9\u8d22\u5bcc\u7f51",
+            "seendate": "20261126T033000Z",
+            "socialimage": "",
+            "domain": "finance.eastmoney.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.tinnhanhchungkhoan.vn/gia-nhien-lieu-ha-nhiet-nhung-ap-luc-tang-lai-suat-van-hien-huu-post402298.html",
+            "url_mobile": "https://m.tinnhanhchungkhoan.vn/gia-nhien-lieu-ha-nhiet-nhung-ap-luc-tang-lai-suat-van-hien-huu-post402298.amp",
+            "title": "Gi\u00e1 nhi\u00ean li\u1ec7u h\u1ea1 nhi\u1ec7t nh\u01b0ng \u00e1p l\u1ef1c t\u0103ng l\u00e3i su\u1ea5t v\u1eabn hi\u1ec7n h\u1eefu",
+            "seendate": "20261130T011500Z",
+            "socialimage": "https://image.tinnhanhchungkhoan.vn/1200x630/Uploaded/2026/lcgjikao/2026_11_29/01-3694-489.jpg",
+            "domain": "tinnhanhchungkhoan.vn",
+            "language": "Vietnamese",
+            "sourcecountry": "Vietnam"
+          },
+          {
+            "url": "https://www.fool.com/investing/2026/11/24/trump-says-inflation-could-help-pay-down-the-national-debt-here-s-what-that-means-for-your-retirement-savings/",
+            "url_mobile": "",
+            "title": "Trump Says Inflation Could Help Pay Down the National Debt . Here What That Means for Your Retirement Savings",
+            "seendate": "20261125T033000Z",
+            "socialimage": "https://cdn.content.foolcdn.com/images/1umn9qeh/production/8b0834ad8db9eb457d70a7005d5d4d6fe9f78e55-2048x1365.jpg",
+            "domain": "fool.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.portafolio.co/economia/colombia-completaria-seis-anos-consecutivos-con-la-inflacion-por-encima-de-la-meta-del-banco-de-la-republica-506262",
+            "url_mobile": "https://www.portafolio.co/amp/economia/colombia-completaria-seis-anos-consecutivos-con-la-inflacion-por-encima-de-la-meta-del-banco-de-la-republica-506262",
+            "title": "Colombia completar\u00eda seis a\u00f1os consecutivos con la inflaci\u00f3n por encima de la meta del Banco de la Rep\u00fablica",
+            "seendate": "20261113T004500Z",
+            "socialimage": "https://imagenes.portafolio.co/files/og_thumbnail/files/fp/uploads/2026/10/14/6acfb917d3e96.r_d.836-470-0.png",
+            "domain": "portafolio.co",
+            "language": "Spanish",
+            "sourcecountry": "Colombia"
+          },
+          {
+            "url": "https://www.20minutos.es/lainformacion/economia-y-finanzas/coste-real-para-bolsillo-tener-dinero-parado-banco-afecta-muchos-ahorradores_7058187_0.html",
+            "url_mobile": "",
+            "title": "El coste real para el bolsillo de tener el dinero parado en el banco :  Afecta a muchos ahorradores  ",
+            "seendate": "20261120T061500Z",
+            "socialimage": "https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2026/07/06/6a4b8aad464e76-16514446.jpeg",
+            "domain": "20minutos.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.ft.lk/columns/Inflation-growth-and-Central-Bank-independence/4-800873",
+            "url_mobile": "",
+            "title": "Inflation , growth and Central Bank independence",
+            "seendate": "20261202T040000Z",
+            "socialimage": "https://bmkltsly13vb.compat.objectstorage.ap-mumbai-1.oraclecloud.com/cdn.ft.lk/assets/uploads/image_d10526fdde.jpg",
+            "domain": "ft.lk",
+            "language": "English",
+            "sourcecountry": "Sri Lanka"
+          },
+          {
+            "url": "http://www.cfi.net.cn/p20261130000246.html",
+            "url_mobile": "",
+            "title": "\u7f8e\u56fd\u901a\u80c0\u7684\u706b \uff0c \u70e7\u5230\u9ec4\u91d1\u8eab\u4e0a - CFi . CN \u4e2d\u8d22\u7f51",
+            "seendate": "20261130T024500Z",
+            "socialimage": "",
+            "domain": "cfi.net.cn",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.radiofarda.com/a/33907977.html",
+            "url_mobile": "https://www.radiofarda.com/amp/33907977.html",
+            "title": "\u0645\u0639\u0635\u0648\u0645\u0647 \u0637\u0627\u0647\u0631\u062e\u0627\u0646\u06cc : \u06af\u0631\u0627\u0646\u06cc \u062f\u0644\u0627\u0631 \u0648 \u062a\u0648\u0631\u0645 \u062f\u0631 \u0627\u06cc\u0631\u0627\u0646 \u06a9\u0627\u0645\u0644\u0627\u064b \u062f\u0633\u062a\u200c\u200c\u0633\u0627\u0632 \u062f\u0648\u0644\u062a \u0627\u0633\u062a",
+            "seendate": "20261129T214500Z",
+            "socialimage": "https://gdb.rferl.org/d26a35eb-1323-44ab-80cb-17033bd08fba_w1200_h630.jpg",
+            "domain": "radiofarda.com",
+            "language": "Persian",
+            "sourcecountry": "Iran"
+          },
+          {
+            "url": "https://news.webindia123.com/news/Articles/Business/20261129/4526030.html",
+            "url_mobile": "",
+            "title": "AI - driven chip shortage pushes up consumer electronics prices in India : Finance Ministry",
+            "seendate": "20261129T131500Z",
+            "socialimage": "",
+            "domain": "news.webindia123.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.alo.rs/biz/novac/17079610/milioni-evropljana-pred-novim-udarom-kljucna-odluka-stize-17-decembra.html",
+            "url_mobile": "",
+            "title": "Milioni gra\u0111ana pred novim udarom po d\u017eepu : Stigli najnoviji podaci , 17 . decembra sve mo\u017ee da se promeni ! | Novac",
+            "seendate": "20261201T203000Z",
+            "socialimage": "https://www.alo.rs/upload/thumb/2026/12/1/20/12/565/16332890/inflacija.webp",
+            "domain": "alo.rs",
+            "language": "Serbian",
+            "sourcecountry": "Serbia"
+          },
+          {
+            "url": "https://www.almanar.com.lb/article/1417797/",
+            "url_mobile": "",
+            "title": "\u0627\u0644\u0647\u0646\u062f | \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064a \u0627\u0644\u0647\u0646\u062f\u064a \u064a\u0631\u0641\u0639 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0641\u0627\u0626\u062f\u0629 \u0625\u0644\u0649 6 % \u0644\u0643\u0628\u062d \u0627\u0644\u062a\u0636\u062e\u0645 \u2013 \u0642\u0646\u0627\u0629 \u0627\u0644\u0645\u0646\u0627\u0631",
+            "seendate": "20261204T061500Z",
+            "socialimage": "https://www.almanar.com.lb/uploads/2026/12/manar-366f1e61d2ad4d95.jpg",
+            "domain": "almanar.com.lb",
+            "language": "Arabic",
+            "sourcecountry": "Lebanon"
+          },
+          {
+            "url": "https://www.fnnews.com/news/202612010938075304",
+            "url_mobile": "",
+            "title": "\ube14\ub8f8\ubc84\uadf8  \ud55c\uc740 , AI \uac70\ud488\uc5d0\ub3c4 \ubb3c\uac00 \uc6b0\uc120  \ub300\ub2f4\ud55c \ubca0\ud305  ",
+            "seendate": "20261201T013000Z",
+            "socialimage": "https://image.fnnews.com/resource/media/image/2026/12/01/202612010938048348_e.jpg",
+            "domain": "fnnews.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          },
+          {
+            "url": "https://www.bramptonguardian.com/news/bank-canada-rate-hike-ontario/article_a9e32190-8634-5a51-a51a-5c1deac5f29d.html",
+            "url_mobile": "",
+            "title": "Bank of Canada rate hike December 2026 : Mortgage impact",
+            "seendate": "20261129T161500Z",
+            "socialimage": "https://bloximages.chicago2.vip.townnews.com/bramptonguardian.com/content/tncms/assets/v3/editorial/5/05/50593802-365f-5743-809f-c942df35f84b/6b09f8ea1186d.image.jpg?crop=1843%2C968%2C0%2C78",
+            "domain": "bramptonguardian.com",
+            "language": "English",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/economia/dettaglio/pensioni-cida-inflazione-corre-e-colpisce-assegni-abolire-art55-decreto-mef-nRC_28112026_1616_348182378.html",
+            "url_mobile": "",
+            "title": "Pensioni : Cida , inflazione corre e colpisce assegni , abolire art . 55 decreto Mef",
+            "seendate": "20261128T191500Z",
+            "socialimage": "",
+            "domain": "borsaitaliana.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          },
+          {
+            "url": "https://fr.allafrica.com/stories/202611280154.html",
+            "url_mobile": "",
+            "title": "Ile Maurice : Le taux dinflation de 4 , 7 % contest\u00e9 par les syndicats",
+            "seendate": "20261128T194500Z",
+            "socialimage": "",
+            "domain": "fr.allafrica.com",
+            "language": "French",
+            "sourcecountry": "Nigeria"
+          },
+          {
+            "url": "https://www.tv2.no/nyheter/gar-mot-trump-hever-renta/19520302/",
+            "url_mobile": "",
+            "title": "G\u00e5r mot Trump \u2013 hever renta",
+            "seendate": "20261209T234500Z",
+            "socialimage": "",
+            "domain": "tv2.no",
+            "language": "Norwegian",
+            "sourcecountry": "Norway"
+          },
+          {
+            "url": "https://www.turkiyegazetesi.com.tr/ekonomi/dolar-enflasyon-faiz-ingden-turkiye-icin-kritik-tahminler-1828777",
+            "url_mobile": "",
+            "title": "Dolar , enflasyon , faiz ! INGden T\u00fcrkiye i\u00e7in kritik tahminler",
+            "seendate": "20261112T064500Z",
+            "socialimage": "https://i.turkiyegazetesi.com.tr/images/2026/11/12/dolar-enflasyon-faiz-ingden-turkiye-icin-kritik-tahminler-1828777_20261112085306.jpg",
+            "domain": "turkiyegazetesi.com.tr",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.koreatimes.com/article/11632891",
+            "url_mobile": "https://m.koreatimes.com/article/11632891",
+            "title": "\uc190\uc815\uc758 \uc18c\ud504\ud2b8\ubc45\ud06c\uadf8\ub8f9 \ud68c\uc7a5 , \ub300\uad6c \uc120\ub300 \ubb18\uc18c \ube44\uacf5\uac1c \ubc29\ubb38",
+            "seendate": "20261126T024500Z",
+            "socialimage": "https://wimg.koreatimes.com/news/cms/2026/11/25/news-a.v1.20261125.8573d869235f4b288f668957fc7c05b7_T1.png",
+            "domain": "koreatimes.com",
+            "language": "Korean",
+            "sourcecountry": "South Korea"
+          }
+        ]
+      }
+    }
+  ]
+}

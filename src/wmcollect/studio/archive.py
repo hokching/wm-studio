@@ -233,8 +233,9 @@ class Studio:
         archive_present = bool(self.archive_status.get("present"))
         if archive_present:
             collector_note_text = (
-                "Collector snapshots already in coverage/snapshots, retrieved 10 December 2026. "
-                "The 12 December archive was imported as its own run and these files were left in place."
+                "Collector snapshots already in coverage/snapshots. retrieved_at is 10 December 2026, "
+                "from the coverage report generated 2026-12-10T16:32:06Z. "
+                "The 12 December retest is a separate run, retest-2026-12-12. These files were not relabeled."
             )
         else:
             collector_note_text = (
@@ -275,10 +276,28 @@ class Studio:
                 "error": "",
             },
         ]
+        retest = self.root / "reference" / "snapshots-2026-12-12"
+        if retest.is_dir() and any(retest.glob("*.json")):
+            specs.append(
+                {
+                    "id": "retest-2026-12-12",
+                    "title": "12 December 2026 snapshot archive",
+                    "created_at": "2026-12-12T00:00:00Z",
+                    "finished_at": "2026-12-12T00:00:00Z",
+                    "status": "stored",
+                    "origin": "reference",
+                    "result_kind": "collector",
+                    "source_dir": "reference/snapshots-2026-12-12",
+                    "note": (
+                        "JSON files from full-retest-20261212-snapshots.tar.gz. "
+                        "Inside the files, 86 retrievals are 11 December 2026 and 31 are 12 December 2026. "
+                        "This is not the 10 December set in coverage/snapshots."
+                    ),
+                    "warnings": [],
+                    "error": "",
+                }
+            )
         for spec in specs:
-            path = self.runs_dir / spec["id"] / "manifest.json"
-            if path.is_file():
-                continue
             directory = self._resolve(spec["source_dir"])
             spec["total"] = len(list(directory.glob("*.json"))) if directory.is_dir() else 0
             spec["completed"] = spec["total"]
@@ -295,6 +314,18 @@ class Studio:
             "json_files": 0,
             "detail": "",
         }
+        committed = self.root / "reference" / "snapshots-2026-12-12"
+        if committed.is_dir() and any(committed.glob("*.json")):
+            count = len(list(committed.glob("*.json")))
+            status["present"] = True
+            status["source"] = "repository"
+            status["imported_run"] = "retest-2026-12-12"
+            status["json_files"] = count
+            status["detail"] = (
+                f"{count} JSON files from full-retest-20261212-snapshots.tar.gz are stored as run retest-2026-12-12. "
+                "The 10 December snapshots in coverage/snapshots were left in place."
+            )
+            return status
         if path is None:
             status["detail"] = (
                 "full-retest-20261212-snapshots.tar.gz was not in uploads/ and is not in the repository."

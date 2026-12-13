@@ -1,0 +1,1827 @@
+
+================================================================================
+AviationService (12)
+================================================================================
+
+--- GET /api/aviation/v1/list-aircraft-emergencies  [ListAircraftEmergencies] ---
+ListAircraftEmergencies returns reported 7500, 7600 and 7700 signals independently of military classification.
+ The 200 schema describes the unprojected response. With jmespath, the result may instead be any JSON value, including an array, scalar, or null.
+
+--- GET /api/aviation/v1/list-airport-delays  [ListAirportDelays] ---
+ListAirportDelays returns delay status for each monitored airport from seeded FAA and AviationStack data plus NOTAM closures, marking unreported hubs unknown.
+PARAMS:
+  param region: Optional region filter.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param min_severity: Optional minimum severity filter.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/aviation/v1/get-airport-ops-summary  [GetAirportOpsSummary] ---
+GetAirportOpsSummary returns watched-airport operational health, including delay percentages, average delay minutes, cancellation rates and closure status.
+PARAMS:
+  param airports: IATA airport codes to query (e.g., ["IST", "ESB", "LHR"]).
+
+--- GET /api/aviation/v1/list-airport-flights  [ListAirportFlights] ---
+ListAirportFlights returns recent arrivals and departures with direction and limit filters, status and carrier. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param airport: IATA airport code (e.g., "IST").
+  param direction: Direction filter.
+
+--- GET /api/aviation/v1/get-carrier-ops  [GetCarrierOps] ---
+GetCarrierOps returns delay and cancellation metrics grouped by carrier. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param airports: IATA airport codes to aggregate carrier metrics from.
+  param min_flights: Minimum number of flights required to include a carrier (default: 3).
+ The generated GET decoder emits 0 when the query param is absent, and 0
+ means "use the default" in the handler — an explicit 0 is not a usable
+ filter (every group has >= 1 flight).
+
+--- GET /api/aviation/v1/get-flight-status  [GetFlightStatus] ---
+GetFlightStatus looks up the current status of a specific flight. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param flight_number: IATA flight number (e.g., "TK1952").
+  param date: Departure date in ISO 8601 format (e.g., "2026-03-05").
+  param origin: Optional origin airport IATA code to disambiguate.
+
+--- GET /api/aviation/v1/track-aircraft  [TrackAircraft] ---
+Track an aircraft by ICAO24 hex or callsign within map bounds, returning position observations, altitude, speed, source and update time for flight monitoring.
+PARAMS:
+  param icao24: ICAO 24-bit transponder address (hex, e.g., "4b1805").
+  param callsign: ATC callsign (e.g., "THY7CX").
+  param sw_lat: Optional bounding box south-west latitude.
+  param sw_lon: Optional bounding box south-west longitude.
+  param ne_lat: Optional bounding box north-east latitude.
+  param ne_lon: Optional bounding box north-east longitude.
+
+--- GET /api/aviation/v1/get-youtube-live-stream-info  [GetYoutubeLiveStreamInfo] ---
+GetYoutubeLiveStreamInfo names a YouTube video (title and channel name) through YouTube oEmbed. Channel live detection is retired: a channel-only query returns error "channel_live_detection_retired", and the channel, is_live and hls_url fields are deprecated.
+PARAMS:
+  param channel: Deprecated: YouTube channel handle or ID. Channel live detection is retired; a channel-only query returns error "channel_live_detection_retired".
+  param video_id: YouTube video ID to name.
+
+--- GET /api/aviation/v1/search-flight-prices  [SearchFlightPrices] ---
+Search per-person flight price offers by route, dates and cabin, with indicative-price and provider status. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param origin: Origin airport IATA code.
+  param destination: Destination airport IATA code.
+  param departure_date: Outbound departure date (ISO 8601).
+  param return_date: Return date (ISO 8601), empty for one-way.
+  param adults: Number of adult passengers (1-9).
+ Accepted but currently ignored; quotes are per-person and the count does not filter.
+  param cabin: Desired cabin class.
+  param nonstop_only: Whether to restrict to nonstop flights only.
+  param max_results: Maximum number of quotes to return (1-50).
+  param currency: ISO 4217 currency code for prices (e.g., "usd", "eur", "try").
+  param market: Market/locale code (e.g., "us", "tr").
+
+--- GET /api/aviation/v1/list-aviation-news  [ListAviationNews] ---
+ListAviationNews returns articles from nine aviation RSS feeds such as FlightGlobal and Aviation Week, filtered by up to 10 entities over a 1-168 hour window.
+PARAMS:
+  param entities: Entities to filter by (airline names, airport codes, route strings).
+  param window_hours: Time window in hours to look back (1-168).
+
+--- GET /api/aviation/v1/search-google-flights  [SearchGoogleFlights] ---
+Search Google Flights itineraries by route and dates, with cabin, stops, airline and passenger filters, returning flight legs, duration and availability status.
+PARAMS:
+  param origin: Departure airport IATA code (e.g. "JFK").
+  param destination: Arrival airport IATA code (e.g. "LHR").
+  param departure_date: Departure date in YYYY-MM-DD format.
+  param return_date: Return date in YYYY-MM-DD format; omit for one-way.
+  param cabin_class: Cabin class: ECONOMY, PREMIUM_ECONOMY, BUSINESS, or FIRST.
+  param max_stops: Stop filter: ANY, NON_STOP, ONE_STOP, or TWO_PLUS_STOPS.
+  param departure_window: Departure time window in HH-HH format (e.g. "6-20").
+  param airlines: Airline IATA codes to filter by (e.g. ["BA", "AA"]).
+  param sort_by: Sort order: CHEAPEST, DURATION, DEPARTURE_TIME, or ARRIVAL_TIME.
+  param passengers: Number of adult passengers (1-9).
+
+--- GET /api/aviation/v1/search-google-dates  [SearchGoogleDates] ---
+SearchGoogleDates returns the cheapest Google Flights fare per departure date over up to 31 days, one-way or round trip, with cabin and stop filters.
+PARAMS:
+  param origin: Departure airport IATA code (e.g. "JFK").
+  param destination: Arrival airport IATA code (e.g. "LHR").
+  param start_date: Start of date range in YYYY-MM-DD format.
+  param end_date: End of date range in YYYY-MM-DD format.
+  param trip_duration: Trip duration in days (required for round-trip searches).
+  param is_round_trip: Whether to search for round-trip flights.
+  param cabin_class: Cabin class: ECONOMY, PREMIUM_ECONOMY, BUSINESS, or FIRST.
+  param max_stops: Stop filter: ANY, NON_STOP, ONE_STOP, or TWO_PLUS_STOPS.
+  param departure_window: Departure time window in HH-HH format (e.g. "6-20").
+  param airlines: Airline IATA codes to filter by (e.g. ["BA", "AA"]).
+  param sort_by_price: Whether to sort results by price (lowest first).
+  param passengers: Number of adult passengers (1-9).
+
+================================================================================
+BatchService (1)
+================================================================================
+
+--- POST /api/batch/v1/execute  [ExecuteBatch] ---
+ExecuteBatch runs a bulk batch of up to 20 read (GET) operations concurrently in one round trip and returns per-operation statuses and bodies. Use it instead of looping single calls when acting on many items; add a per-operation ?jmespath= projection to keep each body small.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+ClimateService (7)
+================================================================================
+
+--- GET /api/climate/v1/list-climate-anomalies  [ListClimateAnomalies] ---
+ListClimateAnomalies returns 7-day temperature and precipitation departures from 1991-2020 monthly normals per climate zone, using Open-Meteo ERA5 data.
+PARAMS:
+  param min_severity: Optional filter by anomaly severity.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/climate/v1/list-climate-disasters  [ListClimateDisasters] ---
+ListClimateDisasters returns recent floods, cyclones, droughts, heatwaves, wildfires and volcanoes from ReliefWeb, GDACS, EONET and FIRMS, up to 100 per page.
+
+--- GET /api/climate/v1/get-co2-monitoring  [GetCo2Monitoring] ---
+GetCo2Monitoring returns NOAA GML Mauna Loa CO2 readings (current, year-ago, 12-month trend) with global methane and nitrous oxide levels, refreshed every 3 days.
+
+--- GET /api/climate/v1/get-ocean-ice-data  [GetOceanIceData] ---
+GetOceanIceData returns NSIDC Arctic sea ice extent and anomaly with a 12-month trend, NASA sea level rise, NOAA 0-700m ocean heat content and SST anomaly.
+
+--- GET /api/climate/v1/list-air-quality-data  [ListAirQualityData] ---
+ListAirQualityData returns PM2.5 station readings from the last two hours from OpenAQ, plus WAQI when configured, with a US EPA AQI and risk level each.
+
+--- GET /api/climate/v1/list-reservoir-levels  [ListReservoirLevels] ---
+ListReservoirLevels returns ICESat-2 lidar levels and level changes for strategic reservoirs and lakes. Passes typically publish 50 to 70 days after overpass; see latest.ageDays.
+
+--- GET /api/climate/v1/list-climate-news  [ListClimateNews] ---
+ListClimateNews retrieves latest climate/environment intelligence headlines from seeded RSS feeds.
+ Empty items with fetched_at=0 or data_available=false means the seed snapshot
+ is unavailable/degraded, not that there are confirmed zero headlines.
+
+================================================================================
+CompanyMonitoringService (10)
+================================================================================
+
+--- POST /api/company-monitoring/v1/create-monitored-company  [CreateMonitoredCompany] ---
+Creates an account-scoped monitored-company record. Requires company_monitoring:write; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- POST /api/company-monitoring/v1/update-monitored-company  [UpdateMonitoredCompany] ---
+Applies a bounded patch to an account-scoped monitored-company record. Requires company_monitoring:write; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- POST /api/company-monitoring/v1/set-monitored-company-state  [SetMonitoredCompanyState] ---
+Transitions an account-scoped monitored company between active, paused, and removed states. Requires company_monitoring:write; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- POST /api/company-monitoring/v1/import-monitored-company-batch  [ImportMonitoredCompanyBatch] ---
+Imports up to 100 normalized account-scoped company rows with deterministic per-row outcomes. Requires company_monitoring:write; runtime remains disabled until dependency #6003 passes.
+
+--- GET /api/company-monitoring/v1/list-monitored-companies  [ListMonitoredCompanies] ---
+Lists account-scoped monitored companies at a signed snapshot boundary. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param lifecycle: Accepted values are active, paused, and removed.
+  param coverage: Accepted values are awaiting_first_scan, identity_unresolved, adequate, partial, stale, unavailable, and needs_confirmation.
+
+--- GET /api/company-monitoring/v1/list-company-event-impacts  [ListCompanyEventImpacts] ---
+Lists account-scoped material impacts with independent direction, confidence, and lifecycle fields. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param company_id: Account-scoped logical company IDs to include; storage identifiers are not accepted.
+  param direction: Accepted values are positive, negative, and mixed.
+  param lifecycle: Accepted values are admitted, corrected, and retracted.
+
+--- GET /api/company-monitoring/v1/list-company-event-changes  [ListCompanyEventChanges] ---
+Polls account-scoped material-impact changes from a signed opaque cursor. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+
+--- GET /api/company-monitoring/v1/get-company-material-event  [GetCompanyMaterialEvent] ---
+Returns one account-scoped material event, its impact, and bounded evidence references. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param impact_id: Account-scoped logical impact ID; storage identifiers are not accepted.
+
+--- GET /api/company-monitoring/v1/get-company-coverage  [GetCompanyCoverage] ---
+Returns the current coverage state for one account-scoped monitored company. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+PARAMS:
+  param company_id: Account-scoped logical company ID; storage identifiers are not accepted.
+
+--- GET /api/company-monitoring/v1/get-company-monitoring-status  [GetCompanyMonitoringStatus] ---
+Returns account-scoped limits, snapshot generation, access state, and independent feature flags. Requires company_monitoring:read; runtime remains disabled until dependency #6003 passes.
+
+================================================================================
+ConflictService (5)
+================================================================================
+
+--- GET /api/conflict/v1/list-acled-events  [ListAcledEvents] ---
+ListAcledEvents retrieves ACLED armed-conflict events with country, location, actors, event type and fatalities, filterable by country and inclusive time range.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+  param country: Optional country filter (ISO 3166-1 alpha-2).
+
+--- GET /api/conflict/v1/list-ucdp-events  [ListUcdpEvents] ---
+Browse cached, georeferenced UCDP violence events with optional country filtering, event dates and fatality estimates for country-level conflict data analysis.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param country: Optional country filter (ISO 3166-1 alpha-2).
+
+--- GET /api/conflict/v1/get-humanitarian-summary  [GetHumanitarianSummary] ---
+Retrieve a cached HAPI conflict summary for a country, with event counts, fatalities, demonstrations, reference period and update time for humanitarian context.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code (e.g., "YE", "SD", "SO").
+
+--- GET /api/conflict/v1/list-iran-events  [ListIranEvents] ---
+ListIranEvents is disabled by default; enable IRAN_EVENTS_ENABLED to return cached LiveUAMap Iran conflict records, otherwise an empty list with scrapedAt zero.
+
+--- POST /api/conflict/v1/get-humanitarian-summary-batch  [GetHumanitarianSummaryBatch] ---
+Retrieve humanitarian summaries for multiple countries in one request, with country indicators and requested versus fetched counts for coverage comparison.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+ConsumerPricesService (6)
+================================================================================
+
+--- GET /api/consumer-prices/v1/get-consumer-price-overview  [GetConsumerPriceOverview] ---
+GetConsumerPriceOverview returns essentials and value basket indices, week and month changes, retailer spread and coverage for one of 10 scraped markets.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier (e.g. "ae").
+  param basket_slug: basket_slug selects which basket to use (e.g. "essentials-ae").
+
+--- GET /api/consumer-prices/v1/get-consumer-price-basket-series  [GetConsumerPriceBasketSeries] ---
+Retrieve consumer price basket index history by market, basket and date range, with dated observations, currency and snapshot time for price trend analysis.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier.
+  param basket_slug: basket_slug selects the basket (e.g. "essentials-ae").
+  param range: range is one of "7d", "30d", "90d". Unsupported values use "30d".
+
+--- GET /api/consumer-prices/v1/list-consumer-price-categories  [ListConsumerPriceCategories] ---
+ListConsumerPriceCategories returns per-category price indices with week and month changes, sparklines and coverage for a market over a 7d, 30d or 90d range.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier.
+  param basket_slug: basket_slug selects the basket scope.
+  param range: range is one of "7d", "30d", "90d". Unsupported values use "30d".
+
+--- GET /api/consumer-prices/v1/list-consumer-price-movers  [ListConsumerPriceMovers] ---
+ListConsumerPriceMovers returns up to 10 risers and 10 fallers, the products with the largest price changes in a market over 7d, 30d or 90d, by category.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier.
+  param range: range is one of "7d", "30d", "90d".
+  param category_slug: category_slug filters to a single category when set.
+
+--- GET /api/consumer-prices/v1/list-retailer-price-spreads  [ListRetailerPriceSpreads] ---
+ListRetailerPriceSpreads compares essentials basket totals across retailers in a market, with each store's gap to the cheapest and the overall spread.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier.
+  param basket_slug: basket_slug selects which basket to compare across retailers.
+
+--- GET /api/consumer-prices/v1/get-consumer-price-freshness  [GetConsumerPriceFreshness] ---
+GetConsumerPriceFreshness returns scrape freshness per retailer in a market, with last run time, status, parse success rate and the count of stalled feeds.
+PARAMS:
+  param market_code: market_code is the ISO 3166-1 alpha-2 market identifier.
+
+================================================================================
+CyberService (2)
+================================================================================
+
+--- GET /api/cyber/v1/get-network-info  [GetNetworkInfo] ---
+Look up passive ASN, routing prefix and reverse-DNS context for a public IP on demand. Requires an authorized RIPEstat integration.
+PARAMS:
+  param ip: IPv4 or IPv6 indicator.
+
+--- GET /api/cyber/v1/list-cyber-threats  [ListCyberThreats] ---
+Browse cached cyber threat indicators by type, source and minimum severity, with cursor pagination and indicator details for threat intelligence investigation.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param type: Optional threat type filter.
+  param source: Optional source filter.
+  param min_severity: Optional minimum criticality filter.
+
+================================================================================
+DisplacementService (4)
+================================================================================
+
+--- GET /api/displacement/v1/get-displacement-summary  [GetDisplacementSummary] ---
+Global refugee and IDP statistics from UNHCR.
+ Empty/absent summary with fetched_at=0 or data_available=false means the
+ snapshot is unavailable/degraded, not that global displacement is zero.
+PARAMS:
+  param year: Data year: 1951 through the current year. Zero returns the latest seeded data.
+ An explicit year is available only if it matches the published snapshot.
+  param country_limit: Maximum number of country entries to return.
+  param flow_limit: Maximum number of displacement flows to return.
+
+--- GET /api/displacement/v1/get-internal-displacement  [GetInternalDisplacement] ---
+GetInternalDisplacement returns IOM DTM internally displaced persons by admin-1 region from each operation's latest survey round, filterable by ISO3 country.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-3, such as SDN. Empty returns all.
+
+--- GET /api/displacement/v1/get-cross-border-movements  [GetCrossBorderMovements] ---
+200 describes unprojected movements; jmespath returns any JSON (array/scalar/null), with {data, _attribution} if attributed.
+PARAMS:
+  param country_code: Two letters; no ISO assignment check.
+  param route: Exact route or situation ID.
+
+--- GET /api/displacement/v1/get-population-exposure  [GetPopulationExposure] ---
+GetPopulationExposure lists population and density for 20 priority countries, or estimates people near a point as the average density of the country containing it times the circle area. A point outside those 20 countries gets no exposure.
+PARAMS:
+  param mode: Mode: "countries" (default) or "exposure".
+  param lat: Latitude (required for exposure mode).
+  param lon: Longitude (required for exposure mode).
+  param radius: Radius in km (required for exposure mode, defaults to 50).
+
+================================================================================
+EconomicService (38)
+================================================================================
+
+--- GET /api/economic/v1/get-fred-series  [GetFredSeries] ---
+Retrieve a Federal Reserve Economic Data series by ID, with an observation limit, dated values, title, units and frequency for economic time-series analysis.
+PARAMS:
+  param series_id: FRED series ID. Supported values: "BAMLC0A0CM", "BAMLH0A0HYM2", "CPIAUCSL", "DCOILWTICO", "DGS1", "DGS10", "DGS1MO", "DGS2", "DGS30", "DGS3MO", "DGS5", "DGS6MO", "ESTR", "EURIBOR1Y", "EURIBOR3M", "EURIBOR6M", "FEDFUNDS", "GDP", "GSCPI", "ICSA", "M2SL", "MORTGAGE30US", "SOFR", "STLFSI4", "T10Y2Y", "T10Y3M", "UNRATE", "VIXCLS", "WALCL".
+
+--- GET /api/economic/v1/list-world-bank-indicators  [ListWorldBankIndicators] ---
+Retrieve World Bank development indicators with country filters, country names, indicator codes and annual values for economic and development data analysis.
+PARAMS:
+  param indicator_code: World Bank indicator code (e.g., "NY.GDP.MKTP.CD").
+  param country_code: Optional country filter (ISO 3166-1 alpha-2).
+  param year: Optional year filter. Defaults to latest available.
+
+--- GET /api/economic/v1/get-energy-prices  [GetEnergyPrices] ---
+Retrieve current EIA energy commodity prices for selected commodities, with names, units, price changes and observation times for energy market monitoring.
+PARAMS:
+  param commodities: Optional commodity filter. Empty returns all tracked commodities.
+
+--- GET /api/economic/v1/get-macro-signals  [GetMacroSignals] ---
+Review seven macro signals with bullish counts and BUY, CASH or UNKNOWN verdicts; unavailable cached data returns UNKNOWN to keep missing evidence explicit.
+
+--- GET /api/economic/v1/get-china-macro-snapshot  [GetChinaMacroSnapshot] ---
+GetChinaMacroSnapshot reads the normalized China macro and official release
+ calendar seeds. It never fans out to upstream providers on a cache miss.
+
+--- GET /api/economic/v1/get-china-activity-nowcast  [GetChinaActivityNowcast] ---
+GetChinaActivityNowcast compares the revision-aware official macro pulse
+ with reviewed proxy families using a deterministic, no-lookahead method.
+
+--- GET /api/economic/v1/get-no2-activity  [GetNo2Activity] ---
+GetNo2Activity returns Sentinel-5P NO2 year-over-year activity direction for 167 countries and 32 industrial clusters, filterable by country, region and kind.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2: the country plus its clusters.
+  param region_id: Registry id, e.g. "yangtze-river-delta".
+  param kind: Countries, clusters, or both when unspecified.
+
+--- GET /api/economic/v1/get-energy-capacity  [GetEnergyCapacity] ---
+Retrieve cached EIA installed capacity series by energy source, with annual megawatt values for comparing available solar, wind and coal generation capacity.
+PARAMS:
+  param energy_sources: Energy source codes to query (e.g., "SUN", "WND", "COL").
+ Empty returns all tracked sources (SUN, WND, COL).
+  param years: Number of years of historical data. Default 20 if not set.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/economic/v1/get-bis-policy-rates  [GetBisPolicyRates] ---
+Retrieve BIS central bank policy rates with country, central bank, observation date and previous rate for comparing monetary policy across available countries.
+
+--- GET /api/economic/v1/get-bis-exchange-rates  [GetBisExchangeRates] ---
+GetBisExchangeRates retrieves the latest monthly real effective exchange rate from BIS WS_EER, with monthly change, for 12 economies including the euro area.
+
+--- GET /api/economic/v1/get-bis-credit  [GetBisCredit] ---
+GetBisCredit retrieves the latest quarterly credit-to-GDP ratio and prior quarter from BIS WS_TC for 12 economies, including the US, euro area and China.
+
+--- POST /api/economic/v1/get-fred-series-batch  [GetFredSeriesBatch] ---
+Retrieve multiple Federal Reserve Economic Data series in one request, with dated observations and series metadata, plus requested and fetched result counts.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/economic/v1/list-grocery-basket-prices  [ListGroceryBasketPrices] ---
+ListGroceryBasketPrices compares the weekly USD cost of a 10-item grocery basket (rice, eggs, milk, bread and more) across 24 countries, with weekly change.
+
+--- GET /api/economic/v1/list-bigmac-prices  [ListBigMacPrices] ---
+ListBigMacPrices retrieves weekly Big Mac prices in local currency and USD for 49 countries via Exa web search, with cheapest, priciest and weekly change.
+
+--- GET /api/economic/v1/get-national-debt  [GetNationalDebt] ---
+GetNationalDebt estimates government debt in USD by country from IMF WEO debt-to-GDP and GDP with a deficit-based growth rate; US uses Treasury debt data.
+
+--- GET /api/economic/v1/list-fuel-prices  [ListFuelPrices] ---
+ListFuelPrices retrieves weekly retail gasoline and diesel prices in USD for 30+ countries from official sources such as the EU Oil Bulletin and US EIA.
+
+--- GET /api/economic/v1/get-bls-series  [GetBlsSeries] ---
+GetBlsSeries returns a BLS labor series, private nonfarm payrolls (USPRIV) or the employment cost index (ECIALLCIV), mirrored from FRED with recent history.
+PARAMS:
+  param series_id: BLS/FRED-backed series ID. Supported values: "USPRIV", "ECIALLCIV".
+
+--- GET /api/economic/v1/get-economic-calendar  [GetEconomicCalendar] ---
+GetEconomicCalendar returns scheduled FOMC and ECB rate decisions, US CPI, payrolls, GDP, PCE and retail sales, and Eurostat releases, filtered by date range.
+PARAMS:
+  param fromDate: Inclusive lower date bound in YYYY-MM-DD format.
+  param toDate: Inclusive upper date bound in YYYY-MM-DD format.
+
+--- GET /api/economic/v1/get-crude-inventories  [GetCrudeInventories] ---
+GetCrudeInventories retrieves the 8 most recent weeks of US commercial crude oil inventories excluding the SPR (EIA series WCESTUS1) with the latest period.
+
+--- GET /api/economic/v1/get-nat-gas-storage  [GetNatGasStorage] ---
+GetNatGasStorage retrieves the 8 most recent weeks of US natural gas working gas storage from EIA (NW2_EPG0_SWO_R48_BCF).
+
+--- GET /api/economic/v1/get-ecb-fx-rates  [GetEcbFxRates] ---
+Retrieve daily ECB reference exchange rates for the euro against major currencies, with one-day changes, dates and availability status for currency analysis.
+
+--- GET /api/economic/v1/get-eurostat-country-data  [GetEurostatCountryData] ---
+GetEurostatCountryData retrieves HICP inflation, unemployment and quarterly GDP growth from Eurostat for 10 EU member states, including Germany and France.
+
+--- GET /api/economic/v1/get-eu-gas-storage  [GetEuGasStorage] ---
+GetEuGasStorage returns EU gas storage fill % from GIE AGSI+, with day-over-day change, injection or withdrawal trend, and up to five days of history.
+
+--- GET /api/economic/v1/get-eu-yield-curve  [GetEuYieldCurve] ---
+GetEuYieldCurve retrieves the latest ECB euro area AAA government bond yield curve (Svensson spot rates) at the 1Y, 2Y, 5Y, 10Y, 20Y and 30Y tenors.
+
+--- GET /api/economic/v1/get-eu-fsi  [GetEuFsi] ---
+GetEuFsi retrieves the ECB Composite Indicator of Systemic Stress (CISS) for the euro area: latest daily value, a year of daily history and a staleness flag.
+
+--- GET /api/economic/v1/get-economic-stress  [GetEconomicStress] ---
+Review the Economic Stress Index from six FRED series, with its 0-100 composite score, component readings, missing-data flags and snapshot time for context.
+
+--- GET /api/economic/v1/get-fao-food-price-index  [GetFaoFoodPriceIndex] ---
+GetFaoFoodPriceIndex retrieves 12 months of the FAO Food Price Index with meat, dairy, cereals, oils and sugar sub-indices, plus monthly and annual change.
+
+--- GET /api/economic/v1/get-food-prices  [GetFoodPrices] ---
+GetFoodPrices returns local-currency market prices with prior-week comparisons (exactly seven days earlier, or for items surveyed on irregular days the most recent survey 7 to 28 days earlier), plus dated GIEWS and Tunisia context. Missing comparisons are explicitly unavailable. Market, market type, product, origin, unit and currency must match; levels are not comparable across countries.
+
+--- GET /api/economic/v1/get-oil-stocks-analysis  [GetOilStocksAnalysis] ---
+GetOilStocksAnalysis ranks IEA members by oil stock days of net-import cover against the 90-day obligation, with Europe, Asia-Pacific and North America data.
+
+--- GET /api/economic/v1/get-oil-inventories  [GetOilInventories] ---
+GetOilInventories returns recent oil-inventory series: US crude weeks, the SPR snapshot, natural-gas weeks, EU gas storage, and IEA stocks.
+
+--- GET /api/economic/v1/get-energy-crisis-policies  [GetEnergyCrisisPolicies] ---
+GetEnergyCrisisPolicies retrieves government responses to the 2026 energy crisis from the IEA policy tracker, filterable by country code and policy category.
+PARAMS:
+  param country_code: Optional ISO-2 country code filter.
+  param category: Optional category filter: "conservation" or "consumer_support".
+
+--- GET /api/economic/v1/list-global-tenders  [ListGlobalTenders] ---
+ListGlobalTenders returns the Pro-gated, paginated, seed-backed canonical procurement feed. Requires entitlement tier >= 1.
+PARAMS:
+  param country: ISO 3166-1 alpha-2 country code to match.
+  param countries: One or more ISO 3166-1 alpha-2 country codes to match.
+  param region: Geographic region label to match, such as Europe or North America.
+  param source: Source adapter identifier: sam, ted, contracts-finder, canada-buys, gets, or world-bank.
+  param status: Source-provided tender status to match, such as open or published.
+  param deadline_from: Include opportunities whose deadline is on or after this ISO-8601 timestamp.
+  param deadline_to: Include opportunities whose deadline is on or before this ISO-8601 timestamp.
+  param min_value: Include opportunities with a stated estimated value at or above this amount.
+  param max_value: Include opportunities with a stated estimated value at or below this amount.
+  param currency: ISO 4217 currency code used with min_value and max_value.
+  param category: Procurement category or classification code to match.
+  param query: Case-insensitive search text matched against tender titles and descriptions.
+  param sort: Result ordering: newest, closing_soon, estimated_value, or relevance.
+  param buyer: Case-insensitive buyer or contracting-authority text to match.
+  param published_from: Include opportunities published on or after this ISO-8601 timestamp.
+  param published_to: Include opportunities published on or before this ISO-8601 timestamp.
+  param min_automation_score: Include only opportunities whose keyword-based automation_fit score is at
+ or above this integer value (1-100; values above 100 are clamped, and
+ non-integer or non-positive values disable the filter). Disabled when 0
+ or unset, which preserves the default all-open-opportunities behavior.
+ This is an evidence-backed text-relevance threshold only; it does not
+ assert that any party is eligible to b
+
+--- GET /api/economic/v1/get-us-cpi-monthly  [GetUsCpiMonthly] ---
+GetUsCpiMonthly returns seasonally adjusted US CPI-U for headline, core, food, energy, shelter, and services. Month-over-month and year-over-year changes are computed from that index. history=false is the latest month. history=true is every month from 1947.
+PARAMS:
+  param history: When true, return every stored month. When false, return only the latest month.
+
+--- GET /api/economic/v1/get-us-treasury-par-yield-curve  [GetUsTreasuryParYieldCurve] ---
+GetUsTreasuryParYieldCurve returns the daily Treasury par yield curve, 1-month through 30-year. A missing tenor was not published that day. history=false is the latest business day. history=true is every business day since 1990.
+PARAMS:
+  param history: When true, return every stored business day since 1990. When false, return the latest day.
+
+--- GET /api/economic/v1/get-us-interest-rates  [GetUsInterestRates] ---
+GetUsInterestRates returns the effective federal funds rate, target range, H.15 Treasury yields, and SOFR. history=false is the latest point of each series. history=true is the full history. This is not the Treasury par curve.
+PARAMS:
+  param history: When true, return every stored observation. When false, return the latest point of each series.
+
+--- GET /api/economic/v1/get-capital-flows  [GetCapitalFlows] ---
+GetCapitalFlows returns where money enters and leaves about 230 economies, and between any two, from official statistics. Per country: IMF balance-of-payments gross inflows and outflows by FDI, portfolio and other investment (quarterly where reported, annual otherwise) with derived Forbes and Warnock surge, stop, flight and retrenchment states; BIS cross-border deposits and borrowing of non-bank residents; IMF portfolio holdings of the country's securities; and IMF direct-investment positions. With country and counterpart: both directions of the pair across bank deposits and lending (with eight quarters of adjusted flows), portfolio holdings and direct investment (with both sides' figures), each leg marked reported, not_itemized or not_published. A person changing residence is not a balance-of-payments flow, so wealth migration does not appear.
+PARAMS:
+  param country: Optional ISO 3166-1 alpha-2 filter. When set, only that country is returned (and the counterpart, if given).
+  param include_series: When true, include each returned country's period-by-period BOP series. Defaults to false.
+  param counterpart: Optional ISO 3166-1 alpha-2 partner. With country, the response adds pair (both directions) and the counterpart's own view. Ignored without country, and when equal to country.
+
+--- GET /api/economic/v1/get-world-cpi-monthly  [GetWorldCpiMonthly] ---
+GetWorldCpiMonthly returns one national CPI series per country, worldwide. The per-country source is chosen by precedence (national overlay, then HICP for Europe, then IMF, then OECD) with a staleness fall-through, so each row carries its source, frequency and index base. Month-over-month and year-over-year changes are computed from that index; levels are not comparable across sources. history=false is the latest period per country. history=true is the stored 10-year window.
+PARAMS:
+  param history: When true, return every stored period. When false, return only the latest period per country.
+  param country: Optional ISO 3166-1 alpha-2 filter. When set, only that country is returned.
+
+--- GET /api/economic/v1/get-government-yield-curve  [GetGovernmentYieldCurve] ---
+GetGovernmentYieldCurve returns one sovereign market's daily yield curve from its official national publisher, or the OECD monthly 10Y benchmark when no daily curve is covered. Yields keep their publisher's measure and are never converted.
+PARAMS:
+  param country: ISO 3166-1 alpha-2 code of the sovereign, e.g. "JP" or "DE".
+  param history: True for every stored business day; false for the latest day.
+
+================================================================================
+FeedbackService (1)
+================================================================================
+
+--- POST /api/feedback/v1/submit-report  [SubmitReport] ---
+SubmitReport stores one structured report for human review and returns its id. Anonymous, tightly rate-limited, never acted on automatically.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+ForecastService (5)
+================================================================================
+
+--- GET /api/forecast/v1/get-forecasts  [GetForecasts] ---
+GetForecasts returns the latest generated probabilistic forecasts; the degraded flag distinguishes a backend outage from a healthy empty set.
+PARAMS:
+  param domain: Forecast domain to retrieve, such as geopolitics, markets, or climate.
+  param region: Optional geographic or thematic region filter for forecasts.
+
+--- GET /api/forecast/v1/get-forecast-scorecard  [GetForecastScorecard] ---
+GetForecastScorecard returns the latest forecast resolution scorecard; degraded distinguishes a backend outage from a healthy empty scorecard.
+
+--- GET /api/forecast/v1/get-simulation-package  [GetSimulationPackage] ---
+GetSimulationPackage returns the latest forecast simulation package; the response note is populated when a supplied runId does not match the returned package.
+PARAMS:
+  param runId: Optional run identifier. It does not select a package yet: the latest is
+ always returned, and note says when it differs.
+
+--- GET /api/forecast/v1/get-simulation-outcome  [GetSimulationOutcome] ---
+GetSimulationOutcome returns the latest forecast simulation outcome, refreshed
+ about hourly. The response note is set when a supplied runId does not match.
+PARAMS:
+  param runId: Optional run ID (epoch ms, hyphen, 1-64 char suffix; max 128). Returns that
+ run's outcome within 24h retention, processing=true while it is queued, or
+ the latest outcome with a note. Empty returns the latest outcome.
+
+--- POST /api/forecast/v1/trigger-simulation  [TriggerSimulation] ---
+TriggerSimulation enqueues a simulation run for the current package outside
+ the hourly cycle. PRO-gated. Poll GetSimulationOutcome with the returned runId. Requires entitlement tier >= 1.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+GivingService (1)
+================================================================================
+
+--- GET /api/giving/v1/get-giving-summary  [GetGivingSummary] ---
+GetGivingSummary retrieves published-claim platform projections, a verified
+ tracked-platform annualized flow estimate, and claim-level provenance.
+ Compatibility index/trend fields are explicitly marked unavailable.
+ Empty/absent summary with fetched_at=0 or data_available=false means the
+ snapshot is unavailable/degraded, not that giving activity is zero.
+PARAMS:
+  param platform_limit: Number of platform rows to return (0 = all). Aggregates and provenance
+ continue to describe the full snapshot.
+  param category_limit: Number of category rows to return (0 = all). Aggregates and provenance
+ continue to describe the full snapshot.
+
+================================================================================
+HealthService (2)
+================================================================================
+
+--- GET /api/health/v1/list-disease-outbreaks  [ListDiseaseOutbreaks] ---
+ListDiseaseOutbreaks returns recent outbreak alerts from WHO Disease Outbreak News, CDC, ECDC, CIDRAP and ProMED-sourced ThinkGlobalHealth, with alert levels.
+
+--- GET /api/health/v1/list-air-quality-alerts  [ListAirQualityAlerts] ---
+ListAirQualityAlerts returns PM2.5 stations reporting in the last 2 hours from OpenAQ, supplemented by WAQI, with AQI and a derived health risk level.
+
+================================================================================
+ImageryService (1)
+================================================================================
+
+--- GET /api/imagery/v1/search-imagery  [SearchImagery] ---
+SearchImagery searches satellite imagery scenes by bounding box, datetime range, and source, returning matching scenes and a total-results count.
+PARAMS:
+  param bbox: Bounding box filter for imagery search, encoded as west,south,east,north.
+  param datetime: ISO 8601 datetime or datetime range for matching imagery scenes.
+  param source: Optional imagery source filter, such as satellite or provider name.
+
+================================================================================
+InfrastructureService (12)
+================================================================================
+
+--- GET /api/infrastructure/v1/list-internet-outages  [ListInternetOutages] ---
+ListInternetOutages returns Cloudflare Radar outage annotations from the last 28 days, filterable by country and detection time, with severity and cause.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+  param country: Optional country filter (ISO 3166-1 alpha-2).
+
+--- GET /api/infrastructure/v1/list-service-statuses  [ListServiceStatuses] ---
+ListServiceStatuses checks the public status pages of 30 cloud, developer, communication, AI and SaaS services, sorted worst first and filterable by status.
+PARAMS:
+  param status: Optional status filter. Returns only services in this state.
+
+--- GET /api/infrastructure/v1/get-temporal-baseline  [GetTemporalBaseline] ---
+GetTemporalBaseline compares a count for signals like military flights, vessels or protests to its weekday and month baseline and flags z-score anomalies.
+PARAMS:
+  param type: Activity type: "military_flights", "vessels", "protests", "news", "ais_gaps", "satellite_fires".
+  param region: Only the global baseline is defined. Omitted or empty defaults to global.
+  param count: Current observed count to compare against baseline.
+
+--- GET /api/infrastructure/v1/get-ip-geo  [GetIpGeo] ---
+GetIpGeo returns the caller's ISO country code, region and city from Cloudflare and Vercel edge headers, with XX when unknown. Responses are never cached.
+
+--- GET /api/infrastructure/v1/reverse-geocode  [ReverseGeocode] ---
+ReverseGeocode resolves latitude and longitude to a country name, ISO code and display name via OpenStreetMap Nominatim, with results cached for 7 days.
+PARAMS:
+  param lat: Latitude of the point to reverse geocode.
+  param lon: Longitude of the point to reverse geocode.
+
+--- GET /api/infrastructure/v1/search-place  [SearchPlace] ---
+SearchPlace resolves a submitted place name to up to five matches via OpenStreetMap Nominatim search, cached for 7 days. Never call it per keystroke.
+PARAMS:
+  param q: Place name to look up, e.g. "Port of Rotterdam". Coordinates are resolved in the browser and never sent here.
+
+--- GET /api/infrastructure/v1/get-bootstrap-data  [GetBootstrapData] ---
+GetBootstrapData returns cached dashboard datasets as JSON strings in one call, for a fast or slow tier or named keys, and lists any keys missing from cache.
+PARAMS:
+  param tier: Fixed public tier: fast or slow. Leave empty when selecting a key.
+  param keys: Registered bootstrap keys, for example insights. Repeat the parameter for
+ several fast/slow keys. Omit when using tier.
+
+--- POST /api/infrastructure/v1/record-baseline-snapshot  [RecordBaselineSnapshot] ---
+DEPRECATED
+RecordBaselineSnapshot is deprecated and DISABLED. Every call is rejected with HTTP 403 because client-supplied counts cannot safely update shared baselines.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/infrastructure/v1/get-cable-health  [GetCableHealth] ---
+GetCableHealth rates submarine cables as ok, degraded or fault by matching fault and repair-ship keywords in NGA navigational warnings, refreshed each 30 min.
+
+--- GET /api/infrastructure/v1/list-temporal-anomalies  [ListTemporalAnomalies] ---
+ListTemporalAnomalies returns computed news and satellite-fire anomalies with scores, observed values, baselines, tracked signal types, and computation time.
+
+--- GET /api/infrastructure/v1/list-internet-ddos-attacks  [ListInternetDdosAttacks] ---
+ListInternetDdosAttacks returns Cloudflare Radar layer 3 DDoS summaries for the last 7 days by protocol and attack vector, with the top target locations.
+
+--- GET /api/infrastructure/v1/list-internet-traffic-anomalies  [ListInternetTrafficAnomalies] ---
+ListInternetTrafficAnomalies returns up to 100 Cloudflare Radar traffic anomalies from the last 7 days with ASN and location, filterable by country code.
+PARAMS:
+  param country: Optional ISO 3166-1 alpha-2 country code filter.
+
+================================================================================
+IntelligenceService (36)
+================================================================================
+
+--- GET /api/intelligence/v1/get-country-signal-observations  [GetCountrySignalObservations] ---
+Read one bounded country-qualified observation family or eligible flight page for the country panel, with source clocks and coverage.
+PARAMS:
+  param country_code: Uppercase ISO 3166-1 alpha-2 country code.
+  param family: Fixed source family or eligible flight page; unspecified is rejected.
+  param window_index: Country-derived flight viewport index, 0 or 1. Other families require 0.
+
+--- GET /api/intelligence/v1/get-risk-scores  [GetRiskScores] ---
+Retrieve composite country risk scores and strategic assessments by region, with component contributions and advisory context for geopolitical risk monitoring.
+PARAMS:
+  param region: Optional region filter. Empty returns all tracked regions.
+
+--- GET /api/intelligence/v1/get-pizzint-status  [GetPizzintStatus] ---
+GetPizzintStatus returns the Pentagon Pizza Index from pizzint.watch and, on request, GDELT country-pair tension scores with supporting evidence.
+PARAMS:
+  param include_gdelt: Whether to include GDELT tension pairs in the response.
+
+--- GET /api/intelligence/v1/classify-event  [ClassifyEvent] ---
+ClassifyEvent has an LLM assign a news headline a threat level and one of 14 event categories, cached for 24 hours. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param title: Event title or headline.
+  param description: Event description or body text.
+  param source: Event source (e.g., "reuters", "acled").
+  param country: Country context (ISO 3166-1 alpha-2).
+
+--- GET /api/intelligence/v1/get-country-history  [GetCountryHistory] ---
+GetCountryHistory returns daily snapshots of a country's CII and resilience scores, top events, and key signals, with depth set by the caller's plan.
+PARAMS:
+  param country: Assigned ISO alpha-2 country code.
+  param days: UTC days including today; 0 defaults to 7.
+ Verified limits: free 7, Pro 90, API/Enterprise 365.
+
+--- GET /api/intelligence/v1/get-country-risk  [GetCountryRisk] ---
+GetCountryRisk returns a country's Country Instability Index score, its travel advisory level, and the number of sanctions entries tied to it.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code.
+
+--- GET /api/intelligence/v1/get-country-intel-brief  [GetCountryIntelBrief] ---
+GetCountryIntelBrief generates a strategic brief for a specific country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code.
+  param framework: Optional analytical framework instructions to append to system prompt. Max 2000 chars enforced at handler level.
+
+--- GET /api/intelligence/v1/get-country-coverage  [GetCountryCoverage] ---
+GetCountryCoverage returns the country panel's visible coverage timeline:
+ clustered news incidents reconciled against first-party structured records,
+ with per-producer freshness so an empty list is never silent. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code.
+  param window_hours: Look-back window in hours. 0 or absent means the 168-hour (7-day) window
+ the country panel uses. Values above 168 are rejected: the upstream
+ coverage query itself is pinned to `when:7d`, so a longer window would
+ silently return the same events under a wider label.
+
+--- GET /api/intelligence/v1/search-gdelt-documents  [SearchGdeltDocuments] ---
+SearchGdeltDocuments returns up to 20 articles from the first seeded GDELT topic that matches a query, or recent articles for a country:XX query.
+PARAMS:
+  param query: Search query string.
+  param max_records: Maximum number of articles to return. Defaults to 10 when omitted or <= 0. The
+ handler caps returned results at 20, so values above 20 (though accepted, up to the
+ validation limit of 250) still return at most 20 articles.
+  param timespan: Time span filter (e.g., "15min", "1h", "24h").
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param tone_filter: Tone filter appended to query (e.g., "tone>5" for positive, "tone<-5" for negative).
+ Left empty to skip tone filtering.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param sort: Sort mode: "DateDesc" (default), "ToneDesc", "ToneAsc", "HybridRel".
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- POST /api/intelligence/v1/deduct-situation  [DeductSituation] ---
+DeductSituation runs LLM reasoning over a user query and geographic context, with matching prediction market odds. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/intelligence/v1/list-satellites  [ListSatellites] ---
+ListSatellites returns CelesTrak two-line element sets (TLE) for tracked satellites, for client-side propagation, refreshed every 2h and filterable by country.
+PARAMS:
+  param country: Filter by country code. Empty returns all.
+
+--- GET /api/intelligence/v1/list-gps-interference  [ListGpsInterference] ---
+ListGpsInterference returns daily gpsjam.org H3 hexes rated low, medium, or high by the share of aircraft reporting GPS/GNSS problems, filterable by region.
+PARAMS:
+  param region: Optional region filter.
+
+--- GET /api/intelligence/v1/list-oref-alerts  [ListOrefAlerts] ---
+ListOrefAlerts returns active Israeli Home Front Command Red Alert sirens from Tzeva Adom, with oref.org.il as fallback, or alert history in MODE_HISTORY.
+PARAMS:
+  param mode: Mode selection. MODE_UNSPECIFIED defaults to active alerts.
+
+--- GET /api/intelligence/v1/list-telegram-feed  [ListTelegramFeed] ---
+ListTelegramFeed returns recent OSINT messages from monitored Telegram channels via the relay, filterable by topic or channel, up to 200 per request.
+PARAMS:
+  param topic: Filter by topic keyword (e.g. "military", "cyber").
+  param channel: Filter by specific channel ID or name.
+
+--- GET /api/intelligence/v1/list-x-feed  [ListXFeed] ---
+ListXFeed retrieves curated public news-account posts from monitored X
+ accounts. Returns permalink plus derived facts only — post text is R4.
+PARAMS:
+  param topic: Filter by topic keyword (e.g. "breaking", "cyber").
+  param account: Filter by account handle.
+
+--- GET /api/intelligence/v1/get-company-enrichment  [GetCompanyEnrichment] ---
+GetCompanyEnrichment aggregates a per-company intelligence composite: SEC EDGAR
+ identity and recent filings (via authoritative ticker-to-CIK resolution), market
+ profile and earnings surprises from Finnhub, and recent news mentions.
+PARAMS:
+  param domain: Deprecated compatibility input. Domain attribution remains disabled and
+ returns the legacy empty stub; use ticker or name for verified CIK lookup.
+  param name: Company name, such as "Apple Inc".
+  param ticker: Exchange ticker symbol, such as "AAPL". Preferred lookup key.
+
+--- GET /api/intelligence/v1/list-company-signals  [ListCompanySignals] ---
+ListCompanySignals discovers classified intelligence signals for a company from
+ authoritative sources: SEC 8-K material events and recent news mentions, with
+ per-type summary rollups. Fiscal period ends are not used as event timestamps.
+PARAMS:
+  param company: Company name to discover signals for.
+  param domain: Deprecated compatibility input. When present, attribution stays disabled
+ and the handler returns the legacy empty stub.
+  param ticker: Exchange ticker symbol, such as "AAPL". Preferred lookup key.
+
+--- GET /api/intelligence/v1/search-sec-filings  [SearchSecFilings] ---
+SearchSecFilings runs a full-text search over SEC EDGAR filings with optional
+ form-type and date-range filters.
+PARAMS:
+  param query: Full-text query, such as "material weakness" or a company name. Required.
+  param forms: Comma-separated form-type filter, such as "8-K" or "10-K,10-Q".
+  param start_date: Earliest filing date to include (YYYY-MM-DD).
+  param end_date: Latest filing date to include (YYYY-MM-DD).
+
+--- GET /api/intelligence/v1/list-material-events  [ListMaterialEvents] ---
+ListMaterialEvents returns the pre-seeded stream of recent SEC 8-K material-event
+ filings (M&A, executive changes, restatements, bankruptcies) across all filers.
+PARAMS:
+  param item_code: Filter to a single 8-K item code, such as "5.02" (executive changes).
+
+--- GET /api/intelligence/v1/get-country-facts  [GetCountryFacts] ---
+GetCountryFacts returns a country's head of state, population, area, capital, languages, and currencies from Wikidata plus its Wikipedia summary.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code for the facts lookup.
+
+--- GET /api/intelligence/v1/list-security-advisories  [ListSecurityAdvisories] ---
+ListSecurityAdvisories returns travel and health advisories from the US State Department, UK FCDO, Smartraveller, CDC, ECDC, and WHO with per-country levels.
+
+--- GET /api/intelligence/v1/get-gdelt-topic-timeline  [GetGdeltTopicTimeline] ---
+GetGdeltTopicTimeline returns 14-day GDELT tone and volume timelines for one topic: military, cyber, nuclear, sanctions, intelligence, or maritime.
+PARAMS:
+  param topic: Topic ID (military, cyber, nuclear, sanctions, intelligence, maritime).
+
+--- GET /api/intelligence/v1/list-cross-source-signals  [ListCrossSourceSignals] ---
+ListCrossSourceSignals returns signals from GPS jamming, unrest, OREF, market, cyber, and other feeds, ranked by severity, with composite escalation zones.
+
+--- GET /api/intelligence/v1/list-market-implications  [ListMarketImplications] ---
+ListMarketImplications returns AI-generated trade-implication cards from live world state. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param frameworkId: Framework identifier whose market implication cards should be listed.
+
+--- GET /api/intelligence/v1/list-wsb-tickers  [ListWsbTickers] ---
+ListWsbTickers ranks the top 50 tickers mentioned on r/wallstreetbets, r/stocks, and r/investing by velocity. PRO-gated. Requires an active Pro subscription.
+
+--- GET /api/intelligence/v1/get-social-velocity  [GetSocialVelocity] ---
+GetSocialVelocity returns hot posts from r/worldnews and r/geopolitics ranked by a velocity score of upvotes, ratio, and recency, refreshed every 3 hours.
+
+--- GET /api/intelligence/v1/get-country-energy-profile  [GetCountryEnergyProfile] ---
+GetCountryEnergyProfile returns a country's power mix, JODI oil and gas balances, IEA stock cover, Ember electricity, gas storage, prices, and SPR policy.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code for the energy profile.
+
+--- GET /api/intelligence/v1/compute-energy-shock  [ComputeEnergyShockScenario] ---
+ComputeEnergyShockScenario models the oil, gas, or combined supply deficit a country faces when 10 to 100 percent of a chokepoint's flow is disrupted.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code for the affected energy market.
+  param chokepoint_id: Chokepoint identifier to model as disrupted.
+  param disruption_pct: Percent of chokepoint flow disrupted, 10 to 100. Other values are clamped; an absent value models 10.
+  param fuel_mode: Fuel mode to model: "oil", "gas", or "both". Defaults to "oil".
+
+--- GET /api/intelligence/v1/get-country-port-activity  [GetCountryPortActivity] ---
+GetCountryPortActivity returns up to 25 IMF PortWatch ports for a country with 30-day tanker calls, trend versus the prior 30 days, and tanker DWT.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code for port activity.
+
+--- GET /api/intelligence/v1/get-china-decision-signals  [GetChinaDecisionSignals] ---
+GetChinaDecisionSignals composes the six launched China decision-parity
+ domains into one bounded provenance-preserving public snapshot.
+
+--- GET /api/intelligence/v1/get-regional-snapshot  [GetRegionalSnapshot] ---
+GetRegionalSnapshot returns the latest RegionalSnapshot for a region,
+ refreshed every 6h. Premium-gated. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param region_id: Display region id (e.g. "mena", "east-asia", "europe"). See shared/geography.js.
+ Kebab-case: lowercase alphanumeric groups separated by single hyphens, no
+ trailing or consecutive hyphens.
+
+--- GET /api/intelligence/v1/get-regime-history  [GetRegimeHistory] ---
+GetRegimeHistory returns the region's regime transition log newest-first.
+ Entries are append-only from the seed writer, recorded only when
+ diffRegionalSnapshot reports regime_changed. Premium-gated. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param region_id: Display region id (e.g. "mena", "east-asia", "europe"). See shared/geography.js.
+ Kebab-case: lowercase alphanumeric groups separated by single hyphens, no
+ trailing or consecutive hyphens.
+
+--- GET /api/intelligence/v1/get-regional-brief  [GetRegionalBrief] ---
+GetRegionalBrief returns the latest weekly intelligence brief for a region.
+ Written by scripts/seed-regional-briefs.mjs on a weekly cron. Premium-gated. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param region_id: Stable regional brief identifier, such as "middle-east".
+
+--- POST /api/intelligence/v1/search-intel-history  [SearchIntelHistory] ---
+SearchIntelHistory searches stored historical intelligence events by
+ semantic similarity to a free-text query. Each cache miss costs one
+ embeddings call, so the route has its own fail-closed rate policy.
+ Premium-gated. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/intelligence/v1/get-intel-timeline  [GetIntelTimeline] ---
+GetIntelTimeline returns the durable historical intelligence store
+ newest-first for one domain and/or country. Pure index read — no
+ embedding, no ranking. Premium-gated. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param domain: Restrict to one producing domain. Required unless `country` is set.
+  param country: Restrict to one ISO 3166-1 alpha-2 country. Required unless `domain` is
+ set. Supplying both narrows to their intersection.
+  param from: Earliest occurred_at to return, Unix epoch milliseconds, inclusive.
+ 0 or omitted means no lower bound.
+  param to: Latest occurred_at to return, Unix epoch milliseconds, inclusive.
+ 0 or omitted means no upper bound.
+
+--- POST /api/intelligence/v1/get-similar-events  [GetSimilarEvents] ---
+GetSimilarEvents returns historical precedents for a described situation.
+ Same vector search as SearchIntelHistory over a longer free-text input,
+ so it is likewise embeddings-backed and rate-policied. Premium-gated. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+LeadsService (2)
+================================================================================
+
+--- POST /api/leads/v1/submit-contact  [SubmitContact] ---
+SubmitContact stores an enterprise contact submission in Convex and emails ops. Turnstile-gated. Missing or invalid Cloudflare Turnstile token returns 403 Bot verification failed.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- POST /api/leads/v1/register-interest  [RegisterInterest] ---
+RegisterInterest adds an email to the Pro waitlist and sends a confirmation email. Turnstile-gated (desktop sources authenticate a bypass with a shared-secret HMAC instead). A failed Cloudflare Turnstile check returns 403 Bot verification failed; a desktop-source request with a missing or invalid HMAC signature returns 403 Desktop authentication failed.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+MaritimeService (3)
+================================================================================
+
+--- GET /api/maritime/v1/list-ukmto-incidents  [ListUkmtoIncidents] ---
+ListUkmtoIncidents returns UKMTO maritime security reports with type, place and coordinates from a public republication, plus fetch time and a stale flag.
+
+--- GET /api/maritime/v1/get-vessel-snapshot  [GetVesselSnapshot] ---
+GetVesselSnapshot retrieves a point-in-time view of AIS vessel traffic and disruptions.
+ Empty/absent snapshot with fetched_at=0 or data_available=false means the
+ relay snapshot is unavailable/degraded, not that traffic is confirmed absent.
+PARAMS:
+  param ne_lat: North-east corner latitude of bounding box.
+  param ne_lon: North-east corner longitude of bounding box.
+  param sw_lat: South-west corner latitude of bounding box.
+  param sw_lon: South-west corner longitude of bounding box.
+  param include_candidates: When true, populate VesselSnapshot.candidate_reports with per-vessel
+ position reports. Clients with no position callbacks should leave this
+ false to keep responses small.
+  param include_tankers: When true, populate VesselSnapshot.tanker_reports with per-vessel
+ position reports for AIS ship-type 80-89 (tanker class). Used by the
+ Energy Atlas live-tanker map layer. Stored separately from
+ candidate_reports (which is military-only) so consumers self-select
+ via this flag rather than the response field changing meaning.
+
+--- GET /api/maritime/v1/list-navigational-warnings  [ListNavigationalWarnings] ---
+ListNavigationalWarnings retrieves active NGA maritime safety warnings with issue times, affected areas, source authority, area filtering and full warning text.
+PARAMS:
+  param area: Optional area filter (e.g., "NAVAREA IV", "Persian Gulf").
+
+================================================================================
+MarketService (26)
+================================================================================
+
+--- GET /api/market/v1/list-market-quotes  [ListMarketQuotes] ---
+Retrieve stock and index quotes for requested symbols, with prices, price changes, display names, sparklines and snapshot metadata for market monitoring.
+PARAMS:
+  param symbols: Ticker symbols to retrieve (e.g., ["AAPL", "^GSPC"]). Empty returns defaults.
+
+--- GET /api/market/v1/list-crypto-quotes  [ListCryptoQuotes] ---
+ListCryptoQuotes returns price and 24h change for major coins or up to 25 CoinGecko ids from CoinPaprika or CoinGecko; 7d change and sparkline need CoinGecko.
+PARAMS:
+  param ids: Cryptocurrency IDs to retrieve (CoinGecko IDs). Empty returns the default
+ crypto set. At most 25 IDs are accepted; the handler resolves them
+ seed-first and fetches the remainder (gap) from the upstream provider.
+
+--- GET /api/market/v1/list-commodity-quotes  [ListCommodityQuotes] ---
+ListCommodityQuotes retrieves commodity price quotes. Reads the seeded
+ commodity snapshot; only symbols in the configured commodity set
+ (shared/commodities.json) are supported.
+PARAMS:
+  param symbols: Commodity symbols to retrieve (Yahoo symbols). Empty returns the seed
+ defaults. Only symbols in the configured commodity set
+ (shared/commodities.json) are supported; requesting an unsupported
+ symbol returns HTTP 400.
+
+--- GET /api/market/v1/get-physical-premiums  [GetPhysicalPremiums] ---
+GetPhysicalPremiums compares SGE gold/silver benchmark prints with the
+ existing COMEX futures snapshot and returns every conversion input. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param metals: Accepted values are "gold" and "silver". Empty returns both metals.
+
+--- GET /api/market/v1/get-physical-divergence-index  [GetPhysicalDivergenceIndex] ---
+GetPhysicalDivergenceIndex classifies current physical premiums against
+ their bounded trailing histories and returns an all-metal stress composite. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param metals: Accepted values are "gold" and "silver". Empty returns both metals.
+
+--- GET /api/market/v1/get-sector-summary  [GetSectorSummary] ---
+GetSectorSummary returns daily percent change for 12 US sector ETFs (XLK, XLF, XLE and peers, plus SMH) from Finnhub quotes with a Yahoo Finance fallback.
+PARAMS:
+  param period: Time period for performance calculation (e.g., "1d", "1w", "1m"). Defaults to "1d".
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/market/v1/list-stablecoin-markets  [ListStablecoinMarkets] ---
+ListStablecoinMarkets returns price, peg deviation and status, market cap and volume for USDT, USDC, DAI, FDUSD and USDe, or up to 25 CoinGecko ids.
+PARAMS:
+  param coins: CoinGecko IDs to retrieve (e.g. "tether,usd-coin"). Empty returns defaults.
+
+ Repeated (`?coins=tether&coins=dai`) and comma-joined
+ (`?coins=tether,dai`) forms are equivalent. IDs are trimmed, lowercased,
+ and de-duplicated; the request is capped at 25 IDs. An ID that is not
+ shaped like a CoinGecko ID, that overflows the cap, or that no provider
+ can resolve is reported in `unresolved` rather th
+
+--- GET /api/market/v1/list-etf-flows  [ListEtfFlows] ---
+ListEtfFlows returns price, volume and a volume-based flow estimate for 10 US spot bitcoin ETFs such as IBIT, FBTC and GBTC, via Alpha Vantage or Yahoo.
+
+--- GET /api/market/v1/get-country-stock-index  [GetCountryStockIndex] ---
+GetCountryStockIndex returns a country's main stock index by ISO 3166-1 alpha-2 code, with last close, weekly percent change and currency from Yahoo Finance.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code (e.g., "US", "GB", "JP").
+
+--- GET /api/market/v1/get-price-history  [GetPriceHistory] ---
+GetPriceHistory returns daily Yahoo Finance closes over 1mo, 3mo, 6mo or 1y for up to four symbols from the commodity, market and Gulf quote sets.
+PARAMS:
+  param symbols: Comma-separated Yahoo symbols, at most 4 (e.g. "GC=F,SI=F"). Only symbols
+ carried by the commodity, market and Gulf quote sets are served; others
+ are reported in `unavailable`. A single string because the widget relay
+ sets each query parameter once.
+  param range: Lookback window: 1mo, 3mo, 6mo or 1y. Empty means 3mo.
+
+--- GET /api/market/v1/list-gulf-quotes  [ListGulfQuotes] ---
+ListGulfQuotes returns prices, percent change and sparklines for Gulf stock indices and ETFs, six GCC currencies, and WTI and Brent crude oil.
+
+--- GET /api/market/v1/analyze-stock  [AnalyzeStock] ---
+AnalyzeStock retrieves a premium stock analysis report with technicals, news, and AI synthesis. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param symbol: Stock ticker symbol to analyze.
+  param name: Optional company display name used to disambiguate the symbol.
+  param include_news: Whether to include recent news in the stock analysis.
+
+--- GET /api/market/v1/get-stock-analysis-history  [GetStockAnalysisHistory] ---
+GetStockAnalysisHistory retrieves shared premium stock analysis history from the backend store. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param symbols: Stock ticker symbols whose stored analysis history should be returned.
+  param limit_per_symbol: Maximum number of history snapshots to return per symbol.
+  param include_news: Whether history snapshots should include stored news summaries.
+
+--- GET /api/market/v1/backtest-stock  [BacktestStock] ---
+BacktestStock replays the technical-only stock signal over recent price history. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param symbol: Stock ticker symbol to backtest.
+  param name: Optional company display name used to disambiguate the symbol.
+  param eval_window_days: Evaluation window in days for simulated backtest outcomes.
+
+--- GET /api/market/v1/list-stored-stock-backtests  [ListStoredStockBacktests] ---
+ListStoredStockBacktests retrieves stored premium backtest snapshots from the backend store. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param symbols: Stock ticker symbols whose stored backtests should be returned.
+  param eval_window_days: Evaluation window in days used by stored backtests.
+
+--- GET /api/market/v1/list-crypto-sectors  [ListCryptoSectors] ---
+ListCryptoSectors returns the average 24h price change of the tokens with data in eight crypto sectors, such as Layer 1, DeFi, AI and Memes, from CoinGecko.
+
+--- GET /api/market/v1/list-defi-tokens  [ListDefiTokens] ---
+ListDefiTokens returns USD price with 24h and 7d change for DeFi tokens such as Aave, Uniswap, Pendle and Lido, from CoinGecko with CoinPaprika fallback.
+
+--- GET /api/market/v1/list-ai-tokens  [ListAiTokens] ---
+ListAiTokens returns USD price with 24h and 7d change for AI crypto tokens such as Bittensor, Render and Fetch.ai, from CoinGecko with CoinPaprika fallback.
+
+--- GET /api/market/v1/list-other-tokens  [ListOtherTokens] ---
+ListOtherTokens returns USD price with 24h and 7d change for trending tokens such as Aptos, Sui, Celestia and Ondo, from CoinGecko with CoinPaprika fallback.
+
+--- GET /api/market/v1/get-fear-greed-index  [GetFearGreedIndex] ---
+Review the composite Fear & Greed sentiment index with available survey, market breadth and component inputs, including degraded-data flags for market context.
+
+--- GET /api/market/v1/list-earnings-calendar  [ListEarningsCalendar] ---
+ListEarningsCalendar returns Finnhub earnings releases from the past week to 14 days ahead, with EPS and revenue estimates, actuals and beat or miss.
+PARAMS:
+  param fromDate: Inclusive lower date bound in YYYY-MM-DD format.
+  param toDate: Inclusive upper date bound in YYYY-MM-DD format.
+
+--- GET /api/market/v1/get-cot-positioning  [GetCotPositioning] ---
+GetCotPositioning returns weekly CFTC Commitments of Traders data by trader group for S&P 500, Nasdaq 100, Treasury, EUR, JPY, gold, silver and WTI futures.
+
+--- GET /api/market/v1/get-insider-transactions  [GetInsiderTransactions] ---
+GetInsiderTransactions retrieves SEC insider buy/sell activity from Finnhub. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param symbol: Stock ticker symbol for insider transaction lookup.
+
+--- GET /api/market/v1/get-market-breadth-history  [GetMarketBreadthHistory] ---
+Review historical S&P 500 market breadth, including the percentage of stocks above 20, 50 and 200-day moving averages, with current readings and dated history.
+
+--- GET /api/market/v1/get-gold-intelligence  [GetGoldIntelligence] ---
+GetGoldIntelligence returns gold and other precious metal prices, XAU in six currencies, gold/silver ratio, CFTC positioning, GLD holdings and IMF reserves.
+
+--- GET /api/market/v1/get-hyperliquid-flow  [GetHyperliquidFlow] ---
+GetHyperliquidFlow returns funding, open interest, 24h volume, basis and flow scores for Hyperliquid perps on crypto, metals, oil, gas and FX, every 5 min.
+
+================================================================================
+MilitaryService (10)
+================================================================================
+
+--- GET /api/military/v1/list-military-flights  [ListMilitaryFlights] ---
+ListMilitaryFlights returns paginated military aircraft observations within a bounding box, including callsign, position, altitude, operator, and source fields.
+PARAMS:
+  param ne_lat: North-east corner latitude of bounding box.
+  param ne_lon: North-east corner longitude of bounding box.
+  param sw_lat: South-west corner latitude of bounding box.
+  param sw_lon: South-west corner longitude of bounding box.
+  param operator: Optional operator filter.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param aircraft_type: Optional aircraft type filter.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/military/v1/get-theater-posture  [GetTheaterPosture] ---
+Retrieve military posture assessments for all cached theaters, including posture levels, active flights, operations and assessment times in regional monitoring.
+PARAMS:
+  param theater: Theater name (e.g., "indo-pacific", "european", "middle-east"). Empty for all theaters.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/military/v1/get-aircraft-details  [GetAircraftDetails] ---
+Retrieve Wingbits aircraft enrichment by ICAO24 hex, including available aircraft type and build details. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param icao24: ICAO 24-bit hex address (lowercase).
+
+--- POST /api/military/v1/get-aircraft-details-batch  [GetAircraftDetailsBatch] ---
+Retrieve Wingbits enrichment for multiple ICAO24 aircraft identifiers in one request, with aircraft details and requested versus fetched result counts.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/military/v1/get-wingbits-status  [GetWingbitsStatus] ---
+Check whether Wingbits aircraft enrichment is configured for World Monitor, using the configuration flag before requesting aircraft details or batch enrichment.
+
+--- GET /api/military/v1/get-usni-fleet-report  [GetUSNIFleetReport] ---
+Retrieve the latest parsed USNI Fleet Tracker report, with article date, source link, fleet summary and cache status for understanding published naval activity.
+PARAMS:
+  param force_refresh: When true, bypass cache and fetch fresh data from USNI.
+
+--- GET /api/military/v1/list-military-bases  [ListMilitaryBases] ---
+Explore military bases by country, type, map bounds and zoom level, with base details and server-side clusters for geographic military infrastructure analysis.
+PARAMS:
+  param ne_lat: North-east corner latitude of the map bounding box.
+  param ne_lon: North-east corner longitude of the map bounding box.
+  param sw_lat: South-west corner latitude of the map bounding box.
+  param sw_lon: South-west corner longitude of the map bounding box.
+  param zoom: Map zoom level used to decide whether to return bases or clusters.
+  param type: Optional military base type filter.
+  param kind: Optional military base kind filter.
+  param country: Optional country filter for military bases.
+
+--- GET /api/military/v1/get-wingbits-live-flight  [GetWingbitsLiveFlight] ---
+GetWingbitsLiveFlight returns one aircraft's live Wingbits ECS position by ICAO24 hex, with its schedule, delays and a Planespotters photo, cached 30 seconds.
+PARAMS:
+  param icao24: ICAO 24-bit hex address (lowercase, 6 characters).
+
+--- GET /api/military/v1/list-defense-patents  [ListDefensePatents] ---
+ListDefensePatents returns weekly-seeded USPTO filings by key defense and dual-use assignees, filterable by CPC class and assignee, up to 100 rows.
+PARAMS:
+  param cpc_code: CPC category filter (e.g. "H04B", "F42B"). Empty returns all categories.
+  param assignee: Assignee keyword filter (case-insensitive substring match). Empty returns all.
+
+--- GET /api/military/v1/get-defense-industrial-base  [GetDefenseIndustrialBase] ---
+GetDefenseIndustrialBase returns annual military capacity and five-year arms-supplier dependency aggregates for one country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code.
+
+================================================================================
+NaturalService (1)
+================================================================================
+
+--- GET /api/natural/v1/list-natural-events  [ListNaturalEvents] ---
+ListNaturalEvents retrieves seeded EONET/GDACS/NHC/HKO natural events. Empty
+ events with fetched_at=0 or data_available=false means the seed snapshot is
+ unavailable/degraded, not that there are confirmed zero events.
+PARAMS:
+  param days: Accepted but currently ignored; no-op until this handler supports the parameter.
+
+================================================================================
+NewsService (16)
+================================================================================
+
+--- POST /api/news/v1/summarize-article  [SummarizeArticle] ---
+Generate an article summary with language-model provider selection and fallback support, returning the chosen provider, model and reported processing errors.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/news/v1/summarize-article-cache  [GetSummarizeArticleCache] ---
+GetSummarizeArticleCache returns an AI summary already stored by SummarizeArticle for a deterministic cache key. Hits are CDN-cacheable; misses are not.
+PARAMS:
+  param cache_key: Deterministic cache key computed by buildSummaryCacheKey().
+
+--- GET /api/news/v1/list-feed-digest  [ListFeedDigest] ---
+ListFeedDigest returns RSS headlines grouped by category for a site variant (full, tech, finance, happy, commodity, energy) and language, with coverage state.
+PARAMS:
+  param variant: Digest variant: full, tech, finance, happy, commodity, energy. Unsupported variants fall back to full.
+  param lang: ISO 639-1 language code of a supported digest language (en, fr, ar, etc.). Unsupported codes are rejected with 400.
+
+--- GET /api/news/v1/list-country-headlines  [ListCountryHeadlines] ---
+ListCountryHeadlines reads fresh country reporting from existing RSS caches without fetching publishers or applying dashboard category caps.
+PARAMS:
+  param country_codes: ISO 3166-1 alpha-2 codes. Repeated query parameter, at most 250 countries.
+
+--- GET /api/news/v1/list-media-perspective  [ListMediaPerspective] ---
+ListMediaPerspective groups headlines about one country by outlet home country and audience. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param subject_country: ISO2.
+  param outlet_countries: ISO2, at most 30.
+  param audience: domestic, international or diaspora.
+  param window_hours: 24, 48, 72 or 96.
+  param outlet_regions: UN M49 region slugs, e.g. northern-europe.
+
+--- GET /api/news/v1/list-news-pool  [ListNewsPool] ---
+ListNewsPool merges cached news for several editions and content languages, one item per article URL: English from the warmed digest cells, other languages from their feeds' cached parses. Reads cache only; never builds a digest or fetches a feed. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param languages: Content languages (ISO 639-1), at most 8. Empty means en.
+  param editions: Digest editions, e.g. full, tech, finance. Empty means full.
+  param category: One category key within the selected editions.
+
+--- GET /api/news/v1/list-source-items  [ListSourceItems] ---
+ListSourceItems returns the newest cached items of named sources in one category, for a dashboard panel whose enabled sources fell below the digest's per-category cap. Reads cached feed parses only; never fetches a feed.
+PARAMS:
+  param editions: Digest editions to look for each source in, in order, e.g. full, tech.
+ Empty means full.
+  param category: One category key within the selected editions.
+  param sources: Catalog source names, at most 24, each at most 120 characters. Order and
+ duplicates do not matter.
+  param lang: ISO 639-1 language code of a supported digest language (en, fr, ar, etc.);
+ empty means en. Unsupported codes are rejected with 400. Only sources this
+ language's digest fetches are read.
+
+--- GET /api/news/v1/list-label-changes  [ListLabelChanges] ---
+ListLabelChanges returns stories whose corroboration label moved between single-publisher and corroborated in the last seven days, with the publishers behind each change.
+PARAMS:
+  param story_id: Story identity hash (64 hex characters). Empty lists changes across all stories.
+
+--- POST /api/news/v1/submit-error-report  [SubmitErrorReport] ---
+SubmitErrorReport stores a reader's report that a label or story is wrong, for an operator to review. No account required; rate-limited; never applied automatically.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/news/v1/list-error-reports  [ListErrorReports] ---
+ListErrorReports lists stored reports for review. Operators only.
+ Requires the X-Trust-Review-Key header (the server's TRUST_REVIEW_SECRET), not an API key; without it the response is 401.
+PARAMS:
+  param status: pending (default) | reviewed.
+
+--- POST /api/news/v1/review-error-report  [ReviewErrorReport] ---
+ReviewErrorReport accepts or rejects a report. An accepted report's public note is added to the label log. Operators only.
+ Requires the X-Trust-Review-Key header (the server's TRUST_REVIEW_SECRET), not an API key; without it the response is 401.
+
+--- GET /api/news/v1/search-fact-checks  [SearchFactChecks] ---
+SearchFactChecks returns ratings that IFCN-verified fact-checkers published about claims similar to the one given, for citation with attribution.
+PARAMS:
+  param claim: The claim or headline, up to 300 characters.
+
+--- GET /api/news/v1/search-claim-headlines  [SearchClaimHeadlines] ---
+SearchClaimHeadlines returns the fresh headlines from every configured feed that share a claim's words, so the /verify page and verify_claim can build its coverage card.
+PARAMS:
+  param claim: The claim or headline, up to 300 characters. Empty returns only the counts.
+
+--- GET /api/news/v1/search-headlines  [SearchHeadlines] ---
+SearchHeadlines finds headlines an edition served in the last 24 hours, including ones no longer on the dashboard. No paid plan needed.
+PARAMS:
+  param query: Words to find in headline titles, 2 to 120 characters. Every word must appear; order does not matter.
+  param variant: Digest edition: full, tech, finance, happy, commodity or energy. Empty means full.
+  param lang: Digest language, a lowercase two-letter code. Empty means en.
+
+--- GET /api/news/v1/search-headline-archive  [SearchHeadlineArchive] ---
+SearchHeadlineArchive finds headlines an edition served in the last 7 days in English, 3 days in 17 common languages and 1 day in the rest; window_hours says which. Requires a Pro plan. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param query: Words to find in headline titles, 2 to 120 characters. Every word must appear; order does not matter.
+  param variant: Digest edition: full, tech, finance, happy, commodity or energy. Empty means full.
+  param lang: Digest language, a lowercase two-letter code. Empty means en.
+
+--- GET /api/news/v1/list-sent-alerts  [ListSentAlerts] ---
+ListSentAlerts returns the realtime alerts sent to the caller in the last seven days. PRO-gated. Requires entitlement tier >= 1.
+
+================================================================================
+OrbitalService (4)
+================================================================================
+
+--- GET /api/orbital/v1/list-imaging-satellites  [ListImagingSatellites] ---
+ListImagingSatellites returns the published sensor-profile inventory, current orbit elements for every profiled imaging satellite, and a daily ring of prior elements for computing past passes.
+
+--- GET /api/orbital/v1/get-point-passes  [GetPointPasses] ---
+GetPointPasses returns every imaging pass whose footprint covers a point over the last 7 days and the next 72 hours, each with one tier, and the archive images matched to them. The point is rounded to 0.01 degrees and the response names the point used. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param lat: Latitude in decimal degrees, -90 to 90.
+  param lon: Longitude in decimal degrees, -180 to 180.
+
+--- GET /api/orbital/v1/get-country-imagery-evidence  [GetCountryImageryEvidence] ---
+GetCountryImageryEvidence returns a country's watched sites with their newest scene, next imaging window and any confirmed change flag. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param country_code: ISO 3166-1 alpha-2 country code, upper case, e.g. "UA".
+
+--- GET /api/orbital/v1/get-watched-site-imagery  [GetWatchedSiteImagery] ---
+GetWatchedSiteImagery returns one watched site's newest image and next imaging pass, looked up by the site's registry id so no point is sent.
+PARAMS:
+  param site_id: Watched-site id from the registry, "<list>:<entry id>", e.g. "port:jebel_ali". Never a coordinate.
+
+================================================================================
+PositiveEventsService (1)
+================================================================================
+
+--- GET /api/positive-events/v1/list-positive-geo-events  [ListPositiveGeoEvents] ---
+ListPositiveGeoEvents returns places named in positive-tone GDELT GKG articles, grouped by location with at least 3 reports and tagged by category.
+
+================================================================================
+PredictionService (1)
+================================================================================
+
+--- GET /api/prediction/v1/list-prediction-markets  [ListPredictionMarkets] ---
+ListPredictionMarkets retrieves active prediction markets from seeded market snapshots.
+ Empty markets with fetched_at=0 or data_available=false means the seed
+ snapshot is unavailable/degraded, not that there are confirmed zero markets.
+PARAMS:
+  param category: Optional category filter (e.g., "Politics").
+  param query: Optional search query for market titles.
+  param min_liquidity: Optional minimum liquidity (resting order-book depth in USD). When above 0,
+ only markets with liquidity at or above this value are returned; markets
+ without a liquidity value are dropped. Applied before page_size.
+
+================================================================================
+RadiationService (1)
+================================================================================
+
+--- GET /api/radiation/v1/list-radiation-observations  [ListRadiationObservations] ---
+ListRadiationObservations retrieves normalized EPA RadNet and Safecast readings.
+ Empty observations with fetched_at=0 or data_available=false means the seed
+ snapshot is unavailable/degraded, not that radiation readings are confirmed absent.
+
+================================================================================
+ResearchService (4)
+================================================================================
+
+--- GET /api/research/v1/list-arxiv-papers  [ListArxivPapers] ---
+ListArxivPapers returns the newest arXiv papers in cs.AI, cs.CL and cs.CR, optionally filtered to one category, sorted by date, up to 100 per request.
+PARAMS:
+  param category: arXiv category filter (e.g., "cs.AI"). Empty returns all tracked categories.
+  param query: Search query for paper titles and abstracts.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/research/v1/list-trending-repos  [ListTrendingRepos] ---
+ListTrendingRepos returns daily trending GitHub repositories for Python, JavaScript or TypeScript from OSSInsight, with GitHub search as a fallback.
+PARAMS:
+  param language: Programming language filter (e.g., "python", "typescript").
+  param period: Trending period (e.g., "daily", "weekly"). Defaults to "daily".
+
+--- GET /api/research/v1/list-hackernews-items  [ListHackernewsItems] ---
+ListHackernewsItems returns up to 30 Hacker News stories from the top, new, best, ask, show or job feed, read from the official Hacker News Firebase API.
+PARAMS:
+  param feed_type: Feed type: "top", "new", "best", "ask", "show", "job". Defaults to "top".
+
+--- GET /api/research/v1/list-tech-events  [ListTechEvents] ---
+Find technology events from Techmeme, dev.events and curated sources, filtering by type, map availability, result limit and upcoming days for event discovery.
+PARAMS:
+  param type: Event type filter: "all", "conference", "earnings", "ipo", "other". Empty = all.
+  param mappable: Only events with non-virtual coordinates.
+  param days: Events within N days from now. The handler clamps this to the range 1-365 and defaults
+ to 90 when omitted; 0 is not unlimited (it clamps up to 1).
+
+================================================================================
+ResilienceService (6)
+================================================================================
+
+--- GET /api/resilience/v1/get-resilience-score  [GetResilienceScore] ---
+GetResilienceScore returns a country's resilience score with domain and pillar scores, trend and confidence. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param countryCode: ISO 3166-1 alpha-2 country code to score.
+
+--- GET /api/resilience/v1/get-resilience-indicators  [GetResilienceIndicators] ---
+GetResilienceIndicators explains one country's score at indicator level. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param countryCode: Required ISO 3166-1 alpha-2 country code.
+
+--- GET /api/resilience/v1/get-food-stocks  [GetFoodStocks] ---
+GetFoodStocks returns USDA PSD grain and oilseed stocks-to-use by country or WORLD; FAOSTAT fills supply gaps without stock ratios (see hasStocksToUse). PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param countryCode: ISO 3166-1 alpha-2, or WORLD. Empty returns the unfiltered snapshot.
+  param commodity: Commodity slug (wheat, corn, rice, soybeans, barley, palmOil). Empty = all.
+
+--- GET /api/resilience/v1/get-demographics-capability  [GetDemographicsCapability] ---
+GetDemographicsCapability returns age, education and industrial-workforce observations for one country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param countryCode: Required ISO 3166-1 alpha-2 country code.
+
+--- GET /api/resilience/v1/get-resilience-ranking  [GetResilienceRanking] ---
+Retrieve country structural resilience rankings with coverage, confidence and snapshot metadata for comparison. PRO-gated. Requires an active Pro subscription.
+
+--- GET /api/resilience/v1/get-runtime-manifest  [GetResilienceRuntimeManifest] ---
+GetResilienceRuntimeManifest returns the public resilience-scoring runtime manifest: manifest version, generation timestamp, active formula tag, cache state, construct versions, and interval availability.
+
+================================================================================
+SafetyService (1)
+================================================================================
+
+--- GET /api/safety/v1/get-toronto-safety  [GetTorontoSafety] ---
+Explore one Toronto Police Service dataset with area, offence and year filters, plus source attribution, data semantics and freshness for local safety analysis.
+PARAMS:
+  param dataset: Dataset selector. Accepted values: reported_occurrence, annual_aggregate.
+  param division: Optional case-insensitive police-division filter.
+  param neighbourhood: Optional case-insensitive neighbourhood filter.
+  param offence: Optional case-insensitive offence filter for tps_mci.
+  param year: Optional event-year filter for tps_calls_attended.
+
+================================================================================
+SanctionsService (2)
+================================================================================
+
+--- GET /api/sanctions/v1/list-sanctions-pressure  [ListSanctionsPressure] ---
+ListSanctionsPressure returns OFAC SDN and Consolidated designations plus Canada SEMA entries, with country and program pressure and new additions.
+
+--- GET /api/sanctions/v1/lookup-sanction-entity  [LookupSanctionEntity] ---
+LookupSanctionEntity screens the seeded OFAC SDN, OFAC Consolidated, Canada SEMA and US
+ Consolidated Screening List export-control lists by name, up to 10 retained aliases per
+ entity, or an exact IMO identifier.
+PARAMS:
+  param q: Search a name, up to 10 retained aliases per entity, or an exact IMO identifier (2-200 characters).
+  param max_results: Maximum number of matching sanctioned entities to return.
+
+================================================================================
+ScenarioService (3)
+================================================================================
+
+--- POST /api/scenario/v1/run-scenario  [RunScenario] ---
+RunScenario enqueues a scenario job on scenario-queue:pending. PRO-gated.
+ Async job pattern: a successful enqueue returns HTTP 202 Accepted with a
+ Location header pointing at GetScenarioStatus; poll it (or the statusUrl
+ body field) with the returned jobId until status is "done" or "failed".
+ The scenario-worker (scripts/scenario-worker.mjs) pulls jobs off the
+ queue via BLMOVE and writes results under scenario-result:{job_id}. Requires entitlement tier >= 1.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+--- GET /api/scenario/v1/get-scenario-status  [GetScenarioStatus] ---
+GetScenarioStatus polls a single job's result. PRO-gated.
+ Returns status="pending" when no result key exists, mirroring the
+ worker's lifecycle state once the key is written. Requires entitlement tier >= 1.
+PARAMS:
+  param jobId: Job id of the form `scenario:{epoch_ms}:{32-hex}` (128-bit). The legacy
+ 8-character suffix remains valid. Path-traversal guarded by JOB_ID_RE.
+
+--- GET /api/scenario/v1/list-scenario-templates  [ListScenarioTemplates] ---
+ListScenarioTemplates returns the catalog of pre-defined scenarios.
+ Not PRO-gated — used by documented public API consumers.
+
+================================================================================
+ScorecardService (3)
+================================================================================
+
+--- GET /api/scorecard/v1/get-five-factor-scorecard  [GetFiveFactorScorecard] ---
+GetFiveFactorScorecard returns one country's 1-5 scores for food, energy, demographics, technology and defense, with per-pillar input evidence and coverage.
+PARAMS:
+  param countryCode: ISO 3166-1 alpha-2 country code for the requested scorecard.
+
+--- GET /api/scorecard/v1/list-five-factor-scorecards  [ListFiveFactorScorecards] ---
+ListFiveFactorScorecards returns pillar scores, bands and input coverage for every country in the seeded five-factor snapshot, plus methodology version.
+
+--- GET /api/scorecard/v1/get-bloc-scorecard  [GetBlocScorecard] ---
+GetBlocScorecard aggregates five-factor pillar scores for a preset bloc such as EU27, NATO or BRICS, or 2-30 custom countries, listing excluded members.
+PARAMS:
+  param preset: Official bloc preset: USMCA, EU27, BRICS, GCC, ASEAN, or NATO. Values are case-sensitive. Omit when members is provided.
+  param members: Custom list of 2-30 unique uppercase ISO 3166-1 alpha-2 members. Provide either preset or members; do not provide both.
+
+================================================================================
+SeismologyService (1)
+================================================================================
+
+--- GET /api/seismology/v1/list-earthquakes  [ListEarthquakes] ---
+ListEarthquakes returns M4.5+ earthquakes from the past 7 days from USGS and Earthquakes Canada (NRCan), flagging quakes within 100 km of nuclear test sites.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param min_magnitude: Minimum magnitude filter (e.g., 4.0 for significant quakes).
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+================================================================================
+ShippingV2Service (3)
+================================================================================
+
+--- GET /api/v2/shipping/route-intelligence  [RouteIntelligence] ---
+RouteIntelligence scores a country-pair trade route for chokepoint exposure
+ and current disruption risk. Partner-facing; wire shape is byte-compatible
+ with the pre-migration JSON response documented at docs/api-shipping-v2.mdx.
+ Empty exposure/bypass arrays with empty fetched_at mean the route snapshot is
+ unavailable/degraded, not that the route has confirmed zero exposure. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param fromIso2: Origin country, ISO-3166-1 alpha-2 uppercase.
+  param toIso2: Destination country, ISO-3166-1 alpha-2 uppercase.
+  param cargoType: Cargo type — one of: container (default), tanker, bulk, roro.
+ Empty string defers to the server default. Unknown values are coerced to
+ "container" to preserve legacy behavior.
+  param hs2: 2-digit HS commodity code (default "27" — mineral fuels). Non-digit
+ characters are stripped server-side to match legacy behavior.
+
+--- GET /api/v2/shipping/webhooks  [ListWebhooks] ---
+ListWebhooks returns the caller's registered webhooks filtered by the
+ SHA-256 owner tag of the calling API key. The `secret` is intentionally
+ omitted from the response; use rotate-secret to obtain a new one. PRO-gated. Requires an active Pro subscription.
+
+--- POST /api/v2/shipping/webhooks  [RegisterWebhook] ---
+RegisterWebhook subscribes a callback URL to one event type.
+ Returns the subscriberId and the raw HMAC secret — the secret is never
+ returned again except via rotate-secret. PRO-gated. Requires an active Pro subscription.
+PARAMS:
+  param Idempotency-Key: Optional client-generated idempotency key. Retrying a POST with the same key and an identical request body replays the original response (only the status, body, and Content-Type are reproduced) instead of re-executing; reusing the key with a different body is rejected with 422. For mutations this avoids duplicating the side effect, while for batch-read POSTs it replays a cached snapshot that can b
+
+================================================================================
+SupplyChainService (25)
+================================================================================
+
+--- GET /api/supply-chain/v1/get-shipping-rates  [GetShippingRates] ---
+GetShippingRates returns current container shipping-rate indices; upstream_unavailable is set when the source could not be reached.
+
+--- GET /api/supply-chain/v1/get-chokepoint-status  [GetChokepointStatus] ---
+GetChokepointStatus retrieves seeded chokepoint status. Empty chokepoints
+ with upstream_unavailable=true means the seed snapshot is unavailable/
+ degraded, not that there are confirmed zero chokepoints.
+
+--- GET /api/supply-chain/v1/get-chokepoint-history  [GetChokepointHistory] ---
+GetChokepointHistory returns transit-count history for a single chokepoint,
+ loaded lazily on card expand. Keeps the status RPC compact (no 180-day
+ history per chokepoint on every call).
+PARAMS:
+  param chokepointId: Chokepoint identifier whose transit history should be returned.
+
+--- GET /api/supply-chain/v1/get-critical-minerals  [GetCriticalMinerals] ---
+GetCriticalMinerals returns critical-minerals supply indicators; upstream_unavailable is set when the source could not be reached.
+
+--- GET /api/supply-chain/v1/get-mineral-production  [GetMineralProduction] ---
+GetMineralProduction returns per-commodity mine and refinery country shares
+ and HHI from the annual USGS MCS / BGS seed. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param commodity: USGS commodity id or label (e.g. "cobalt"). Empty returns every commodity.
+  param iso2: ISO 3166-1 alpha-2. When set, countries[] is scoped to this producer and
+ the countries portfolio is populated.
+  param stage: "mine" or "refinery". Empty returns both stages when present.
+
+--- GET /api/supply-chain/v1/get-shipping-stress  [GetShippingStress] ---
+GetShippingStress returns Yahoo Finance quotes for the BDRY dry bulk ETF and four shipping carriers, plus a 0-100 stress score from their average daily move.
+
+--- GET /api/supply-chain/v1/get-country-chokepoint-index  [GetCountryChokepointIndex] ---
+GetCountryChokepointIndex returns per-chokepoint exposure scores for a country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: ISO 3166-1 alpha-2 country code (uppercase).
+  param hs2: HS2 chapter (2-digit string). Defaults to "27" (energy/mineral fuels) when absent.
+
+--- GET /api/supply-chain/v1/get-bypass-options  [GetBypassOptions] ---
+GetBypassOptions ranks a chokepoint's bypass corridors for a cargo type and closure share by cost and waypoint risk. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param chokepointId: Chokepoint identifier to evaluate for bypass options.
+  param cargoType: container | tanker | bulk | roro  (default: "container")
+  param closurePct: 0-100, percent of capacity blocked (default: 100)
+
+--- GET /api/supply-chain/v1/get-country-cost-shock  [GetCountryCostShock] ---
+GetCountryCostShock returns cost shock and war risk data for a country+chokepoint. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: ISO 3166-1 alpha-2 country code for the importing country.
+  param chokepointId: Chokepoint identifier to model as disrupted.
+  param hs2: HS2 chapter (default: "27")
+
+--- GET /api/supply-chain/v1/get-country-products  [GetCountryProducts] ---
+GetCountryProducts returns the seeded bilateral-HS4 import basket for a country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: ISO 3166-1 alpha-2 country code whose strategic products should be returned.
+  param hs4: Optional requested heading; permits bounded recovery of a missing core
+ product. Extended headings (rubber, cocoa, fish and seafood, fruit,
+ processed food, oleochemicals) are accepted too and served from their
+ separately seeded cache only, never recovered on demand.
+
+--- GET /api/supply-chain/v1/get-multi-sector-cost-shock  [GetMultiSectorCostShock] ---
+GetMultiSectorCostShock returns per-sector cost-shock estimates for a
+ country+chokepoint+closure-window. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: ISO 3166-1 alpha-2 country code for the importing country.
+  param chokepointId: Chokepoint identifier to model as disrupted.
+  param closureDays: Closure-window duration in days. Server clamps to [1, 365]. Defaults to 30.
+
+--- GET /api/supply-chain/v1/get-sector-dependency  [GetSectorDependency] ---
+GetSectorDependency returns dependency flags and risk profile for a country+HS2 sector. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: ISO 3166-1 alpha-2 country code whose sector dependency should be analyzed.
+  param hs2: HS2 chapter code, e.g. "27" (mineral fuels), "85" (electronics)
+
+--- GET /api/supply-chain/v1/get-route-explorer-lane  [GetRouteExplorerLane] ---
+GetRouteExplorerLane returns the primary maritime route, chokepoint exposures,
+ bypass options with geometry, war risk, and static transit/freight estimates for
+ a country pair + HS2 + cargo type. PRO-gated. Wraps the route-intelligence vendor
+ endpoint's compute with browser-callable auth and adds fields needed by the
+ Route Explorer UI. Requires entitlement tier >= 1.
+PARAMS:
+  param fromIso2: ISO 3166-1 alpha-2 origin country code for the trade lane.
+  param toIso2: ISO 3166-1 alpha-2 destination country code for the trade lane.
+  param hs2: HS2 chapter code, e.g. "27", "85"
+  param cargoType: One of: container, tanker, bulk, roro
+
+--- GET /api/supply-chain/v1/get-route-impact  [GetRouteImpact] ---
+GetRouteImpact returns route-level trade exposure: lane value, primary exporter concentration, strategic products, resilience score, dependency flags, and Comtrade provenance. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param fromIso2: ISO 3166-1 alpha-2 origin country code for the route.
+  param toIso2: ISO 3166-1 alpha-2 destination country code for the route.
+  param hs2: HS2 chapter code for the product sector on the route.
+
+--- GET /api/supply-chain/v1/list-pipelines  [ListPipelines] ---
+ListPipelines returns the curated oil & gas pipeline registry for the
+ Energy Atlas PathLayer. Public badges are DERIVED from evidence bundles
+ server-side and versioned (classifier_version). Free-tier; see
+ docs/methodology/pipelines.mdx for data + classifier spec.
+PARAMS:
+  param commodityType: Filter to one commodity. Omit (or pass empty) to receive both.
+
+--- GET /api/supply-chain/v1/get-pipeline-detail  [GetPipelineDetail] ---
+GetPipelineDetail returns a single pipeline with full evidence bundle
+ + auto-revision-log entries. Loaded lazily on drawer open.
+PARAMS:
+  param pipelineId: Pipeline identifier to load with full evidence details.
+
+--- GET /api/supply-chain/v1/list-storage-facilities  [ListStorageFacilities] ---
+ListStorageFacilities returns the curated strategic storage registry
+ (UGS + SPR + LNG + crude tank farms) for the Energy Atlas DeckGL
+ ScatterplotLayer. Public badges are DERIVED from evidence bundles
+ server-side and versioned (classifier_version). Free-tier; see
+ docs/methodology/storage.mdx.
+PARAMS:
+  param facilityType: Filter to one facility type. Accepts:
+   "ugs" | "spr" | "lng_export" | "lng_import" | "crude_tank_farm"
+ Omit (or pass empty) to receive all types.
+
+--- GET /api/supply-chain/v1/get-storage-facility-detail  [GetStorageFacilityDetail] ---
+GetStorageFacilityDetail returns a single facility with full evidence
+ bundle + revision log. Loaded lazily on drawer open.
+PARAMS:
+  param facilityId: Storage facility identifier to load with full evidence details.
+
+--- GET /api/supply-chain/v1/list-fuel-shortages  [ListFuelShortages] ---
+ListFuelShortages returns the global fuel-shortage alert registry.
+ Curated-only: severity ("confirmed" | "watch") is a row field authored
+ at curation time, not a client-side derivation. Free tier.
+PARAMS:
+  param country: Filter to one ISO 3166-1 alpha-2 country. Omit for global.
+  param product: Filter to one product. Accepts: "petrol" | "diesel" | "jet" | "heating_oil".
+ Omit for all products.
+  param severity: Filter to one severity. Accepts: "confirmed" | "watch". Omit for both.
+
+--- GET /api/supply-chain/v1/get-fuel-shortage-detail  [GetFuelShortageDetail] ---
+GetFuelShortageDetail returns a single shortage with full evidence
+ bundle and citation timeline. Loaded lazily on drawer open.
+PARAMS:
+  param shortageId: Fuel-shortage identifier to load with full evidence details.
+
+--- GET /api/supply-chain/v1/list-energy-disruptions  [ListEnergyDisruptions] ---
+ListEnergyDisruptions returns the disruption event log for pipelines
+ and storage facilities. Supports per-asset or per-asset-type filtering
+ so panel drawers can fetch a scoped timeline without pulling the
+ full registry.
+PARAMS:
+  param assetId: Filter to one asset. Omit for all. When set, also narrows to the
+ matching asset_type if provided.
+  param assetType: Filter to one asset type. Accepts: "pipeline" | "storage".
+  param ongoingOnly: If true, only return events with endAt empty (still ongoing).
+
+--- GET /api/supply-chain/v1/get-china-corridor-control-towers  [GetChinaCorridorControlTowers] ---
+GetChinaCorridorControlTowers composes reviewed China logistics corridors
+ from existing source caches. Conditions retain canonical provenance and
+ explicit unavailable states; the response never emits a single risk score.
+
+--- GET /api/supply-chain/v1/get-country-vulnerabilities  [GetCountryVulnerabilities] ---
+GetCountryVulnerabilities returns the full per-commodity score evidence for one country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param iso2: Uppercase ISO 3166-1 alpha-2 country code.
+
+--- GET /api/supply-chain/v1/get-chokepoint-dependencies  [GetChokepointDependencies] ---
+GetChokepointDependencies returns the inverse country/commodity dependency index. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param chokepointId: Stable chokepoint identifier, such as hormuz_strait or suez.
+  param pageSize: Maximum dependencies to return; zero uses the server default and the maximum is 100.
+
+--- GET /api/supply-chain/v1/list-vulnerability-rankings  [ListVulnerabilityRankings] ---
+ListVulnerabilityRankings returns a bounded global ranking with optional filters. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param commodityId: Optional stable commodity mapping identifier.
+  param band: Optional score band: low, moderate, high, or critical.
+  param state: Optional evidence state: ok, insufficient_data, or stale_input.
+  param pageSize: Maximum rows to return; zero uses the server default and the maximum is 25.
+
+================================================================================
+ThermalService (1)
+================================================================================
+
+--- GET /api/thermal/v1/list-thermal-escalations  [ListThermalEscalations] ---
+ListThermalEscalations retrieves seeded thermal anomaly clusters. Empty
+ clusters with empty fetched_at or data_available=false means the seed
+ snapshot is unavailable/degraded, not that escalation is confirmed absent.
+
+================================================================================
+TradeService (9)
+================================================================================
+
+--- GET /api/trade/v1/get-trade-restrictions  [GetTradeRestrictions] ---
+GetTradeRestrictions returns each WTO reporter's latest MFN applied tariff average from the WTO Timeseries API, highest first, up to 100 economies.
+PARAMS:
+  param countries: WTO member codes to filter by. Empty = all.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/trade/v1/get-tariff-trends  [GetTariffTrends] ---
+Average applied tariff timeseries for one reporting economy: the MFN rate
+ over all products, or with a partner and/or product group the effectively
+ applied rate on those imports. Not an HS-line rate. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param reporting_country: WTO member code of reporting country, as a 3-digit UN M49 code
+ (for example "840" = United States). Empty selects the "840" default.
+  param partner_country: Exporting partner, 3-digit UN M49 code ("000" = World). Empty or "000"
+ with no product_sector selects the MFN series.
+  param product_sector: WITS product group: an HS section such as "84-85_MachElec" or "50-63_TextCloth",
+ or "AgrRaw", "Chemical", "Food", "Fuels", "manuf", "OresMtls", "Textiles",
+ "Transp" (case-insensitive). Empty or "all" means all products. Other values
+ are answered NOT_COVERED.
+  param years: Number of years to look back from the newest seeded year, inclusive of
+ both endpoints (years = 10 returns 11 calendar years). 0 selects the
+ default of 10; the maximum is 30, which is the full seeded window.
+
+--- GET /api/trade/v1/get-bilateral-tariff  [GetBilateralTariff] ---
+Applied tariff on one HS6 product between two countries (UNCTAD TRAINS). PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param reporting_country: Importer, 3-digit UN M49 ("840"). EU members use the EU schedule.
+  param partner_country: Exporter, 3-digit UN M49 ("484"). "000" returns MFN only.
+  param hs_code: Six-digit HS subheading ("870323").
+  param year: Tariff year; 0 = latest year TRAINS lists for the importer.
+
+--- GET /api/trade/v1/get-us-import-duty  [GetUsImportDuty] ---
+GetUsImportDuty returns the USITC HTS base rate and Section 301 and 232 duties on one HS code from one country. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param hs_code: HTS code: 6, 8 or 10 digits, no dots ("870323").
+  param partner_country: Exporter, 3-digit UN M49 ("156").
+
+--- GET /api/trade/v1/get-trade-flows  [GetTradeFlows] ---
+GetTradeFlows returns a reporter's annual merchandise exports and imports with the World from seeded WTO data, up to 30 years, with a reason when uncovered.
+PARAMS:
+  param reporting_country: WTO member code of reporting country, as a 3-digit UN M49 code
+ (for example "840" = United States). Empty selects the "840" default.
+  param partner_country: WTO member code of partner country, as a 3-digit UN M49 code.
+ Empty selects "000" = World, which is the only partner currently covered:
+ the WTO indicators behind these flows (ITS_MTV_AX, ITS_MTV_AM) publish a
+ World total and answer 204 for every named partner. Any other code is
+ accepted by validation and answered with unavailable_reason
+ TRADE_FLOW_UNAVAILABLE_REASON_NOT_COVERED, so coverage c
+  param years: Number of years to look back from the newest seeded year, inclusive of
+ both endpoints (years = 10 returns 11 calendar years). 0 selects the
+ default of 10; the maximum is 30, which is the full seeded window.
+
+--- GET /api/trade/v1/get-trade-barriers  [GetTradeBarriers] ---
+GetTradeBarriers returns each WTO reporter's agricultural versus non-agricultural tariff gap, largest first, up to 100 economies; a missing series counts as 0%.
+PARAMS:
+  param countries: WTO member codes to filter by. Empty = all.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param measure_type: Filter by measure type: "SPS", "TBT", or empty for both.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+--- GET /api/trade/v1/get-customs-revenue  [GetCustomsRevenue] ---
+GetCustomsRevenue returns monthly and fiscal-year-to-date US customs duty receipts in billions from the Monthly Treasury Statement, up to 50 recent months.
+
+--- GET /api/trade/v1/get-monthly-sitc-trade  [GetMonthlySitcTrade] ---
+GetMonthlySitcTrade returns a country's monthly exports and imports by SITC section from the national statistics office, with unit value and volume indices; Malaysia (DOSM) is covered. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param country: ISO 3166-1 alpha-2 reporter. Empty selects "MY".
+  param sections: SITC sections to return: "0" (food and live animals) through "9", or
+ "overall" (all goods). Empty returns every section. Food-security callers
+ typically ask for 0 (food), 1 (beverages and tobacco) and 4 (animal and
+ vegetable oils and fats).
+  param months: Number of months to return, counted back from the newest seeded month and
+ including it. 0 selects the default of 60; the maximum of 480 covers the
+ full seeded history, which starts in January 1990.
+
+--- GET /api/trade/v1/list-comtrade-flows  [ListComtradeFlows] ---
+ListComtradeFlows returns UN Comtrade strategic-commodity flows by reporter and HS code, flagging 30% yearly swings. PRO-gated. Requires entitlement tier >= 1.
+PARAMS:
+  param reporter_code: UN Comtrade reporter code (e.g. "842" = US, "156" = China). Empty returns all reporters.
+  param cmd_code: HS commodity code (e.g. "2709" = crude oil). Empty returns all commodities.
+  param anomalies_only: If true, only return flows with a year-over-year change exceeding 30%.
+
+================================================================================
+UnrestService (1)
+================================================================================
+
+--- GET /api/unrest/v1/list-unrest-events  [ListUnrestEvents] ---
+ListUnrestEvents returns protest events seeded from ACLED, plus GDELT location mentions marked as unverified, filterable by country and time range.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+  param country: Optional country filter (ISO 3166-1 alpha-2).
+  param min_severity: Optional minimum severity filter.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param ne_lat: North-east corner latitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param ne_lon: North-east corner longitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param sw_lat: South-west corner latitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param sw_lon: South-west corner longitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+
+================================================================================
+WebcamService (2)
+================================================================================
+
+--- GET /api/webcam/v1/list-webcams  [ListWebcams] ---
+ListWebcams returns Windy webcams in a bounding box rounded out to whole degrees, from a seeded geo index capped at 2,000 per search, clustered below zoom 9.
+PARAMS:
+  param zoom: Map zoom level used to decide whether to return webcams or clusters.
+  param bound_w: Western longitude bound of the map viewport.
+  param bound_s: Southern latitude bound of the map viewport.
+  param bound_e: Eastern longitude bound of the map viewport.
+  param bound_n: Northern latitude bound of the map viewport.
+
+--- GET /api/webcam/v1/get-webcam-image  [GetWebcamImage] ---
+GetWebcamImage resolves one Windy webcam id into thumbnail, player and Windy page URLs, title, media type and last image update, cached for five minutes.
+PARAMS:
+  param webcam_id: Webcam identifier to resolve into image and player URLs.
+
+================================================================================
+WildfireService (1)
+================================================================================
+
+--- GET /api/wildfire/v1/list-fire-detections  [ListFireDetections] ---
+ListFireDetections retrieves satellite-detected active fires from NASA FIRMS.
+ Empty fire_detections with fetched_at=0 or data_available=false means the
+ seed snapshot is unavailable/degraded, not that there are confirmed zero fires.
+PARAMS:
+  param start: Start of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param end: End of time range (inclusive), Unix epoch milliseconds.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param ne_lat: North-east latitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param ne_lon: North-east longitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param sw_lat: South-west latitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.
+  param sw_lon: South-west longitude of bounding box.
+ Accepted but currently ignored; no-op until this handler supports the parameter.

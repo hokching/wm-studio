@@ -1,0 +1,5250 @@
+{
+  "worldmonitor_operation_id": "SearchSecFilings",
+  "source_name": "SEC EDGAR full-text search and data.sec.gov APIs",
+  "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "retrieved_at": "2026-12-11T23:43:44Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "SEC fair-access policy; no key. Official public filings.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "sec_full_text",
+      "requested_url": "https://efts.sec.gov/LATEST/search-index?q=earnings&forms=8-K&dateRange=custom&startdt=2026-12-01&enddt=2026-12-11",
+      "final_url": "https://efts.sec.gov/LATEST/search-index?q=earnings&forms=8-K&dateRange=custom&startdt=2026-12-01&enddt=2026-12-11",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 63557,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-11T23:43:44Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "SEC full-text search, recent 8-K filings mentioning earnings.",
+      "sample": {
+        "took": 456,
+        "timed_out": false,
+        "_shards": {
+          "total": 50,
+          "successful": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        "hits": {
+          "total": {
+            "value": 562,
+            "relation": "eq"
+          },
+          "max_score": 4.245356,
+          "hits": [
+            {
+              "_index": "edgar_file",
+              "_id": "0000014707-26-000172:cal-ex99d1.htm",
+              "_score": 4.245356,
+              "_source": {
+                "ciks": [
+                  "0000014707"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-02191"
+                ],
+                "display_names": [
+                  "CALERES INC  (CAL)  (CIK 0000014707)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "MO"
+                ],
+                "sics": [
+                  "3140"
+                ],
+                "form": "8-K",
+                "adsh": "0000014707-26-000172",
+                "film_num": [
+                  "261622294"
+                ],
+                "biz_locations": [
+                  "St Louis, MO"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NY"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000016732-26-000040:exhibit991-q12027.htm",
+              "_score": 4.2268343,
+              "_source": {
+                "ciks": [
+                  "0000016732"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-03822"
+                ],
+                "display_names": [
+                  "CAMPBELL'S Co  (CPB)  (CIK 0000016732)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "2000"
+                ],
+                "form": "8-K",
+                "adsh": "0000016732-26-000040",
+                "film_num": [
+                  "261634895"
+                ],
+                "biz_locations": [
+                  "Camden, NJ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NJ"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000029644-26-000130:a991pr20261031.htm",
+              "_score": 4.2105646,
+              "_source": {
+                "ciks": [
+                  "0000029644"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-07891"
+                ],
+                "display_names": [
+                  "DONALDSON Co INC  (DCI)  (CIK 0000029644)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "MN"
+                ],
+                "sics": [
+                  "3564"
+                ],
+                "form": "8-K",
+                "adsh": "0000029644-26-000130",
+                "film_num": [
+                  "261617401"
+                ],
+                "biz_locations": [
+                  "Bloomington, MN"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-485933:gco-ex99_1.htm",
+              "_score": 4.2035365,
+              "_source": {
+                "ciks": [
+                  "0000018498"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-03083"
+                ],
+                "display_names": [
+                  "GENESCO INC  (GCO)  (CIK 0000018498)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "5661"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-485933",
+                "film_num": [
+                  "261622112"
+                ],
+                "biz_locations": [
+                  "Nashville, TN"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "TN"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000807882-26-000109:ex991-q426earningsrelease.htm",
+              "_score": 4.197075,
+              "_source": {
+                "ciks": [
+                  "0000807882"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-09390"
+                ],
+                "display_names": [
+                  "JACK IN THE BOX INC  (JACK)  (CIK 0000807882)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "5812"
+                ],
+                "form": "8-K",
+                "adsh": "0000807882-26-000109",
+                "film_num": [
+                  "261636351"
+                ],
+                "biz_locations": [
+                  "San Diego, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001306830-26-000143:ex993non-usgaapfinancialme.htm",
+              "_score": 4.1947575,
+              "_source": {
+                "ciks": [
+                  "0001306830"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-32410"
+                ],
+                "display_names": [
+                  "Celanese Corp  (CE)  (CIK 0001306830)"
+                ],
+                "xsl": null,
+                "sequence": "4",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "2820"
+                ],
+                "form": "8-K",
+                "adsh": "0001306830-26-000143",
+                "film_num": [
+                  "261634792"
+                ],
+                "biz_locations": [
+                  "Irving, TX"
+                ],
+                "file_type": "EX-99.3",
+                "ma_i_individual": null,
+                "file_description": "EX-99.3",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-078650:exhibit992-8k12726.htm",
+              "_score": 4.1937556,
+              "_source": {
+                "ciks": [
+                  "0000051434"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-03157"
+                ],
+                "display_names": [
+                  "INTERNATIONAL PAPER CO /NEW/  (IP, INPAP)  (CIK 0000051434)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-11",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "2621"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-078650",
+                "film_num": [
+                  "261642507"
+                ],
+                "biz_locations": [
+                  "Memphis, TN"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "NY"
+                ],
+                "items": [
+                  "2.01",
+                  "2.06",
+                  "5.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001306830-26-000143:ex991investoreventpressrel.htm",
+              "_score": 4.174942,
+              "_source": {
+                "ciks": [
+                  "0001306830"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-32410"
+                ],
+                "display_names": [
+                  "Celanese Corp  (CE)  (CIK 0001306830)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "2820"
+                ],
+                "form": "8-K",
+                "adsh": "0001306830-26-000143",
+                "film_num": [
+                  "261634792"
+                ],
+                "biz_locations": [
+                  "Irving, TX"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-078034:ex991sif009302026pressrele.htm",
+              "_score": 4.164263,
+              "_source": {
+                "ciks": [
+                  "0000090168"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-05978"
+                ],
+                "display_names": [
+                  "SIFCO INDUSTRIES INC  (SIF)  (CIK 0000090168)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "OH"
+                ],
+                "sics": [
+                  "3724"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-078034",
+                "film_num": [
+                  "261635011"
+                ],
+                "biz_locations": [
+                  "Cleveland, OH"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1 Q4 2026 EARNINGS RELEASE",
+                "inc_states": [
+                  "OH"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-134087:tm2630942d1_ex99-1.htm",
+              "_score": 4.155198,
+              "_source": {
+                "ciks": [
+                  "0000056873"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-00303"
+                ],
+                "display_names": [
+                  "KROGER CO  (KR)  (CIK 0000056873)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "OH"
+                ],
+                "sics": [
+                  "5411"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-134087",
+                "film_num": [
+                  "261622111"
+                ],
+                "biz_locations": [
+                  "Cincinnati, OH"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "OH"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001140361-26-047453:ef20087395_ex99-1.htm",
+              "_score": 4.1530633,
+              "_source": {
+                "ciks": [
+                  "0000810136"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-39063"
+                ],
+                "display_names": [
+                  "PHOTRONICS INC  (PLAB)  (CIK 0000810136)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "CT"
+                ],
+                "sics": [
+                  "3674"
+                ],
+                "form": "8-K",
+                "adsh": "0001140361-26-047453",
+                "film_num": [
+                  "261634872"
+                ],
+                "biz_locations": [
+                  "Brookfield, CT"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "CT"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000055529-26-000042:prfy27q2earningsrelease.htm",
+              "_score": 4.1492205,
+              "_source": {
+                "ciks": [
+                  "0000055529"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "000-05286"
+                ],
+                "display_names": [
+                  "KEWAUNEE SCIENTIFIC CORP /DE/  (KEQU)  (CIK 0000055529)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "NC"
+                ],
+                "sics": [
+                  "3821"
+                ],
+                "form": "8-K",
+                "adsh": "0000055529-26-000042",
+                "film_num": [
+                  "261636506"
+                ],
+                "biz_locations": [
+                  "Statesville, NC"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001817358-26-000160:exhibit991pressreleaseq320.htm",
+              "_score": 4.141009,
+              "_source": {
+                "ciks": [
+                  "0001817358"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-39589"
+                ],
+                "display_names": [
+                  "Academy Sports & Outdoors, Inc.  (ASO)  (CIK 0001817358)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "5940"
+                ],
+                "form": "8-K",
+                "adsh": "0001817358-26-000160",
+                "film_num": [
+                  "261631995"
+                ],
+                "biz_locations": [
+                  "Katy, TX"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000056679-26-000042:kfy-20261031xex991q2fy27seq.htm",
+              "_score": 4.1400833,
+              "_source": {
+                "ciks": [
+                  "0000056679"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-14505"
+                ],
+                "display_names": [
+                  "KORN FERRY  (KFY)  (CIK 0000056679)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "7361"
+                ],
+                "form": "8-K",
+                "adsh": "0000056679-26-000042",
+                "film_num": [
+                  "261631794"
+                ],
+                "biz_locations": [
+                  "Los Angeles, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-136601:tm2631769d1_ex99-2.htm",
+              "_score": 4.1370234,
+              "_source": {
+                "ciks": [
+                  "0001547546"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-35845"
+                ],
+                "display_names": [
+                  "Lument Finance Trust, Inc.  (LFT, LFT-PA)  (CIK 0001547546)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-11",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "6798"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-136601",
+                "film_num": [
+                  "261642973"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.2",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000048465-26-000069:hrlearningsrelease2026q4.htm",
+              "_score": 4.122323,
+              "_source": {
+                "ciks": [
+                  "0000048465"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-02402"
+                ],
+                "display_names": [
+                  "HORMEL FOODS CORP /DE/  (HRL)  (CIK 0000048465)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "MN"
+                ],
+                "sics": [
+                  "2011"
+                ],
+                "form": "8-K",
+                "adsh": "0000048465-26-000069",
+                "film_num": [
+                  "261621470"
+                ],
+                "biz_locations": [
+                  "Austin, MN"
+                ],
+                "file_type": "EX-99",
+                "ma_i_individual": null,
+                "file_description": "EX-99",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001306830-26-000143:ex992investoreventpresen.htm",
+              "_score": 4.119904,
+              "_source": {
+                "ciks": [
+                  "0001306830"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-32410"
+                ],
+                "display_names": [
+                  "Celanese Corp  (CE)  (CIK 0001306830)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "2820"
+                ],
+                "form": "8-K",
+                "adsh": "0001306830-26-000143",
+                "film_num": [
+                  "261634792"
+                ],
+                "biz_locations": [
+                  "Irving, TX"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-078019:chwyq32026exhibit991.htm",
+              "_score": 4.1142907,
+              "_source": {
+                "ciks": [
+                  "0001766502"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-38936"
+                ],
+                "display_names": [
+                  "Chewy, Inc.  (CHWY)  (CIK 0001766502)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "FL"
+                ],
+                "sics": [
+                  "5961"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-078019",
+                "film_num": [
+                  "261634880"
+                ],
+                "biz_locations": [
+                  "Plantation, FL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-133818:tm2630833d4_ex99-1.htm",
+              "_score": 4.1138263,
+              "_source": {
+                "ciks": [
+                  "0000895728"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-15254"
+                ],
+                "display_names": [
+                  "ENBRIDGE INC  (ENB, EBBGF, EBBNF, EBGEF, EBRGF, EBRZF, ENBFF, ENBGF, ENBHF, ENBMF, ENBNF, ENBOF, ENBRF, ENBSF)  (CIK 0000895728)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "A0"
+                ],
+                "sics": [
+                  "4610"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-133818",
+                "film_num": [
+                  "261620646"
+                ],
+                "biz_locations": [
+                  "Calgary, A0"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "A0"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000075288-26-000106:oxm-12092026xexx991.htm",
+              "_score": 4.112968,
+              "_source": {
+                "ciks": [
+                  "0000075288"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-04365"
+                ],
+                "display_names": [
+                  "OXFORD INDUSTRIES INC  (OXM)  (CIK 0000075288)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "GA"
+                ],
+                "sics": [
+                  "2320"
+                ],
+                "form": "8-K",
+                "adsh": "0000075288-26-000106",
+                "film_num": [
+                  "261636323"
+                ],
+                "biz_locations": [
+                  "Atlanta, GA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "GA"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001856525-26-000099:cnmq32026earningspressrele.htm",
+              "_score": 4.1096954,
+              "_source": {
+                "ciks": [
+                  "0001856525"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-40650"
+                ],
+                "display_names": [
+                  "Core & Main, Inc.  (CNM)  (CIK 0001856525)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "MO"
+                ],
+                "sics": [
+                  "5099"
+                ],
+                "form": "8-K",
+                "adsh": "0001856525-26-000099",
+                "film_num": [
+                  "261631913"
+                ],
+                "biz_locations": [
+                  "St. Louis, MO"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-076604:m-20261202xexx991.htm",
+              "_score": 4.10821,
+              "_source": {
+                "ciks": [
+                  "0000794367"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-13536"
+                ],
+                "display_names": [
+                  "Macy's, Inc.  (M)  (CIK 0000794367)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "5311"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-076604",
+                "film_num": [
+                  "261618116"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001140361-26-047453:ef20087395_ex99-2.htm",
+              "_score": 4.1008115,
+              "_source": {
+                "ciks": [
+                  "0000810136"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-39063"
+                ],
+                "display_names": [
+                  "PHOTRONICS INC  (PLAB)  (CIK 0000810136)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "CT"
+                ],
+                "sics": [
+                  "3674"
+                ],
+                "form": "8-K",
+                "adsh": "0001140361-26-047453",
+                "film_num": [
+                  "261634872"
+                ],
+                "biz_locations": [
+                  "Brookfield, CT"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.2",
+                "inc_states": [
+                  "CT"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-485898:le-ex99_1.htm",
+              "_score": 4.0887403,
+              "_source": {
+                "ciks": [
+                  "0000799288"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-09769"
+                ],
+                "display_names": [
+                  "LANDS' END, INC.  (LE)  (CIK 0000799288)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "5651"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-485898",
+                "film_num": [
+                  "261622078"
+                ],
+                "biz_locations": [
+                  "Dodgeville, WI"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000730263-26-000038:thoq1fy27-earningsrelease.htm",
+              "_score": 4.0725822,
+              "_source": {
+                "ciks": [
+                  "0000730263"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-09235"
+                ],
+                "display_names": [
+                  "THOR INDUSTRIES INC  (THO)  (CIK 0000730263)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "IN"
+                ],
+                "sics": [
+                  "3716"
+                ],
+                "form": "8-K",
+                "adsh": "0000730263-26-000038",
+                "film_num": [
+                  "261631784"
+                ],
+                "biz_locations": [
+                  "Elkhart, IN"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "PRESS RELEASE",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000078239-26-000063:ex99120263q8k.htm",
+              "_score": 4.072418,
+              "_source": {
+                "ciks": [
+                  "0000078239"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-07572"
+                ],
+                "display_names": [
+                  "PVH CORP. /DE/  (PVH)  (CIK 0000078239)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "2320"
+                ],
+                "form": "8-K",
+                "adsh": "0000078239-26-000063",
+                "film_num": [
+                  "261622108"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000783325-26-000117:a122026decemberupdatedfi.htm",
+              "_score": 4.0689616,
+              "_source": {
+                "ciks": [
+                  "0000783325"
+                ],
+                "period_ending": "2026-12-04",
+                "file_num": [
+                  "001-09057"
+                ],
+                "display_names": [
+                  "WEC ENERGY GROUP, INC.  (WEC)  (CIK 0000783325)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-04",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "4931"
+                ],
+                "form": "8-K",
+                "adsh": "0000783325-26-000117",
+                "film_num": [
+                  "261627259"
+                ],
+                "biz_locations": [
+                  "Milwaukee, WI"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "WI"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001571123-26-000154:saic12032026ex991earningsr.htm",
+              "_score": 4.0673447,
+              "_source": {
+                "ciks": [
+                  "0001571123"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-35832"
+                ],
+                "display_names": [
+                  "Science Applications International Corp  (SAIC)  (CIK 0001571123)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "7373"
+                ],
+                "form": "8-K",
+                "adsh": "0001571123-26-000154",
+                "film_num": [
+                  "261622085"
+                ],
+                "biz_locations": [
+                  "Reston, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EARNINGS RELEASE",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-492051:spwh-ex99_pr120722.htm",
+              "_score": 4.0667033,
+              "_source": {
+                "ciks": [
+                  "0001132105"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-36401"
+                ],
+                "display_names": [
+                  "SPORTSMAN'S WAREHOUSE HOLDINGS, INC.  (SPWH)  (CIK 0001132105)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "UT"
+                ],
+                "sics": [
+                  "5940"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-492051",
+                "film_num": [
+                  "261636371"
+                ],
+                "biz_locations": [
+                  "West Jordan, UT"
+                ],
+                "file_type": "EX-99.PR120722",
+                "ma_i_individual": null,
+                "file_description": "EX-99.PR120722",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001140361-26-047409:ef20087354_ex99-2.htm",
+              "_score": 4.0640264,
+              "_source": {
+                "ciks": [
+                  "0001383312"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-33220"
+                ],
+                "display_names": [
+                  "BROADRIDGE FINANCIAL SOLUTIONS, INC.  (BR)  (CIK 0001383312)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "7389"
+                ],
+                "form": "8-K",
+                "adsh": "0001140361-26-047409",
+                "film_num": [
+                  "261633550"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.2",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000091576-26-000026:goldmansachsconferencepr.htm",
+              "_score": 4.0594454,
+              "_source": {
+                "ciks": [
+                  "0000091576"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-11302"
+                ],
+                "display_names": [
+                  "KEYCORP /NEW/  (KEY, KEY-PI, KEY-PJ, KEY-PK, KEY-PL)  (CIK 0000091576)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "OH"
+                ],
+                "sics": [
+                  "6021"
+                ],
+                "form": "8-K",
+                "adsh": "0000091576-26-000026",
+                "film_num": [
+                  "261630862"
+                ],
+                "biz_locations": [
+                  "Cleveland, OH"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "OH"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-133605:tm2630883d1_ex99-1.htm",
+              "_score": 4.057586,
+              "_source": {
+                "ciks": [
+                  "0001067294"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-25225"
+                ],
+                "display_names": [
+                  "CRACKER BARREL OLD COUNTRY STORE, INC  (CBRL)  (CIK 0001067294)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "5812"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-133605",
+                "film_num": [
+                  "261618128"
+                ],
+                "biz_locations": [
+                  "Lebanon, TN"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "TN"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001437749-26-038555:ex_1002162.htm",
+              "_score": 4.0569315,
+              "_source": {
+                "ciks": [
+                  "0001069533"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "000-26591"
+                ],
+                "display_names": [
+                  "RGC RESOURCES INC  (RGCO)  (CIK 0001069533)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "4923"
+                ],
+                "form": "8-K",
+                "adsh": "0001437749-26-038555",
+                "film_num": [
+                  "261616100"
+                ],
+                "biz_locations": [
+                  "Roanoke, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "VA"
+                ],
+                "items": [
+                  "2.02",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001295810-26-000011:sho-ex99_1.htm",
+              "_score": 4.0448494,
+              "_source": {
+                "ciks": [
+                  "0001295810"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-32319"
+                ],
+                "display_names": [
+                  "Sunstone Hotel Investors, Inc.  (SHO, SHO-PH, SHO-PI)  (CIK 0001295810)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "7011"
+                ],
+                "form": "8-K",
+                "adsh": "0001295810-26-000011",
+                "film_num": [
+                  "261634903"
+                ],
+                "biz_locations": [
+                  "Aliso Viejo, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-485933:gco-ex99_2.htm",
+              "_score": 4.0435333,
+              "_source": {
+                "ciks": [
+                  "0000018498"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-03083"
+                ],
+                "display_names": [
+                  "GENESCO INC  (GCO)  (CIK 0000018498)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "5661"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-485933",
+                "film_num": [
+                  "261622112"
+                ],
+                "biz_locations": [
+                  "Nashville, TN"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "TN"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-135575:avav-ex99d2.htm",
+              "_score": 4.0320406,
+              "_source": {
+                "ciks": [
+                  "0001368622"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-33261"
+                ],
+                "display_names": [
+                  "AeroVironment Inc  (AVAV)  (CIK 0001368622)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "3721"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-135575",
+                "film_num": [
+                  "261633343"
+                ],
+                "biz_locations": [
+                  "Arlington, VA"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001437749-26-039258:eonr20261209c_8k.htm",
+              "_score": 4.0309796,
+              "_source": {
+                "ciks": [
+                  "0001842556"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-41278"
+                ],
+                "display_names": [
+                  "EON Resources Inc.  (EONR, EONR-WT)  (CIK 0001842556)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "1311"
+                ],
+                "form": "8-K",
+                "adsh": "0001437749-26-039258",
+                "film_num": [
+                  "261636677"
+                ],
+                "biz_locations": [
+                  "Houston, TX"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "FORM 8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-076334:epcinvestordeck-113026x2.htm",
+              "_score": 4.030357,
+              "_source": {
+                "ciks": [
+                  "0001096752"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "001-15401"
+                ],
+                "display_names": [
+                  "EDGEWELL PERSONAL CARE Co  (EPC)  (CIK 0001096752)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "CT"
+                ],
+                "sics": [
+                  "2844"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-076334",
+                "film_num": [
+                  "261614342"
+                ],
+                "biz_locations": [
+                  "Shelton, CT"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "MO"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000746598-26-000060:exhibit991pressrelease1031.htm",
+              "_score": 4.029355,
+              "_source": {
+                "ciks": [
+                  "0000746598"
+                ],
+                "period_ending": "2026-12-06",
+                "file_num": [
+                  "001-14959"
+                ],
+                "display_names": [
+                  "BRADY CORP  (BRC)  (CIK 0000746598)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "3990"
+                ],
+                "form": "8-K",
+                "adsh": "0000746598-26-000060",
+                "film_num": [
+                  "261631813"
+                ],
+                "biz_locations": [
+                  "Milwaukee, WI"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "FIRST QUARTER FISCAL 2027 PRESS RELEASE",
+                "inc_states": [
+                  "WI"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "8.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001362468-26-000067:investordaycombineddeck.htm",
+              "_score": 4.028056,
+              "_source": {
+                "ciks": [
+                  "0001362468"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-33166"
+                ],
+                "display_names": [
+                  "Allegiant Travel CO  (ALGT)  (CIK 0001362468)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "NV"
+                ],
+                "sics": [
+                  "4512"
+                ],
+                "form": "8-K",
+                "adsh": "0001362468-26-000067",
+                "film_num": [
+                  "261628654"
+                ],
+                "biz_locations": [
+                  "Las Vegas, NV"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NV"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-135575:avav-ex99d1.htm",
+              "_score": 4.027056,
+              "_source": {
+                "ciks": [
+                  "0001368622"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-33261"
+                ],
+                "display_names": [
+                  "AeroVironment Inc  (AVAV)  (CIK 0001368622)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "3721"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-135575",
+                "film_num": [
+                  "261633343"
+                ],
+                "biz_locations": [
+                  "Arlington, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000035527-26-000245:a2026goldmansachsconfere.htm",
+              "_score": 4.0261126,
+              "_source": {
+                "ciks": [
+                  "0000035527"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-33653"
+                ],
+                "display_names": [
+                  "FIFTH THIRD BANCORP  (FITB, FITB-PA, FITB-PI, FITB-PK, FITB-PM)  (CIK 0000035527)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "OH"
+                ],
+                "sics": [
+                  "6022"
+                ],
+                "form": "8-K",
+                "adsh": "0000035527-26-000245",
+                "film_num": [
+                  "261633514"
+                ],
+                "biz_locations": [
+                  "Cincinnati, OH"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "OH"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077124:cooperq42026pressrelease.htm",
+              "_score": 4.0195847,
+              "_source": {
+                "ciks": [
+                  "0000711404"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-08597"
+                ],
+                "display_names": [
+                  "COOPER COMPANIES, INC.  (COO)  (CIK 0000711404)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "3851"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077124",
+                "film_num": [
+                  "261623994"
+                ],
+                "biz_locations": [
+                  "San Ramon, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000730263-26-000038:thoq1fy27-qa.htm",
+              "_score": 4.016442,
+              "_source": {
+                "ciks": [
+                  "0000730263"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-09235"
+                ],
+                "display_names": [
+                  "THOR INDUSTRIES INC  (THO)  (CIK 0000730263)"
+                ],
+                "xsl": null,
+                "sequence": "4",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "IN"
+                ],
+                "sics": [
+                  "3716"
+                ],
+                "form": "8-K",
+                "adsh": "0000730263-26-000038",
+                "film_num": [
+                  "261631784"
+                ],
+                "biz_locations": [
+                  "Elkhart, IN"
+                ],
+                "file_type": "EX-99.3",
+                "ma_i_individual": null,
+                "file_description": "EX-99.3",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-136383:fgp-ex99d1.htm",
+              "_score": 4.0162706,
+              "_source": {
+                "ciks": [
+                  "0000922358",
+                  "0000922360",
+                  "0001012493",
+                  "0000922359"
+                ],
+                "period_ending": "2026-12-11",
+                "file_num": [
+                  "001-11331",
+                  "000-50183",
+                  "333-06693-02",
+                  "000-50182"
+                ],
+                "display_names": [
+                  "FERRELLGAS PARTNERS L P  (FGPR)  (CIK 0000922358)",
+                  "FERRELLGAS FINANCE CORP  (CIK 0000922360)",
+                  "FERRELLGAS PARTNERS FINANCE CORP  (CIK 0001012493)",
+                  "FERRELLGAS L P  (CIK 0000922359)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-11",
+                "biz_states": [
+                  "MO"
+                ],
+                "sics": [
+                  "5900",
+                  "5900",
+                  "5900",
+                  "5900"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-136383",
+                "film_num": [
+                  "261640297",
+                  "261640298",
+                  "261640300",
+                  "261640299"
+                ],
+                "biz_locations": [
+                  "Liberty, MO",
+                  "Liberty, MO",
+                  "Liberty, MO",
+                  "Liberty, MO"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE",
+                  "DE",
+                  "DE",
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-483686:ntap-ex99_1.htm",
+              "_score": 4.013784,
+              "_source": {
+                "ciks": [
+                  "0001002047"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "000-27130"
+                ],
+                "display_names": [
+                  "NetApp, Inc.  (NTAP)  (CIK 0001002047)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "3572"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-483686",
+                "film_num": [
+                  "261616372"
+                ],
+                "biz_locations": [
+                  "San Jose, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "CA"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-491035:d165275dex991.htm",
+              "_score": 4.0122705,
+              "_source": {
+                "ciks": [
+                  "0000883241"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "000-19807"
+                ],
+                "display_names": [
+                  "SYNOPSYS INC  (SNPS)  (CIK 0000883241)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-491035",
+                "film_num": [
+                  "261633590"
+                ],
+                "biz_locations": [
+                  "Sunnyvale, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001171843-26-007985:exh_991.htm",
+              "_score": 4.0029216,
+              "_source": {
+                "ciks": [
+                  "0001077688"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "000-25349"
+                ],
+                "display_names": [
+                  "HOOKER FURNISHINGS Corp  (HOFT)  (CIK 0001077688)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-10",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "2510"
+                ],
+                "form": "8-K",
+                "adsh": "0001171843-26-007985",
+                "film_num": [
+                  "261637531"
+                ],
+                "biz_locations": [
+                  "Martinsville, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "PRESS RELEASE",
+                "inc_states": [
+                  "VA"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001397187-26-000149:lulu-20261101xex991.htm",
+              "_score": 4.0007167,
+              "_source": {
+                "ciks": [
+                  "0001397187"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-33608"
+                ],
+                "display_names": [
+                  "lululemon athletica inc.  (LULU)  (CIK 0001397187)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "A1"
+                ],
+                "sics": [
+                  "2300"
+                ],
+                "form": "8-K",
+                "adsh": "0001397187-26-000149",
+                "film_num": [
+                  "261633445"
+                ],
+                "biz_locations": [
+                  "Vancouver, A1"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EARNINGS RELEASE AND PLAN TO EXIT FOOTWEAR CATEGORY",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-493174:d171977dex102.htm",
+              "_score": 3.9988017,
+              "_source": {
+                "ciks": [
+                  "0001070985"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-16109"
+                ],
+                "display_names": [
+                  "CoreCivic, Inc.  (CXW)  (CIK 0001070985)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-10",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "6798"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-493174",
+                "film_num": [
+                  "261638977"
+                ],
+                "biz_locations": [
+                  "Brentwood, TN"
+                ],
+                "file_type": "EX-10.2",
+                "ma_i_individual": null,
+                "file_description": "EX-10.2",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "5.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001171843-26-007891:exh_991.htm",
+              "_score": 3.9953814,
+              "_source": {
+                "ciks": [
+                  "0001318008"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "000-51300"
+                ],
+                "display_names": [
+                  "Zumiez Inc  (ZUMZ)  (CIK 0001318008)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "WA"
+                ],
+                "sics": [
+                  "5600"
+                ],
+                "form": "8-K",
+                "adsh": "0001171843-26-007891",
+                "film_num": [
+                  "261623815"
+                ],
+                "biz_locations": [
+                  "Lynnwood, WA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "PRESS RELEASE",
+                "inc_states": [
+                  "WA"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000012659-26-000049:investordaypressreleaseex9.htm",
+              "_score": 3.992038,
+              "_source": {
+                "ciks": [
+                  "0000012659"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-06089"
+                ],
+                "display_names": [
+                  "H&R BLOCK INC  (HRB)  (CIK 0000012659)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "MO"
+                ],
+                "sics": [
+                  "7200"
+                ],
+                "form": "8-K",
+                "adsh": "0000012659-26-000049",
+                "film_num": [
+                  "261622481"
+                ],
+                "biz_locations": [
+                  "Kansas City, MO"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "MO"
+                ],
+                "items": [
+                  "7.01",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-493174:d171977dex101.htm",
+              "_score": 3.9806736,
+              "_source": {
+                "ciks": [
+                  "0001070985"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-16109"
+                ],
+                "display_names": [
+                  "CoreCivic, Inc.  (CXW)  (CIK 0001070985)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-10",
+                "biz_states": [
+                  "TN"
+                ],
+                "sics": [
+                  "6798"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-493174",
+                "film_num": [
+                  "261638977"
+                ],
+                "biz_locations": [
+                  "Brentwood, TN"
+                ],
+                "file_type": "EX-10.1",
+                "ma_i_individual": null,
+                "file_description": "EX-10.1",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "5.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001589526-26-000068:a2026q4resultsreleaseex991.htm",
+              "_score": 3.9795659,
+              "_source": {
+                "ciks": [
+                  "0001589526"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-36267"
+                ],
+                "display_names": [
+                  "Blue Bird Corp  (BLBD)  (CIK 0001589526)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "GA"
+                ],
+                "sics": [
+                  "3713"
+                ],
+                "form": "8-K",
+                "adsh": "0001589526-26-000068",
+                "film_num": [
+                  "261620333"
+                ],
+                "biz_locations": [
+                  "Macon, GA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000016732-26-000044:exhibit991segmentrecastfro.htm",
+              "_score": 3.9720829,
+              "_source": {
+                "ciks": [
+                  "0000016732"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-03822"
+                ],
+                "display_names": [
+                  "CAMPBELL'S Co  (CPB)  (CIK 0000016732)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "2000"
+                ],
+                "form": "8-K",
+                "adsh": "0000016732-26-000044",
+                "film_num": [
+                  "261634912"
+                ],
+                "biz_locations": [
+                  "Camden, NJ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NJ"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-492181:d134956dex991.htm",
+              "_score": 3.968955,
+              "_source": {
+                "ciks": [
+                  "0000090498"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "000-06253"
+                ],
+                "display_names": [
+                  "SIMMONS FIRST NATIONAL CORP  (SFNC)  (CIK 0000090498)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "AR"
+                ],
+                "sics": [
+                  "6021"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-492181",
+                "film_num": [
+                  "261636929"
+                ],
+                "biz_locations": [
+                  "Pine Bluff, AR"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "AR"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001583708-26-000062:s-20261203.htm",
+              "_score": 3.9640784,
+              "_source": {
+                "ciks": [
+                  "0001583708"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-40531"
+                ],
+                "display_names": [
+                  "SentinelOne, Inc.  (S)  (CIK 0001583708)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0001583708-26-000062",
+                "film_num": [
+                  "261623764"
+                ],
+                "biz_locations": [
+                  "Mountain View, CA"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001437749-26-038838:ex_998326.htm",
+              "_score": 3.963402,
+              "_source": {
+                "ciks": [
+                  "0001005731"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-16371"
+                ],
+                "display_names": [
+                  "IDT CORP  (IDT)  (CIK 0001005731)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "4813"
+                ],
+                "form": "8-K",
+                "adsh": "0001437749-26-038838",
+                "film_num": [
+                  "261624133"
+                ],
+                "biz_locations": [
+                  "Newark, NJ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001524358-26-000044:pressrelease-investordayde.htm",
+              "_score": 3.9633684,
+              "_source": {
+                "ciks": [
+                  "0001524358"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-35219"
+                ],
+                "display_names": [
+                  "MARRIOTT VACATIONS WORLDWIDE Corp  (VAC)  (CIK 0001524358)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "FL"
+                ],
+                "sics": [
+                  "6531"
+                ],
+                "form": "8-K",
+                "adsh": "0001524358-26-000044",
+                "film_num": [
+                  "261634911"
+                ],
+                "biz_locations": [
+                  "Orlando, FL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "X1"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-078279:ex9922026q4earningsprese.htm",
+              "_score": 3.9604044,
+              "_source": {
+                "ciks": [
+                  "0000936395"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-36250"
+                ],
+                "display_names": [
+                  "CIENA CORP  (CIEN)  (CIK 0000936395)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-10",
+                "biz_states": [
+                  "MD"
+                ],
+                "sics": [
+                  "3661"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-078279",
+                "film_num": [
+                  "261637596"
+                ],
+                "biz_locations": [
+                  "Hanover, MD"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "2.02",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000746598-26-000060:f27q1conferencecallprese.htm",
+              "_score": 3.9590988,
+              "_source": {
+                "ciks": [
+                  "0000746598"
+                ],
+                "period_ending": "2026-12-06",
+                "file_num": [
+                  "001-14959"
+                ],
+                "display_names": [
+                  "BRADY CORP  (BRC)  (CIK 0000746598)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "3990"
+                ],
+                "form": "8-K",
+                "adsh": "0000746598-26-000060",
+                "film_num": [
+                  "261631813"
+                ],
+                "biz_locations": [
+                  "Milwaukee, WI"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "FIRST QUARTER FISCAL 2027 INFORMATIONAL SLIDES",
+                "inc_states": [
+                  "WI"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "8.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-135015:tm2631284d1_ex99-2.htm",
+              "_score": 3.9496343,
+              "_source": {
+                "ciks": [
+                  "0001746109"
+                ],
+                "period_ending": "2026-12-05",
+                "file_num": [
+                  "001-38676"
+                ],
+                "display_names": [
+                  "Bank First Corp  (BFC)  (CIK 0001746109)"
+                ],
+                "xsl": null,
+                "sequence": "4",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "6021"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-135015",
+                "film_num": [
+                  "261628501"
+                ],
+                "biz_locations": [
+                  "Manitowoc, WI"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.2",
+                "inc_states": [
+                  "WI"
+                ],
+                "items": [
+                  "2.01",
+                  "2.03",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000796343-26-000177:adbeex991q426.htm",
+              "_score": 3.9466646,
+              "_source": {
+                "ciks": [
+                  "0000796343"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "000-15175"
+                ],
+                "display_names": [
+                  "ADOBE INC.  (ADBE)  (CIK 0000796343)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0000796343-26-000177",
+                "film_num": [
+                  "261636283"
+                ],
+                "biz_locations": [
+                  "San Jose, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077832:ex991earningsrelease.htm",
+              "_score": 3.9434984,
+              "_source": {
+                "ciks": [
+                  "0000107140"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-11507"
+                ],
+                "display_names": [
+                  "JOHN WILEY & SONS, INC.  (WLY, WLYB)  (CIK 0000107140)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "2731"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077832",
+                "film_num": [
+                  "261632097"
+                ],
+                "biz_locations": [
+                  "Hoboken, NJ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NY"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001319947-26-000054:q320268-kex991pressrelease.htm",
+              "_score": 3.9391088,
+              "_source": {
+                "ciks": [
+                  "0001319947"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-32545"
+                ],
+                "display_names": [
+                  "Designer Brands Inc.  (DBI)  (CIK 0001319947)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "OH"
+                ],
+                "sics": [
+                  "5661"
+                ],
+                "form": "8-K",
+                "adsh": "0001319947-26-000054",
+                "film_num": [
+                  "261631793"
+                ],
+                "biz_locations": [
+                  "Columbus, OH"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "OH"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-491021:woof-ex99_1.htm",
+              "_score": 3.9325073,
+              "_source": {
+                "ciks": [
+                  "0001826470"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-39878"
+                ],
+                "display_names": [
+                  "Petco Health & Wellness Company, Inc.  (WOOF)  (CIK 0001826470)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "5990"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-491021",
+                "film_num": [
+                  "261633469"
+                ],
+                "biz_locations": [
+                  "San Diego, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-136577:tm2631664d1_ex99-1.htm",
+              "_score": 3.932223,
+              "_source": {
+                "ciks": [
+                  "0000006207"
+                ],
+                "period_ending": "2026-12-11",
+                "file_num": [
+                  "001-04702"
+                ],
+                "display_names": [
+                  "AMREP CORP.  (AXR)  (CIK 0000006207)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-11",
+                "biz_states": [
+                  "PA"
+                ],
+                "sics": [
+                  "6552"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-136577",
+                "film_num": [
+                  "261642564"
+                ],
+                "biz_locations": [
+                  "Havertown, PA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "OK"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001524358-26-000044:marriottvacationsworldwi.htm",
+              "_score": 3.9250956,
+              "_source": {
+                "ciks": [
+                  "0001524358"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-35219"
+                ],
+                "display_names": [
+                  "MARRIOTT VACATIONS WORLDWIDE Corp  (VAC)  (CIK 0001524358)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "FL"
+                ],
+                "sics": [
+                  "6531"
+                ],
+                "form": "8-K",
+                "adsh": "0001524358-26-000044",
+                "film_num": [
+                  "261634911"
+                ],
+                "biz_locations": [
+                  "Orlando, FL"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "X1"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-135015:tm2631284d1_ex99-3.htm",
+              "_score": 3.917016,
+              "_source": {
+                "ciks": [
+                  "0001746109"
+                ],
+                "period_ending": "2026-12-05",
+                "file_num": [
+                  "001-38676"
+                ],
+                "display_names": [
+                  "Bank First Corp  (BFC)  (CIK 0001746109)"
+                ],
+                "xsl": null,
+                "sequence": "5",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "WI"
+                ],
+                "sics": [
+                  "6021"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-135015",
+                "film_num": [
+                  "261628501"
+                ],
+                "biz_locations": [
+                  "Manitowoc, WI"
+                ],
+                "file_type": "EX-99.3",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.3",
+                "inc_states": [
+                  "WI"
+                ],
+                "items": [
+                  "2.01",
+                  "2.03",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077803:sail-20261208.htm",
+              "_score": 3.916327,
+              "_source": {
+                "ciks": [
+                  "0002030781"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-42522"
+                ],
+                "display_names": [
+                  "SailPoint, Inc.  (SAIL)  (CIK 0002030781)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077803",
+                "film_num": [
+                  "261631814"
+                ],
+                "biz_locations": [
+                  "Austin, TX"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001213900-26-127692:ea031472401ex99-1.htm",
+              "_score": 3.9131675,
+              "_source": {
+                "ciks": [
+                  "0001865506"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-40927"
+                ],
+                "display_names": [
+                  "Zeo Energy Corp.  (ZEO, ZEOWW)  (CIK 0001865506)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "1700"
+                ],
+                "form": "8-K",
+                "adsh": "0001213900-26-127692",
+                "film_num": [
+                  "261633735"
+                ],
+                "biz_locations": [
+                  "Dallas, TX"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "INVESTOR PRESENTATION DATED DECEMBER 7, 2026",
+                "inc_states": [],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-076471:crnc-20261201.htm",
+              "_score": 3.9063506,
+              "_source": {
+                "ciks": [
+                  "0001768267"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "001-39030"
+                ],
+                "display_names": [
+                  "Cerence Inc.  (CRNC)  (CIK 0001768267)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "MA"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-076471",
+                "film_num": [
+                  "261616469"
+                ],
+                "biz_locations": [
+                  "Burlington, MA"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077810:yext-20261208.htm",
+              "_score": 3.9049792,
+              "_source": {
+                "ciks": [
+                  "0001614178"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-38056"
+                ],
+                "display_names": [
+                  "Yext, Inc.  (YEXT)  (CIK 0001614178)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "7374"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077810",
+                "film_num": [
+                  "261631994"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001213900-26-125162:ea031402301ex99-1.htm",
+              "_score": 3.8990061,
+              "_source": {
+                "ciks": [
+                  "0001633369"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "001-43122"
+                ],
+                "display_names": [
+                  "FreeCast, Inc.  (CAST)  (CIK 0001633369)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "FL"
+                ],
+                "sics": [
+                  "7374"
+                ],
+                "form": "8-K",
+                "adsh": "0001213900-26-125162",
+                "film_num": [
+                  "261614246"
+                ],
+                "biz_locations": [
+                  "Orlando, FL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "MEDIA ADVISORY, DATED DECEMBER 1, 2026, ISSUED BY FREECAST, INC. ANNOUNCING ITS UPCOMING EARNINGS AND MANAGEMENT OUTLOOK WEBCAST",
+                "inc_states": [
+                  "FL"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001020859-26-000037:unfi1q27-earningsrelease.htm",
+              "_score": 3.8988757,
+              "_source": {
+                "ciks": [
+                  "0001020859"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-15723"
+                ],
+                "display_names": [
+                  "UNITED NATURAL FOODS INC  (UNFI)  (CIK 0001020859)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "RI"
+                ],
+                "sics": [
+                  "5141"
+                ],
+                "form": "8-K",
+                "adsh": "0001020859-26-000037",
+                "film_num": [
+                  "261631806"
+                ],
+                "biz_locations": [
+                  "Providence, RI"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-134320:agx-ex99d1.htm",
+              "_score": 3.8900046,
+              "_source": {
+                "ciks": [
+                  "0000100591"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-31756"
+                ],
+                "display_names": [
+                  "ARGAN INC  (AGX)  (CIK 0000100591)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "1700"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-134320",
+                "film_num": [
+                  "261623606"
+                ],
+                "biz_locations": [
+                  "Arlington, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001402829-26-000063:orn-ex99d1.htm",
+              "_score": 3.8897977,
+              "_source": {
+                "ciks": [
+                  "0001402829"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-33891"
+                ],
+                "display_names": [
+                  "Orion Group Holdings Inc  (ORN)  (CIK 0001402829)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "TX"
+                ],
+                "sics": [
+                  "1600"
+                ],
+                "form": "8-K",
+                "adsh": "0001402829-26-000063",
+                "film_num": [
+                  "261637018"
+                ],
+                "biz_locations": [
+                  "Houston, TX"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001753926-26-002308:ex991_1.htm",
+              "_score": 3.8796592,
+              "_source": {
+                "ciks": [
+                  "0000357294"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-08551"
+                ],
+                "display_names": [
+                  "HOVNANIAN ENTERPRISES INC  (HOV, HOVNP, HOVVB)  (CIK 0000357294)"
+                ],
+                "xsl": null,
+                "sequence": "7",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "1531"
+                ],
+                "form": "8-K",
+                "adsh": "0001753926-26-002308",
+                "film_num": [
+                  "261622532"
+                ],
+                "biz_locations": [
+                  "Matawan, NJ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-078138:dakt-20261031x8kexx991.htm",
+              "_score": 3.8722918,
+              "_source": {
+                "ciks": [
+                  "0000915779"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "001-38747"
+                ],
+                "display_names": [
+                  "DAKTRONICS INC /SD/  (DAKT)  (CIK 0000915779)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "SD"
+                ],
+                "sics": [
+                  "3990"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-078138",
+                "film_num": [
+                  "261636282"
+                ],
+                "biz_locations": [
+                  "Brookings, SD"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077802:sunbeltpressrelease-q2fy27.htm",
+              "_score": 3.871744,
+              "_source": {
+                "ciks": [
+                  "0002083785"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-43081"
+                ],
+                "display_names": [
+                  "Sunbelt Rentals Holdings, Inc.  (SUNB)  (CIK 0002083785)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "SC"
+                ],
+                "sics": [
+                  "7359"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077802",
+                "film_num": [
+                  "261631807"
+                ],
+                "biz_locations": [
+                  "Fort Mill, SC"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077832:q227earningspresentation.htm",
+              "_score": 3.8654842,
+              "_source": {
+                "ciks": [
+                  "0000107140"
+                ],
+                "period_ending": "2026-12-08",
+                "file_num": [
+                  "001-11507"
+                ],
+                "display_names": [
+                  "JOHN WILEY & SONS, INC.  (WLY, WLYB)  (CIK 0000107140)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-08",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "2731"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077832",
+                "film_num": [
+                  "261632097"
+                ],
+                "biz_locations": [
+                  "Hoboken, NJ"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "NY"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-485185:zeta-ex99_1.htm",
+              "_score": 3.8613262,
+              "_source": {
+                "ciks": [
+                  "0001851003"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-40464"
+                ],
+                "display_names": [
+                  "Zeta Global Holdings Corp.  (ZETA)  (CIK 0001851003)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [
+                  "7372"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-485185",
+                "film_num": [
+                  "261620154"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "3.02",
+                  "7.01",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000049071-26-000072:hum-20261201.htm",
+              "_score": 3.856645,
+              "_source": {
+                "ciks": [
+                  "0000049071"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "001-05975"
+                ],
+                "display_names": [
+                  "HUMANA INC  (HUM)  (CIK 0000049071)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "KY"
+                ],
+                "sics": [
+                  "6324"
+                ],
+                "form": "8-K",
+                "adsh": "0000049071-26-000072",
+                "film_num": [
+                  "261614341"
+                ],
+                "biz_locations": [
+                  "Louisville, KY"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001362468-26-000071:exhibit991investordaytrans.htm",
+              "_score": 3.8554645,
+              "_source": {
+                "ciks": [
+                  "0001362468"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-33166"
+                ],
+                "display_names": [
+                  "Allegiant Travel CO  (ALGT)  (CIK 0001362468)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "NV"
+                ],
+                "sics": [
+                  "4512"
+                ],
+                "form": "8-K",
+                "adsh": "0001362468-26-000071",
+                "film_num": [
+                  "261636187"
+                ],
+                "biz_locations": [
+                  "Las Vegas, NV"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "NV"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001437749-26-038838:idt20260804_8k.htm",
+              "_score": 3.8545954,
+              "_source": {
+                "ciks": [
+                  "0001005731"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-16371"
+                ],
+                "display_names": [
+                  "IDT CORP  (IDT)  (CIK 0001005731)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "4813"
+                ],
+                "form": "8-K",
+                "adsh": "0001437749-26-038838",
+                "film_num": [
+                  "261624133"
+                ],
+                "biz_locations": [
+                  "Newark, NJ"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "FORM 8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000794170-26-000118:tol-10312026x8kexh991.htm",
+              "_score": 3.8472447,
+              "_source": {
+                "ciks": [
+                  "0000794170"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-09186"
+                ],
+                "display_names": [
+                  "Toll Brothers, Inc.  (TOL)  (CIK 0000794170)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "PA"
+                ],
+                "sics": [
+                  "1531"
+                ],
+                "form": "8-K",
+                "adsh": "0000794170-26-000118",
+                "film_num": [
+                  "261630828"
+                ],
+                "biz_locations": [
+                  "Fort Washington, PA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000027996-26-000141:exhibit991120220268-k.htm",
+              "_score": 3.8463492,
+              "_source": {
+                "ciks": [
+                  "0000027996"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-07945"
+                ],
+                "display_names": [
+                  "DELUXE CORP  (DLX)  (CIK 0000027996)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "MN"
+                ],
+                "sics": [
+                  "2780"
+                ],
+                "form": "8-K",
+                "adsh": "0000027996-26-000141",
+                "film_num": [
+                  "261618174"
+                ],
+                "biz_locations": [
+                  "Minneapolis, MN"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "MN"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000058361-26-000083:leeq426earningspresentat.htm",
+              "_score": 3.841223,
+              "_source": {
+                "ciks": [
+                  "0000058361"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-06227"
+                ],
+                "display_names": [
+                  "LEE ENTERPRISES, Inc  (LEE)  (CIK 0000058361)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-10",
+                "biz_states": [
+                  "IA"
+                ],
+                "sics": [
+                  "2711"
+                ],
+                "form": "8-K",
+                "adsh": "0000058361-26-000083",
+                "film_num": [
+                  "261638171"
+                ],
+                "biz_locations": [
+                  "Davenport, IA"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "5.08",
+                  "7.01",
+                  "8.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000932696-26-000093:exhibit991.htm",
+              "_score": 3.8403943,
+              "_source": {
+                "ciks": [
+                  "0000932696"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "000-25092"
+                ],
+                "display_names": [
+                  "INSIGHT ENTERPRISES INC  (NSIT)  (CIK 0000932696)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "AZ"
+                ],
+                "sics": [
+                  "5961"
+                ],
+                "form": "8-K",
+                "adsh": "0000932696-26-000093",
+                "film_num": [
+                  "261618940"
+                ],
+                "biz_locations": [
+                  "Chandler, AZ"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001493152-26-055477:ex99-1.htm",
+              "_score": 3.835732,
+              "_source": {
+                "ciks": [
+                  "0001857086"
+                ],
+                "period_ending": "2026-12-04",
+                "file_num": [
+                  "001-40970"
+                ],
+                "display_names": [
+                  "TruGolf Holdings, Inc.  (TRUG)  (CIK 0001857086)"
+                ],
+                "xsl": null,
+                "sequence": "3",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "FL"
+                ],
+                "sics": [
+                  "3949"
+                ],
+                "form": "8-K/A",
+                "adsh": "0001493152-26-055477",
+                "film_num": [
+                  "261628350"
+                ],
+                "biz_locations": [
+                  "Plantation, FL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001185185-26-005903:educex99-1.htm",
+              "_score": 3.8329172,
+              "_source": {
+                "ciks": [
+                  "0000031667"
+                ],
+                "period_ending": "2026-12-09",
+                "file_num": [
+                  "000-04957"
+                ],
+                "display_names": [
+                  "EDUCATIONAL DEVELOPMENT CORP  (EDUC)  (CIK 0000031667)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-09",
+                "biz_states": [
+                  "OK"
+                ],
+                "sics": [
+                  "5190"
+                ],
+                "form": "8-K",
+                "adsh": "0001185185-26-005903",
+                "film_num": [
+                  "261636928"
+                ],
+                "biz_locations": [
+                  "Tulsa, OK"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EXHIBIT 99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001792781-26-000045:q32026earningsrelease.htm",
+              "_score": 3.8323097,
+              "_source": {
+                "ciks": [
+                  "0001792781"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-40571"
+                ],
+                "display_names": [
+                  "Torrid Holdings Inc.  (CURV)  (CIK 0001792781)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "5600"
+                ],
+                "form": "8-K",
+                "adsh": "0001792781-26-000045",
+                "film_num": [
+                  "261623660"
+                ],
+                "biz_locations": [
+                  "City of Industry, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0000048465-26-000069:hrl-20261203.htm",
+              "_score": 3.8266585,
+              "_source": {
+                "ciks": [
+                  "0000048465"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-02402"
+                ],
+                "display_names": [
+                  "HORMEL FOODS CORP /DE/  (HRL)  (CIK 0000048465)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "MN"
+                ],
+                "sics": [
+                  "2011"
+                ],
+                "form": "8-K",
+                "adsh": "0000048465-26-000069",
+                "film_num": [
+                  "261621470"
+                ],
+                "biz_locations": [
+                  "Austin, MN"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001753926-26-002308:hov-20261203.htm",
+              "_score": 3.8253112,
+              "_source": {
+                "ciks": [
+                  "0000357294"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-08551"
+                ],
+                "display_names": [
+                  "HOVNANIAN ENTERPRISES INC  (HOV, HOVNP, HOVVB)  (CIK 0000357294)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "NJ"
+                ],
+                "sics": [
+                  "1531"
+                ],
+                "form": "8-K",
+                "adsh": "0001753926-26-002308",
+                "film_num": [
+                  "261622532"
+                ],
+                "biz_locations": [
+                  "Matawan, NJ"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001617406-26-000052:parkpressrelease-opsupdate.htm",
+              "_score": 3.8224685,
+              "_source": {
+                "ciks": [
+                  "0001617406"
+                ],
+                "period_ending": "2026-12-02",
+                "file_num": [
+                  "001-37795"
+                ],
+                "display_names": [
+                  "Park Hotels & Resorts Inc.  (PK)  (CIK 0001617406)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-02",
+                "biz_states": [
+                  "VA"
+                ],
+                "sics": [
+                  "7011"
+                ],
+                "form": "8-K",
+                "adsh": "0001617406-26-000052",
+                "film_num": [
+                  "261618078"
+                ],
+                "biz_locations": [
+                  "Tysons, VA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-483741:ryz-ex99_1.htm",
+              "_score": 3.822409,
+              "_source": {
+                "ciks": [
+                  "0001481582"
+                ],
+                "period_ending": "2026-12-01",
+                "file_num": [
+                  "001-34735"
+                ],
+                "display_names": [
+                  "Ryerson Holding Corp  (RYZ)  (CIK 0001481582)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-01",
+                "biz_states": [
+                  "IL"
+                ],
+                "sics": [
+                  "5051"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-483741",
+                "film_num": [
+                  "261616595"
+                ],
+                "biz_locations": [
+                  "Chicago, IL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "7.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001193125-26-493831:d521596dex992.htm",
+              "_score": 3.8199382,
+              "_source": {
+                "ciks": [
+                  "0001817241"
+                ],
+                "period_ending": "2026-12-10",
+                "file_num": [
+                  "001-42179"
+                ],
+                "display_names": [
+                  "Artiva Biotherapeutics, Inc.  (ARTV)  (CIK 0001817241)"
+                ],
+                "xsl": null,
+                "sequence": "10",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-11",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "2836"
+                ],
+                "form": "8-K",
+                "adsh": "0001193125-26-493831",
+                "film_num": [
+                  "261640318"
+                ],
+                "biz_locations": [
+                  "San Diego, CA"
+                ],
+                "file_type": "EX-99.2",
+                "ma_i_individual": null,
+                "file_description": "EX-99.2",
+                "inc_states": [
+                  "DE"
+                ],
+                "items": [
+                  "1.01",
+                  "3.02",
+                  "5.01",
+                  "5.02",
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001104659-26-134325:ulta-ex99d1.htm",
+              "_score": 3.814252,
+              "_source": {
+                "ciks": [
+                  "0001403568"
+                ],
+                "period_ending": "2026-12-03",
+                "file_num": [
+                  "001-33764"
+                ],
+                "display_names": [
+                  "Ulta Beauty, Inc.  (ULTA)  (CIK 0001403568)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-03",
+                "biz_states": [
+                  "IL"
+                ],
+                "sics": [
+                  "5990"
+                ],
+                "form": "8-K",
+                "adsh": "0001104659-26-134325",
+                "film_num": [
+                  "261623665"
+                ],
+                "biz_locations": [
+                  "Bolingbrook, IL"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001628280-26-077748:rbb-earningsreleaseprese.htm",
+              "_score": 3.813951,
+              "_source": {
+                "ciks": [
+                  "0001499422"
+                ],
+                "period_ending": "2026-12-07",
+                "file_num": [
+                  "001-38149"
+                ],
+                "display_names": [
+                  "RBB Bancorp  (RBB)  (CIK 0001499422)"
+                ],
+                "xsl": null,
+                "sequence": "2",
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-07",
+                "biz_states": [
+                  "CA"
+                ],
+                "sics": [
+                  "6022"
+                ],
+                "form": "8-K",
+                "adsh": "0001628280-26-077748",
+                "film_num": [
+                  "261631201"
+                ],
+                "biz_locations": [
+                  "Los Angeles, CA"
+                ],
+                "file_type": "EX-99.1",
+                "ma_i_individual": null,
+                "file_description": "EX-99.1",
+                "inc_states": [
+                  "CA"
+                ],
+                "items": [
+                  "7.01",
+                  "9.01"
+                ]
+              }
+            },
+            {
+              "_index": "edgar_file",
+              "_id": "0001868878-26-000043:gdlc-20261204.htm",
+              "_score": 3.813776,
+              "_source": {
+                "ciks": [
+                  "0001868878"
+                ],
+                "period_ending": "2026-12-04",
+                "file_num": [
+                  "814-01412"
+                ],
+                "display_names": [
+                  "GOLUB CAPITAL DIRECT LENDING CORP  (CIK 0001868878)"
+                ],
+                "xsl": null,
+                "sequence": 1,
+                "root_forms": [
+                  "8-K"
+                ],
+                "file_date": "2026-12-04",
+                "biz_states": [
+                  "NY"
+                ],
+                "sics": [],
+                "form": "8-K",
+                "adsh": "0001868878-26-000043",
+                "film_num": [
+                  "261627555"
+                ],
+                "biz_locations": [
+                  "New York, NY"
+                ],
+                "file_type": "8-K",
+                "ma_i_individual": null,
+                "file_description": "8-K",
+                "inc_states": [
+                  "MD"
+                ],
+                "items": [
+                  "2.02",
+                  "9.01"
+                ]
+              }
+            }
+          ]
+        },
+        "aggregations": {
+          "entity_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 450,
+            "buckets": [
+              {
+                "key": "Superplanet, Inc.  (SLE)  (CIK 0001621672)",
+                "doc_count": 12
+              },
+              {
+                "key": "BOSTON SCIENTIFIC CORP  (BSX)  (CIK 0000885725)",
+                "doc_count": 6
+              },
+              {
+                "key": "NTH CYCLE HOLDINGS, INC.  (NTH, NTH-WT)  (CIK 0002102713)",
+                "doc_count": 6
+              },
+              {
+                "key": "VIRGINIA ELECTRIC & POWER CO  (CIK 0000103682)",
+                "doc_count": 6
+              },
+              {
+                "key": "Virginia Power Fuel Securitization II, LLC  (CIK 0002157508)",
+                "doc_count": 6
+              },
+              {
+                "key": "ACE GREEN HOLDINGS, INC.  (AGXI, ATEK, ATEKU, ATEKW)  (CIK 0001882198)",
+                "doc_count": 5
+              },
+              {
+                "key": "Core & Main, Inc.  (CNM)  (CIK 0001856525)",
+                "doc_count": 5
+              },
+              {
+                "key": "Allegiant Travel CO  (ALGT)  (CIK 0001362468)",
+                "doc_count": 4
+              },
+              {
+                "key": "Artiva Biotherapeutics, Inc.  (ARTV)  (CIK 0001817241)",
+                "doc_count": 4
+              },
+              {
+                "key": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
+                "doc_count": 4
+              },
+              {
+                "key": "CHARLES RIVER LABORATORIES INTERNATIONAL, INC.  (CRL)  (CIK 0001100682)",
+                "doc_count": 4
+              },
+              {
+                "key": "GENUINE PARTS CO  (GPC)  (CIK 0000040987)",
+                "doc_count": 4
+              },
+              {
+                "key": "Pioneer Bancorp, Inc./MD  (PBFS)  (CIK 0001769663)",
+                "doc_count": 4
+              },
+              {
+                "key": "Stran & Company, Inc.  (SWAG)  (CIK 0001872525)",
+                "doc_count": 4
+              },
+              {
+                "key": "THOR INDUSTRIES INC  (THO)  (CIK 0000730263)",
+                "doc_count": 4
+              },
+              {
+                "key": "TPG Mortgage Investment Trust, Inc.  (MITN, MITP, MITT, MITT-PA, MITT-PB, MITT-PC)  (CIK 0001514281)",
+                "doc_count": 4
+              },
+              {
+                "key": "Yext, Inc.  (YEXT)  (CIK 0001614178)",
+                "doc_count": 4
+              },
+              {
+                "key": "Academy Sports & Outdoors, Inc.  (ASO)  (CIK 0001817358)",
+                "doc_count": 3
+              },
+              {
+                "key": "Arxis, Inc.  (ARXS)  (CIK 0002093536)",
+                "doc_count": 3
+              },
+              {
+                "key": "BKV Corp  (BKV)  (CIK 0001838406)",
+                "doc_count": 3
+              },
+              {
+                "key": "Bank First Corp  (BFC)  (CIK 0001746109)",
+                "doc_count": 3
+              },
+              {
+                "key": "Benchmark 2026-V25 Mortgage Trust  (CIK 0002155221)",
+                "doc_count": 3
+              },
+              {
+                "key": "Celanese Corp  (CE)  (CIK 0001306830)",
+                "doc_count": 3
+              },
+              {
+                "key": "CoreWeave, Inc.  (CRWV)  (CIK 0001769628)",
+                "doc_count": 3
+              },
+              {
+                "key": "DELUXE CORP  (DLX)  (CIK 0000027996)",
+                "doc_count": 3
+              },
+              {
+                "key": "DULUTH HOLDINGS INC.  (DLTH)  (CIK 0001649744)",
+                "doc_count": 3
+              },
+              {
+                "key": "F5, INC.  (FFIV)  (CIK 0001048695)",
+                "doc_count": 3
+              },
+              {
+                "key": "GEN Restaurant Group, Inc.  (GENK)  (CIK 0001891856)",
+                "doc_count": 3
+              },
+              {
+                "key": "GENESCO INC  (GCO)  (CIK 0000018498)",
+                "doc_count": 3
+              },
+              {
+                "key": "IDT CORP  (IDT)  (CIK 0001005731)",
+                "doc_count": 3
+              }
+            ]
+          },
+          "sic_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 245,
+            "buckets": [
+              {
+                "key": "7372",
+                "doc_count": 42
+              },
+              {
+                "key": "6798",
+                "doc_count": 32
+              },
+              {
+                "key": "2834",
+                "doc_count": 21
+              },
+              {
+                "key": "7373",
+                "doc_count": 18
+              },
+              {
+                "key": "3841",
+                "doc_count": 13
+              },
+              {
+                "key": "6199",
+                "doc_count": 13
+              },
+              {
+                "key": "7374",
+                "doc_count": 11
+              },
+              {
+                "key": "1311",
+                "doc_count": 10
+              },
+              {
+                "key": "3674",
+                "doc_count": 10
+              },
+              {
+                "key": "4911",
+                "doc_count": 10
+              },
+              {
+                "key": "6021",
+                "doc_count": 10
+              },
+              {
+                "key": "6189",
+                "doc_count": 10
+              },
+              {
+                "key": "2810",
+                "doc_count": 8
+              },
+              {
+                "key": "2836",
+                "doc_count": 8
+              },
+              {
+                "key": "5600",
+                "doc_count": 7
+              },
+              {
+                "key": "6022",
+                "doc_count": 7
+              },
+              {
+                "key": "6770",
+                "doc_count": 7
+              },
+              {
+                "key": "5331",
+                "doc_count": 6
+              },
+              {
+                "key": "5940",
+                "doc_count": 6
+              },
+              {
+                "key": "3576",
+                "doc_count": 5
+              },
+              {
+                "key": "3728",
+                "doc_count": 5
+              },
+              {
+                "key": "3990",
+                "doc_count": 5
+              },
+              {
+                "key": "4813",
+                "doc_count": 5
+              },
+              {
+                "key": "4931",
+                "doc_count": 5
+              },
+              {
+                "key": "4955",
+                "doc_count": 5
+              },
+              {
+                "key": "5099",
+                "doc_count": 5
+              },
+              {
+                "key": "5812",
+                "doc_count": 5
+              },
+              {
+                "key": "5990",
+                "doc_count": 5
+              },
+              {
+                "key": "6036",
+                "doc_count": 5
+              },
+              {
+                "key": "6282",
+                "doc_count": 5
+              }
+            ]
+          },
+          "form_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "8-K",
+                "doc_count": 562
+              }
+            ]
+          },
+          "biz_states_filter": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 29,
+            "buckets": [
+              {
+                "key": "CA",
+                "doc_count": 96
+              },
+              {
+                "key": "NY",
+                "doc_count": 61
+              },
+              {
+                "key": "TX",
+                "doc_count": 45
+              },
+              {
+                "key": "MA",
+                "doc_count": 39
+              },
+              {
+                "key": "FL",
+                "doc_count": 27
+              },
+              {
+                "key": "NJ",
+                "doc_count": 24
+              },
+              {
+                "key": "VA",
+                "doc_count": 21
+              },
+              {
+                "key": "TN",
+                "doc_count": 18
+              },
+              {
+                "key": "PA",
+                "doc_count": 17
+              },
+              {
+                "key": "WI",
+                "doc_count": 17
+              },
+              {
+                "key": "GA",
+                "doc_count": 16
+              },
+              {
+                "key": "CO",
+                "doc_count": 12
+              },
+              {
+                "key": "CT",
+                "doc_count": 12
+              },
+              {
+                "key": "NV",
+                "doc_count": 12
+              },
+              {
+                "key": "MN",
+                "doc_count": 11
+              },
+              {
+                "key": "IN",
+                "doc_count": 10
+              },
+              {
+                "key": "MO",
+                "doc_count": 10
+              },
+              {
+                "key": "OH",
+                "doc_count": 10
+              },
+              {
+                "key": "IL",
+                "doc_count": 9
+              },
+              {
+                "key": "NC",
+                "doc_count": 9
+              },
+              {
+                "key": "WA",
+                "doc_count": 8
+              },
+              {
+                "key": "UT",
+                "doc_count": 6
+              },
+              {
+                "key": "AZ",
+                "doc_count": 5
+              },
+              {
+                "key": "MD",
+                "doc_count": 5
+              },
+              {
+                "key": "AL",
+                "doc_count": 4
+              },
+              {
+                "key": "IA",
+                "doc_count": 4
+              },
+              {
+                "key": "SC",
+                "doc_count": 4
+              },
+              {
+                "key": "A0",
+                "doc_count": 3
+              },
+              {
+                "key": "AR",
+                "doc_count": 3
+              },
+              {
+                "key": "DE",
+                "doc_count": 3
+              }
+            ]
+          }
+        },
+        "query": {
+          "_source": {
+            "exclude": [
+              "doc_text"
+            ]
+          },
+          "query": {
+            "bool": {
+              "must": [
+                {
+                  "match_phrase": {
+                    "doc_text": "earnings"
+                  }
+                }
+              ],
+              "must_not": [],
+              "should": [],
+              "filter": [
+                {
+                  "terms": {
+                    "root_forms": [
+                      "8-K"
+                    ]
+                  }
+                },
+                {
+                  "range": {
+                    "file_date": {
+                      "gte": "2026-12-01",
+                      "lte": "2026-12-11"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "from": 0,
+          "size": 100,
+          "aggregations": {
+            "form_filter": {
+              "terms": {
+                "field": "root_forms",
+                "size": 30
+              }
+            },
+            "entity_filter": {
+              "terms": {
+                "field": "display_names.raw",
+                "size": 30
+              }
+            },
+            "sic_filter": {
+              "terms": {
+                "field": "sics",
+                "size": 30
+              }
+            },
+            "biz_states_filter": {
+              "terms": {
+                "field": "biz_states",
+                "size": 30
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

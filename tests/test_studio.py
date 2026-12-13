@@ -102,7 +102,14 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("repo-products-2026-12-12", runs)
         self.assertEqual(runs["repo-collector-2026-12-10"]["operation_count"], 117)
         self.assertEqual(runs["repo-products-2026-12-12"]["operation_count"], 88)
-        self.assertIn("not in the repository", runs["repo-collector-2026-12-10"]["note"])
+        self.assertIn("10 December 2026", runs["repo-collector-2026-12-10"]["note"])
+        self.assertIn("retest-2026-12-12", runs)
+        self.assertEqual(runs["retest-2026-12-12"]["operation_count"], 117)
+        older = self.studio.operation("repo-collector-2026-12-10", "SearchGdeltDocuments")
+        newer = self.studio.operation("retest-2026-12-12", "SearchGdeltDocuments")
+        self.assertTrue(older["retrieved_at"].startswith("2026-12-10"))
+        self.assertTrue(newer["retrieved_at"].startswith("2026-12-12"))
+        self.assertNotEqual(older["retrieved_at"], newer["retrieved_at"])
         stored = self.studio.operation("repo-collector-2026-12-10", "SearchGdeltDocuments")
         self.assertEqual(stored["result_kind"], "collector")
         self.assertEqual(stored["status"], "fetched")
@@ -113,22 +120,37 @@ class InventoryTests(unittest.TestCase):
         self.assertFalse(analogue["body"]["worldmonitor_product"])
         self.assertIn("configured", analogue["body"]["result"])
 
-    def test_missing_uploads_are_listed_and_repo_copies_are_readable(self):
+    def test_reference_documents_are_readable(self):
         index = document_index(ROOT)
-        self.assertIn("worldmonitor-openapi.yaml", index["missing"])
-        self.assertIn("ten-ops-explained.md", index["missing"])
-        self.assertIn("eighteen-ops-explained.md", index["missing"])
-        self.assertIn("remaining-ops-explained.md", index["missing"])
-        self.assertIn("full-retest-20261212-snapshots.tar.gz", index["missing"])
-        self.assertNotIn("worldmonitor-free-alternatives.md", index["missing"])
-        self.assertNotIn("ANALOGUES.md", index["missing"])
-        analogues = read_document(ROOT, "analogues-md")
-        self.assertFalse(analogues["missing"])
-        self.assertIn("local analogue", analogues["text"].lower())
-        self.assertIn("<h1>", analogues["html"])
+        self.assertNotIn("worldmonitor-openapi.yaml", index["missing"])
+        self.assertNotIn("worldmonitor-ops-descriptions.txt", index["missing"])
+        self.assertNotIn("ten-ops-explained.md", index["missing"])
+        self.assertNotIn("eighteen-ops-explained.md", index["missing"])
+        self.assertNotIn("remaining-ops-explained.md", index["missing"])
+        self.assertNotIn("not-implemented-assessment.md", index["missing"])
+        self.assertNotIn("worldmonitor-case-handoff.md", index["missing"])
+        self.assertNotIn("api-key-requirements.md", index["missing"])
+        self.assertNotIn("full-retest-20261212-snapshots.tar.gz", index["missing"])
+        spec = read_document(ROOT, "worldmonitor-openapi-yaml")
+        self.assertTrue(spec["text"].startswith("openapi: 3.1.0"))
+        described = read_document(ROOT, "worldmonitor-ops-descriptions-txt")
+        self.assertIn("ListAircraftEmergencies", described["text"])
+        explained = read_document(ROOT, "ten-ops-explained-md")
+        self.assertIn("What the 10 local results mean", explained["text"])
+        self.assertIn("<h1>", explained["html"])
+        actual = read_document(ROOT, "ten-ops-actual-results-md")
+        self.assertIn("<redacted>", actual["text"])
+        self.assertNotIn("whsec_", actual["text"])
+        eighteen = read_document(ROOT, "eighteen-ops-explained-md")
+        self.assertGreater(len(eighteen["text"]), 1000)
+        remaining = read_document(ROOT, "remaining-ops-explained-md")
+        self.assertGreater(len(remaining["text"]), 1000)
+        archive = read_document(ROOT, "snapshot-archive")
+        self.assertFalse(archive["missing"])
+        self.assertIn("SearchGdeltDocuments.json", archive["text"])
+        self.assertIn("10 December 2026", archive["note"])
         listing = read_document(ROOT, "operation-listing")
         self.assertIn("GetWingbitsStatus", listing["text"])
-        self.assertIn("not reconstructed", listing["note"].lower() + listing["text"].lower())
 
 
 class FetchTests(unittest.TestCase):
@@ -193,35 +215,15 @@ class FetchTests(unittest.TestCase):
         self.assertIn("result", record["body"])
         self.assertTrue((self.work / "runs" / manifest["id"] / "products-report.md").is_file())
 
-    def test_december_archive_imports_without_touching_coverage(self):
-        archive = self.work / "full-retest-20261212-snapshots.tar.gz"
-        payload = {
-            "worldmonitor_operation_id": "ListWorldBankIndicators",
-            "status": "fetched",
-            "retrieved_at": "2026-12-12T03:00:00Z",
-            "source_name": "World Bank",
-            "calls": [{"status": 200, "retrieved_at": "2026-12-12T03:00:00Z", "sample": {"value": 42}}],
-        }
-        with tarfile.open(archive, "w:gz") as handle:
-            source = self.work / "ListWorldBankIndicators.json"
-            source.write_text(json.dumps(payload), encoding="utf-8")
-            handle.add(source, arcname="nested/../ListWorldBankIndicators.json")
-        fresh = Path(tempfile.mkdtemp(prefix="studio-import-"))
-
-        def fake_locate(root, filename, repo_paths=None):
-            if filename == "full-retest-20261212-snapshots.tar.gz":
-                return archive, "upload"
-            from wmcollect.studio.files import locate
-
-            return locate(root, filename, repo_paths)
-
-        with patch("wmcollect.studio.archive.locate", side_effect=fake_locate):
-            studio = Studio(ROOT, work_dir=fresh, env={})
-        self.assertTrue(studio.archive_status["present"])
-        self.assertEqual(studio.archive_status["json_files"], 1)
-        stored = studio.operation("retest-2026-12-12", "ListWorldBankIndicators")
-        self.assertEqual(stored["body"]["calls"][0]["sample"]["value"], 42)
-        self.assertFalse((ROOT / "coverage" / "snapshots" / "from-archive.json").exists())
+    def test_december_retest_stays_separate_from_coverage(self):
+        self.assertEqual(self.studio.archive_status["imported_run"], "retest-2026-12-12")
+        self.assertEqual(self.studio.archive_status["json_files"], 117)
+        stored = self.studio.operation("retest-2026-12-12", "SearchGdeltDocuments")
+        self.assertEqual(stored["result_kind"], "collector")
+        self.assertTrue(stored["retrieved_at"].startswith("2026-12-12"))
+        coverage = json.loads((ROOT / "coverage" / "snapshots" / "SearchGdeltDocuments.json").read_text())
+        self.assertTrue(coverage["retrieved_at"].startswith("2026-12-10"))
+        self.assertNotEqual(coverage["retrieved_at"], stored["retrieved_at"])
 
     def _wait(self, manifest: dict, timeout: float = 20) -> dict:
         deadline = time.monotonic() + timeout

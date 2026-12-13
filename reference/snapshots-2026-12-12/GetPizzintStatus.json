@@ -1,0 +1,53 @@
+{
+  "worldmonitor_operation_id": "GetPizzintStatus",
+  "source_name": "pizzint.watch plus GDELT DOC 2.0",
+  "source_url": "https://pizzint.watch/",
+  "retrieved_at": "2026-12-11T23:43:24Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "pizzint.watch is a community site; no official documented API or license was confirmed this research (treat as a public webpage, not an open data API). GDELT is a free public API. Do not assume redistribution rights for pizzint.",
+  "confidence": "medium",
+  "status": "fetch_failed",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "pizzint_watch",
+      "requested_url": "https://pizzint.watch/",
+      "final_url": "",
+      "status": null,
+      "content_type": "",
+      "bytes": 0,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "robots_disallowed",
+      "retrieved_at": "2026-12-11T23:43:24Z",
+      "robots": "disallowed",
+      "shared_retrieval": false,
+      "note": "pizzint.watch page. A stable machine API was not verified.",
+      "sample": null
+    },
+    {
+      "label": "gdelt_pizza",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=pizza+pentagon&mode=ArtList&format=json&timespan=7d&maxrecords=250",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=pizza+pentagon&mode=ArtList&format=json&timespan=7d&maxrecords=250",
+      "status": 429,
+      "content_type": "",
+      "bytes": 444,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "gdelt_query_rejected",
+      "retrieved_at": "2026-12-12T01:45:19Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "excerpt": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-"
+      }
+    }
+  ]
+}

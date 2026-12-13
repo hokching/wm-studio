@@ -1,0 +1,41 @@
+{
+  "worldmonitor_operation_id": "ListAircraftEmergencies",
+  "source_name": "adsb.lol squawk API",
+  "source_url": "https://www.adsb.lol/docs/open-data/api",
+  "retrieved_at": "2026-12-11T23:40:18Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "No key; anonymous use capped at 500 requests/day per IP (HTTP 429 over quota). Terms otherwise unknown.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "adsb_emergency_squawks",
+      "requested_url": "https://api.adsb.lol/v2/sqk/7500,7600,7700",
+      "final_url": "https://api.adsb.lol/v2/sqk/7500,7600,7700",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 101,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-11T23:40:18Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "adsb.lol emergency squawks. Anonymous use is capped per IP.",
+      "sample": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1797032417501,
+        "total": 0,
+        "ctime": 1797032417501,
+        "ptime": 0
+      }
+    }
+  ]
+}

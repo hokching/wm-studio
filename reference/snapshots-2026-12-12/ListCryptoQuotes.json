@@ -1,0 +1,67 @@
+{
+  "worldmonitor_operation_id": "ListCryptoQuotes",
+  "source_name": "CoinGecko Demo API (CoinPaprika fallback)",
+  "source_url": "https://docs.coingecko.com/docs/setting-up-your-api-key",
+  "retrieved_at": "2026-12-11T23:44:04Z",
+  "access": "freemium",
+  "fit": "exact_upstream",
+  "license_or_terms": "CoinGecko Demo API: free account and demo key (x-cg-demo-api-key), 10,000 calls/month and 100 rpm on the documented demo plan. Demo/Pro terms apply; this is not an open license to redistribute CoinGecko-derived feeds. CoinPaprika is a documented fallback with its own terms.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [
+    "COINGECKO_API_KEY"
+  ],
+  "detail": "CoinGecko bitcoin and ethereum. CoinPaprika is already attempted without a key. Still missing: COINGECKO_API_KEY.",
+  "calls": [
+    {
+      "label": "coinpaprika_btc",
+      "requested_url": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+      "final_url": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 829,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-11T23:44:04Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "CoinPaprika fallback named beside CoinGecko. One ticker. Not investment advice.",
+      "sample": {
+        "id": "btc-bitcoin",
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "rank": 1,
+        "total_supply": 20124162,
+        "max_supply": 21000000,
+        "beta_value": 1.11191,
+        "first_data_at": "2010-07-17T00:00:00Z",
+        "last_updated": "2026-12-11T23:40:05Z",
+        "quotes": {
+          "USD": {
+            "price": 46867.425769723326,
+            "volume_24h": 16829970041.271246,
+            "volume_24h_change_24h": -16.399999618530273,
+            "market_cap": 943167528110,
+            "market_cap_change_24h": -0.25,
+            "percent_change_15m": -0.009999999776482582,
+            "percent_change_30m": 0,
+            "percent_change_1h": 0.20000000298023224,
+            "percent_change_6h": -0.28999999165534973,
+            "percent_change_12h": 0.05999999865889549,
+            "percent_change_24h": -0.25999999046325684,
+            "percent_change_7d": 4.690000057220459,
+            "percent_change_30d": -34.439998626708984,
+            "percent_change_1y": -48.209999084472656,
+            "ath_price": 126173.1777846797,
+            "ath_date": "2025-10-06T19:00:40Z",
+            "percent_from_price_ath": -62.85
+          }
+        }
+      }
+    }
+  ]
+}

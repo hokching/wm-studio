@@ -1,0 +1,38 @@
+{
+  "worldmonitor_operation_id": "ListGulfQuotes",
+  "source_name": "Official GCC exchange pages plus ECB/central-bank FX and EIA oil",
+  "source_url": "https://www.eia.gov/opendata/documentation.php",
+  "retrieved_at": "2026-12-11T23:41:43Z",
+  "access": "free_key",
+  "fit": "close",
+  "license_or_terms": "EIA free key for oil. FX: ECB or national central banks (open official). GCC index official APIs vary and may not be openly licensed; free-key market APIs are a practical fallback.",
+  "confidence": "medium",
+  "status": "implemented_needs_key",
+  "content_kind": "",
+  "proxy": false,
+  "missing_keys": [
+    "EIA_API_KEY"
+  ],
+  "detail": "Needs EIA_API_KEY. Signup: https://www.eia.gov/opendata/register.php. EIA Brent spot as the oil component. ECB FX is fetched without a key. GCC equities are not scraped. Keyless attempt failed: ecb_usd_eur: http_503",
+  "calls": [
+    {
+      "label": "ecb_usd_eur",
+      "requested_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=120&format=csvdata",
+      "final_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=120&format=csvdata",
+      "status": 503,
+      "content_type": "text/html",
+      "bytes": 8000,
+      "truncated": false,
+      "content_kind": "",
+      "ok": false,
+      "error": "http_503",
+      "retrieved_at": "2026-12-11T23:41:43Z",
+      "robots": "allowed",
+      "shared_retrieval": true,
+      "note": "ECB FX component only. GCC equity quotes and EIA oil need keys. No quote is invented.",
+      "sample": {
+        "excerpt": "<!DOCTYPE html><html><head><title>Security Check</title><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width\"><style>.col,.icon{position:relative}.error-info,.icon,h1,h6{text-align:center}body{font:16px/18px Helvetica,Arial,sans-serif;margin:0}h1,h2,h6{font-weight:lighter}.ie-arrow,.ie-img,center,hr{display:none}div.logo{width:100%;height:140px}.clearfix:after{content:\"\";display"
+      }
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "worldmonitor_operation_id": "SearchClaimHeadlines",
+  "source_name": "GDELT DOC 2.0 or direct RSS keyword search",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-12T02:45:56Z",
+  "access": "open",
+  "fit": "partial",
+  "license_or_terms": "GDELT open; publisher RSS copyrighted. WorldMonitor searches only its configured feeds.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_election",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22election%22&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22election%22&mode=ArtList&format=json&timespan=24h&maxrecords=250",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 17445,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-12T02:45:56Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "articles": [
+          {
+            "url": "https://www.viva.co.id/bola/1950219-klb-ffi-hari-ini-farazandi-fidinansyah-jadi-calon-tunggal-ketum-ffi-2026-2030-intip-profil-dan-sepak-terjangnya",
+            "url_mobile": "https://www.viva.co.id/amp/bola/1950219-klb-ffi-hari-ini-farazandi-fidinansyah-jadi-calon-tunggal-ketum-ffi-2026-2030-intip-profil-dan-sepak-terjangnya",
+            "title": "KLB FFI Hari Ini , Farazandi Fidinansyah Jadi Calon Tunggal Ketum FFI 2026 - 2030 , Intip Profil dan Sepak Terjangnya",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://thumb.viva.co.id/media/frontend/thumbs3/2026/12/12/6b1c9d4a83873-farazandi-fidinansyah-jadi-calon-tunggal-ketum-ffi-2026-2030_gemini_1265_711.jpg",
+            "domain": "viva.co.id",
+            "language": "Indonesian",
+            "sourcecountry": "Indonesia"
+          },
+          {
+            "url": "https://bartamanpatrika.com/news/saffron-camp-in-talks-over-candidates-for-state-by-elections",
+            "url_mobile": "",
+            "title": "\u09b0\u09be\u099c\u09cd\u09af\u09c7\u09b0 \u0989\u09aa\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8\u09c7 \u09aa\u09cd\u09b0\u09be\u09b0\u09cd\u09a5\u09c0 \u09a8\u09bf\u09df\u09c7 \u0986\u09b2\u09c7\u09be\u099a\u09a8\u09be\u09df \u09ac\u09b8\u099b\u09c7 \u0997\u09c7\u09b0\u09c1\u09df\u09be \u09b6\u09bf\u09ac\u09bf\u09b0",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://cdn.bartamanpatrika.com/images/2026/10/11/qzxPBAdLq89xdbRy_og.png",
+            "domain": "bartamanpatrika.com",
+            "language": "Bengali",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://eju.tv/2026/12/senado-declara-cuarto-intermedio-durante-el-debate-sobre-la-puntuacion-para-elegir-al-fiscal-general/",
+            "url_mobile": "",
+            "title": "Senado declara cuarto intermedio durante el debate sobre la puntuaci\u00f3n para elegir al Fiscal General",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://eju.tv/wp-content/uploads/2026/12/932200350-1153073800666152-753284229_101-19058366_20261211232103-e1797031671173.jpg",
+            "domain": "eju.tv",
+            "language": "Spanish",
+            "sourcecountry": "Bolivia"
+          },
+          {
+            "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/12/gps-gets-29-seat-headstart-but-bigger-test-lies-ahead",
+            "url_mobile": "",
+            "title": "GPS gets 29 - seat headstart , but bigger test lies ahead",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=80,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/v3/2026/12/4b25a3e7-d8c2-439c-b53b-c3f19676b2ee-9-ABANG-JOHARI-OPENG-MANIFESTO-GPS-KUCHING-MOGANRAJ-FMT-03122026-copy.jpg",
+            "domain": "freemalaysiatoday.com",
+            "language": "English",
+            "sourcecountry": "Malaysia"
+          },
+          {
+            "url": "https://www.thehindu.com/news/national/karnataka/karnataka-minister-opposes-non-academic-duties-for-teachers-private-schools-object-to-census-deployment/article71804107.ece",
+            "url_mobile": "https://www.thehindu.com/news/national/karnataka/karnataka-minister-opposes-non-academic-duties-for-teachers-private-schools-object-to-census-deployment/article71804107.ece/amp/",
+            "title": "Karnataka Minister opposes non - academic duties for teachers ; private schools object to Census deployment",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://th-i.thgim.com/public/incoming/afdt4z/article71805414.ece/alternates/LANDSCAPE_1200/05BG_BL03_CENSUS_JAN_2010.jpg",
+            "domain": "thehindu.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/12/8-hot-seats-in-the-sarawak-polls",
+            "url_mobile": "",
+            "title": "8 hot seats in the Sarawak polls",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=80,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/v3/2026/12/bbcdff31-1117-479d-9c4f-8e1bb38d436b-Chong-Chieng-Jen-Wilfred-Yap-Kelvin-Yii-See-Chee-How-tile.jpg",
+            "domain": "freemalaysiatoday.com",
+            "language": "English",
+            "sourcecountry": "Malaysia"
+          },
+          {
+            "url": "https://www.citizensvoice.com/2026/12/11/meuser-tells-journalist-to-drop-dead-during-heated-capitol-exchange/",
+            "url_mobile": "",
+            "title": "Meuser tells journalist to  drop dead  during heated Capitol exchange",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.citizensvoice.com/wp-content/uploads/2026/12/CVC-L-MEUSER-1213.jpg",
+            "domain": "citizensvoice.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://prabhanews.com/deepam-controversy-bjp-search-for-tamil-identity-tamil-nadu-politics/",
+            "url_mobile": "",
+            "title": "Deepam Controversy : \u0c24\u0c2e\u0c3f\u0c33 \u0c17\u0c41\u0c30\u0c4d\u0c24\u0c3f\u0c02\u0c2a\u0c41 \u0c15\u0c4b\u0c38\u0c02 \u0c2c\u0c40\u0c1c\u0c47\u0c2a\u0c40 \u0c05\u0c28\u0c4d\u0c35\u0c47\u0c37\u0c23 .. \u0c26\u0c40\u0c2a\u0c02 \u0c35\u0c3f\u0c35\u0c3e\u0c26\u0c02 \u0c15\u0c40\u0c32\u0c15 \u0c2e\u0c32\u0c41\u0c2a\u0c41 ! - Andhra Prabha | Telugu News Daily , Latest Telugu News , Latest \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41 \u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41 and LIVE Updates | Breaking News in AP and Telangana",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://cdn.prabhanews.com/wp-content/uploads/2026/12/12050059/bjp.jpg",
+            "domain": "prabhanews.com",
+            "language": "Telugu",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.20minutes.fr/societe/4269454-20261212-peux-etre-veux-marseille-concours-miss-cagole-nomade-antipodes-miss-france",
+            "url_mobile": "",
+            "title": " Je peux \u00eatre qui je veux  \u2026 \u00c0 Marseille , un concours Miss Cagole Nomade aux antipodes de Miss France",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://img.20mn.fr/CaNRwl1cS1i4M7ZBp5YZNik/1444x920_les-treize-candidats-et-candidates-de-l-election-de-miss-cagole-nomade-sont-reunis-sur-scene-a-quelques-minutes-du-sacre",
+            "domain": "20minutes.fr",
+            "language": "French",
+            "sourcecountry": "France"
+          },
+          {
+            "url": "https://wbex.iheart.com/content/2026-12-11-trump-on-netanyahu-ousting-it-was-time/",
+            "url_mobile": "",
+            "title": "Trump On Netanyahu Ousting :  It Was Time  | Newsradio 92 . 7 WBEX",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://i.iheart.com/v3/re/assets.getty/6b1c6f22acbaebcccff3875b?ops=gravity(%22north%22),fit(1200,675),quality(65)",
+            "domain": "wbex.iheart.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.thehindu.com/news/the-hindu-morning-digest-december-12-2026/article71806585.ece",
+            "url_mobile": "https://www.thehindu.com/news/the-hindu-morning-digest-december-12-2026/article71806585.ece/amp/",
+            "title": "The Hindu Morning Digest : December 12 , 2026",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://th-i.thgim.com/public/incoming/rhsuhy/article71806746.ece/alternates/LANDSCAPE_1200/2026-12-11T203216Z_196071960_RC2V5PAL8PNK_RTRMADP_3_CANADA-INDIA.JPG",
+            "domain": "thehindu.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.bostonherald.com/2026/12/11/supreme-court-us-attorneys/",
+            "url_mobile": "",
+            "title": "Supreme Court to weigh Trump administration moves to keep US attorneys in charge without Senate OK",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.bostonherald.com/wp-content/uploads/2026/12/Supreme_Court_77453.jpg",
+            "domain": "bostonherald.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://morelos.quadratin.com.mx/pide-tribunal-electoral-capacitar-a-municipios-ante-violencia-politica-de-genero/",
+            "url_mobile": "",
+            "title": "Pide Tribunal Electoral capacitar a municipios ante violencia pol\u00edtica de g\u00e9nero - Quadrat\u00edn",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://morelos.quadratin.com.mx/www/wp-content/uploads/2026/12/teemorelos.jpeg",
+            "domain": "morelos.quadratin.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://chihuahua.quadratin.com.mx/politica/acusan-pan-pri-y-mc-parcialidad-del-iee-a-favor-de-morena/",
+            "url_mobile": "",
+            "title": "Acusan PAN , PRI y MC parcialidad del IEE a favor de Morena - Noticias Quadrat\u00edn Chihuahua",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://chihuahua.quadratin.com.mx/www/wp-content/uploads/2026/12/44db9b87-4877-491a-bb0d-c8f51adab7f1-e1797002068772.jpeg",
+            "domain": "chihuahua.quadratin.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://bartamanpatrika.com/news/ed-has-apologized-after-55-hours-of-harassment-rahul-gandhi",
+            "url_mobile": "",
+            "title": "\u09eb\u09eb \u0998\u09a3\u09cd\u099f\u09be \u09b9\u09c7\u09a8\u09b8\u09cd\u09a4\u09be\u09b0 \u09aa\u09b0 \u0995\u09cd\u09b7\u09ae\u09be \u099a\u09c7\u09df\u09c7\u099b\u09c7 \u0987\u09a1\u09bf : \u09b0\u09be\u09b9\u09c1\u09b2 \u0997\u09be\u09a8\u09cd\u09a7\u09c0",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://cdn.bartamanpatrika.com/images/2026/11/02/x5Pjhyq3jIKltkHc_og.png",
+            "domain": "bartamanpatrika.com",
+            "language": "Bengali",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www1.folha.uol.com.br/opiniao/2026/12/novo-premie-e-promessa-fragil-de-mudanca-em-israel.shtml",
+            "url_mobile": "",
+            "title": "Novo premi\u00ea \u00e9 promessa fr\u00e1gil de mudan\u00e7a em Israel - 11 / 12 / 2026 - Opini\u00e3o",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "folha.uol.com.br",
+            "language": "Portuguese",
+            "sourcecountry": "Brazil"
+          },
+          {
+            "url": "https://www.excelsior.com.mx/deportes/chivas-proyeccion-gratuita-final-minerva",
+            "url_mobile": "https://www.excelsior.com.mx/deportes/chivas-proyeccion-gratuita-final-minerva?amp",
+            "title": "Chivas vs . Cruz Azul : Proyecci\u00f3n gratuita en La Minerva",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/11/6b1c965195895.jpeg",
+            "domain": "excelsior.com.mx",
+            "language": "Spanish",
+            "sourcecountry": "Mexico"
+          },
+          {
+            "url": "https://www.portalsamorzadowy.pl/gospodarka-komunalna/rachunki-za-ogrzewanie-o-50-proc-w-gore-spoldzielnie-odlaczaja-bloki-od-cieplowni,687733.html",
+            "url_mobile": "",
+            "title": "Rachunki za ogrzewanie o 50 proc . w g\u00f3r\u0119 . Sp\u00f3\u0142dzielnie od\u0142\u0105czaj\u0105 bloki od ciep\u0142owni",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://pliki.portalsamorzadowy.pl/i/30/66/19/306619_r2_940.jpg",
+            "domain": "portalsamorzadowy.pl",
+            "language": "Polish",
+            "sourcecountry": "Poland"
+          },
+          {
+            "url": "https://timesofindia.indiatimes.com/world/us/us-supreme-court-to-rule-on-whether-trump-can-bypass-senate-to-appoint-attorneys/articleshow/136669783.cms",
+            "url_mobile": "https://timesofindia.indiatimes.com/world/us/us-supreme-court-to-rule-on-whether-trump-can-bypass-senate-to-appoint-attorneys/amp_articleshow/136669783.cms",
+            "title": "Trump : US Supreme Court to rule on whether Trump can bypass Senate to appoint attorneys",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://static.toiimg.com/thumb/msid-136670098,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
+            "domain": "timesofindia.indiatimes.com",
+            "language": "English",
+            "sourcecountry": "India"
+          },
+          {
+            "url": "https://www.laverdad.es/nuestra-economia/deseo-empezar-2027-casa-nueva-delante-20261209194518-nt.html",
+            "url_mobile": "https://www.laverdad.es/nuestra-economia/deseo-empezar-2027-casa-nueva-delante-20261209194518-nt_amp.html",
+            "title": "El deseo de empezar 2027 con una casa nueva por delante",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://s2.ppllstatics.com/laverdad/www/multimedia/nuestra-economia/2026/12/08/227694766-kQEI--1200x840@La%20Verdad.jpg",
+            "domain": "laverdad.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.bostonherald.com/2026/12/11/redistricting-mississippi/",
+            "url_mobile": "",
+            "title": "Mississippi approves new House and Senate maps to boost Republican seats",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.bostonherald.com/wp-content/uploads/2026/12/US_Redistricting_Mississippi_4_965.jpg",
+            "domain": "bostonherald.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.ilmessaggero.it/politica/schlein_conte_scontro_ucraina_campo_largo-9945773.html",
+            "url_mobile": "https://www.ilmessaggero.it/AMP/politica/schlein_conte_scontro_ucraina_campo_largo-9945773.html",
+            "title": "Il campo largo a Conte : \u00ab S\u00ec allaccordo su Kiev oppure niente primarie \u00bb ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://statics.cedscdn.it/photos/MED_HIGH/2026/12/11/9945773_11223537_OBJ71666700_17460.jpg",
+            "domain": "ilmessaggero.it",
+            "language": "Italian",
+            "sourcecountry": "Italy"
+          },
+          {
+            "url": "https://www.citizensvoice.com/2026/12/11/redistricting-mississippi/",
+            "url_mobile": "",
+            "title": "Mississippi approves new House and Senate maps to boost Republican seats",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.citizensvoice.com/wp-content/uploads/2026/12/US_Redistricting_Mississippi_4_965.jpg",
+            "domain": "citizensvoice.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.wboc.com/news/national/mississippi-approves-new-house-and-senate-maps-to-boost-republican-seats/article_a6797198-5ad0-5b3e-b08e-7d0fcde4816d.html",
+            "url_mobile": "",
+            "title": "Mississippi approves new House and Senate maps to boost Republican seats",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://bloximages.newyork1.vip.townnews.com/wboc.com/content/tncms/assets/v3/editorial/e/dc/edc1a5d3-0ea5-5ab0-a9c2-6d7815938e54/6b1c66446b41c.image.jpg?crop=1651%2C867%2C0%2C194",
+            "domain": "wboc.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.lavoixdusud.com/nouvelles-nationales/commission-de-la-representation-electorale-une-autre-demission/",
+            "url_mobile": "",
+            "title": "Commission de la repr\u00e9sentation \u00e9lectorale : une autre d\u00e9mission",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.lavoixdusud.com/wp-content/uploads/sites/36/2026/12/c6ca6f8c5f58c02adfedf6d12bc6ea4e9b5f2d628774dbc22f083592af249cef-1.jpg",
+            "domain": "lavoixdusud.com",
+            "language": "French",
+            "sourcecountry": "Canada"
+          },
+          {
+            "url": "https://www.abc.es/recetasderechupete/es-la-kombucha-realmente-tan-saludable-como-parece-un-estudio-pone-a-prueba-sus-supuestos-beneficios/179920/",
+            "url_mobile": "",
+            "title": " \u00bf Es la kombucha realmente tan saludable como parece ? Un estudio pone a prueba sus supuestos beneficios",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://cdn.recetasderechupete.com/wp-content/uploads/2026/10/kombucha-portada.png",
+            "domain": "abc.es",
+            "language": "Spanish",
+            "sourcecountry": "Spain"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LDUG72A50556D1K2.html",
+            "url_mobile": "https://m.163.com/dy/article/LDUG72A50556D1K2.html",
+            "title": "30\u5929\u5fc5\u987b\u51fa\u624b \uff0c \u4e00\u4e2a\u5c0f\u533a\u53ea\u80fd\u4e00\u4e2a\u8d26\u6237 \uff1a \u4e2d\u5c71\u65b0\u89c4\u628a\u4e24\u7b14\u7cca\u6d82\u8d26\u7ba1\u8d77\u6765\u4e86 \uff01 ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "163.com",
+            "language": "Chinese",
+            "sourcecountry": "China"
+          },
+          {
+            "url": "https://www.standardspeaker.com/2026/12/11/meuser-tells-journalist-to-drop-dead-during-heated-capitol-exchange/",
+            "url_mobile": "",
+            "title": "Meuser tells journalist to  drop dead  during heated Capitol exchange",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.standardspeaker.com/wp-content/uploads/2026/12/CVC-L-MEUSER-1213.jpg",
+            "domain": "standardspeaker.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://corumhaber.net/tunc-soyer-ve-dusundurdukleri",
+            "url_mobile": "",
+            "title": "Sezai BAYAR : Tun\u00e7 Soyer ve d\u00fc\u015f\u00fcnd\u00fcrd\u00fckleri \u2026 ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://corumhabernet.teimg.com/corumhaber-net/images/yazarlar/SezaiBAYAR.jpg",
+            "domain": "corumhaber.net",
+            "language": "Turkish",
+            "sourcecountry": "Turkey"
+          },
+          {
+            "url": "https://www.gbtribune.com/news/local-news/gbpd-plans-christmas-with-a-cop/",
+            "url_mobile": "",
+            "title": "GBPD plans Christmas with a Cop - Great Bend Tribune",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://gbtribune.cdn-anvilcms.net/media/images/2020/12/22/images/2-christmas_hometown_gb.max-640x480.jpg",
+            "domain": "gbtribune.com",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://noticiaslatam.lat/20261212/respaldo-de-eeuu-a-milei-es-una-intromision-explicita-en-los-asuntos-internos-de-argentina-analista-1176260773.html",
+            "url_mobile": "",
+            "title": "Respaldo de EEUU a Milei es una  intromisi\u00f3n expl\u00edcita en los asuntos internos de Argentina : analista",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://cdn.img.noticiaslatam.lat/images/sharing/article/spa/1176260773.jpg",
+            "domain": "noticiaslatam.lat",
+            "language": "Spanish",
+            "sourcecountry": ""
+          },
+          {
+            "url": "https://www.publicradioeast.org/2026-12-11/should-funds-duke-energy-collected-for-low-income-pilot-program-be-spent-or-returned-to-ratepayers",
+            "url_mobile": "https://www.publicradioeast.org/2026-12-11/should-funds-duke-energy-collected-for-low-income-pilot-program-be-spent-or-returned-to-ratepayers?_amp=true",
+            "title": "Should funds Duke Energy collected for low - income pilot program be spent or returned to ratepayers ? ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "",
+            "domain": "publicradioeast.org",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://www.capradio.org/articles/2026/12/11/in-election-focused-on-affordability-voters-in-this-california-city-doubled-a-soda-tax/",
+            "url_mobile": "",
+            "title": "In election focused on affordability , voters in this California city doubled a soda tax",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://www.capradio.org/media/12284461/121126-sodatax-p.jpg",
+            "domain": "capradio.org",
+            "language": "English",
+            "sourcecountry": "United States"
+          },
+          {
+            "url": "https://afr.net:443/podcasts/the-hamilton-corner-with-abraham-hamilton-iii/2026/december/best-of-edition-from-1113-husbands-and-wives-have-a-duty-to-protect-their-union/",
+            "url_mobile": "",
+            "title": " ( Best - of  Edition from 11 / 13 ) Husbands and wives have a duty to protect their union . ",
+            "seendate": "20261212T013000Z",
+            "socialimage": "https://afr.net/media/43sjmkny/thc-1200x630.png",
+            "domain": "afr.net",
+            "language": "English",
+            "sourcecountry": "United States"
+          }
+        ]
+      }
+    }
+  ]
+}

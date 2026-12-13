@@ -1,0 +1,536 @@
+{
+  "worldmonitor_operation_id": "ListPositiveGeoEvents",
+  "source_name": "GDELT GKG / DOC 2.0 (tone and location)",
+  "source_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved_at": "2026-12-12T03:21:33Z",
+  "access": "open",
+  "fit": "close",
+  "license_or_terms": "GDELT free public data. The 'at least 3 reports' threshold and category tags are WorldMonitor aggregation rules.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "dataset",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "gdelt_tone",
+      "requested_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28ceasefire+OR+%22peace+agreement%22%29&mode=ToneChart&format=json&timespan=7d",
+      "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28ceasefire+OR+%22peace+agreement%22%29&mode=ToneChart&format=json&timespan=7d",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 22641,
+      "truncated": false,
+      "content_kind": "dataset",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-12T03:21:33Z",
+      "robots": "allowed",
+      "shared_retrieval": false,
+      "note": "GDELT DOC 2.0. The project asks for at most one request every five seconds.",
+      "sample": {
+        "tonechart": [
+          {
+            "bin": -12,
+            "count": 2,
+            "toparts": [
+              {
+                "url": "https://www.mersinhaber.com/haber-gazze-seridinde-saldirilar-sonucu-can-kaybi-74-bin-818/869905",
+                "title": "Gazze \u015eeridinde Sald\u0131r\u0131lar Sonucu Can Kayb\u0131 74 Bin 818"
+              },
+              {
+                "url": "https://www.yeniakit.com.tr/haber/gazzede-sehit-sayisi-74-bin-818e-yukseldi-2037772.html",
+                "title": "Gazzede \u015fehit say\u0131s\u0131 74 bin 818  e y\u00fckseldi"
+              }
+            ]
+          },
+          {
+            "bin": -11,
+            "count": 0,
+            "toparts": []
+          },
+          {
+            "bin": -10,
+            "count": 1,
+            "toparts": [
+              {
+                "url": "https://www.aol.com/articles/israeli-military-says-chief-hamas-083251000.html",
+                "title": "Israeli military kills chief of Hama armed wing in Gaza strike"
+              }
+            ]
+          },
+          {
+            "bin": -9,
+            "count": 6,
+            "toparts": [
+              {
+                "url": "https://www.examiner.com.au/story/9404070/israeli-strike-kills-hamas-armed-wing-leader-in-gaza/",
+                "title": "Israeli strike kills Hamas armed wing leader in Gaza"
+              },
+              {
+                "url": "https://www.thecourier.com.au/story/9404070/israeli-strike-kills-hamas-armed-wing-leader-in-gaza/",
+                "title": "Israeli strike kills Hamas armed wing leader in Gaza"
+              },
+              {
+                "url": "https://sapo.pt/artigo/tempestade-em-gaza-deixa-mais-de-220-mil-pessoas-afetadas-e-agrava-crise-humanitaria-6b1475fc7663c142d7afffbd",
+                "title": "Tempestade em Gaza deixa mais de 220 mil pessoas afetadas e agrava crise humanit\u00e1ria"
+              },
+              {
+                "url": "https://www.aktuality.sk/clanok/4q7gjpy/v-gaze-zomierali-ludia-pod-troskami-aj-v-stanoch-silne-dazde-a-vietor-zhorsuju-situaciu/",
+                "title": "V Gaze zomierali \u013eudia pod troskami aj v stanoch . Siln\u00e9 da\u017ede a vietor zhor\u0161uj\u00fa situ\u00e1ciu"
+              },
+              {
+                "url": "http://www.wdtimes.com/news/world/global-press-freedom-falls-in-2026-even-as-fewer-journalists-killed/article_3e56f73c-63cd-58da-bf24-b846d5925b80.html",
+                "title": "Global press freedom falls in 2026 even as fewer journalists killed"
+              },
+              {
+                "url": "https://www.middle-east-online.com/en/hezbollah-leader-vows-more-protests-tensions-lebanon-government-escalate",
+                "title": "Hezbollah leader vows more protests as tensions with Lebanon government escalate"
+              }
+            ]
+          },
+          {
+            "bin": -8,
+            "count": 5,
+            "toparts": [
+              {
+                "url": "https://www.aftenposten.no/verden/i/g3W2A0/colombias-president-anklager-farc-utbrytere-for-droneangrep",
+                "title": "Colombias president anklager Farc - utbrytere for droneangrep"
+              },
+              {
+                "url": "https://www.wxxinews.org/npr-news/2026-12-06/israeli-strike-kills-hamas-military-chief-in-gaza",
+                "title": "Israeli strike kills Hamas military chief in Gaza"
+              },
+              {
+                "url": "https://aa.com.tr/en/world/saudi-led-coalition-reports-houthi-missile-drone-attacks-in-farasan-southern-region/4148723",
+                "title": "Saudi - led coalition reports Houthi missile , drone attacks in Farasan , southern region"
+              },
+              {
+                "url": "https://www.topky.sk/cl/11/9577289/Silne-dazde-v-Pasme-Gazy-zabijali--Pri-zruteni-poskodenej-budovy-a-muru-zahynuli-styria-ludia",
+                "title": "Siln\u00e9 da\u017ede v P\u00e1sme Gazy zab\u00edjali : Pri zr\u00faten\u00ed po\u0161kodenej budovy a m\u00faru zahynuli \u0161tyria \u013eudia"
+              },
+              {
+                "url": "http://www.dailyadvance.com/news/national/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news/article_eed4bfab-9924-557f-90d3-6ad20ed4cd77.html",
+                "title": "Saudi Arabia accuses Houthis of port attack , and other Mideast news"
+              }
+            ]
+          },
+          {
+            "bin": -7,
+            "count": 11,
+            "toparts": [
+              {
+                "url": "https://www.stourbridgenews.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.wisbechstandard.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.times-series.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.whtimes.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.milfordmercury.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.romfordrecorder.co.uk/news/national/26792737.top-hamas-militant-killed-israeli-strike-gaza-city/",
+                "title": "Top Hamas militant killed in Israeli strike on Gaza City"
+              },
+              {
+                "url": "https://www.presstv.co.uk/Detail/2026/12/06/782444/israeli-forces-shell-southern-syria-lebanon-as-regime-continues-incursions-into-both-countries",
+                "title": "Israeli forces shell southern Syria , Lebanon amid incursions into both countries"
+              },
+              {
+                "url": "https://www.moonofalabama.org/2026/12/lebanon-draws-nears-to-fight.html",
+                "title": "Lebanon Drawn Near To Fight \u2013 Moon of Alabama"
+              },
+              {
+                "url": "https://www.winnipegfreepress.com/world/2026/12/05/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news",
+                "title": "Saudi Arabia accuses Houthis of port attack , and other Mideast news \u2013 Winnipeg Free Press"
+              },
+              {
+                "url": "https://chimpreports.com/us-france-eu-demand-halt-to-kabila-led-rebel-offensive-on-uvira-rwandan-troop-withdrawal/",
+                "title": "US , France , EU Demand Halt to Kabila - led Rebel Offensive on Uvira , Rwandan Troop Withdrawal"
+              }
+            ]
+          },
+          {
+            "bin": -6,
+            "count": 23,
+            "toparts": [
+              {
+                "url": "https://chimpreports.com/drc-warplanes-strike-rebel-held-kamanyola-near-rwanda-border-as-battle-for-uvira-intensifies/",
+                "title": "DRC Warplanes Strike Rebel - Held Kamanyola Near Rwanda Border as Battle for Uvira Intensifies"
+              },
+              {
+                "url": "https://www.gazetadopovo.com.br/mundo/rubio-pede-cessar-fogo-de-90-dias-na-guerra-civil-do-sudao/",
+                "title": "Rubio pede cessar - fogo de 90 dias na guerra civil do Sud\u00e3o"
+              },
+              {
+                "url": "https://news.liga.net/ua/war/news/syrskyy-nazvav-naybilsh-realistychnyy-stsenariy-zavershennia-viyny",
+                "title": "\u042f\u043a \u0437\u0430\u043a\u0456\u043d\u0447\u0438\u0442\u044c\u0441\u044f \u0432\u0456\u0439\u043d\u0430 \u2013 \u0421\u0438\u0440\u0441\u044c\u043a\u0438\u0439 \u043d\u0430\u0437\u0432\u0430\u0432 \u0441\u0432\u043e\u044e \u0432\u0435\u0440\u0441\u0456\u044e | \u041d\u043e\u0432\u0438\u043d\u0438 \u0423\u043a\u0440\u0430\u0457\u043d\u0438"
+              },
+              {
+                "url": "https://cphpost.dk/2026-12-09/global/houthis-claim-attack-on-riyadh-skyscraper-as-saudi-authorities-report-13-injured/",
+                "title": "Houthis claim attack on Riyadh skyscraper as Saudi authorities report 13 injured"
+              },
+              {
+                "url": "https://www.elcorreo.com/internacional/oriente-proximo/israel-mata-bombardeo-quinto-jefe-militar-hamas-20261206142203-ntrc.html",
+                "title": "Israel mata en un bombardeo al quinto jefe militar de Ham\u00e1s en Gaza desde 2023"
+              },
+              {
+                "url": "https://www.ilrestodelcarlino.it/ultimaora/ue-attacchi-sistematici-russi-sui-33a43fb6",
+                "title": "Ue , attacchi sistematici russi sui civili in Ucraina possibili crimini di guerra"
+              },
+              {
+                "url": "https://www.ilfattoquotidiano.it/2026/12/06/hamas-raid-israeliano-sabih-brigate-qassam-notizie/8594645/",
+                "title": "Gaza , raid israeliano uccide il capo delle Brigate al - Qassam di Hamas"
+              },
+              {
+                "url": "https://www.ilgiornale.it/news/guerra/raid-a-gaza-ucciso-il-leader-militare-di-hamas/",
+                "title": "Raid a Gaza , ucciso il leader militare di Hamas"
+              },
+              {
+                "url": "https://www.theyeshivaworld.com/news/israel-news/2632604/iran-standoff-foreign-minister-admits-u-s-sanctions-are-hurting-tehran-warns-renewed-war-could-erupt-at-any-moment.html",
+                "title": "IRAN STANDOFF : Foreign Minister Admits U . S . Sanctions Are Hurting Tehran , Warns Renewed War Could Erupt At Any Moment"
+              },
+              {
+                "url": "https://www.arabnews.com/world/who-warns-of-ebola-flare-up-in-parts-of-eastern-congo-after-fighting-3015692",
+                "title": "Arab News | WHO warns of Ebola flare - up in parts of eastern Congo after fighting"
+              }
+            ]
+          },
+          {
+            "bin": -5,
+            "count": 12,
+            "toparts": [
+              {
+                "url": "https://www.nacion.com/el-mundo/israel-mata-al-jefe-militar-de-hamas-en-gaza/6AC5EQSUSNHULMLQVBDCME4QRE/story/",
+                "title": "Israel mata al jefe militar de Ham\u00e1s en Gaza"
+              },
+              {
+                "url": "http://www.dailyadvance.com/news/world/leaders-at-doha-forum-voice-frustration-as-us-iran-war-and-gaza-strikes-drag-on/article_bf1aa528-5b5f-503d-aa97-9214ccb5f933.html",
+                "title": "Leaders at Doha Forum voice frustration as US - Iran war and Gaza strikes drag on"
+              },
+              {
+                "url": "https://www.habermeydan.com/dunya/husiler-riyadin-simge-gokdelenini-hedef-aldi-13-yarali-h232852/",
+                "title": "Husiler Riyad  \u0131n simge g\u00f6kdelenini hedef ald\u0131 : 13 yaral\u0131"
+              },
+              {
+                "url": "https://kdhnews.com/news/nation/israeli-opposition-leader-races-to-meet-deadline-to-replace-netanyahu-and-other-mideast-news/article_4d3ed029-a5ae-5b15-b651-c37f5c341d22.html",
+                "title": "Israeli opposition leader races to meet deadline to replace Netanyahu , and other Mideast news"
+              },
+              {
+                "url": "https://www.ilpost.it/2026/10/05/iran-economia-crisi/?homepagePosition=12.1&referrerPost=3752794",
+                "title": "In Iran la situazione economica peggiora velocemente"
+              },
+              {
+                "url": "https://www.the-messenger.com/news/world/article_4bbe3542-1ad2-5cdf-8b40-878d1abf0039.html",
+                "title": "Colombia races to counter a surge in drone bomb attacks by armed groups"
+              },
+              {
+                "url": "https://radio.wpsu.org/2026-12-10/putin-boasts-about-russias-position-in-ukraine-nuclear-arsenal-in-year-end-news-conference",
+                "title": "Putin boasts about Russia position in Ukraine , nuclear arsenal in year - end news conference"
+              },
+              {
+                "url": "https://www.wxxinews.org/npr-news/2026-12-10/putin-boasts-about-russias-position-in-ukraine-nuclear-arsenal-in-year-end-news-conference",
+                "title": "Putin boasts about Russia position in Ukraine , nuclear arsenal in year - end news conference"
+              },
+              {
+                "url": "https://www.northernpublicradio.org/2026-12-10/putin-boasts-about-russias-position-in-ukraine-nuclear-arsenal-in-year-end-news-conference",
+                "title": "Putin boasts about Russia position in Ukraine , nuclear arsenal in year - end news conference"
+              },
+              {
+                "url": "https://www.wglt.org/2026-12-10/putin-boasts-about-russias-position-in-ukraine-nuclear-arsenal-in-year-end-news-conference",
+                "title": "Putin boasts about Russia position in Ukraine , nuclear arsenal in year - end news conference"
+              }
+            ]
+          },
+          {
+            "bin": -4,
+            "count": 10,
+            "toparts": [
+              {
+                "url": "https://www.newindianexpress.com/world/2026/Dec/10/let-him-come-to-moscow-putin-invites-zelensky-for-direct-talks-guarantees-safety",
+                "title": "  Let him come to Moscow : Putin invites Zelensky for direct talks , guarantees safety"
+              },
+              {
+                "url": "https://online-news.it/ucraina-trump-annuncia-due-tregue-per-le-festivita-putin-conferma-zelensky-apre-al-cessate-il-fuoco/",
+                "title": "Ucraina , Trump annuncia due tregue per le festivit\u00e0 : Putin conferma , Zelensky apre al cessate il fuoco"
+              },
+              {
+                "url": "https://www.unian.ua/war/na-zaporizkiy-aes-pochalosya-peremir-ya-shcho-namagayutsya-terminovo-vidnoviti-13581627.html",
+                "title": "\u041d\u0430 \u0417\u0430\u043f\u043e\u0440\u0456\u0437\u044c\u043a\u0456\u0439 \u0410\u0415\u0421 \u043f\u043e\u0447\u0430\u043b\u043e\u0441\u044f \u043f\u0435\u0440\u0435\u043c\u0438\u0440  \u044f : \u0449\u043e \u043d\u0430\u043c\u0430\u0433\u0430\u044e\u0442\u044c\u0441\u044f \u0442\u0435\u0440\u043c\u0456\u043d\u043e\u0432\u043e \u0432\u0456\u0434\u043d\u043e\u0432\u0438\u0442\u0438"
+              },
+              {
+                "url": "https://www.notiziegeopolitiche.net/sudan-la-diplomazia-si-divide-mentre-si-aggrava-la-tragedia-umanitaria/",
+                "title": "Sudan , la diplomazia si divide mentre si aggrava la tragedia umanitaria"
+              },
+              {
+                "url": "https://www.haberler.com/guncel/yemen-ordusu-husilere-ait-17-hedefi-fuze-ve-iha-20497374-haberi/",
+                "title": "Yemen ordusu , Husilere ait 17 hedefi f\u00fcze ve \u0130HAlarla vurdu"
+              },
+              {
+                "url": "https://www.5.ua/suspilstvo/herasymov-zakhopyv-zaporizhzhia-na-paperi-zelenskyi-rozkrytykuvav-vashynhton-khronika-1750-ho-dnia-velykoi-viiny-387443.html",
+                "title": "\u0413\u0435\u0440\u0430\u0441\u0438\u043c\u043e\u0432  \u0437\u0430\u0445\u043e\u043f\u0438\u0432  \u0417\u0430\u043f\u043e\u0440\u0456\u0436\u0436\u044f \u043d\u0430 \u043f\u0430\u043f\u0435\u0440\u0456 , \u0417\u0435\u043b\u0435\u043d\u0441\u044c\u043a\u0438\u0439 \u0440\u043e\u0437\u043a\u0440\u0438\u0442\u0438\u043a\u0443\u0432\u0430\u0432 \u0412\u0430\u0448\u0438\u043d\u0433\u0442\u043e\u043d \u2013 \u0445\u0440\u043e\u043d\u0456\u043a\u0430 1750 - \u0433\u043e \u0434\u043d\u044f \u0412\u0435\u043b\u0438\u043a\u043e\u0457 \u0432\u0456\u0439\u043d\u0438"
+              },
+              {
+                "url": "https://laverdad.com.mx/2026/12/israel-ataque-jefe-militar-hamas-gaza-nafez-sabih/",
+                "title": "Israel confirma ataque contra jefe militar de Ham\u00e1s en Gaza"
+              },
+              {
+                "url": "https://www.inewsgr.com/227/saoudiki-aravia-enantion-iae-o-akirychtos-polemos-ischyos-ton-dyo-giganton-tou-kolpou--analysi-Bloomberg.htm",
+                "title": "\u03a3\u03b1\u03bf\u03c5\u03b4\u03b9\u03ba\u03ae \u0391\u03c1\u03b1\u03b2\u03af\u03b1 \u03b5\u03bd\u03b1\u03bd\u03c4\u03af\u03bf\u03bd \u0397\u0391\u0395 : \u039f \u03b1\u03ba\u03ae\u03c1\u03c5\u03c7\u03c4\u03bf\u03c2 \u03c0\u03cc\u03bb\u03b5\u03bc\u03bf\u03c2 \u03b9\u03c3\u03c7\u03cd\u03bf\u03c2 \u03c4\u03c9\u03bd \u03b4\u03cd\u03bf \u00ab \u03b3\u03b9\u03b3\u03ac\u03bd\u03c4\u03c9\u03bd \u00bb \u03c4\u03bf\u03c5 \u039a\u03cc\u03bb\u03c0\u03bf\u03c5 \u2013 \u0391\u03bd\u03ac\u03bb\u03c5\u03c3\u03b7 Bloomberg"
+              },
+              {
+                "url": "https://www.kathimerini.gr/columns/564644959/sta-prothyra-tis-paralysis-xana-i-oyasingkton/",
+                "title": "\u03a3\u03c4\u03b1 \u03c0\u03c1\u03cc\u03b8\u03c5\u03c1\u03b1 \u03c4\u03b7\u03c2 \u03c0\u03b1\u03c1\u03ac\u03bb\u03c5\u03c3\u03b7\u03c2 ( \u03be\u03b1\u03bd\u03ac ) \u03b7 \u039f\u03c5\u03ac\u03c3\u03b9\u03bd\u03b3\u03ba\u03c4\u03bf\u03bd"
+              },
+              {
+                "url": "https://www.aljazeera.com/news/2026/12/5/whats-next-for-lebanon-could-hezbollah-clash-with-the-government",
+                "title": "What next for Lebanon ; could Hezbollah clash with the government ? | Hezbollah News"
+              }
+            ]
+          },
+          {
+            "bin": -3,
+            "count": 11,
+            "toparts": [
+              {
+                "url": "https://www.radiotamazuj.org/en/news/article/us-warns-foreign-backing-fuels-sudan-conflict",
+                "title": "US warns foreign backing fuels Sudan conflict"
+              },
+              {
+                "url": "https://www.ukrinform.ua/rubric-ato/4192538-sirskij-vvazae-mozlivim-pripinenna-vognu-u-2027-roci.html",
+                "title": "\u0421\u0438\u0440\u0441\u044c\u043a\u0438\u0439 \u0432\u0432\u0430\u0436\u0430\u0454 \u043c\u043e\u0436\u043b\u0438\u0432\u0438\u043c \u043f\u0440\u0438\u043f\u0438\u043d\u0435\u043d\u043d\u044f \u0432\u043e\u0433\u043d\u044e \u0443 2027 \u0440\u043e\u0446\u0456"
+              },
+              {
+                "url": "https://nyheter24.se/nyheter/utrikes/1536812-eldupphor-vid-karnkraftverket-i-zaporizjzja",
+                "title": "Eldupph\u00f6r vid k\u00e4rnkraftverket i Zaporizjzja"
+              },
+              {
+                "url": "https://www.blic.rs/vesti/svet/kolumbija-10-godina-od-mira-sa-fark-om-hara-jos-vise-oruzanih-grupa-nasilja-sve-vise/xt2nm0y",
+                "title": "Kolumbija - 10 godina od mira sa FARK - om : Hara jo\u0161 vi\u0161e oru\u017eanih grupa , nasilja sve vi\u0161e"
+              },
+              {
+                "url": "https://aa.com.tr/en/russia-ukraine-war/localized-ceasefire-takes-effect-at-ukraines-zaporizhzhia-nuclear-plant-to-restore-power-supply/4148847",
+                "title": "Localized ceasefire takes effect at Ukraine Zaporizhzhia nuclear plant to restore power supply"
+              },
+              {
+                "url": "https://www.gp.se/nyheter/varlden/eldupphor-vid-karnkraftverket-i-zaporizjzja.8ab7f213-d8da-5164-bde9-62c3e01d0544",
+                "title": "Eldupph\u00f6r vid k\u00e4rnkraftverket i Zaporizjzja"
+              },
+              {
+                "url": "https://www.vesti.ru/ns/kongressvumen-luna-zayavila-ob-ugrozakh-ubijstvom-so-storony-grazhdanina-ukrainy",
+                "title": "\u041a\u043e\u043d\u0433\u0440\u0435\u0441\u0441\u0432\u0443\u043c\u0435\u043d \u041b\u0443\u043d\u0430 \u0437\u0430\u044f\u0432\u0438\u043b\u0430 \u043e\u0431 \u0443\u0433\u0440\u043e\u0437\u0430\u0445 \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u043e\u043c \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b \u0433\u0440\u0430\u0436\u0434\u0430\u043d\u0438\u043d\u0430 \u0423\u043a\u0440\u0430\u0438\u043d\u044b"
+              },
+              {
+                "url": "https://alquds.com/ar/posts/284957-putin-insists-on-donetsk-victory-ukraine-war",
+                "title": "\u0628\u0648\u062a\u064a\u0646 \u064a\u0624\u0643\u062f \u062d\u062a\u0645\u064a\u0629 \u0627\u0644\u0633\u064a\u0637\u0631\u0629 \u0639\u0644\u0649 \u062f\u0648\u0646\u064a\u062a\u0633\u0643 \u0648\u064a\u062a\u0645\u0633\u0643 \u0628\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0639\u0645\u0644\u064a\u0629 \u0627\u0644\u0639\u0633\u0643\u0631\u064a\u0629 \u0641\u064a \u0623\u0648\u0643\u0631\u0627\u0646\u064a\u0627"
+              },
+              {
+                "url": "https://www.radiosvoboda.org/a/news-tusk-si-rozmova-kytay/33915777.html",
+                "title": "\u0422\u0443\u0441\u043a \u043f\u0456\u0441\u043b\u044f \u0440\u043e\u0437\u043c\u043e\u0432\u0438 \u0437 \u0421\u0456 \u043f\u0440\u043e \u0432\u0456\u0439\u043d\u0443 \u0432 \u0423\u043a\u0440\u0430\u0457\u043d\u0456 \u0437\u0430\u044f\u0432\u0438\u0432 , \u0449\u043e \u043d\u0435 \u043c\u0430\u0454 \u0456\u043b\u044e\u0437\u0456\u0439"
+              },
+              {
+                "url": "https://www.elfinanciero.com.mx/mundo/2026/12/08/israel-bloquea-acceso-de-viviendas-moviles-a-gaza-esta-prohibido-porque-son-bienes-de-reconstruccion/",
+                "title": "Israel bloquea acceso de viviendas m\u00f3viles a Gaza :  Est\u00e1 prohibido porque son bienes de reconstrucci\u00f3n  \u2013 El Financiero"
+              }
+            ]
+          },
+          {
+            "bin": -2,
+            "count": 10,
+            "toparts": [
+              {
+                "url": "https://wiadomosci.dziennik.pl/swiat/artykuly/11413252,ue-chce-zlagodzenia-sankcji-wobec-rosji-ujawnili-tajne-negocjacje.html",
+                "title": "UE chce z\u0142agodzenia sankcji wobec Rosji . Ujawnili tajne negocjacje"
+              },
+              {
+                "url": "https://www.gamesradar.com/games/fps/arc-raiders-and-marathon-are-both-adding-pve-today-if-youre-wondering-how-extraction-shooters-are-doing/",
+                "title": "Arc Raiders and Marathon are both adding PvE today , if youre wondering how extraction shooters are doing"
+              },
+              {
+                "url": "https://informer.rs/planeta/vesti/1177084/japan-hipersonicne-rakete-hokaido-rusija",
+                "title": "Japan raspore\u0111uje hipersoni\u010dne rakete na Hokaidu , Rusija najavila protivmere"
+              },
+              {
+                "url": "https://www.newsweek.com/trump-war-friendly-fire-ukraine-russia-putin-12799425",
+                "title": "Trump War on Friendly Fire Should Extend to Ukraine"
+              },
+              {
+                "url": "https://www.zazoom.it/news-notizia/post/1003245/2026-12-09-zelensky-trump-pressione-va-spostata-russia-truppe-usa-restino-europa-07-09/",
+                "title": "Zelensky a Trump , la pressione va spostata sulla Russia e le truppe united states restino in Europa"
+              },
+              {
+                "url": "https://www.blackseanews.net/read/251252",
+                "title": "BlackSeaNews | \u0412\u0456\u0434 \u0421\u0443\u0434\u0430\u043d\u0443 \u0434\u043e \u041b\u0456\u0432\u0456\u0457 : \u0423\u043a\u0440\u0430\u0457\u043d\u0430 \u0440\u043e\u0437\u0448\u0438\u0440\u044e\u0454 \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0457 \u043f\u0440\u043e\u0442\u0438 \u0420\u043e\u0441\u0456\u0457 \u0432 \u0410\u0444\u0440\u0438\u0446\u0456 Le Monde"
+              },
+              {
+                "url": "https://www.koaa.com/politics/the-president/trump-invokes-reagan-as-he-defends-iran-war-tariffs-amid-political-setbacks",
+                "title": "Trump invokes Reagan as he defends Iran war , tariffs amid political setbacks"
+              },
+              {
+                "url": "https://www.kgw.com/article/news/nation-world/israel-government-parliament-knesset-gadi-eisenkot-benjamin-netanyahu/507-c46677ea-e471-4a9e-b1ea-c5cfe4095b77",
+                "title": "  I succeeded  | Israel Eisenkot says he has formed a new government for parliament approval"
+              },
+              {
+                "url": "https://www.kcentv.com/article/news/nation-world/israel-government-parliament-knesset-gadi-eisenkot-benjamin-netanyahu/507-c46677ea-e471-4a9e-b1ea-c5cfe4095b77",
+                "title": "  I succeeded  | Israel Eisenkot says he has formed a new government for parliament approval"
+              },
+              {
+                "url": "https://www.thedailystar.net/slow-reads/geopolitical-insights/news/the-icj-verdict-and-the-shenzhen-summit-bangladeshs-diplomatic-choices-the-rohingya-crisis-4353471",
+                "title": "The ICJ verdict and the Shenzhen summit : Bangladesh diplomatic choices on the Rohingya crisis | The Daily Star"
+              }
+            ]
+          },
+          {
+            "bin": -1,
+            "count": 8,
+            "toparts": [
+              {
+                "url": "https://informer.rs/planeta/vesti/1177325/evropski-lideri-espen-bart-eide",
+                "title": "Evropski lideri i dalje su podeljeni oko stava koji bi trebalo da zauzmu prema Rusiji tokom mirovnih pregovora ka\u017ee Espen Bart Eide"
+              },
+              {
+                "url": "http://thepeninsulaqatar.com/article/06/12/2026/third-qatar-mediation-forum-inaugurated-on-margins-of-doha-forum-2026",
+                "title": "Third Qatar Mediation Forum inaugurated on margins of Doha Forum 2026"
+              },
+              {
+                "url": "https://ua.korrespondent.net/world/russia/4936104-koly-kinets-viiny-velyka-pres-konferentsiia-putina",
+                "title": "\u041a\u043e\u043b\u0438 \u043a\u0456\u043d\u0435\u0446\u044c \u0432\u0456\u0439\u043d\u0438 ? \u0412\u0435\u043b\u0438\u043a\u0430 \u043f\u0440\u0435\u0441 - \u043a\u043e\u043d\u0444\u0435\u0440\u0435\u043d\u0446\u0456\u044f \u041f\u0443\u0442\u0456\u043d\u0430"
+              },
+              {
+                "url": "https://glavcom.ua/columns/igor_petrenko/navishcho-putin-vidkladaje-perehovori-do-vesni-1160533.html",
+                "title": "\u041d\u0430\u0432\u0456\u0449\u043e \u041f\u0443\u0442\u0456\u043d \u0432\u0456\u0434\u043a\u043b\u0430\u0434\u0430\u0454 \u043f\u0435\u0440\u0435\u0433\u043e\u0432\u043e\u0440\u0438 \u0434\u043e \u0432\u0435\u0441\u043d\u0438"
+              },
+              {
+                "url": "https://operamundi.uol.com.br/guerra-na-ucrania/putin-diz-que-russia-esta-pronta-para-assinar-garantias-de-seguranca-em-acordo-sobre-ucrania/",
+                "title": "R\u00fassia est\u00e1 pronta para assinar garantias de seguran\u00e7a , diz Putin"
+              },
+              {
+                "url": "https://www.middleeasteye.net/news/congress-drops-plan-to-merge-us-and-israeli-military-elements-caveats",
+                "title": "Congress drops plan to merge US and Israeli military elements , with caveats"
+              },
+              {
+                "url": "https://leo-mosk.livejournal.com/11948345.html",
+                "title": "\u041f\u0440\u0438\u043d\u044f\u0442\u043e \u043f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u041e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u0414\u0443\u043c\u044b \u043f\u0440\u043e\u0442\u0438\u0432 \u043a\u043e\u0430\u043b\u0438\u0446\u0438\u0438 \u0436\u0435\u043b\u0430\u044e\u0449\u0438\u0445 \u043d\u0430 \u0423\u043a\u0440\u0430\u0438\u043d\u0435 \u0434\u0434\u0435\u0440\u0436\u0430\u0442 \u0432 \u0437\u0430\u043b\u043e\u0436\u043d\u0438\u043a\u0430"
+              },
+              {
+                "url": "https://www.un.org/en/awake-at-night/s14-imran-riza-seeking-a-new-day-in-lebanon",
+                "title": "Imran Riza | Seeking a New Day in Lebanon ( S14 - E3 ) "
+              }
+            ]
+          },
+          {
+            "bin": 0,
+            "count": 5,
+            "toparts": [
+              {
+                "url": "https://prabhanews.com/zelenskyy-backs-trump-holiday-ceasefire-russia-ukraine-war/",
+                "title": "Russia Ukraine War : \u0c15\u0c40\u0c32\u0c15 \u0c2a\u0c30\u0c3f\u0c23\u0c3e\u0c2e\u0c02 .. \u0c1f\u0c4d\u0c30\u0c02\u0c2a\u0c4d\u200c\u0c24\u0c4b 50 \u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c3e\u0c32\u0c15\u0c41\u0c2a\u0c48\u0c17\u0c3e \u0c2b\u0c4b\u0c28\u0c4d\u200c \u0c38\u0c02\u0c2d\u0c3e\u0c37\u0c23 - Andhra Prabha | Telugu News Daily , Latest Telugu News , Latest \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41 \u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41 and LIVE Updates | Breaking News in AP and Telangana"
+              },
+              {
+                "url": "https://zn.ua/ukr/war/ukrajina-khoche-domovitisja-z-rosijeju-pro-pripinennja-vohnju-vzdovzh-liniji-frontu-lubinets.html",
+                "title": "\u041f\u0440\u0438\u043f\u0438\u043d\u0435\u043d\u043d\u044f \u0432\u043e\u0433\u043d\u044e \u0432 \u0423\u043a\u0440\u0430\u0457\u043d\u0456 - \u043f\u043e\u0437\u0438\u0446\u0456\u044f \u041b\u0443\u0431\u0456\u043d\u0446\u044f \u0449\u043e\u0434\u043e \u043f\u0435\u0440\u0435\u043c\u0438\u0440  \u044f"
+              },
+              {
+                "url": "https://www.pakistantimes.com/rubio-says-syria-and-israel-have-quietly-cooperated-on-shared-threats-18243/",
+                "title": "Rubio says Syria and Israel have quietly cooperated on shared threats"
+              },
+              {
+                "url": "https://www.ilmessaggero.it/politica/tajani_le_pen_europa_rischio_perche-9936897.html",
+                "title": "Tajani : \u00ab Le Pen non \u00e8 la mia candidata , se vince a rischio la tenuta dellEuropa \u00bb "
+              },
+              {
+                "url": "https://itongadol.com/opinion/opinion-un-gobierno-con-cartel-giratorio",
+                "title": "Opini\u00f3n | Un gobierno con cartel giratorio"
+              }
+            ]
+          },
+          {
+            "bin": 1,
+            "count": 6,
+            "toparts": [
+              {
+                "url": "https://unn.ua/news/kyiv-spodivaietsia-shcho-sviatkove-peremyria-z-rosiieiu-pryzvede-do-myru-sienik",
+                "title": "\u041a\u0438\u0457\u0432 \u0441\u043f\u043e\u0434\u0456\u0432\u0430\u0454\u0442\u044c\u0441\u044f , \u0449\u043e \u0441\u0432\u044f\u0442\u043a\u043e\u0432\u0435 \u043f\u0435\u0440\u0435\u043c\u0438\u0440  \u044f \u0437 \u0440\u043e\u0441\u0456\u0454\u044e \u043f\u0440\u0438\u0437\u0432\u0435\u0434\u0435 \u0434\u043e \u043c\u0438\u0440\u0443 - \u0421\u0454\u043d\u0456\u043a"
+              },
+              {
+                "url": "https://bsnews.it/2026/12/12/trump-putin-ha-accettato-la-mia-proposta-di-cessate-il-fuoco-in-ucraina/",
+                "title": "Trump  Putin ha accettato la mia proposta di cessate il fuoco in Ucraina  "
+              },
+              {
+                "url": "https://n.yam.com/Article/20261205982698",
+                "title": "\u6b50\u6d325\u570b\u7c72\u4fc4\u548c\u8ac7 \u7f8e\u8ecd\u53f8\u4ee4\u4e5f\u51fa\u5e2d"
+              },
+              {
+                "url": "https://www.index.hr/vijesti/clanak/nato-umanjuje-vaznost-sastanka-o-ukrajini-koji-je-najavio-trumpov-zet/2866597.aspx?index_tid=1251002&index_ref=naslovnica_vijesti_ostalo_d_1",
+                "title": "NATO umanjuje va\u017enost sastanka o Ukrajini koji je najavio Trumpov zet"
+              },
+              {
+                "url": "https://www.oslobodjenje.ba/vijesti/bih/sta-za-bi-h-znaci-dolazak-vojnika-umjesto-diplomate-jedna-stvar-je-kljucna/",
+                "title": "\u0160ta za BiH zna\u010di dolazak vojnika umjesto diplomate ? Jedna stvar je klju\u010dna"
+              },
+              {
+                "url": "https://www.foxnews.com/world/zelenskyy-invites-trump-war-torn-ukraine-phone-call-see-hear-himself",
+                "title": "Zelenskyy invites Trump to visit Ukraine during 50 - minute call on war"
+              }
+            ]
+          },
+          {
+            "bin": 2,
+            "count": 1,
+            "toparts": [
+              {
+                "url": "https://www.eurointegration.com.ua/news/2026/12/10/7251798/",
+                "title": "\u0420\u0443\u0431\u0456\u043e \u043f\u043e\u044f\u0441\u043d\u0438\u0432 , \u0447\u043e\u043c\u0443 \u0422\u0440\u0430\u043c\u043f \u0456 \u0412\u0456\u0442\u043a\u043e\u0444\u0444 \u043b\u0435\u0441\u0442\u044f\u0442\u044c \u041f\u0443\u0442\u0456\u043d\u0443 \u043d\u0430 \u043f\u0435\u0440\u0435\u0433\u043e\u0432\u043e\u0440\u0430\u0445 \u043f\u0440\u043e \u0423\u043a\u0440\u0430\u0457\u043d\u0443"
+              }
+            ]
+          },
+          {
+            "bin": 3,
+            "count": 1,
+            "toparts": [
+              {
+                "url": "https://www.opinionnigeria.com/nigerian-air-force-appoints-air-commodore-dennis-edet-as-new-spokesperson/",
+                "title": "NAF Appoints Air Commodore Dennis Edet as New Director of Public Relations"
+              }
+            ]
+          },
+          {
+            "bin": 4,
+            "count": 1,
+            "toparts": [
+              {
+                "url": "https://www.inewsgr.com/226/Politico-2026-o-zelenski-einai-o-ischyroteros-anthropos-stin-evropi--poioi-syblironoun-ti-lista-me-tous-28.htm",
+                "title": "Politico 2026 : \u039f \u0396\u03b5\u03bb\u03ad\u03bd\u03c3\u03ba\u03b9 \u03b5\u03af\u03bd\u03b1\u03b9 \u03bf \u03b9\u03c3\u03c7\u03c5\u03c1\u03cc\u03c4\u03b5\u03c1\u03bf\u03c2 \u03ac\u03bd\u03b8\u03c1\u03c9\u03c0\u03bf\u03c2 \u03c3\u03c4\u03b7\u03bd \u0395\u03c5\u03c1\u03ce\u03c0\u03b7 \u2013 \u03a0\u03bf\u03b9\u03bf\u03b9 \u03c3\u03c5\u03bc\u03c0\u03bb\u03b7\u03c1\u03ce\u03bd\u03bf\u03c5\u03bd \u03c4\u03b7 \u03bb\u03af\u03c3\u03c4\u03b1 \u03bc\u03b5 \u03c4\u03bf\u03c5\u03c2 28"
+              }
+            ]
+          },
+          {
+            "bin": 5,
+            "count": 2,
+            "toparts": [
+              {
+                "url": "https://bartamanpatrika.com/news/trumps-claim",
+                "title": "\u099f\u09cd\u09b0\u09be\u09ae\u09cd\u09aa\u09c7\u09b0 \u09a6\u09be\u09ac\u09bf"
+              },
+              {
+                "url": "https://az.trend.az/other/world/4256133.html",
+                "title": "  \u018fvv\u0259lc\u0259 ondan soru\u015fmaq laz\u0131md\u0131r  \u2013 Putin Melaniya Tramp bar\u0259d\u0259"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

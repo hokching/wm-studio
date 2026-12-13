@@ -1,0 +1,43 @@
+{
+  "worldmonitor_operation_id": "GetFoodPrices",
+  "source_name": "FAO GIEWS FPMA Tool",
+  "source_url": "https://www.fao.org/giews/data-tools/en/",
+  "retrieved_at": "2026-12-11T23:41:44Z",
+  "access": "open",
+  "fit": "exact_upstream",
+  "license_or_terms": "Official FAO GIEWS/FPMA data; confirm FAO terms. The FPMA web tool supports download; an unofficial-looking HTTP API exists on the FPMA site but official documentation is primarily the Tool itself.",
+  "confidence": "high",
+  "status": "fetched",
+  "content_kind": "official_page",
+  "proxy": false,
+  "missing_keys": [],
+  "detail": "",
+  "calls": [
+    {
+      "label": "fao_fpma",
+      "requested_url": "https://fpma.fao.org/giews/fpmat4/",
+      "final_url": "https://fpma.fao.org:443/giews/fpmat4/global/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 5622,
+      "truncated": false,
+      "content_kind": "official_page",
+      "ok": true,
+      "error": null,
+      "retrieved_at": "2026-12-11T23:41:44Z",
+      "robots": "checked",
+      "shared_retrieval": false,
+      "note": "FAO GIEWS FPMA tool. Local market prices are not reconstructed here.",
+      "sample": {
+        "title": "FPMA Tool",
+        "text": "FPMA Tool Loading . . .",
+        "hrefs": [
+          "/giews/fpmat4/global/",
+          "styles.b89c7d93cd118939.css",
+          "styles.b89c7d93cd118939.css"
+        ],
+        "complete_text_capped": false
+      }
+    }
+  ]
+}
