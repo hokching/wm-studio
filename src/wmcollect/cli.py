@@ -42,7 +42,15 @@ def main(argv: list[str] | None = None) -> int:
     products.add_argument("--ai-base-url", default=None)
     products.add_argument("--ai-api-key-env", default=None)
     products.add_argument("--only", nargs="+", default=None)
+    studio = sub.add_parser("studio", help="Serve the snapshot studio on top of this collector.")
+    studio.add_argument("--host", default="127.0.0.1")
+    studio.add_argument("--port", type=int, default=43123)
     args = parser.parse_args(argv)
+    if args.command == "studio":
+        from wmcollect.studio.server import serve
+
+        serve(host=args.host, port=args.port)
+        return 0
     if args.command == "products":
         from wmcollect.products.run import run_products, status_counts
 

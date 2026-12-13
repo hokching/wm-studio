@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapshot studio</title>
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title-block">
+      <p class="eyebrow">WorldMonitor open collector</p>
+      <h1>Snapshot studio</h1>
+      <p class="lede">Fetch a selection through the collector already in this repository, keep every run, and read the stored values. WorldMonitor itself is not called.</p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="operations" class="tab is-on">Operations</button>
+      <button type="button" data-view="runs" class="tab">Stored runs</button>
+      <button type="button" data-view="background" class="tab">Background</button>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <nav class="bottom" aria-label="Sections">
+    <button type="button" data-view="operations" class="tab is-on">Operations</button>
+    <button type="button" data-view="runs" class="tab">Runs</button>
+    <button type="button" data-view="background" class="tab">Background</button>
+  </nav>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -105,6 +105,24 @@ PYTHONPATH=src python3 -m wmcollect products
 
 The code is `src/wmcollect/products`. It writes `coverage/ANALOGUES.md` and `coverage/products/*.json`, and keeps history in `data/products.sqlite`. Formulas are local. They are not WorldMonitor scores. Plumbing that is only a WorldMonitor account, a Turnstile form, a paid X feed, or a curated list this collector does not have is reported as not meaningfully implementable instead of a fake feature.
 
+## Snapshot studio
+
+A local web app for choosing operations, fetching them, and reading stored values. It calls this repository's collector and products module. It does not reimplement those fetchers, and it does not call WorldMonitor.
+
+```bash
+PYTHONPATH=src python3 -m wmcollect studio --host 127.0.0.1 --port 43123
+```
+
+Then open http://127.0.0.1:43123/
+
+Collector-path operations go through `wmcollect.runner.execute_plan`. The 88 product-only operations go through `wmcollect.products.run.run_products`. A missing key stays `implemented_needs_key`. A products status of `implemented` means the local handler ran, not that the body is a WorldMonitor product.
+
+Each fetch is a new run under `data/studio/runs/`. Earlier runs stay. The snapshots already in `coverage/snapshots` and the analogues in `coverage/products` are listed as their own stored sets and are not overwritten. If `uploads/full-retest-20261212-snapshots.tar.gz` is present, its JSON files are imported as a separate run.
+
+Before a fetch, the app warns when the selection would break a known per-host window (GDELT's five-second request, Nominatim's one request per second, the collector's own host spacing, and the ECB security check). The fetch waits. It does not change the collector user agent and does not try to pass a security check, captcha, or WAF.
+
+Background pages show reference files from `uploads/` when those files are on disk, and the copies already in this repository otherwise. A file that is in neither place is marked missing. Its text is not invented.
+
 AI calls go through `wmcollect.products.ai`. Copy `config/ai.example.json` if you want a local file, or pass flags. A flag overrides an environment variable, which overrides the file. The settings are the provider, model, embedding provider, embedding model, base URL, and the environment-variable name that holds the API key (`WM_AI_PROVIDER`, `WM_AI_MODEL`, `WM_AI_EMBEDDING_PROVIDER`, `WM_AI_EMBEDDING_MODEL`, `WM_AI_BASE_URL`, `WM_AI_API_KEY_ENV`, and the embedding base URL and key-name equivalents). OpenAI-compatible hosts (OpenRouter, OpenAI, Ollama, or any other base URL), Gemini, and Anthropic chat are supported. No model name is built in. Without a provider, model, and key, AI operations return a needs-config status and do not invent text. The `fake` provider is for tests.
 
 ## Optional keys
