@@ -371,8 +371,26 @@ function setSelected(ids) {
   sessionStorage.setItem("studio-selected", JSON.stringify([...state.selected]));
 }
 
+const STATIC_MODE = Boolean(
+  window.__WM_STATIC_MODE__ || document.querySelector('meta[name="wm-static-mode"]')
+);
+
+function resolveApiUrl(path) {
+  if (!STATIC_MODE) return path;
+  const [rawPath, rawQuery] = path.split("?");
+  if (rawPath === "/api/dashboard") {
+    const params = new URLSearchParams(rawQuery || "");
+    const run = params.get("run");
+    return run ? `/api/dashboard/${encodeURIComponent(run)}.json` : "/api/dashboard.json";
+  }
+  return `${rawPath}.json`;
+}
+
 async function api(path, options) {
-  const response = await fetch(path, options);
+  if (STATIC_MODE && options && options.method && options.method.toUpperCase() !== "GET") {
+    throw new Error("This static export is read-only. Refresh snapshots via GitHub Actions or run wmcollect studio locally.");
+  }
+  const response = await fetch(resolveApiUrl(path), options);
   if (response.status === 401) {
     location.replace("/");
     return new Promise(() => {});
@@ -497,7 +515,11 @@ function renderOperations() {
     return;
   }
   const statuses = statusOptions();
+  const staticNotice = STATIC_MODE
+    ? `<article class="banner products"><strong>Static Read-Only Export (Cloudflare Pages)</strong>Live fetching is disabled in static mode. Browse all 270 operations, stored runs, and docs here, or trigger the GitHub Actions workflow to collect fresh snapshots.</article>`
+    : "";
   studioRoot.innerHTML = `<div class="studio-wrap">
+    ${staticNotice}
     <section class="panel">
       <h2>Snapshot studio — Collector &amp; Local Analogues</h2>
       <p>Select any number, including one or all. <strong>${state.meta.collector_count}</strong> operations use the collector fetch path. <strong>${state.meta.products_count}</strong> use the local products module. Coverage was generated ${esc(state.meta.coverage_generated_at)}. Analogues were generated ${esc(state.meta.products_generated_at)}. WorldMonitor itself is never called.</p>
@@ -521,8 +543,8 @@ function renderOperations() {
     ${state.error ? `<p class="error">${esc(state.error)}</p>` : ""}
     <div class="action-bar">
       <strong id="count"></strong>
-      <button type="button" class="secondary" data-action="warn">Check windows</button>
-      <button type="button" class="primary" data-action="fetch" id="fetch-button">Fetch selected</button>
+      <button type="button" class="secondary" data-action="warn" ${STATIC_MODE ? "disabled title='Disabled in static read-only mode'" : ""}>Check windows</button>
+      <button type="button" class="primary" data-action="fetch" id="fetch-button" ${STATIC_MODE ? "disabled title='Disabled in static read-only mode'" : ""}>${STATIC_MODE ? "Read-only export" : "Fetch selected"}</button>
     </div>
     <div id="list"></div>
   </div>`;
@@ -552,7 +574,7 @@ function paintCount() {
   const button = document.getElementById("fetch-button");
   if (!count) return;
   count.textContent = `${state.selected.size} of ${state.ops.length} selected`;
-  if (button) button.disabled = state.busy || state.selected.size === 0;
+  if (button) button.disabled = STATIC_MODE || state.busy || state.selected.size === 0;
 }
 
 function paintOps() {
@@ -951,6 +973,10 @@ async function openDoc(id) {
 async function boot() {
   startHktClock();
   syncTabs();
+  if (STATIC_MODE) {
+    const ver = document.querySelector(".wm-brand-ver");
+    if (ver) ver.textContent = "STATIC";
+  }
   try {
     const [dash, ops] = await Promise.all([api("/api/dashboard"), api("/api/operations")]);
     state.dashboard = dash;

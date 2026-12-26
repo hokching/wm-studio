@@ -1240,6 +1240,7 @@ button, input, select {
 }
 .studio-wrap .banner.collector { background: var(--blue-dim); border-color: var(--blue); }
 .studio-wrap .banner.products { background: var(--amber-dim); border-color: var(--amber); }
+.studio-wrap .banner strong { display: block; margin-bottom: 3px; }
 .studio-wrap .card {
   padding: 10px 12px;
   display: grid;

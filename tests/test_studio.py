@@ -613,5 +613,63 @@ class DashboardTests(unittest.TestCase):
                 self.assertGreater(len(resp.read()), 1024, path)
 
 
+class StaticExportTests(unittest.TestCase):
+    def test_export_static_builds_self_contained_cloudflare_bundle(self):
+        from wmcollect.studio.export_static import export_static
+
+        with tempfile.TemporaryDirectory(prefix="studio-static-") as tmp:
+            out_dir = Path(tmp) / "dist"
+            work_dir = Path(tmp) / "work"
+            summary = export_static(ROOT, out_dir, work_dir=work_dir, include_run_bodies=False, include_docs=True, env={})
+            self.assertFalse(summary["worldmonitor_called"])
+            self.assertTrue(summary["static_export"])
+            self.assertEqual(summary["active_run_id"], "retest-2026-12-12")
+            self.assertTrue(summary["exported_at_hkt"].endswith("HKT"))
+            self.assertEqual(summary["operation_bodies_exported"], 0)
+            self.assertGreater(summary["docs_exported"], 5)
+
+            index_html = (out_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("window.__WM_STATIC_MODE__ = true;", index_html)
+            self.assertIn("/static/vendor/globe.gl.min.js", index_html)
+            self.assertTrue((out_dir / "_headers").is_file())
+            self.assertTrue((out_dir / "_redirects").is_file())
+            self.assertTrue((out_dir / "static" / "vendor" / "earth-night.jpg").is_file())
+
+            dash = json.loads((out_dir / "api" / "dashboard.json").read_text(encoding="utf-8"))
+            self.assertTrue(dash["static_export"])
+            self.assertEqual(dash["active_run_id"], "retest-2026-12-12")
+
+            alt_dash = json.loads((out_dir / "api" / "dashboard" / "repo-collector-2026-12-10.json").read_text(encoding="utf-8"))
+            self.assertEqual(alt_dash["active_run_id"], "repo-collector-2026-12-10")
+
+            ops = json.loads((out_dir / "api" / "operations.json").read_text(encoding="utf-8"))
+            self.assertEqual(ops["count"], 270)
+
+            runs = json.loads((out_dir / "api" / "runs.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(runs["runs"]), 2)
+            self.assertTrue((out_dir / "api" / "runs" / "retest-2026-12-12.json").is_file())
+            self.assertTrue((out_dir / "api" / "docs.json").is_file())
+            self.assertTrue((out_dir / "api" / "docs" / "ten-ops-explained-md.json").is_file())
+
+    def test_export_static_refuses_overwriting_repo_root(self):
+        from wmcollect.studio.export_static import export_static
+
+        with self.assertRaises(ValueError):
+            export_static(ROOT, ROOT, work_dir=Path(tempfile.mkdtemp(prefix="studio-static-guard-")), env={})
+
+    def test_cli_export_static_runs_cleanly(self):
+        from wmcollect.cli import main
+
+        with tempfile.TemporaryDirectory(prefix="studio-cli-export-") as tmp:
+            out_dir = Path(tmp) / "site"
+            work_dir = Path(tmp) / "work"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = main(["export-static", "--out", str(out_dir), "--work-dir", str(work_dir), "--no-run-bodies", "--no-docs"])
+            self.assertEqual(code, 0)
+            self.assertIn("Exported static WM Studio", buf.getvalue())
+            self.assertTrue((out_dir / "api" / "dashboard.json").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()

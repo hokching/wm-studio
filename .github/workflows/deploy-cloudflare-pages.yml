@@ -1,0 +1,70 @@
+name: Deploy WM Studio to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      collect_fresh:
+        description: "Run live collector + local analogues before exporting (default: false, exports stored snapshots)"
+        required: false
+        default: false
+        type: boolean
+      include_run_bodies:
+        description: "Include per-operation raw snapshot JSONs for Stored Runs drill-down (~42 MiB vs ~6 MiB)"
+        required: false
+        default: true
+        type: boolean
+  # Uncomment to enable a polite daily refresh at 08:00 HKT (00:00 UTC):
+  # schedule:
+  #   - cron: "0 0 * * *"
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  export-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Optionally collect fresh upstream snapshots and recompute local analogues
+        if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m wmcollect run
+          python3 -m wmcollect products
+
+      - name: Export static WM Studio site
+        env:
+          PYTHONPATH: src
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.include_run_bodies }}" = "false" ]; then
+            FLAGS="--no-run-bodies"
+          fi
+          python3 -m wmcollect export-static --out dist $FLAGS
+          ls -la dist
+
+      - name: Verify unit tests before publishing
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -q
+
+      - name: Deploy dist/ to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'wm-studio' }} --branch=main
