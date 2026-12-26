@@ -1,31 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snapshot studio</title>
+  <title>WM Studio — Global Situation Dashboard | Snapshot studio</title>
+  <meta name="description" content="Personal World Monitor war-room dashboard and Snapshot studio backed by open/free collectors and local product analogues.">
   <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/maplibre-gl.css">
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-  <header class="top">
-    <div class="title-block">
-      <p class="eyebrow">WorldMonitor open collector</p>
-      <h1>Snapshot studio</h1>
-      <p class="lede">Fetch a selection through the collector already in this repository, keep every run, and read the stored values. WorldMonitor itself is not called.</p>
+  <header class="wm-header">
+    <div class="wm-header-left">
+      <button type="button" class="wm-brand" data-view="dashboard" title="WM Studio Global Situation Dashboard">
+        <span class="wm-brand-dot" aria-hidden="true"></span>
+        <span class="wm-brand-name">WM STUDIO</span>
+        <span class="wm-brand-ver">v0.1</span>
+      </button>
+
+      <nav class="wm-mode-nav" aria-label="Workspace modes">
+        <button type="button" data-view="dashboard" class="wm-nav-btn is-on" id="nav-dashboard">Monitor</button>
+        <button type="button" data-view="operations" class="wm-nav-btn" id="nav-operations">Operations</button>
+        <button type="button" data-view="runs" class="wm-nav-btn" id="nav-runs">Stored runs</button>
+        <button type="button" data-view="background" class="wm-nav-btn" id="nav-background">Docs</button>
+      </nav>
+
+      <div class="wm-header-controls" id="dashboard-header-controls">
+        <select id="region-select" class="wm-select" aria-label="Focus theater">
+          <option value="global">Global</option>
+          <option value="asia">Asia-Pacific</option>
+          <option value="china">China / Taiwan Strait</option>
+          <option value="mideast">Middle East / Hormuz</option>
+          <option value="europe">Europe / Black Sea</option>
+          <option value="americas">Americas</option>
+          <option value="africa">Africa / Red Sea</option>
+        </select>
+        <select id="run-select" class="wm-select wm-select-run" aria-label="Snapshot run">
+          <option value="">Latest run…</option>
+        </select>
+      </div>
     </div>
-    <nav class="tabs" aria-label="Sections">
-      <button type="button" data-view="operations" class="tab is-on">Operations</button>
-      <button type="button" data-view="runs" class="tab">Stored runs</button>
-      <button type="button" data-view="background" class="tab">Background</button>
-    </nav>
+
+    <div class="wm-header-right">
+      <button type="button" class="wm-posture-pill" id="posture-pill" data-action="show-posture" title="Local snapshot posture composite (not official DEFCON)">
+        <span class="wm-posture-tag">WATCH</span>
+        <span id="posture-level">—</span>
+      </button>
+      <div class="wm-findings-pill" id="findings-pill" title="Active geolocated signals in stored snapshot">
+        <span id="findings-count">—</span>
+      </div>
+      <button type="button" class="wm-btn" id="open-search-btn" data-action="open-search" title="Search headlines, countries, chokepoints, CVEs, markets (Cmd/Ctrl+K)">
+        <kbd>⌘K</kbd> <span>Search</span>
+      </button>
+      <button type="button" class="wm-btn" id="open-panels-btn" data-action="toggle-panels-drawer" title="Configure visible dashboard panels and opt-in Live News">
+        <span>+ Panels</span>
+      </button>
+      <button type="button" class="wm-btn wm-icon-btn" id="theme-toggle-btn" data-action="toggle-theme" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+        ◐
+      </button>
+    </div>
   </header>
-  <main id="app"></main>
-  <nav class="bottom" aria-label="Sections">
-    <button type="button" data-view="operations" class="tab is-on">Operations</button>
-    <button type="button" data-view="runs" class="tab">Runs</button>
-    <button type="button" data-view="background" class="tab">Background</button>
+
+  <div class="wm-subbar" id="dashboard-subbar">
+    <div class="wm-preset-tabs" role="tablist" aria-label="Dashboard presets">
+      <button type="button" class="wm-preset-tab is-on" data-preset="main">Main</button>
+      <button type="button" class="wm-preset-tab" data-preset="markets">Markets &amp; Macro</button>
+      <button type="button" class="wm-preset-tab" data-preset="maritime">Maritime &amp; China</button>
+      <button type="button" class="wm-preset-tab" data-preset="threats">Cyber &amp; Hazards</button>
+      <button type="button" class="wm-preset-tab" data-preset="all">All Panels</button>
+    </div>
+    <div class="wm-subbar-meta">
+      <span class="wm-meta-chip" id="coverage-chip">Loading coverage…</span>
+      <span class="wm-meta-chip" id="snapshot-age-chip">Snapshot: —</span>
+      <span class="wm-meta-chip wm-clock-chip" id="live-hkt-clock">— HKT</span>
+    </div>
+  </div>
+
+  <main id="app" class="wm-main" aria-live="polite">
+    <div id="monitor-root">
+      <div class="studio-wrap"><p class="panel">Initializing WM Studio Global Situation Dashboard…</p></div>
+    </div>
+    <div id="studio-root" hidden></div>
+  </main>
+
+  <!-- Command Palette Search Modal (Cmd/Ctrl+K) -->
+  <div id="search-modal" class="wm-modal" hidden role="dialog" aria-modal="true" aria-label="Global Intelligence Search">
+    <div class="wm-modal-backdrop" data-action="close-search"></div>
+    <div class="wm-modal-sheet">
+      <div class="wm-modal-head">
+        <input id="global-search-input" type="search" placeholder="Search headlines, countries, chokepoints, CVEs, markets, operations…" autocomplete="off">
+        <button type="button" class="wm-btn" data-action="close-search">Esc</button>
+      </div>
+      <div id="global-search-results" class="wm-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Panels Configuration Drawer -->
+  <aside id="panels-drawer" class="wm-drawer" hidden aria-label="Configure dashboard panels">
+    <div class="wm-drawer-head">
+      <strong>DASHBOARD PANELS</strong>
+      <button type="button" class="wm-btn" data-action="toggle-panels-drawer">Close</button>
+    </div>
+    <p class="wm-drawer-note">Toggle panels in the war-room grid. Live News embeds are strictly opt-in (off by default). WorldMonitor API is never called.</p>
+    <div id="panels-drawer-list" class="wm-drawer-list"></div>
+  </aside>
+
+  <nav class="wm-mobile-nav" aria-label="Mobile sections">
+    <button type="button" data-view="dashboard" class="wm-mobile-tab is-on">Monitor</button>
+    <button type="button" data-view="operations" class="wm-mobile-tab">Operations</button>
+    <button type="button" data-view="runs" class="wm-mobile-tab">Runs</button>
+    <button type="button" data-view="background" class="wm-mobile-tab">Docs</button>
   </nav>
+
+  <script src="/static/vendor/maplibre-gl.js"></script>
+  <script src="/static/vendor/globe.gl.min.js"></script>
+  <script src="/static/map.js"></script>
+  <script src="/static/dashboard.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

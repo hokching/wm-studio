@@ -10,7 +10,7 @@ import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from wmcollect.studio.archive import Studio
 from wmcollect.studio.auth import (
@@ -23,6 +23,7 @@ from wmcollect.studio.auth import (
     request_is_https,
     session_cookie,
 )
+from wmcollect.studio.dashboard import build_dashboard
 from wmcollect.studio.documents import document_index, read_document
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -31,6 +32,11 @@ _TYPES = {
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".svg": "image/svg+xml",
+    ".json": "application/json; charset=utf-8",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
 }
 
 
@@ -80,6 +86,11 @@ def _handler(studio: Studio, gate: Gate):
                     return
                 if path.startswith("/static/"):
                     self._static(path[len("/static/") :])
+                    return
+                if path == "/api/dashboard":
+                    params = parse_qs(parsed.query)
+                    run_id = params.get("run", [None])[0]
+                    self._json(200, build_dashboard(studio, run_id=run_id))
                     return
                 if path == "/api/operations":
                     self._json(200, studio.inventory())
