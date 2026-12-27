@@ -2,19 +2,42 @@
 
 window.WMDashboard = (function () {
   const PANEL_DEFS = [
-    { id: "news", title: "World News & Intel Feed", defaultOn: true, presets: ["main", "all"] },
+    { id: "news", title: "World News, Tech & Health Feed", defaultOn: true, presets: ["main", "all"] },
     { id: "advisories", title: "Country Risk & Advisories", defaultOn: true, presets: ["main", "threats", "all"] },
-    { id: "markets", title: "Markets, Crypto & Yield Curve", defaultOn: true, presets: ["main", "markets", "all"] },
-    { id: "chokepoints", title: "Supply Chain & Chokepoints", defaultOn: true, presets: ["main", "maritime", "all"] },
+    { id: "markets", title: "Markets, Equities, Crypto & Yield", defaultOn: true, presets: ["main", "markets", "all"] },
+    { id: "chokepoints", title: "Supply Chain, Trade & Sanctions", defaultOn: true, presets: ["main", "maritime", "markets", "all"] },
     { id: "predictions", title: "Prediction Markets", defaultOn: true, presets: ["main", "markets", "all"] },
-    { id: "cyber", title: "Cyber Threats & Cloud Status", defaultOn: true, presets: ["main", "threats", "all"] },
+    { id: "cyber", title: "Cyber, Cloudflare Radar & Cloud", defaultOn: true, presets: ["main", "threats", "all"] },
     { id: "china", title: "China Corridors & Signals", defaultOn: true, presets: ["main", "maritime", "all"] },
-    { id: "hazards", title: "Seismic & Natural Disasters", defaultOn: true, presets: ["main", "threats", "all"] },
-    { id: "macro", title: "Macro, Food & Big Mac Index", defaultOn: false, presets: ["markets", "all"] },
+    { id: "hazards", title: "Seismic, Fires, Air Quality & Cams", defaultOn: true, presets: ["main", "threats", "all"] },
+    { id: "macro", title: "Macro, FRED, Energy & Food", defaultOn: true, presets: ["main", "markets", "all"] },
     { id: "aviation", title: "Aviation, Space & GPS Jamming", defaultOn: false, presets: ["maritime", "threats", "all"] },
     { id: "ai", title: "AI Insights & Local Analogues", defaultOn: true, presets: ["main", "all"] },
+    { id: "ops-explorer", title: "All Collected Operations (Raw Data)", defaultOn: false, presets: ["all"] },
     { id: "live-news", title: "Live News Streams (Opt-In)", defaultOn: false, optIn: true, presets: [] },
   ];
+
+  // Active map layers per preset tab (users can still toggle any layer manually afterwards).
+  const PRESET_LAYERS = {
+    main: ["advisories", "chokepoints", "earthquakes", "naturalEvents"],
+    markets: ["advisories", "chokepoints", "climate"],
+    maritime: ["chokepoints", "cables", "militaryFlights", "airports"],
+    threats: ["earthquakes", "naturalEvents", "fires", "airQuality", "radiation", "satellites", "climate"],
+    all: [
+      "advisories",
+      "chokepoints",
+      "earthquakes",
+      "naturalEvents",
+      "fires",
+      "airQuality",
+      "militaryFlights",
+      "airports",
+      "cables",
+      "radiation",
+      "satellites",
+      "climate",
+    ],
+  };
 
   // Opt-in public YouTube live channel streams (only loaded if user explicitly enables Live News panel).
   const LIVE_CHANNELS = [
@@ -35,11 +58,15 @@ window.WMDashboard = (function () {
       news: "all",
       advisories: "all",
       markets: "rates",
+      chokepoints: "chokepoints",
       predictions: "polymarket",
       cyber: "kev",
       hazards: "earthquakes",
+      macro: "energy",
       aviation: "gps",
+      "ops-explorer": "collector",
     },
+    opsExplorerQuery: "",
     liveChannel: "bloomberg",
     layersCollapsed: false,
     layerSearch: "",
@@ -120,6 +147,10 @@ window.WMDashboard = (function () {
     // Preserve opt-in live-news if user explicitly enabled it
     if (ui.enabledPanels.has("live-news")) next.add("live-news");
     ui.enabledPanels = next;
+    if (PRESET_LAYERS[preset] && window.WMMap && typeof window.WMMap.setLayers === "function") {
+      window.WMMap.setLayers(PRESET_LAYERS[preset]);
+    }
+    renderLayerDrawerRows();
     renderPanelsOnly();
     renderPanelsDrawer();
     document.querySelectorAll(".wm-preset-tab").forEach((btn) => {
@@ -152,8 +183,11 @@ window.WMDashboard = (function () {
     if (!container || !ui.data) return;
     const q = ui.layerSearch.trim().toLowerCase();
     const layers = ui.data.layers || {};
-    container.innerHTML = window.WMMap.getLayerDefs()
+    const defs = window.WMMap.getLayerDefs()
       .filter((def) => !q || def.label.toLowerCase().includes(q) || def.key.toLowerCase().includes(q))
+      .slice()
+      .sort((a, b) => Number(window.WMMap.isLayerOn(b.key)) - Number(window.WMMap.isLayerOn(a.key)));
+    container.innerHTML = defs
       .map((def) => {
         const count = (layers[def.key] || []).length;
         const checked = window.WMMap.isLayerOn(def.key) ? "checked" : "";
@@ -228,31 +262,48 @@ window.WMDashboard = (function () {
 
     if (id === "news") {
       const items = p.news || [];
+      const repos = (p.tech && p.tech.repos) || [];
       const tab = ui.panelTabs.news || "all";
-      const filtered = tab === "all" ? items : items.filter((i) => i.category === tab);
-      const body = `<div class="wm-item-list">${filtered.slice(0, 35).map((item) => `
-        <div class="wm-row">
-          <div class="wm-row-main">
-            <div class="wm-row-title">${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>` : esc(item.title)}</div>
-            <div class="wm-row-sub">
-              <span>${esc(item.source)}</span>
-              ${item.published_hkt ? `<span>${esc(item.published_hkt)}</span>` : ""}
-              ${item.country ? `<span>${esc(item.country)}</span>` : ""}
+      let body = "";
+      let count = 0;
+      if (tab === "github") {
+        count = repos.length;
+        body = `<div class="wm-item-list">${repos.map((r) => `
+          <div class="wm-row">
+            <div class="wm-row-main">
+              <div class="wm-row-title">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>` : esc(r.name)}</div>
+              <div class="wm-row-sub"><span>${esc(r.description || "")}</span></div>
             </div>
+            <div class="wm-row-right"><strong>★ ${r.stars.toLocaleString()}</strong><div class="wm-row-sub">${esc(r.language || "GitHub")}</div></div>
           </div>
-          <div class="wm-row-right"><span class="wm-sev low">${esc(item.category)}</span></div>
-        </div>
-      `).join("") || `<div class="wm-row-sub">No headlines in this category for the selected run.</div>`}</div>`;
-      return panelShell("news", "World News & Intel Feed", {
-        count: filtered.length,
-        badge: "RSS + GDELT",
+        `).join("") || `<div class="wm-row-sub">No GitHub trending repos in this run.</div>`}</div>`;
+      } else {
+        const filtered = tab === "all" ? items : items.filter((i) => i.category === tab);
+        count = filtered.length;
+        body = `<div class="wm-item-list">${filtered.slice(0, 35).map((item) => `
+          <div class="wm-row">
+            <div class="wm-row-main">
+              <div class="wm-row-title">${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>` : esc(item.title)}</div>
+              <div class="wm-row-sub">
+                <span>${esc(item.source)}</span>
+                ${item.published_hkt ? `<span>${esc(item.published_hkt)}</span>` : ""}
+                ${item.country ? `<span>${esc(item.country)}</span>` : ""}
+              </div>
+            </div>
+            <div class="wm-row-right"><span class="wm-sev low">${esc(item.category)}</span></div>
+          </div>
+        `).join("") || `<div class="wm-row-sub">No headlines in this category for the selected run.</div>`}</div>`;
+      }
+      return panelShell("news", "World News, Tech & Health Feed", {
+        count,
+        badge: tab === "github" ? "GITHUB API" : "RSS + GDELT",
         tabs: [
           { key: "all", label: "All" },
           { key: "world", label: "World" },
           { key: "defense", label: "Defense" },
-          { key: "economy", label: "Economy" },
-          { key: "climate", label: "Climate" },
+          { key: "health", label: "WHO" },
           { key: "tech", label: "Tech" },
+          { key: "github", label: `GitHub (${repos.length})` },
           { key: "markets", label: "SEC 8-K" },
         ],
         activeTab: tab,
@@ -298,6 +349,8 @@ window.WMDashboard = (function () {
 
     if (id === "markets") {
       const m = p.markets || {};
+      const cg = m.coingecko || [];
+      const eq = m.equities || [];
       const tab = ui.panelTabs.markets || "rates";
       let body = "";
       if (tab === "rates") {
@@ -322,6 +375,25 @@ window.WMDashboard = (function () {
             </tbody>
           </table>
         `;
+      } else if (tab === "equities") {
+        body = eq.length ? `
+          <table class="wm-table">
+            <thead><tr><th>Symbol</th><th>Class</th><th class="num">Price</th><th class="num">Change</th></tr></thead>
+            <tbody>
+              ${eq.map((r) => {
+                const cls = (r.change_pct || 0) >= 0 ? "val-pos" : "val-neg";
+                const sign = (r.change_pct || 0) >= 0 ? "+" : "";
+                return `<tr>
+                  <td><strong>${esc(r.symbol)}</strong></td>
+                  <td>${esc(r.kind)}</td>
+                  <td class="num">${fmtPrice(r.price)}</td>
+                  <td class="num ${cls}">${r.change_pct != null ? sign + r.change_pct.toFixed(2) + "%" : "—"}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+          <div class="wm-row-sub" style="margin-top:6px">Source: Finnhub live quote API (stored snapshot).</div>
+        ` : `<div class="wm-row-sub">No Finnhub equity quotes stored in this run. Switch to a live run with FINNHUB_API_KEY configured.</div>`;
       } else {
         const btc = m.btc;
         body = `
@@ -329,21 +401,34 @@ window.WMDashboard = (function () {
             <div class="wm-kpi"><div class="wm-kpi-label">BTC / USD (CoinPaprika)</div><div class="wm-kpi-val">${fmtPrice(btc.price)}</div><div class="wm-kpi-sub">MCap ${fmtUsd(btc.market_cap)}</div></div>
             <div class="wm-kpi"><div class="wm-kpi-label">24h / 7d Change</div><div class="wm-kpi-val ${btc.change_24h >= 0 ? "val-pos" : "val-neg"}">${btc.change_24h >= 0 ? "+" : ""}${btc.change_24h}%</div><div class="wm-kpi-sub">7d: ${btc.change_7d >= 0 ? "+" : ""}${btc.change_7d}% · ATH ${fmtPrice(btc.ath_price)}</div></div>
           </div>` : ""}
+          ${cg.length ? `<div class="wm-kpi-label" style="margin:6px 0 4px">CoinGecko Majors, Stablecoins, DeFi &amp; AI (${cg.length})</div>
+          <table class="wm-table">
+            <thead><tr><th>Token</th><th>Group</th><th class="num">Price</th><th class="num">24h</th></tr></thead>
+            <tbody>
+              ${cg.slice(0, 16).map((c) => {
+                const cls = (c.change_24h || 0) >= 0 ? "val-pos" : "val-neg";
+                const sign = (c.change_24h || 0) >= 0 ? "+" : "";
+                return `<tr><td><strong>${esc(c.symbol)}</strong> ${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${fmtPrice(c.price)}</td><td class="num ${cls}">${c.change_24h != null ? sign + c.change_24h.toFixed(2) + "%" : "—"}</td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>` : ""}
+          <div class="wm-kpi-label" style="margin:8px 0 4px">Hyperliquid Perps</div>
           <table class="wm-table">
             <thead><tr><th>Ticker</th><th>Asset</th><th>Class</th><th class="num">Mid Price</th></tr></thead>
             <tbody>
               ${(m.perps || []).map((r) => `<tr><td><strong>${esc(r.symbol)}</strong></td><td>${esc(r.name)}</td><td>${esc(r.asset_class)}</td><td class="num">${fmtPrice(r.price)}</td></tr>`).join("")}
             </tbody>
           </table>
-          <div class="wm-row-sub" style="margin-top:6px">Sources: CoinPaprika &amp; Hyperliquid Info API (stored snapshot).</div>
+          <div class="wm-row-sub" style="margin-top:6px">Sources: CoinGecko, CoinPaprika &amp; Hyperliquid (stored snapshot).</div>
         `;
       }
-      return panelShell("markets", "Markets, Crypto & Yield Curve", {
-        count: (m.perps || []).length + (m.ref_rates || []).length,
-        badge: "TREASURY + HL",
+      return panelShell("markets", "Markets, Equities, Crypto & Yield", {
+        count: (m.perps || []).length + (m.ref_rates || []).length + cg.length + eq.length,
+        badge: tab === "equities" ? "FINNHUB" : tab === "crypto" ? "CG + HL" : "TREASURY",
         tabs: [
-          { key: "rates", label: "Yield Curve & Debt" },
-          { key: "crypto", label: "Crypto & Perps" },
+          { key: "rates", label: "Rates & Debt" },
+          { key: "equities", label: `Equities (${eq.length})` },
+          { key: "crypto", label: `Crypto (${cg.length + (m.perps || []).length})` },
         ],
         activeTab: tab,
         body,
@@ -352,28 +437,62 @@ window.WMDashboard = (function () {
 
     if (id === "chokepoints") {
       const cps = p.chokepoints || [];
-      const maxTotal = Math.max(1, ...cps.map((c) => c.vessel_count_total || 0));
-      const body = `<div class="wm-item-list">${cps.map((c) => {
-        const pct = Math.round(((c.vessel_count_total || 0) / maxTotal) * 100);
-        return `<div class="wm-row clickable" data-fly-lat="${c.lat}" data-fly-lon="${c.lon}" data-fly-title="${esc(c.name)}" data-fly-meta="IMF PortWatch · ${(c.vessel_count_total || 0).toLocaleString()} annual vessels" data-fly-detail="Tankers: ${(c.vessel_count_tanker || 0).toLocaleString()} · Containers: ${(c.vessel_count_container || 0).toLocaleString()}">
-          <div class="wm-row-main">
-            <div class="wm-row-title">${esc(c.name)}</div>
-            <div class="wm-row-sub">
-              <span>Tankers: ${(c.vessel_count_tanker || 0).toLocaleString()}</span>
-              <span>Containers: ${(c.vessel_count_container || 0).toLocaleString()}</span>
-              ${c.latest_daily_tankers != null ? `<span class="val-pos">Daily tankers: ${c.latest_daily_tankers} (${esc(c.latest_date)})</span>` : ""}
+      const trade = p.trade || { wto: [], flows: [], sanctions: null };
+      const tab = ui.panelTabs.chokepoints || "chokepoints";
+      let body = "";
+      if (tab === "trade") {
+        const sanc = trade.sanctions;
+        body = `
+          ${sanc ? `<div class="wm-kpi-grid">
+            <div class="wm-kpi"><div class="wm-kpi-label">CSL Screening Matches</div><div class="wm-kpi-val">${sanc.total.toLocaleString()}</div><div class="wm-kpi-sub">Trade.gov Consolidated Screening</div></div>
+            <div class="wm-kpi"><div class="wm-kpi-label">WTO Indicators</div><div class="wm-kpi-val">${(trade.wto || []).length}</div><div class="wm-kpi-sub">WTO Timeseries API</div></div>
+          </div>` : ""}
+          ${(trade.flows || []).length ? `<div class="wm-kpi-label" style="margin:6px 0 4px">Comtrade &amp; WITS Bilateral Tariffs</div>
+          <div class="wm-item-list">${trade.flows.map((f) => `
+            <div class="wm-row">
+              <div class="wm-row-main"><div class="wm-row-title">${esc(f.label)}</div><div class="wm-row-sub">${esc(f.source)}</div></div>
+              <div class="wm-row-right"><strong>${f.value != null ? (f.unit === "USD" ? fmtUsd(f.value) : f.value.toFixed(2) + f.unit) : "—"}</strong></div>
             </div>
-            <div class="wm-bar-track"><div class="wm-bar-fill" style="width:${pct}%;background:var(--cyan)"></div></div>
-          </div>
-          <div class="wm-row-right">
-            <strong>${(c.vessel_count_total || 0).toLocaleString()}</strong>
-            <div class="wm-row-sub">vessels/yr</div>
-          </div>
-        </div>`;
-      }).join("")}</div>`;
-      return panelShell("chokepoints", "Supply Chain & Chokepoints", {
-        count: cps.length,
-        badge: "IMF PORTWATCH",
+          `).join("")}</div>` : ""}
+          ${(trade.wto || []).length ? `<div class="wm-kpi-label" style="margin:8px 0 4px">WTO Tariff &amp; Trade Series</div>
+          <div class="wm-item-list">${trade.wto.slice(0, 10).map((w) => `
+            <div class="wm-row">
+              <div class="wm-row-main"><div class="wm-row-title"><strong>${esc(w.code)}</strong> — ${esc(w.name)}</div><div class="wm-row-sub">${esc(w.category)} · ${esc(w.years)} · ${esc(w.unit)}</div></div>
+            </div>
+          `).join("")}</div>` : ""}
+          ${sanc && sanc.sources && sanc.sources.length ? `<div class="wm-kpi-label" style="margin:8px 0 4px">Trade.gov Sanctions List Breakdown</div>
+          <table class="wm-table"><tbody>${sanc.sources.map((s) => `<tr><td>${esc(s.name)}</td><td class="num">${s.count.toLocaleString()}</td></tr>`).join("")}</tbody></table>` : ""}
+          ${!(trade.wto || []).length && !(trade.flows || []).length && !sanc ? `<div class="wm-row-sub">No WTO/Comtrade/CSL trade snapshots stored in this run.</div>` : ""}
+        `;
+      } else {
+        const maxTotal = Math.max(1, ...cps.map((c) => c.vessel_count_total || 0));
+        body = `<div class="wm-item-list">${cps.map((c) => {
+          const pct = Math.round(((c.vessel_count_total || 0) / maxTotal) * 100);
+          return `<div class="wm-row clickable" data-fly-lat="${c.lat}" data-fly-lon="${c.lon}" data-fly-title="${esc(c.name)}" data-fly-meta="IMF PortWatch · ${(c.vessel_count_total || 0).toLocaleString()} annual vessels" data-fly-detail="Tankers: ${(c.vessel_count_tanker || 0).toLocaleString()} · Containers: ${(c.vessel_count_container || 0).toLocaleString()}">
+            <div class="wm-row-main">
+              <div class="wm-row-title">${esc(c.name)}</div>
+              <div class="wm-row-sub">
+                <span>Tankers: ${(c.vessel_count_tanker || 0).toLocaleString()}</span>
+                <span>Containers: ${(c.vessel_count_container || 0).toLocaleString()}</span>
+                ${c.latest_daily_tankers != null ? `<span class="val-pos">Daily tankers: ${c.latest_daily_tankers} (${esc(c.latest_date)})</span>` : ""}
+              </div>
+              <div class="wm-bar-track"><div class="wm-bar-fill" style="width:${pct}%;background:var(--cyan)"></div></div>
+            </div>
+            <div class="wm-row-right">
+              <strong>${(c.vessel_count_total || 0).toLocaleString()}</strong>
+              <div class="wm-row-sub">vessels/yr</div>
+            </div>
+          </div>`;
+        }).join("")}</div>`;
+      }
+      return panelShell("chokepoints", "Supply Chain, Trade & Sanctions", {
+        count: tab === "trade" ? (trade.wto || []).length + (trade.flows || []).length : cps.length,
+        badge: tab === "trade" ? "WTO + COMTRADE + CSL" : "IMF PORTWATCH",
+        tabs: [
+          { key: "chokepoints", label: `Chokepoints (${cps.length})` },
+          { key: "trade", label: `Trade & Sanctions (${(trade.wto || []).length + (trade.flows || []).length})` },
+        ],
+        activeTab: tab,
         body,
       });
     }
@@ -419,7 +538,8 @@ window.WMDashboard = (function () {
     }
 
     if (id === "cyber") {
-      const cyber = p.cyber || { kev: [], meta: {}, services: [] };
+      const cyber = p.cyber || { kev: [], meta: {}, services: [], radar_outages: [] };
+      const radar = cyber.radar_outages || [];
       const tab = ui.panelTabs.cyber || "kev";
       let body = "";
       if (tab === "kev") {
@@ -439,6 +559,16 @@ window.WMDashboard = (function () {
             </div>
           `).join("")}</div>
         `;
+      } else if (tab === "radar") {
+        body = `<div class="wm-item-list">${radar.map((r) => `
+          <div class="wm-row">
+            <div class="wm-row-main">
+              <div class="wm-row-title">${esc(r.description || "Internet outage annotation")}</div>
+              <div class="wm-row-sub"><span>${esc(r.entities || "Global")}</span>${r.start_hkt ? `<span>${esc(r.start_hkt)}</span>` : ""}</div>
+            </div>
+            <div class="wm-row-right"><span class="wm-sev high">${esc(r.kind)}</span></div>
+          </div>
+        `).join("") || `<div class="wm-row-sub">No Cloudflare Radar outage annotations stored in this run.</div>`}</div>`;
       } else {
         body = `<div class="wm-item-list">${(cyber.services || []).map((s) => `
           <div class="wm-row">
@@ -451,11 +581,12 @@ window.WMDashboard = (function () {
           </div>
         `).join("")}</div>`;
       }
-      return panelShell("cyber", "Cyber Threats & Cloud Status", {
-        count: tab === "kev" ? (cyber.kev || []).length : (cyber.services || []).length,
-        badge: "CISA + STATUS",
+      return panelShell("cyber", "Cyber, Cloudflare Radar & Cloud", {
+        count: tab === "kev" ? (cyber.kev || []).length : tab === "radar" ? radar.length : (cyber.services || []).length,
+        badge: tab === "radar" ? "CF RADAR" : "CISA + STATUS",
         tabs: [
           { key: "kev", label: `CISA KEV (${(cyber.kev || []).length})` },
+          { key: "radar", label: `Radar Outages (${radar.length})` },
           { key: "status", label: `Cloud Status (${(cyber.services || []).length})` },
         ],
         activeTab: tab,
@@ -500,6 +631,9 @@ window.WMDashboard = (function () {
       const tab = ui.panelTabs.hazards || "earthquakes";
       const quakes = p.earthquakes || [];
       const events = p.naturalEvents || [];
+      const aq = p.airQuality || [];
+      const fires = p.fires || [];
+      const webcams = (p.tech && p.tech.webcams) || [];
       let body = "";
       if (tab === "earthquakes") {
         body = `<div class="wm-item-list">${quakes.slice(0, 35).map((q) => `
@@ -511,6 +645,30 @@ window.WMDashboard = (function () {
             <div class="wm-row-right"><span class="wm-sev ${esc(q.severity)}">M${q.mag}</span></div>
           </div>
         `).join("")}</div>`;
+      } else if (tab === "air") {
+        body = `
+          ${fires.length ? `<div class="wm-kpi-label" style="margin-bottom:4px">NASA FIRMS Thermal Detections (${fires.length})</div>
+          <div class="wm-item-list">${fires.slice(0, 20).map((f) => `
+            <div class="wm-row clickable" data-fly-lat="${f.lat}" data-fly-lon="${f.lon}" data-fly-title="${esc(f.title)}" data-fly-meta="FRP ${f.frp} MW · ${esc(f.satellite)} · ${esc(f.acq)}">
+              <div class="wm-row-main"><div class="wm-row-title">${esc(f.title)}</div><div class="wm-row-sub">${esc(f.acq)} · ${esc(f.satellite)}</div></div>
+              <div class="wm-row-right"><span class="wm-sev ${esc(f.severity)}">FRP ${f.frp}</span></div>
+            </div>
+          `).join("")}</div>` : `<div class="wm-row-sub" style="margin-bottom:6px">NASA FIRMS: 0 active hotspots in sampled bounding box.</div>`}
+          <div class="wm-kpi-label" style="margin:6px 0 4px">OpenAQ Monitoring Stations (${aq.length})</div>
+          <div class="wm-item-list">${aq.slice(0, 20).map((a) => `
+            <div class="wm-row clickable" data-fly-lat="${a.lat}" data-fly-lon="${a.lon}" data-fly-title="${esc(a.title)}" data-fly-meta="${esc(a.provider)} · ${esc(a.time_hkt)}" data-fly-detail="${esc(a.sensors ? "Sensors: " + a.sensors : "")}">
+              <div class="wm-row-main"><div class="wm-row-title">${esc(a.title)}</div><div class="wm-row-sub">${esc(a.sensors || a.provider)}</div></div>
+              <div class="wm-row-right"><span class="wm-sev low">OPENAQ</span></div>
+            </div>
+          `).join("") || `<div class="wm-row-sub">No OpenAQ stations in this run.</div>`}</div>
+          ${webcams.length ? `<div class="wm-kpi-label" style="margin:8px 0 4px">Windy Active Webcams (${webcams.length})</div>
+          <div class="wm-item-list">${webcams.slice(0, 8).map((w) => `
+            <div class="wm-row">
+              <div class="wm-row-main"><div class="wm-row-title">${esc(w.title)}</div><div class="wm-row-sub">${w.views.toLocaleString()} views · ${esc(w.updated_hkt || w.status)}</div></div>
+              <div class="wm-row-right"><span class="wm-sev normal">${esc(w.status || "live")}</span></div>
+            </div>
+          `).join("")}</div>` : ""}
+        `;
       } else {
         body = `<div class="wm-item-list">${events.slice(0, 40).map((e) => `
           <div class="wm-row clickable" data-fly-lat="${e.lat}" data-fly-lon="${e.lon}" data-fly-title="${esc(e.title)}" data-fly-meta="${esc(e.source)} · ${esc(e.category)} · ${esc(e.date_hkt || e.date)}" data-fly-url="${esc(e.url || "")}">
@@ -522,12 +680,13 @@ window.WMDashboard = (function () {
           </div>
         `).join("")}</div>`;
       }
-      return panelShell("hazards", "Seismic & Natural Disasters", {
-        count: tab === "earthquakes" ? quakes.length : events.length,
-        badge: "USGS + EONET/GDACS",
+      return panelShell("hazards", "Seismic, Fires, Air Quality & Cams", {
+        count: tab === "earthquakes" ? quakes.length : tab === "air" ? aq.length + fires.length + webcams.length : events.length,
+        badge: tab === "air" ? "OPENAQ + FIRMS + WINDY" : "USGS + EONET/GDACS",
         tabs: [
           { key: "earthquakes", label: `Earthquakes (${quakes.length})` },
           { key: "natural", label: `EONET / GDACS (${events.length})` },
+          { key: "air", label: `AQ / Fires / Cams (${aq.length + fires.length + webcams.length})` },
         ],
         activeTab: tab,
         body,
@@ -536,33 +695,68 @@ window.WMDashboard = (function () {
 
     if (id === "macro") {
       const mac = p.macro || {};
+      const fred = mac.fred || [];
+      const energy = mac.energy || [];
+      const customs = mac.customs || null;
+      const co2 = mac.co2 || null;
       const fao = mac.fao_latest;
-      const body = `
-        ${fao ? `<div class="wm-kpi-grid">
-          <div class="wm-kpi"><div class="wm-kpi-label">FAO Food Index</div><div class="wm-kpi-val">${fao.food}</div><div class="wm-kpi-sub">${esc(fao.month)} (Base 2014-16=100)</div></div>
-          <div class="wm-kpi"><div class="wm-kpi-label">Oils / Cereals</div><div class="wm-kpi-val">${fao.oils ?? "—"} / ${fao.cereals ?? "—"}</div><div class="wm-kpi-sub">Meat ${fao.meat ?? "—"} · Dairy ${fao.dairy ?? "—"}</div></div>
-        </div>` : ""}
-        ${mac.fao_trend && mac.fao_trend.length ? `<div class="wm-chart-box">
-          <div class="wm-chart-title"><span>FAO Food Price Index (18-Month Trend)</span><span>FAO Official CSV</span></div>
-          ${svgLineChart(mac.fao_trend, { labelKey: "month", valueKey: "food", stroke: "var(--amber)" })}
-        </div>` : ""}
-        <div class="wm-kpi-label" style="margin:6px 0 4px">Big Mac Index — USD Valuation Spread (The Economist)</div>
-        <table class="wm-table">
-          <thead><tr><th>Country</th><th>Price (USD)</th><th class="num">vs USD</th></tr></thead>
-          <tbody>
-            ${(mac.bigmac_top || []).slice(0, 5).concat((mac.bigmac_bottom || []).slice(0, 5)).map((b) => `
-              <tr>
-                <td>${esc(b.country)} (${esc(b.currency)})</td>
-                <td>$${b.dollar_price.toFixed(2)}</td>
-                <td class="num ${b.usd_valuation_pct >= 0 ? "val-pos" : "val-neg"}">${b.usd_valuation_pct >= 0 ? "+" : ""}${b.usd_valuation_pct}%</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-      return panelShell("macro", "Macro, Food & Big Mac Index", {
-        count: (mac.bigmac_top || []).length + (mac.bigmac_bottom || []).length,
-        badge: "FAO + ECONOMIST",
+      const tab = ui.panelTabs.macro || (fred.length || energy.length ? "energy" : "food");
+      let body = "";
+      if (tab === "energy") {
+        body = `
+          <div class="wm-kpi-grid">
+            ${customs ? `<div class="wm-kpi"><div class="wm-kpi-label">US Customs Duties (Mo)</div><div class="wm-kpi-val">${fmtUsd(customs.month_usd)}</div><div class="wm-kpi-sub">FYTD ${fmtUsd(customs.fytd_usd)} (${esc(customs.date)})</div></div>` : ""}
+            ${co2 ? `<div class="wm-kpi"><div class="wm-kpi-label">Mauna Loa CO₂</div><div class="wm-kpi-val">${co2.ppm != null ? co2.ppm.toFixed(1) + " ppm" : "—"}</div><div class="wm-kpi-sub">${esc(co2.date)} · NOAA GML</div></div>` : ""}
+          </div>
+          ${energy.length ? `<div class="wm-kpi-label" style="margin:6px 0 4px">Energy Prices &amp; Storage (EIA / AGSI+)</div>
+          <table class="wm-table">
+            <thead><tr><th>Series</th><th>Period</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              ${energy.map((e) => `<tr><td><strong>${esc(e.series)}</strong> ${esc(e.label)}</td><td>${esc(e.period)}</td><td class="num">${esc(e.value)} ${esc(e.units)}</td></tr>`).join("")}
+            </tbody>
+          </table>` : ""}
+          ${fred.length ? `<div class="wm-kpi-label" style="margin:8px 0 4px">FRED &amp; US Macro Indicators</div>
+          <table class="wm-table">
+            <thead><tr><th>Series</th><th>Date</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              ${fred.map((f) => `<tr><td><strong>${esc(f.series)}</strong> ${esc(f.name)}</td><td>${esc(f.date)}</td><td class="num">${esc(f.value)} ${esc(f.unit)}</td></tr>`).join("")}
+            </tbody>
+          </table>` : ""}
+          ${!energy.length && !fred.length && !customs && !co2 ? `<div class="wm-row-sub">No FRED/EIA snapshots in this run. Switch to Food &amp; Big Mac tab or a keyed live run.</div>` : ""}
+        `;
+      } else {
+        body = `
+          ${fao ? `<div class="wm-kpi-grid">
+            <div class="wm-kpi"><div class="wm-kpi-label">FAO Food Index</div><div class="wm-kpi-val">${fao.food}</div><div class="wm-kpi-sub">${esc(fao.month)} (Base 2014-16=100)</div></div>
+            <div class="wm-kpi"><div class="wm-kpi-label">Oils / Cereals</div><div class="wm-kpi-val">${fao.oils ?? "—"} / ${fao.cereals ?? "—"}</div><div class="wm-kpi-sub">Meat ${fao.meat ?? "—"} · Dairy ${fao.dairy ?? "—"}</div></div>
+          </div>` : ""}
+          ${mac.fao_trend && mac.fao_trend.length ? `<div class="wm-chart-box">
+            <div class="wm-chart-title"><span>FAO Food Price Index (18-Month Trend)</span><span>FAO Official CSV</span></div>
+            ${svgLineChart(mac.fao_trend, { labelKey: "month", valueKey: "food", stroke: "var(--amber)" })}
+          </div>` : ""}
+          <div class="wm-kpi-label" style="margin:6px 0 4px">Big Mac Index — USD Valuation Spread (The Economist)</div>
+          <table class="wm-table">
+            <thead><tr><th>Country</th><th>Price (USD)</th><th class="num">vs USD</th></tr></thead>
+            <tbody>
+              ${(mac.bigmac_top || []).slice(0, 5).concat((mac.bigmac_bottom || []).slice(0, 5)).map((b) => `
+                <tr>
+                  <td>${esc(b.country)} (${esc(b.currency)})</td>
+                  <td>$${b.dollar_price.toFixed(2)}</td>
+                  <td class="num ${b.usd_valuation_pct >= 0 ? "val-pos" : "val-neg"}">${b.usd_valuation_pct >= 0 ? "+" : ""}${b.usd_valuation_pct}%</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      return panelShell("macro", "Macro, FRED, Energy & Food", {
+        count: fred.length + energy.length + (mac.bigmac_top || []).length + (mac.bigmac_bottom || []).length,
+        badge: tab === "energy" ? "FRED + EIA + TREASURY" : "FAO + ECONOMIST",
+        tabs: [
+          { key: "energy", label: `Energy & FRED (${energy.length + fred.length})` },
+          { key: "food", label: "Food & Big Mac" },
+        ],
+        activeTab: tab,
         body,
       });
     }
@@ -619,6 +813,29 @@ window.WMDashboard = (function () {
       });
     }
 
+    if (id === "ops-explorer") {
+      const allOps = p.collected_ops || [];
+      const tab = ui.panelTabs["ops-explorer"] || "collector";
+      const collCount = allOps.filter((o) => o.run_path === "collector").length;
+      const prodCount = allOps.filter((o) => o.run_path === "products").length;
+      const body = `
+        <input type="search" id="wm-ops-explorer-q" class="wm-layers-search" style="margin-bottom:8px" placeholder="Filter all ${allOps.length} stored operations (e.g. FRED, CoinGecko, FIRMS, WTO, OpenAQ)…" value="${esc(ui.opsExplorerQuery)}">
+        <div class="wm-item-list" id="wm-ops-explorer-list">${buildOpsExplorerHtml(allOps, tab, ui.opsExplorerQuery)}</div>
+      `;
+      return panelShell("ops-explorer", "All Collected Operations (Raw Data)", {
+        count: tab === "collector" ? collCount : tab === "products" ? prodCount : allOps.length,
+        badge: "100% STORED OPS",
+        tabs: [
+          { key: "collector", label: `Collector (${collCount})` },
+          { key: "products", label: `Analogues (${prodCount})` },
+          { key: "all", label: `All (${allOps.length})` },
+        ],
+        activeTab: tab,
+        body,
+        spanFull: true,
+      });
+    }
+
     if (id === "ai") {
       const ai = p.ai || {};
       const infra = p.infrastructure || [];
@@ -651,6 +868,45 @@ window.WMDashboard = (function () {
     }
 
     return "";
+  }
+
+  function buildOpsExplorerHtml(allOps, tab, query) {
+    const q = (query || "").trim().toLowerCase();
+    const rows = (allOps || []).filter((o) => {
+      if (tab !== "all" && o.run_path !== tab) return false;
+      if (!q) return true;
+      const hay = `${o.operation_id} ${o.service} ${o.source} ${o.status} ${o.preview}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (!rows.length) {
+      return `<div class="wm-row-sub">No stored operations match "${esc(query)}".</div>`;
+    }
+    return rows.slice(0, 120).map((o) => {
+      const sev = o.status === "fetched" || o.status === "implemented" || o.status === "implemented as proxy"
+        ? "normal"
+        : o.status === "fetch_failed" ? "critical" : "elevated";
+      const btn = o.run_id
+        ? `<button type="button" class="wm-btn" style="padding:2px 8px;font-size:10px" data-action="open-op" data-run="${esc(o.run_id)}" data-op="${esc(o.operation_id)}">Inspect JSON</button>`
+        : "";
+      return `<div class="wm-row">
+        <div class="wm-row-main">
+          <div class="wm-row-title"><strong>${esc(o.operation_id)}</strong> <span style="opacity:0.7;font-weight:400">· ${esc(o.source)}</span></div>
+          <div class="wm-row-sub"><span>${esc(o.preview || o.service)}</span>${o.http ? `<span>HTTP ${esc(o.http)}</span>` : ""}${o.retrieved_hkt ? `<span>${esc(o.retrieved_hkt)}</span>` : ""}</div>
+        </div>
+        <div class="wm-row-right" style="display:flex;align-items:center;gap:6px">
+          <span class="wm-sev ${sev}">${esc(o.status)}</span>
+          ${btn}
+        </div>
+      </div>`;
+    }).join("") + (rows.length > 120 ? `<div class="wm-row-sub" style="padding-top:6px">Showing 120 of ${rows.length} matching operations — type in the box above to narrow down.</div>` : "");
+  }
+
+  function renderOpsExplorerRows() {
+    const list = document.getElementById("wm-ops-explorer-list");
+    if (!list || !ui.data || !ui.data.panels) return;
+    const allOps = ui.data.panels.collected_ops || [];
+    const tab = ui.panelTabs["ops-explorer"] || "collector";
+    list.innerHTML = buildOpsExplorerHtml(allOps, tab, ui.opsExplorerQuery);
   }
 
   function renderPanelsOnly() {
@@ -855,8 +1111,16 @@ window.WMDashboard = (function () {
     }
     if (q && Array.isArray(opsList)) {
       opsList.forEach((op) => {
-        if (op.operation_id.toLowerCase().includes(q) || (op.service || "").toLowerCase().includes(q)) {
-          results.push({ kind: "OP", title: op.operation_id, meta: `${op.service} · ${op.run_path}`, opId: op.operation_id });
+        const hay = `${op.operation_id} ${op.service || ""} ${op.alternative_name || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          const st = op.run_path === "products" && op.products_status ? op.products_status : op.collector_status;
+          results.push({
+            kind: "OP",
+            title: op.operation_id,
+            meta: `${op.service} · ${st}${op.latest_run_id ? " · click to view stored JSON" : ""}`,
+            opId: op.operation_id,
+            runId: op.latest_run_id || "",
+          });
         }
       });
     }
@@ -870,6 +1134,7 @@ window.WMDashboard = (function () {
     togglePanel,
     renderPanelsOnly,
     renderLayerDrawerRows,
+    renderOpsExplorerRows,
     renderPanelsDrawer,
     showPopup,
     hidePopup,

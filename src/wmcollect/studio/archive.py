@@ -149,7 +149,36 @@ class Studio:
         self.ensure_references()
 
     def inventory(self) -> dict:
-        return build_inventory(self.root, self.plans)
+        runs = self.list_runs()
+        latest_records: dict[str, tuple[str, dict]] = {}
+        latest_collector_run_id = ""
+        latest_collector_at = ""
+        products_run_id = ""
+        for run in runs:
+            run_id = run["id"]
+            if run_id == "repo-products-2026-12-12":
+                products_run_id = run_id
+                continue
+            if run.get("status") not in {"complete", "stored"}:
+                continue
+            if not latest_collector_run_id:
+                latest_collector_run_id = run_id
+                latest_collector_at = str(run.get("finished_at") or run.get("created_at") or "")
+            for rec in self._records(run_id):
+                op_id = str(rec.get("operation_id") or "")
+                if not op_id or op_id in latest_records:
+                    continue
+                if rec.get("result_kind") == "products":
+                    continue
+                latest_records[op_id] = (run_id, rec)
+        return build_inventory(
+            self.root,
+            self.plans,
+            latest_records=latest_records,
+            latest_collector_run_id=latest_collector_run_id,
+            latest_collector_at=latest_collector_at,
+            products_run_id=products_run_id,
+        )
 
     def warnings_for(self, operation_ids: list[str], *, now: datetime | None = None) -> list[dict]:
         ids = self._check_ids(operation_ids)
