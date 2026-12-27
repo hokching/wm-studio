@@ -142,5 +142,52 @@ class RedactTests(unittest.TestCase):
         self.assertIn("REDACTED", url)
 
 
+class TimingTests(unittest.TestCase):
+    def test_run_plans_records_and_serializes_duration_ms(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        from wmcollect.report import _row
+        from wmcollect.runner import run_plans, snapshot_document
+
+        class FakeClient:
+            def fetch(self, call, secrets=None):
+                return [
+                    CallResult(
+                        label=call.label,
+                        requested_url=call.url,
+                        final_url=call.url,
+                        status=200,
+                        content_type="application/json",
+                        nbytes=12,
+                        truncated=False,
+                        content_kind="dataset",
+                        sample={"ok": True},
+                        ok=True,
+                        error=None,
+                        retrieved_at="2026-12-27T10:00:00Z",
+                        robots="n/a",
+                    )
+                ]
+
+        rows = load_catalog(CATALOG)
+        plans = [p for p in build_plans(rows, {}) if p.calls][:2]
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            outcomes = run_plans(plans, client=FakeClient(), workers=2)
+        self.assertEqual(len(outcomes), 2)
+        out = buf.getvalue()
+        for outcome in outcomes:
+            self.assertIsInstance(outcome.duration_ms, int)
+            self.assertGreaterEqual(outcome.duration_ms, 0)
+            self.assertIn(outcome.plan.row.operation_id, out)
+            doc = snapshot_document(outcome)
+            self.assertEqual(doc["duration_ms"], outcome.duration_ms)
+            with tempfile.TemporaryDirectory() as tmp:
+                row = _row(outcome, Path(tmp))
+                self.assertEqual(row["duration_ms"], str(outcome.duration_ms))
+        self.assertIn("s  ", out)
+
+
 if __name__ == "__main__":
     unittest.main()

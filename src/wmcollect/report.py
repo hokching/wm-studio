@@ -65,6 +65,7 @@ def _row(outcome: Outcome, snap_dir: Path) -> dict[str, str]:
         "signup_url": outcome.plan.signup_url,
         "http_status": " ".join(statuses),
         "retrieved_at": outcome.retrieved_at,
+        "duration_ms": "" if outcome.duration_ms is None else str(outcome.duration_ms),
         "snapshot_path": snapshot_path,
         "error": outcome.error,
         "proxy_links": " ".join(item["url"] for item in outcome.plan.proxy_links),

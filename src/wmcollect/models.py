@@ -85,3 +85,4 @@ class Outcome:
     retrieved_at: str = ""
     snapshot_path: str = ""
     detail: str = ""
+    duration_ms: int | None = None

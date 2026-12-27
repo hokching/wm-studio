@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -38,15 +39,18 @@ def run_plans(
 
     def _one(item: tuple[int, Plan]) -> tuple[int, Outcome]:
         index, plan = item
+        started = time.monotonic()
         try:
-            return index, execute_plan(plan, http, secret_values)
+            outcome = execute_plan(plan, http, secret_values)
         except Exception as exc:  # noqa: BLE001 - one bad source must not abort the other 269
-            return index, Outcome(
+            outcome = Outcome(
                 plan=plan,
                 status="fetch_failed",
                 error=f"{type(exc).__name__}: {exc}"[:400],
                 detail=plan.detail,
             )
+        outcome.duration_ms = round((time.monotonic() - started) * 1000)
+        return index, outcome
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = [pool.submit(_one, item) for item in indexed]
@@ -55,8 +59,25 @@ def run_plans(
             index, outcome = future.result()
             outcomes[index] = outcome
             done += 1
-            print(f"[{done:3}/{len(plans)}] {outcome.status:24} {outcome.plan.row.operation_id}", flush=True)
-    return [item for item in outcomes if item is not None]
+            elapsed = _format_duration(outcome.duration_ms)
+            print(f"[{done:3}/{len(plans)}] {outcome.status:24} {elapsed:>7}  {outcome.plan.row.operation_id}", flush=True)
+    completed = [item for item in outcomes if item is not None]
+    slowest = sorted(
+        (item for item in completed if item.duration_ms is not None and item.duration_ms >= 100),
+        key=lambda item: item.duration_ms or 0,
+        reverse=True,
+    )[:10]
+    if slowest:
+        print("\nSlowest operations:", flush=True)
+        for item in slowest:
+            print(f"  {_format_duration(item.duration_ms):>7}  {item.status:24} {item.plan.row.operation_id}", flush=True)
+    return completed
+
+
+def _format_duration(duration_ms: int | None) -> str:
+    if duration_ms is None:
+        return "-"
+    return f"{duration_ms / 1000:.2f}s"
 
 
 def execute_plan(plan: Plan, client: HttpClient, secrets: list[str]) -> Outcome:
@@ -265,6 +286,7 @@ def snapshot_document(outcome: Outcome) -> dict:
         "source_name": row.alternative_name,
         "source_url": row.alternative_url,
         "retrieved_at": outcome.retrieved_at,
+        "duration_ms": outcome.duration_ms,
         "access": row.access,
         "fit": row.fit,
         "license_or_terms": row.license_or_terms,
