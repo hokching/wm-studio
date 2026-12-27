@@ -76,6 +76,7 @@ jobs:
           UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
           WTO_SUBSCRIPTION_KEY: ${{ secrets.WTO_SUBSCRIPTION_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
+          HDX_APP_IDENTIFIER: ${{ secrets.HDX_APP_IDENTIFIER }}
         run: |
           python3 -m wmcollect run --out data/fresh-coverage
           python3 -m wmcollect products --snapshots data/fresh-coverage/snapshots --out data/fresh-coverage/products --report data/fresh-coverage/ANALOGUES.md
