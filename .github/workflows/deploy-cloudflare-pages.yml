@@ -68,6 +68,24 @@ jobs:
         if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}
         env:
           PYTHONPATH: src
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
+          WTO_SUBSCRIPTION_KEY: ${{ secrets.WTO_SUBSCRIPTION_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
+          HDX_APP_IDENTIFIER: ${{ secrets.HDX_APP_IDENTIFIER }}
+          IOM_DTM_API_KEY: ${{ secrets.IOM_DTM_API_KEY }}
+          NASA_FIRMS_MAP_KEY: ${{ secrets.NASA_FIRMS_MAP_KEY }}
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+          WINDY_API_KEY: ${{ secrets.WINDY_API_KEY }}
+          EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
+          GIE_AGSI_API_KEY: ${{ secrets.GIE_AGSI_API_KEY }}
+          MAXMIND_LICENSE_KEY: ${{ secrets.MAXMIND_LICENSE_KEY }}
+          TRADE_GOV_API_KEY: ${{ secrets.TRADE_GOV_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 -m wmcollect run --out data/fresh-coverage
           python3 -m wmcollect products --snapshots data/fresh-coverage/snapshots --out data/fresh-coverage/products --report data/fresh-coverage/ANALOGUES.md
