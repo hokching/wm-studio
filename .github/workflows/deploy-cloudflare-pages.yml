@@ -4,21 +4,26 @@ on:
   workflow_dispatch:
     inputs:
       collect_fresh:
-        description: "Run live collector + local analogues before exporting (default: false, exports stored snapshots)"
+        description: "Run live collector + local analogues and save to snapshots branch (default: false)"
         required: false
         default: false
         type: boolean
       include_run_bodies:
-        description: "Include per-operation raw snapshot JSONs for Stored Runs drill-down (~42 MiB vs ~6 MiB)"
+        description: "Include per-operation raw snapshot JSONs for Stored Runs drill-down"
         required: false
         default: true
         type: boolean
+      keep_live_runs:
+        description: "Maximum number of live-* history folders to keep (stays well below Cloudflare 20,000-file cap)"
+        required: false
+        default: "30"
+        type: string
   # Uncomment to enable a polite daily refresh at 08:00 HKT (00:00 UTC):
   # schedule:
   #   - cron: "0 0 * * *"
 
 permissions:
-  contents: read
+  contents: write
   deployments: write
 
 concurrency:
@@ -38,13 +43,59 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Optionally collect fresh upstream snapshots and recompute local analogues
+      - name: Load accumulated history from snapshots branch (if it exists)
+        run: |
+          mkdir -p data/studio/runs
+          if git ls-remote --exit-code --heads origin snapshots >/dev/null 2>&1; then
+            git fetch --depth=1 origin snapshots
+            git worktree add .snapshots-branch FETCH_HEAD
+            if [ -d .snapshots-branch/runs ]; then
+              cp -r .snapshots-branch/runs/. data/studio/runs/
+            fi
+            git worktree remove --force .snapshots-branch
+            echo "Loaded existing history runs:"
+            ls -1 data/studio/runs/
+          else
+            echo "No snapshots branch yet — will create it on first fresh fetch."
+          fi
+
+      - name: Optionally collect fresh upstream snapshots and save dated run
         if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}
         env:
           PYTHONPATH: src
         run: |
           python3 -m wmcollect run
           python3 -m wmcollect products
+          KEEP="${{ inputs.keep_live_runs || '30' }}"
+          python3 -m wmcollect.studio.snapshot_archive \
+            --snapshots coverage/snapshots \
+            --runs-dir data/studio/runs \
+            --keep "$KEEP"
+
+      - name: Commit updated history to snapshots branch
+        if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin snapshots >/dev/null 2>&1; then
+            git worktree add .snapshots-out FETCH_HEAD
+          else
+            git worktree add --detach .snapshots-out
+            (cd .snapshots-out && git checkout --orphan snapshots && git rm -rf . >/dev/null 2>&1 || true)
+          fi
+          rm -rf .snapshots-out/runs
+          mkdir -p .snapshots-out/runs
+          cp -r data/studio/runs/live-* .snapshots-out/runs/
+          cd .snapshots-out
+          git add -A runs
+          if git diff --cached --quiet; then
+            echo "No snapshot history changes to commit."
+          else
+            git commit -m "Archive live snapshot fetch ($(TZ=Asia/Hong_Kong date '+%Y-%m-%d %H:%M HKT'))"
+            git push origin HEAD:refs/heads/snapshots
+          fi
+          cd ..
+          git worktree remove --force .snapshots-out
 
       - name: Export static WM Studio site
         env:
@@ -54,7 +105,7 @@ jobs:
           if [ "${{ inputs.include_run_bodies }}" = "false" ]; then
             FLAGS="--no-run-bodies"
           fi
-          python3 -m wmcollect export-static --out dist $FLAGS
+          python3 -m wmcollect export-static --out dist --work-dir data/studio $FLAGS
           ls -la dist
 
       - name: Verify unit tests before publishing
@@ -67,4 +118,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'wm-studio' }} --branch=main
+          command: pages deploy dist --project-name=wm-studio --branch=main

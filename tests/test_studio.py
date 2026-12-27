@@ -670,6 +670,34 @@ class StaticExportTests(unittest.TestCase):
             self.assertIn("Exported static WM Studio", buf.getvalue())
             self.assertTrue((out_dir / "api" / "dashboard.json").is_file())
 
+    def test_archive_snapshot_dir_and_prunes_old_runs(self):
+        from wmcollect.studio.snapshot_archive import archive_snapshot_dir
+
+        with tempfile.TemporaryDirectory(prefix="studio-archive-hist-") as tmp:
+            snaps = Path(tmp) / "snaps"
+            runs = Path(tmp) / "runs"
+            snaps.mkdir()
+            (snaps / "ListEarthquakes.json").write_text(
+                json.dumps({"worldmonitor_operation_id": "ListEarthquakes", "status": "fetched", "retrieved_at": "2026-12-27T05:00:00Z", "calls": []}),
+                encoding="utf-8",
+            )
+            # Existing non-live folder should never be pruned
+            (runs / "keep-me").mkdir(parents=True)
+            r1 = archive_snapshot_dir(snaps, runs, now=datetime(2026, 12, 25, 0, 0, tzinfo=timezone.utc), keep=2)
+            r2 = archive_snapshot_dir(snaps, runs, now=datetime(2026, 12, 26, 0, 0, tzinfo=timezone.utc), keep=2)
+            r3 = archive_snapshot_dir(snaps, runs, now=datetime(2026, 12, 27, 0, 0, tzinfo=timezone.utc), keep=2)
+            self.assertEqual(r1["run_id"], "live-20261225-0000")
+            self.assertEqual(r2["run_id"], "live-20261226-0000")
+            self.assertEqual(r3["run_id"], "live-20261227-0000")
+            self.assertEqual(r3["pruned"], ["live-20261225-0000"])
+            self.assertTrue((runs / "keep-me").is_dir())
+            self.assertFalse((runs / "live-20261225-0000").exists())
+            manifest = json.loads((runs / "live-20261227-0000" / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["origin"], "fetch")
+            self.assertEqual(manifest["status"], "complete")
+            self.assertEqual(manifest["completed"], 1)
+            self.assertIn("HKT", manifest["title"])
+
 
 if __name__ == "__main__":
     unittest.main()
