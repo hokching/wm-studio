@@ -6,6 +6,8 @@ window.WMMap = (function () {
     { key: "chokepoints", label: "Maritime Chokepoints", color: "#22d3ee", defaultOn: true },
     { key: "earthquakes", label: "Earthquakes (M4.5+)", color: "#ff8800", defaultOn: true },
     { key: "naturalEvents", label: "Natural Events / GDACS", color: "#ffaa00", defaultOn: true },
+    { key: "fires", label: "Wildfires / FIRMS", color: "#f97316", defaultOn: false },
+    { key: "airQuality", label: "Air Quality (OpenAQ)", color: "#c084fc", defaultOn: false },
     { key: "militaryFlights", label: "Military / ADS-B Flights", color: "#38bdf8", defaultOn: false },
     { key: "airports", label: "FAA Airport Delays", color: "#f59e0b", defaultOn: false },
     { key: "cables", label: "NAVAREA IV / Cables", color: "#3b82f6", defaultOn: false },
@@ -67,6 +69,11 @@ window.WMMap = (function () {
   function setLayer(key, on) {
     if (on) state.enabledLayers.add(key);
     else state.enabledLayers.delete(key);
+    syncDataToView();
+  }
+
+  function setLayers(keys) {
+    state.enabledLayers = new Set(keys);
     syncDataToView();
   }
 
@@ -146,6 +153,17 @@ window.WMMap = (function () {
           color = SEV_COLORS[item.severity] || "#ffaa00";
           radius = item.severity === "critical" ? 8 : 5;
           meta = `${item.category || "Event"} (${item.alert_level || ""}) · ${item.source} · ${item.date_hkt || item.date || ""}`;
+        } else if (def.key === "fires") {
+          color = SEV_COLORS[item.severity] || "#f97316";
+          radius = item.frp >= 50 ? 7.5 : 5;
+          title = item.title || "NASA FIRMS Thermal Detection";
+          meta = `FRP ${item.frp ?? "?"} MW · Conf: ${item.confidence || "?"} · ${item.satellite || "VIIRS"} · ${item.acq || ""}`;
+        } else if (def.key === "airQuality") {
+          color = "#c084fc";
+          radius = 5.5;
+          title = item.title || item.name || "OpenAQ Station";
+          meta = `${item.provider || "OpenAQ"} · ${item.time_hkt || ""}`;
+          detail = item.sensors ? `Sensors: ${item.sensors}` : "";
         } else if (def.key === "militaryFlights") {
           color = item.kind === "emergency" ? "#ff4444" : "#38bdf8";
           radius = item.kind === "emergency" ? 8 : 5.5;
@@ -564,6 +582,7 @@ window.WMMap = (function () {
     getLayerDefs,
     isLayerOn,
     setLayer,
+    setLayers,
     setRange,
     setTheme,
     setMode,

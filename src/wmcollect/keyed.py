@@ -383,7 +383,7 @@ def key_specs() -> dict[str, KeySpec]:
             lambda env: [_fred(env, "USPRIV", "fred_USPRIV"), _fred(env, "ECIALLCIV", "fred_ECIALLCIV")],
         ),
         _spec("GetCrudeInventories", (("EIA_API_KEY",),), EIA_SIGNUP, "EIA weekly crude stocks WCESTUS1, the series named in the map.", lambda env: [_eia(env, "petroleum/stoc/wstk", "WCESTUS1", "eia_wcestus1")]),
-        _spec("GetEnergyCapacity", (("EIA_API_KEY",),), EIA_SIGNUP, "EIA electricity operating-generator capacity, five rows. No plant is invented.", lambda env: [_eia(env, "electricity/operating-generator-capacity", None, "eia_capacity")]),
+        _spec("GetEnergyCapacity", (("EIA_API_KEY",),), EIA_SIGNUP, "EIA electricity operating-generator capacity, five rows. No plant is invented.", lambda env: [_eia(env, "electricity/operating-generator-capacity", None, "eia_capacity", frequency="monthly")]),
         _spec("GetEnergyPrices", (("EIA_API_KEY",),), EIA_SIGNUP, "EIA Brent spot RBRTE.", lambda env: [_eia(env, "petroleum/pri/spt", "RBRTE", "eia_rbrte", frequency="daily")]),
         _spec(
             "GetEuGasStorage",
@@ -469,7 +469,7 @@ def key_specs() -> dict[str, KeySpec]:
                 )
             ],
         ),
-        _spec("ListInternetDdosAttacks", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "attacks/layer3/top/locations", "radar_l3")]),
+        _spec("ListInternetDdosAttacks", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "attacks/layer3/top/locations/target", "radar_l3")]),
         _spec("ListInternetOutages", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations/outages", "radar_outages")]),
         _spec("ListInternetTrafficAnomalies", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations", "radar_annotations")]),
         _spec(
@@ -488,9 +488,13 @@ def key_specs() -> dict[str, KeySpec]:
                 _get(
                     "https://api.ember-energy.org/v1/electricity-generation/yearly",
                     "ember_generation",
-                    params={"entity_code": "USA", "start_date": "2023", "is_aggregate_series": "true"},
-                    headers={"Authorization": f"Bearer {env['EMBER_API_KEY']}"},
-                    note="Ember yearly generation for the US. Confirm the current path in Ember's docs if this returns 404.",
+                    params={
+                        "entity_code": "USA",
+                        "start_date": "2023",
+                        "is_aggregate_series": "true",
+                        "api_key": env["EMBER_API_KEY"],
+                    },
+                    note="Ember yearly generation for the US via documented api_key query parameter.",
                 )
             ],
         ),

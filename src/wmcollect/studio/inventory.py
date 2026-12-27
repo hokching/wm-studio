@@ -10,7 +10,15 @@ from wmcollect.studio.records import collector_note, product_note
 from wmcollect.studio.windows import HOST_WINDOWS, SPECIAL_WINDOWS
 
 
-def build_inventory(root: Path, plans: list) -> dict:
+def build_inventory(
+    root: Path,
+    plans: list,
+    *,
+    latest_records: dict[str, tuple[str, dict]] | None = None,
+    latest_collector_run_id: str = "",
+    latest_collector_at: str = "",
+    products_run_id: str = "",
+) -> dict:
     coverage = json.loads((root / "coverage" / "coverage.json").read_text(encoding="utf-8"))
     by_coverage = {row["operation_id"]: row for row in coverage.get("operations") or []}
     products: dict[str, dict] = {}
@@ -29,16 +37,31 @@ def build_inventory(root: Path, plans: list) -> dict:
         known = {plan.row.operation_id for plan in plans}
         extra_ids = sorted(operation_id for operation_id in summaries if operation_id and operation_id not in known)
 
-    operations = [_operation(plan, by_coverage.get(plan.row.operation_id, {}), products.get(plan.row.operation_id)) for plan in plans]
+    latest_map = latest_records or {}
+    operations = [
+        _operation(
+            plan,
+            by_coverage.get(plan.row.operation_id, {}),
+            products.get(plan.row.operation_id),
+            latest_map.get(plan.row.operation_id),
+            products_run_id=products_run_id,
+        )
+        for plan in plans
+    ]
     collector_count = sum(1 for item in operations if item["run_path"] == "collector")
     products_count = sum(1 for item in operations if item["run_path"] == "products")
+    live_counts: dict[str, int] = {}
+    for item in operations:
+        st = item["collector_status"]
+        live_counts[st] = live_counts.get(st, 0) + 1
     return {
         "count": len(operations),
         "collector_count": collector_count,
         "products_count": products_count,
         "worldmonitor_called": False,
-        "coverage_generated_at": coverage.get("generated_at") or "",
-        "coverage_counts": coverage.get("counts") or {},
+        "coverage_generated_at": latest_collector_at or coverage.get("generated_at") or "",
+        "coverage_counts": live_counts if latest_map else (coverage.get("counts") or {}),
+        "latest_collector_run_id": latest_collector_run_id,
         "products_generated_at": _one_time(products),
         "openapi_index_count": len(summaries),
         "openapi_ids_not_in_catalog": extra_ids,
@@ -46,7 +69,14 @@ def build_inventory(root: Path, plans: list) -> dict:
     }
 
 
-def _operation(plan, coverage: dict, product: dict | None) -> dict:
+def _operation(
+    plan,
+    coverage: dict,
+    product: dict | None,
+    latest: tuple[str, dict] | None = None,
+    *,
+    products_run_id: str = "",
+) -> dict:
     row = plan.row
     run_path = "products" if plan.disposition == "not_implementable" else "collector"
     hosts = []
@@ -64,14 +94,40 @@ def _operation(plan, coverage: dict, product: dict | None) -> dict:
     products_status = ""
     if product is not None:
         products_status = product.get("report_status") or ""
-    collector_status = coverage.get("status") or plan.disposition
-    if run_path == "products":
-        status_note = product_note(products_status) if products_status else collector_note("not_implementable")
+
+    latest_run_id = ""
+    latest_rec: dict | None = None
+    if latest is not None:
+        latest_run_id, latest_rec = latest
+
+    if run_path == "collector" and latest_rec is not None:
+        collector_status = str(latest_rec.get("status") or coverage.get("status") or plan.disposition)
+        status_note = str(latest_rec.get("status_note") or collector_note(collector_status))
+        if collector_status in {"fetched", "fetch_failed"}:
+            missing = []
+        else:
+            missing = list(latest_rec.get("missing_keys") or plan.missing_keys)
+        detail = str(latest_rec.get("detail") or coverage.get("detail") or plan.detail or "")
+        error = str(latest_rec.get("error") or "")
+        last_retrieved_at = str(latest_rec.get("retrieved_at") or coverage.get("retrieved_at") or "")
+        http_vals = [str(s) for s in (latest_rec.get("http_statuses") or []) if s is not None]
+        last_http_status = " ".join(http_vals)
     else:
-        status_note = collector_note(collector_status)
-    missing = list(plan.missing_keys)
-    if not missing and coverage.get("env_vars"):
-        missing = str(coverage.get("env_vars")).split()
+        collector_status = coverage.get("status") or plan.disposition
+        if run_path == "products":
+            status_note = product_note(products_status) if products_status else collector_note("not_implementable")
+            if product is not None and products_run_id:
+                latest_run_id = products_run_id
+        else:
+            status_note = collector_note(collector_status)
+        missing = list(plan.missing_keys)
+        if not missing and coverage.get("env_vars"):
+            missing = str(coverage.get("env_vars")).split()
+        detail = coverage.get("detail") or plan.detail or ""
+        error = coverage.get("error") or ""
+        last_retrieved_at = (product or {}).get("generated_at") if run_path == "products" else (coverage.get("retrieved_at") or "")
+        last_http_status = coverage.get("http_status") or ""
+
     return {
         "operation_id": row.operation_id,
         "service": row.service,
@@ -90,11 +146,13 @@ def _operation(plan, coverage: dict, product: dict | None) -> dict:
         "status_note": status_note,
         "missing_keys": missing,
         "signup_url": plan.signup_url or coverage.get("signup_url") or "",
-        "detail": coverage.get("detail") or plan.detail or "",
-        "error": coverage.get("error") or "",
+        "detail": detail,
+        "error": error,
         "content_kind": coverage.get("content_kind") or "",
-        "last_retrieved_at": (product or {}).get("generated_at") if run_path == "products" else (coverage.get("retrieved_at") or ""),
-        "last_http_status": coverage.get("http_status") or "",
+        "last_retrieved_at": last_retrieved_at,
+        "last_http_status": last_http_status,
+        "latest_run_id": latest_run_id,
+        "has_stored_data": bool(latest_run_id),
         "hosts": hosts,
         "window_hosts": window_hosts,
     }

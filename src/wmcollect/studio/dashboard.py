@@ -1418,6 +1418,497 @@ def _load_run_documents(studio, run_id: str) -> dict[str, dict]:
     return docs
 
 
+def _safe_float(value) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        num = float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+    return num if num == num else None
+
+
+def _extract_air_quality(aq_doc: dict | None, alerts_doc: dict | None) -> list[dict]:
+    """Extract geolocated OpenAQ v3 monitoring stations."""
+    items: list[dict] = []
+    sample, _ = _call_sample(aq_doc, "openaq_locations")
+    results = _unwrap_list(sample.get("results") if isinstance(sample, dict) else sample)
+    for row in results[:80]:
+        if not isinstance(row, dict):
+            continue
+        coords = row.get("coordinates") or {}
+        lat = _safe_float(coords.get("latitude"))
+        lon = _safe_float(coords.get("longitude"))
+        if lat is None or lon is None:
+            continue
+        country = row.get("country") or {}
+        country_name = country.get("name") or country.get("code") or ""
+        provider = (row.get("provider") or {}).get("name") or "OpenAQ"
+        sensors = [str(s.get("name") or "") for s in _unwrap_list(row.get("sensors"))[:4] if isinstance(s, dict)]
+        items.append({
+            "id": str(row.get("id") or ""),
+            "title": f"{row.get('name') or 'Station'} ({country_name})" if country_name else str(row.get("name") or "Station"),
+            "name": str(row.get("name") or "Station"),
+            "country": str(country_name),
+            "provider": str(provider),
+            "sensors": ", ".join(s for s in sensors if s),
+            "lat": round(lat, 4),
+            "lon": round(lon, 4),
+            "severity": "elevated" if any("pm25" in s.lower() for s in sensors) else "normal",
+            "source": "OpenAQ v3",
+            "time_hkt": format_hkt((aq_doc or {}).get("retrieved_at")),
+        })
+    return items
+
+
+def _extract_fires(firms_doc: dict | None, thermal_doc: dict | None) -> list[dict]:
+    """Extract NASA FIRMS thermal/wildfire detections from CSV snapshots."""
+    items: list[dict] = []
+    seen: set[tuple[float, float, str]] = set()
+    for doc in (firms_doc, thermal_doc):
+        if not doc:
+            continue
+        for call in doc.get("calls") or []:
+            if not call.get("ok"):
+                continue
+            sample = call.get("sample")
+            lines: list[str] = []
+            if isinstance(sample, str):
+                lines = [ln.strip() for ln in sample.splitlines() if ln.strip()]
+            elif isinstance(sample, dict) and isinstance(sample.get("lines"), list):
+                lines = [str(ln).strip() for ln in sample["lines"] if str(ln).strip()]
+            if len(lines) < 2 or "latitude" not in lines[0].lower():
+                continue
+            headers = [h.strip().lower() for h in lines[0].split(",")]
+            for ln in lines[1:120]:
+                parts = [p.strip() for p in ln.split(",")]
+                if len(parts) < len(headers):
+                    continue
+                row = dict(zip(headers, parts))
+                lat = _safe_float(row.get("latitude"))
+                lon = _safe_float(row.get("longitude"))
+                if lat is None or lon is None:
+                    continue
+                acq = f"{row.get('acq_date', '')} {row.get('acq_time', '')}".strip()
+                key = (round(lat, 3), round(lon, 3), acq)
+                if key in seen:
+                    continue
+                seen.add(key)
+                frp = _safe_float(row.get("frp")) or 0.0
+                conf = str(row.get("confidence") or "")
+                sev = "critical" if frp >= 50 or conf.lower() in {"h", "high"} else "high" if frp >= 15 else "elevated"
+                items.append({
+                    "title": f"Thermal hotspot ({row.get('instrument') or 'VIIRS'}, FRP {frp:.1f} MW)",
+                    "lat": round(lat, 4),
+                    "lon": round(lon, 4),
+                    "frp": round(frp, 1),
+                    "confidence": conf,
+                    "satellite": str(row.get("satellite") or ""),
+                    "acq": acq,
+                    "severity": sev,
+                    "source": "NASA FIRMS",
+                    "time_hkt": format_hkt(doc.get("retrieved_at")),
+                })
+    return items
+
+
+def _extract_radar_outages(outages_doc: dict | None, anomalies_doc: dict | None) -> list[dict]:
+    """Extract Cloudflare Radar outage and traffic-anomaly annotations."""
+    items: list[dict] = []
+    seen: set[str] = set()
+    for doc, kind in ((outages_doc, "OUTAGE"), (anomalies_doc, "ANOMALY")):
+        if not doc:
+            continue
+        sample, _ = _call_sample(doc)
+        if not isinstance(sample, dict):
+            continue
+        res = sample.get("result") or {}
+        anns = _unwrap_list(res.get("annotations") if isinstance(res, dict) else [])
+        for ann in anns[:30]:
+            if not isinstance(ann, dict):
+                continue
+            aid = str(ann.get("id") or "")
+            if aid and aid in seen:
+                continue
+            if aid:
+                seen.add(aid)
+            entities = [str(e.get("entityName") or e.get("entityValue") or "") for e in _unwrap_list(ann.get("entities")) if isinstance(e, dict)]
+            asns = [f"AS{a}" for a in _unwrap_list(ann.get("asns"))[:4]]
+            items.append({
+                "id": aid,
+                "kind": kind,
+                "description": str(ann.get("description") or "")[:240],
+                "entities": ", ".join(e for e in entities if e)[:100] or ", ".join(asns),
+                "start_hkt": format_hkt(ann.get("startDate")),
+                "end_hkt": format_hkt(ann.get("endDate")),
+                "source": "Cloudflare Radar",
+            })
+    return items
+
+
+def _extract_keyed_markets(snapshots: dict[str, dict]) -> dict:
+    """Extract CoinGecko token tables and Finnhub equity/index/sector quotes."""
+    coingecko: list[dict] = []
+    seen_cg: set[str] = set()
+    cg_sources = (
+        ("ListCryptoQuotes", "coingecko_majors", "Major"),
+        ("ListStablecoinMarkets", "coingecko_stable", "Stablecoin"),
+        ("ListDefiTokens", "coingecko_defi", "DeFi"),
+        ("ListAiTokens", "coingecko_ai", "AI"),
+        ("ListOtherTokens", None, "Alt"),
+    )
+    for op_id, label, category in cg_sources:
+        doc = snapshots.get(op_id)
+        if not doc:
+            continue
+        sample, _ = _call_sample(doc, label)
+        for row in _unwrap_list(sample)[:10]:
+            if not isinstance(row, dict) or not row.get("symbol"):
+                continue
+            sym = str(row.get("symbol") or "").upper()
+            if sym in seen_cg:
+                continue
+            seen_cg.add(sym)
+            coingecko.append({
+                "symbol": sym,
+                "name": str(row.get("name") or sym),
+                "category": category,
+                "price": _safe_float(row.get("current_price")),
+                "change_24h": _safe_float(row.get("price_change_percentage_24h")),
+                "market_cap": _safe_float(row.get("market_cap")),
+                "volume_24h": _safe_float(row.get("total_volume")),
+                "source": "CoinGecko",
+            })
+
+    equities: list[dict] = []
+    eq_sources = (
+        ("ListMarketQuotes", "Equity"),
+        ("GetSectorSummary", "Sector ETF"),
+        ("GetCountryStockIndex", "Index ETF"),
+    )
+    for op_id, kind in eq_sources:
+        doc = snapshots.get(op_id)
+        if not doc:
+            continue
+        for call in doc.get("calls") or []:
+            if not call.get("ok"):
+                continue
+            s = call.get("sample")
+            if not isinstance(s, dict) or s.get("c") is None:
+                continue
+            lbl = str(call.get("label") or op_id)
+            sym = lbl.split("_")[-1].upper() if "_" in lbl else lbl.upper()
+            equities.append({
+                "symbol": sym,
+                "kind": kind,
+                "price": _safe_float(s.get("c")),
+                "change": _safe_float(s.get("d")),
+                "change_pct": _safe_float(s.get("dp")),
+                "high": _safe_float(s.get("h")),
+                "low": _safe_float(s.get("l")),
+                "source": "Finnhub",
+            })
+    return {"coingecko": coingecko[:30], "equities": equities[:20]}
+
+
+def _extract_keyed_macro_energy(snapshots: dict[str, dict]) -> dict:
+    """Extract FRED/BLS series, EIA energy prices & storage, US Customs revenue, and Mauna Loa CO2."""
+    fred: list[dict] = []
+    seen_fred: set[str] = set()
+    fred_labels = {
+        "fred_GDP": ("US Real/Nominal GDP", "USD Bn"),
+        "fred_UNRATE": ("US Unemployment Rate", "%"),
+        "fred_CPIAUCSL": ("US CPI-U (All Urban)", "Index"),
+        "fred_USPRIV": ("US Total Private Payrolls", "Thousands"),
+        "fred_ECIALLCIV": ("US Employment Cost Index", "Index"),
+    }
+    for op_id in ("GetFredSeries", "GetFredSeriesBatch", "GetUsCpiMonthly", "GetBlsSeries"):
+        doc = snapshots.get(op_id)
+        if not doc:
+            continue
+        for call in doc.get("calls") or []:
+            if not call.get("ok"):
+                continue
+            lbl = str(call.get("label") or "")
+            if lbl in seen_fred:
+                continue
+            s = call.get("sample")
+            if not isinstance(s, dict):
+                continue
+            obs = _unwrap_list(s.get("observations"))
+            if not obs or not isinstance(obs[0], dict):
+                continue
+            seen_fred.add(lbl)
+            name, unit = fred_labels.get(lbl, (lbl.replace("fred_", ""), ""))
+            fred.append({
+                "series": lbl.replace("fred_", ""),
+                "name": name,
+                "date": str(obs[0].get("date") or ""),
+                "value": str(obs[0].get("value") or ""),
+                "unit": unit,
+                "source": "FRED",
+            })
+
+    energy: list[dict] = []
+    for op_id, fallback_label in (
+        ("GetEnergyPrices", "Brent Crude Spot"),
+        ("GetCrudeInventories", "US Crude Stocks (ex-SPR)"),
+        ("GetNatGasStorage", "US Lower-48 NatGas Storage"),
+    ):
+        doc = snapshots.get(op_id)
+        if not doc:
+            continue
+        sample, _ = _call_sample(doc)
+        if not isinstance(sample, dict):
+            continue
+        rows = _unwrap_list((sample.get("response") or {}).get("data"))
+        if not rows or not isinstance(rows[0], dict):
+            continue
+        first = rows[0]
+        energy.append({
+            "series": str(first.get("series") or op_id),
+            "label": str(first.get("series-description") or fallback_label),
+            "period": str(first.get("period") or ""),
+            "value": str(first.get("value") or ""),
+            "units": str(first.get("units") or ""),
+            "source": "EIA v2",
+        })
+    agsi_doc = snapshots.get("GetEuGasStorage")
+    if agsi_doc:
+        s, _ = _call_sample(agsi_doc)
+        if isinstance(s, dict):
+            rows = _unwrap_list(s.get("data"))
+            if rows and isinstance(rows[0], dict):
+                energy.append({
+                    "series": "AGSI_EU",
+                    "label": "EU Underground Gas Storage",
+                    "period": str(rows[0].get("gasDayStart") or s.get("gas_day") or ""),
+                    "value": str(rows[0].get("full") or rows[0].get("gasInStorage") or ""),
+                    "units": "% full" if rows[0].get("full") else "TWh",
+                    "source": "GIE AGSI+",
+                })
+
+    customs = None
+    cust_doc = snapshots.get("GetCustomsRevenue")
+    if cust_doc:
+        s, _ = _call_sample(cust_doc)
+        rows = _unwrap_list(s.get("data") if isinstance(s, dict) else None)
+        if rows and isinstance(rows[0], dict):
+            r0 = rows[0]
+            customs = {
+                "date": str(r0.get("record_date") or ""),
+                "label": str(r0.get("classification_desc") or "US Customs Duties"),
+                "month_usd": _safe_float(r0.get("current_month_rcpt_outly_amt")),
+                "fytd_usd": _safe_float(r0.get("current_fytd_rcpt_outly_amt")),
+                "prior_fytd_usd": _safe_float(r0.get("prior_fytd_rcpt_outly_amt")),
+                "source": "US Treasury MTS",
+            }
+
+    co2 = None
+    co2_doc = snapshots.get("GetCo2Monitoring")
+    if co2_doc:
+        s, _ = _call_sample(co2_doc)
+        lines = s.get("lines") if isinstance(s, dict) else (s.splitlines() if isinstance(s, str) else [])
+        data_lines = [str(ln).strip() for ln in (lines or []) if str(ln).strip() and not str(ln).lstrip().startswith("#") and not str(ln).lower().startswith("year")]
+        if data_lines:
+            parts = [p.strip() for p in data_lines[-1].split(",")]
+            if len(parts) >= 4:
+                co2 = {
+                    "date": f"{parts[0]}-{parts[1].zfill(2)}",
+                    "ppm": _safe_float(parts[3]),
+                    "source": "NOAA GML Mauna Loa",
+                }
+    return {"fred": fred, "energy": energy, "customs": customs, "co2": co2}
+
+
+def _extract_trade_and_sanctions(snapshots: dict[str, dict]) -> dict:
+    """Extract WTO tariff indicators, UN Comtrade / WITS bilateral tariffs, and Trade.gov CSL sanctions."""
+    wto: list[dict] = []
+    seen_wto: set[str] = set()
+    for op_id in ("GetTariffTrends", "GetTradeFlows", "GetTradeBarriers", "GetTradeRestrictions"):
+        doc = snapshots.get(op_id)
+        if not doc:
+            continue
+        s, _ = _call_sample(doc)
+        for row in _unwrap_list(s)[:8]:
+            if not isinstance(row, dict) or not row.get("code"):
+                continue
+            code = str(row["code"])
+            if code in seen_wto:
+                continue
+            seen_wto.add(code)
+            wto.append({
+                "code": code,
+                "name": str(row.get("name") or code),
+                "category": str(row.get("categoryLabel") or row.get("categoryCode") or ""),
+                "years": f"{row.get('startYear', '')}–{row.get('endYear', '')}".strip("–"),
+                "unit": str(row.get("unitLabel") or ""),
+                "source": "WTO API",
+            })
+
+    flows: list[dict] = []
+    com_doc = snapshots.get("ListComtradeFlows")
+    if com_doc:
+        s, _ = _call_sample(com_doc)
+        for row in _unwrap_list(s.get("data") if isinstance(s, dict) else None)[:6]:
+            if not isinstance(row, dict):
+                continue
+            flows.append({
+                "label": f"UN Comtrade {row.get('period') or ''} (Reporter {row.get('reporterCode')}, Flow {row.get('flowCode')})",
+                "value": _safe_float(row.get("primaryValue") or row.get("cifvalue") or row.get("fobvalue")),
+                "unit": "USD",
+                "source": "UN Comtrade Plus",
+            })
+    wits_doc = snapshots.get("GetBilateralTariff")
+    if wits_doc:
+        s, _ = _call_sample(wits_doc)
+        if isinstance(s, dict):
+            dsets = _unwrap_list(s.get("dataSets"))
+            if dsets and isinstance(dsets[0], dict):
+                series = dsets[0].get("series") or {}
+                if isinstance(series, dict):
+                    for skey, sbody in list(series.items())[:3]:
+                        obs = (sbody or {}).get("observations") or {}
+                        for okey, oval in list(obs.items())[:1]:
+                            if isinstance(oval, list) and oval:
+                                flows.append({
+                                    "label": f"WITS TRAINS Bilateral Tariff ({skey})",
+                                    "value": _safe_float(oval[0]),
+                                    "unit": "%",
+                                    "source": "World Bank WITS",
+                                })
+
+    sanctions = None
+    csl_doc = snapshots.get("LookupSanctionEntity")
+    if csl_doc:
+        s, _ = _call_sample(csl_doc)
+        if isinstance(s, dict) and s.get("total") is not None:
+            sanctions = {
+                "total": int(s.get("total") or 0),
+                "sources": [
+                    {"name": str(x.get("value") or ""), "count": int(x.get("count") or 0)}
+                    for x in _unwrap_list(s.get("sources"))[:8]
+                    if isinstance(x, dict)
+                ],
+                "source": "Trade.gov CSL",
+            }
+    return {"wto": wto[:15], "flows": flows[:10], "sanctions": sanctions}
+
+
+def _extract_tech_and_webcams(snapshots: dict[str, dict]) -> dict:
+    """Extract GitHub trending repos, WHO outbreak headlines, and Windy live webcams."""
+    repos: list[dict] = []
+    gh_doc = snapshots.get("ListTrendingRepos")
+    if gh_doc:
+        s, _ = _call_sample(gh_doc)
+        for item in _unwrap_list(s.get("items") if isinstance(s, dict) else None)[:12]:
+            if not isinstance(item, dict):
+                continue
+            repos.append({
+                "name": str(item.get("full_name") or item.get("name") or ""),
+                "description": str(item.get("description") or "")[:160],
+                "stars": int(item.get("stargazers_count") or 0),
+                "language": str(item.get("language") or ""),
+                "url": str(item.get("html_url") or ""),
+                "source": "GitHub",
+            })
+
+    who_items: list[dict] = []
+    who_doc = snapshots.get("ListDiseaseOutbreaks")
+    if who_doc:
+        s, _ = _call_sample(who_doc, "who_news_rss")
+        raw = "\n".join(s.get("lines") or []) if isinstance(s, dict) and isinstance(s.get("lines"), list) else (s if isinstance(s, str) else "")
+        if raw:
+            who_items = _parse_rss_or_atom(raw, "WHO News", "health", limit=12)
+
+    webcams: list[dict] = []
+    wc_doc = snapshots.get("ListWebcams")
+    if wc_doc:
+        s, _ = _call_sample(wc_doc)
+        for wc in _unwrap_list(s.get("webcams") if isinstance(s, dict) else None)[:12]:
+            if not isinstance(wc, dict):
+                continue
+            webcams.append({
+                "id": str(wc.get("webcamId") or ""),
+                "title": str(wc.get("title") or "Webcam"),
+                "views": int(wc.get("viewCount") or 0),
+                "status": str(wc.get("status") or ""),
+                "updated_hkt": format_hkt(wc.get("lastUpdatedOn")),
+                "source": "Windy Webcams",
+            })
+    return {"repos": repos, "who": who_items, "webcams": webcams}
+
+
+def _summarize_doc_preview(doc: dict) -> str:
+    """Short human-readable summary of what a stored snapshot or analogue contains."""
+    if doc.get("local_analogue") is True:
+        return str(doc.get("summary") or doc.get("report_status") or "")[:120]
+    calls = doc.get("calls") or []
+    ok_calls = [c for c in calls if c.get("ok")]
+    if ok_calls:
+        c0 = ok_calls[0]
+        sample = c0.get("sample")
+        if isinstance(sample, list):
+            return f"{len(sample)} items ({c0.get('label')})"
+        if isinstance(sample, dict):
+            for k in ("results", "items", "data", "features", "observations", "webcams", "annotations"):
+                if isinstance(sample.get(k), list):
+                    return f"{len(sample[k])} {k} ({c0.get('label')})"
+            if sample.get("title"):
+                return str(sample["title"])[:100]
+            return f"{c0.get('bytes', 0):,}B JSON ({c0.get('label')})"
+        if isinstance(sample, str):
+            return f"{len(sample):,} chars ({c0.get('label')})"
+        return f"HTTP {c0.get('status')} ({c0.get('label')})"
+    if calls:
+        errs = [f"HTTP {c.get('status') or 'err'}: {c.get('error') or ''}" for c in calls[:2]]
+        return "; ".join(errs)[:120]
+    return str(doc.get("detail") or doc.get("status") or "")[:120]
+
+
+def _extract_collected_ops_index(
+    snapshots: dict[str, dict],
+    products: dict[str, dict],
+    active_run_id: str | None,
+    products_run_id: str | None,
+    plans: list,
+) -> list[dict]:
+    """Return a searchable index of EVERY stored operation (collector + analogue) with 1-click drill-down."""
+    by_id = {p.row.operation_id: p for p in plans}
+    rows: list[dict] = []
+    for op_id, doc in sorted(snapshots.items()):
+        if doc.get("local_analogue") is True:
+            continue
+        plan = by_id.get(op_id)
+        calls = doc.get("calls") or []
+        http_codes = sorted({int(c["status"]) for c in calls if isinstance(c.get("status"), int)})
+        rows.append({
+            "operation_id": op_id,
+            "service": plan.row.service if plan else "",
+            "run_path": "collector",
+            "run_id": active_run_id or "",
+            "status": str(doc.get("status") or "unknown"),
+            "source": str(doc.get("source_name") or (plan.row.alternative_name if plan else "")),
+            "retrieved_hkt": format_hkt(doc.get("retrieved_at")),
+            "http": ", ".join(str(c) for c in http_codes),
+            "preview": _summarize_doc_preview(doc),
+        })
+    for op_id, doc in sorted(products.items()):
+        plan = by_id.get(op_id)
+        rows.append({
+            "operation_id": op_id,
+            "service": plan.row.service if plan else "",
+            "run_path": "products",
+            "run_id": products_run_id or "",
+            "status": str(doc.get("report_status") or "implemented"),
+            "source": "Local analogue",
+            "retrieved_hkt": format_hkt(doc.get("generated_at")),
+            "http": "local",
+            "preview": _summarize_doc_preview(doc),
+        })
+    return rows
+
+
 def _pick_default_runs(runs: list[dict]) -> tuple[str | None, str | None]:
     """Pick the best collector snapshot run and best local-products run."""
     collector_run = None
@@ -1488,8 +1979,11 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     airports = _extract_airports(snapshots.get("ListAirportDelays"))
     nav_warnings = _extract_navarea_warnings(snapshots.get("GetCableHealth"))
     satellites = _extract_satellites(snapshots.get("ListSatellites"))
+    air_quality = _extract_air_quality(snapshots.get("ListAirQualityData"), snapshots.get("ListAirQualityAlerts"))
+    fires = _extract_fires(snapshots.get("ListFireDetections"), snapshots.get("ListThermalEscalations"))
     cisa_kev, cyber_meta = _extract_cisa_kev(snapshots.get("ListCyberThreats"))
     services = _extract_service_statuses(snapshots.get("ListServiceStatuses"))
+    radar_outages = _extract_radar_outages(snapshots.get("ListInternetOutages"), snapshots.get("ListInternetTrafficAnomalies"))
     predictions = _extract_prediction_markets(snapshots.get("ListPredictionMarkets"))
     markets = _extract_markets(
         snapshots.get("ListCryptoQuotes"),
@@ -1500,16 +1994,39 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
         snapshots.get("GetBisPolicyRates"),
         snapshots.get("GetBisExchangeRates"),
     )
+    keyed_markets = _extract_keyed_markets(snapshots)
+    markets["coingecko"] = keyed_markets["coingecko"]
+    markets["equities"] = keyed_markets["equities"]
     macro = _extract_macro_food_prices(
         snapshots.get("GetFaoFoodPriceIndex"),
         snapshots.get("ListBigMacPrices"),
         snapshots.get("GetDisplacementSummary"),
     )
+    keyed_macro = _extract_keyed_macro_energy(snapshots)
+    macro["fred"] = keyed_macro["fred"]
+    macro["energy"] = keyed_macro["energy"]
+    macro["customs"] = keyed_macro["customs"]
+    macro["co2"] = keyed_macro["co2"]
+    trade = _extract_trade_and_sanctions(snapshots)
+    tech_webcams = _extract_tech_and_webcams(snapshots)
     gps_jamming = _extract_gps_jamming(snapshots.get("ListGpsInterference"))
     climate_era5 = _extract_climate_era5(snapshots.get("ListClimateAnomalies"))
     news = _extract_news(snapshots)
+    if tech_webcams["who"]:
+        news = news + tech_webcams["who"]
     china_intel = _extract_china_intel(products)
     ai_analogues = _extract_ai_and_analogues(products)
+    collected_ops = _extract_collected_ops_index(snapshots, products, active_run_id, default_products, studio.plans)
+
+    # Accurate remaining needs_key count relative to the active run's stored snapshots
+    remaining_needs_key = sum(
+        1
+        for p in studio.plans
+        if p.disposition == "needs_key" and (
+            p.row.operation_id not in snapshots
+            or str((snapshots.get(p.row.operation_id) or {}).get("status") or "") == "implemented_needs_key"
+        )
+    )
 
     # Transparent local posture indicator (explicitly labeled as local snapshot composite, NOT official DEFCON)
     lvl4_count = sum(1 for a in advisories if a["level"] >= 4)
@@ -1576,14 +2093,14 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
                 "gdacs_red": gdacs_red,
                 "degraded_services": degraded_svcs,
                 "cisa_kev_parsed": len(cisa_kev),
-                "total_signals": lvl4_count + len(earthquakes) + len(natural_events) + len(chokepoints),
+                "total_signals": lvl4_count + len(earthquakes) + len(natural_events) + len(chokepoints) + len(air_quality) + len(fires),
             },
         },
         "coverage": {
             "total_operations": len(studio.plans),
             "collector_counts": collector_counts,
             "fetched": collector_counts.get("fetched", 0),
-            "needs_key": sum(1 for p in studio.plans if p.disposition == "needs_key"),
+            "needs_key": remaining_needs_key,
             "fetch_failed": collector_counts.get("fetch_failed", 0),
             "blocked": sum(1 for p in studio.plans if p.disposition == "blocked_by_terms"),
             "analogues": ai_analogues["total_analogues"],
@@ -1593,6 +2110,8 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
             "chokepoints": chokepoints,
             "earthquakes": earthquakes,
             "naturalEvents": natural_events,
+            "fires": fires,
+            "airQuality": air_quality,
             "militaryFlights": military_flights,
             "airports": [a for a in airports if a["lat"] is not None and a["lon"] is not None],
             "cables": nav_warnings,
@@ -1606,13 +2125,17 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
             "chokepoints": chokepoints,
             "earthquakes": earthquakes,
             "naturalEvents": natural_events,
+            "fires": fires,
+            "airQuality": air_quality,
             "markets": markets,
             "macro": macro,
+            "trade": trade,
             "predictions": predictions,
             "cyber": {
                 "kev": cisa_kev,
                 "meta": cyber_meta,
                 "services": services,
+                "radar_outages": radar_outages,
             },
             "aviation": {
                 "airports": airports,
@@ -1620,10 +2143,15 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
                 "satellites": satellites,
                 "gps_jamming": gps_jamming,
             },
+            "tech": {
+                "repos": tech_webcams["repos"],
+                "webcams": tech_webcams["webcams"],
+            },
             "radiation": radiation,
             "climate": climate_era5,
             "china": china_intel,
             "ai": ai_analogues,
             "infrastructure": infra_catalog,
+            "collected_ops": collected_ops,
         },
     }

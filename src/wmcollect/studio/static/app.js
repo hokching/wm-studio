@@ -17,6 +17,7 @@ const state = {
   archive: null,
   openRun: null,
   openOp: null,
+  prevView: "runs",
   docs: null,
   doc: null,
   error: "",
@@ -235,6 +236,10 @@ document.body.addEventListener("click", (event) => {
   }
   if (name === "back-ops") {
     state.openOp = null;
+    if (!state.openRun && state.prevView && state.prevView !== "runs") {
+      state.view = state.prevView;
+      syncTabs();
+    }
     render();
   }
   if (name === "open-doc") openDoc(action.dataset.id);
@@ -285,6 +290,10 @@ document.body.addEventListener("input", (event) => {
     window.WMDashboard.getUi().layerSearch = event.target.value;
     window.WMDashboard.renderLayerDrawerRows();
   }
+  if (event.target.id === "wm-ops-explorer-q") {
+    window.WMDashboard.getUi().opsExplorerQuery = event.target.value;
+    window.WMDashboard.renderOpsExplorerRows();
+  }
   if (event.target.id === "global-search-input") {
     paintGlobalSearch(event.target.value);
   }
@@ -331,6 +340,12 @@ function handleSearchPick(idx) {
   closeSearchModal();
   if (!item) return;
   if (item.opId) {
+    const matched = state.ops.find((o) => o.operation_id === item.opId);
+    const runId = item.runId || (matched && matched.latest_run_id) || "";
+    if (runId) {
+      openOperation(runId, item.opId);
+      return;
+    }
     state.view = "operations";
     state.q = item.opId;
     syncTabs();
@@ -522,7 +537,7 @@ function renderOperations() {
     ${staticNotice}
     <section class="panel">
       <h2>Snapshot studio — Collector &amp; Local Analogues</h2>
-      <p>Select any number, including one or all. <strong>${state.meta.collector_count}</strong> operations use the collector fetch path. <strong>${state.meta.products_count}</strong> use the local products module. Coverage was generated ${esc(state.meta.coverage_generated_at)}. Analogues were generated ${esc(state.meta.products_generated_at)}. WorldMonitor itself is never called.</p>
+      <p>Select any number, including one or all. <strong>${state.meta.collector_count}</strong> operations use the collector fetch path. <strong>${state.meta.products_count}</strong> use the local products module. Latest collector snapshot: ${esc(state.meta.latest_collector_run_id || "repo")} (${esc(state.meta.coverage_generated_at)}). Analogues: ${esc(state.meta.products_generated_at)}. WorldMonitor itself is never called.</p>
       <div class="filters">
         <label>Search<input id="q" type="search" value="${esc(state.q)}" placeholder="Operation, source, or key"></label>
         <label>Path<select id="path">
@@ -604,6 +619,10 @@ function card(op) {
   const keys = (op.missing_keys || []).length ? `<span class="badge warn">Needs ${(op.missing_keys || []).join(", ")}</span>` : "";
   const windows = (op.window_hosts || []).map((item) => `<span class="badge warn">${esc(item.source)} window</span>`).join("");
   const when = op.last_retrieved_at ? `<span class="badge">${esc(op.last_retrieved_at)}</span>` : "";
+  const http = op.last_http_status ? `<span class="badge">HTTP ${esc(op.last_http_status)}</span>` : "";
+  const viewBtn = op.latest_run_id
+    ? `<button type="button" class="quiet" data-action="open-op" data-run="${esc(op.latest_run_id)}" data-op="${esc(op.operation_id)}">View stored data</button>`
+    : "";
   return `<article class="card">
     <input type="checkbox" data-op="${esc(op.operation_id)}" ${checked} aria-label="Select ${esc(op.operation_id)}">
     <div>
@@ -612,9 +631,11 @@ function card(op) {
       <div class="badges">
         <span class="badge path-${esc(op.run_path)}">${pathLabel}</span>
         <span class="badge ${badgeClass(status)}">${esc(status)}</span>
+        ${http}
         ${when}
         ${keys}
         ${windows}
+        ${viewBtn}
       </div>
       <p>${esc(op.status_note)}</p>
       ${op.detail ? `<p>${esc(op.detail)}</p>` : ""}
@@ -809,8 +830,13 @@ function operationView(record) {
     ? http.join(", ")
     : (kind === "products" ? "No HTTP status. The products module computed this locally." : "No HTTP response was stored.");
   const time = record.retrieved_at || "No time was stored.";
+  const backLabel = !state.openRun && state.prevView === "dashboard"
+    ? "Back to Monitor"
+    : !state.openRun && state.prevView === "operations"
+      ? "Back to Operations"
+      : "Back to the run";
   return `
-    <button type="button" class="quiet" data-action="back-ops">Back to the run</button>
+    <button type="button" class="quiet" data-action="back-ops">${backLabel}</button>
     <article class="banner ${kind}">
       <strong>${title}</strong>
       Status: ${esc(record.status)}. ${esc(record.status_note)}
@@ -858,6 +884,7 @@ async function openRun(id) {
 async function openOperation(runId, operationId) {
   try {
     const record = await api(`/api/runs/${encodeURIComponent(runId)}/operations/${encodeURIComponent(operationId)}`);
+    if (state.view !== "runs") state.prevView = state.view;
     state.openOp = record;
     state.view = "runs";
     syncTabs();

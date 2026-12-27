@@ -698,6 +698,72 @@ class StaticExportTests(unittest.TestCase):
             self.assertEqual(manifest["completed"], 1)
             self.assertIn("HKT", manifest["title"])
 
+    def test_inventory_and_dashboard_expose_latest_keyed_run(self):
+        from wmcollect.keyed import key_specs
+        from wmcollect.studio.archive import Studio
+        from wmcollect.studio.dashboard import build_dashboard
+        from wmcollect.studio.snapshot_archive import archive_snapshot_dir
+
+        with tempfile.TemporaryDirectory(prefix="studio-live-overlay-") as tmp:
+            work_dir = Path(tmp) / "work"
+            snaps = Path(tmp) / "snaps"
+            snaps.mkdir()
+            (snaps / "ListFireDetections.json").write_text(
+                json.dumps({
+                    "worldmonitor_operation_id": "ListFireDetections",
+                    "source_name": "NASA FIRMS",
+                    "status": "fetched",
+                    "retrieved_at": "2026-12-27T10:45:00Z",
+                    "calls": [{
+                        "label": "firms_box",
+                        "ok": True,
+                        "status": 200,
+                        "sample": "latitude,longitude,bright_ti4,acq_date,acq_time,satellite,instrument,confidence,frp\n34.1,-118.2,330.0,2026-12-27,1000,N20,VIIRS,high,65.2\n",
+                    }],
+                }),
+                encoding="utf-8",
+            )
+            (snaps / "ListAirQualityData.json").write_text(
+                json.dumps({
+                    "worldmonitor_operation_id": "ListAirQualityData",
+                    "source_name": "OpenAQ v3",
+                    "status": "fetched",
+                    "retrieved_at": "2026-12-27T10:45:00Z",
+                    "calls": [{
+                        "label": "openaq_locations",
+                        "ok": True,
+                        "status": 200,
+                        "sample": {"results": [{"id": 3, "name": "NMA - Nima", "country": {"name": "Ghana"}, "provider": {"name": "OpenAQ"}, "coordinates": {"latitude": 5.58, "longitude": -0.20}, "sensors": [{"name": "pm25"}]}]},
+                    }],
+                }),
+                encoding="utf-8",
+            )
+            archive_snapshot_dir(snaps, work_dir / "runs", now=datetime(2026, 12, 27, 10, 45, tzinfo=timezone.utc), keep=5)
+            studio = Studio(ROOT, work_dir=work_dir, env={})
+            inv = studio.inventory()
+            self.assertEqual(inv["latest_collector_run_id"], "live-20261227-1045")
+            firms = next(o for o in inv["operations"] if o["operation_id"] == "ListFireDetections")
+            self.assertEqual(firms["collector_status"], "fetched")
+            self.assertEqual(firms["missing_keys"], [])
+            self.assertEqual(firms["latest_run_id"], "live-20261227-1045")
+            self.assertTrue(firms["has_stored_data"])
+
+            dash = build_dashboard(studio, run_id="live-20261227-1045")
+            self.assertEqual(len(dash["layers"]["fires"]), 1)
+            self.assertEqual(len(dash["layers"]["airQuality"]), 1)
+            self.assertGreater(len(dash["panels"]["collected_ops"]), 100)
+            self.assertLess(dash["coverage"]["needs_key"], 61)
+
+        # Verify the 3 fixed keyed collector specs
+        specs = key_specs()
+        eia_calls = specs["GetEnergyCapacity"].build({"EIA_API_KEY": "k"})
+        self.assertEqual(eia_calls[0].params.get("frequency"), "monthly")
+        radar_calls = specs["ListInternetDdosAttacks"].build({"CLOUDFLARE_API_TOKEN": "t"})
+        self.assertTrue(radar_calls[0].url.endswith("/attacks/layer3/top/locations/target"))
+        ember_calls = specs["GetCountryEnergyProfile"].build({"EMBER_API_KEY": "ek"})
+        self.assertEqual(ember_calls[0].params.get("api_key"), "ek")
+        self.assertIsNone(ember_calls[0].headers)
+
 
 if __name__ == "__main__":
     unittest.main()
