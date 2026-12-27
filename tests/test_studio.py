@@ -631,6 +631,8 @@ class StaticExportTests(unittest.TestCase):
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("window.__WM_STATIC_MODE__ = true;", index_html)
             self.assertIn("/static/vendor/globe.gl.min.js", index_html)
+            self.assertIn("/static/dashboard.js?v=", index_html)
+            self.assertIn("/static/app.js?v=", index_html)
             self.assertTrue((out_dir / "_headers").is_file())
             self.assertTrue((out_dir / "_redirects").is_file())
             self.assertTrue((out_dir / "static" / "vendor" / "earth-night.jpg").is_file())

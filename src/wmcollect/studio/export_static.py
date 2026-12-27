@@ -6,6 +6,7 @@ Never calls ``api.worldmonitor.app`` or any upstream network endpoint.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from datetime import datetime, timezone
@@ -25,6 +26,12 @@ _CLOUDFLARE_HEADERS = """/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
 
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /static/vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -32,7 +39,7 @@ _CLOUDFLARE_HEADERS = """/*
   Cache-Control: public, max-age=3600
 
 /api/*
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=60
 """
 
 _CLOUDFLARE_REDIRECTS = """/index.html / 301
@@ -59,12 +66,23 @@ def _inject_static_mode_flag(html: str) -> str:
         '  <meta name="wm-static-mode" content="true">\n'
         '  <script>window.__WM_STATIC_MODE__ = true;</script>\n'
     )
-    anchor = '  <script src="/static/app.js"></script>'
+    anchor = '  <script src="/static/app.js'
     if anchor in html:
         return html.replace(anchor, snippet + anchor, 1)
     if "</head>" in html:
         return html.replace("</head>", snippet + "</head>", 1)
     return html + "\n" + snippet
+
+
+def _bust_static_asset_urls(html: str, static_dir: Path) -> str:
+    """Append a short SHA-256 content hash query param to first-party JS/CSS assets."""
+    for name in ("app.css", "map.js", "dashboard.js", "app.js"):
+        asset = static_dir / name
+        if not asset.is_file():
+            continue
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
+        html = html.replace(f'"/static/{name}"', f'"/static/{name}?v={digest}"')
+    return html
 
 
 def export_static(
@@ -92,8 +110,9 @@ def export_static(
     static_dest = target / "static"
     shutil.copytree(STATIC, static_dest)
 
-    # 2. Write static-mode index.html at site root (and keep static/index.html clean)
+    # 2. Write static-mode index.html at site root with content-hashed JS/CSS URLs
     index_html = (STATIC / "index.html").read_text(encoding="utf-8")
+    index_html = _bust_static_asset_urls(index_html, static_dest)
     (target / "index.html").write_text(_inject_static_mode_flag(index_html), encoding="utf-8")
 
     # 3. Write Cloudflare Pages headers & redirects
