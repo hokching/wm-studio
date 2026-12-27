@@ -68,6 +68,14 @@ jobs:
         if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}
         env:
           PYTHONPATH: src
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
+          WTO_SUBSCRIPTION_KEY: ${{ secrets.WTO_SUBSCRIPTION_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
         run: |
           python3 -m wmcollect run --out data/fresh-coverage
           python3 -m wmcollect products --snapshots data/fresh-coverage/snapshots --out data/fresh-coverage/products --report data/fresh-coverage/ANALOGUES.md
