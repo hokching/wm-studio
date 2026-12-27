@@ -402,7 +402,10 @@ class AuthTests(unittest.TestCase):
             "/",
             "/static/app.js",
             "/static/app.css",
+            "/static/map.js",
+            "/static/dashboard.js",
             "/static/favicon.svg",
+            "/api/dashboard",
             "/api/operations",
             "/api/runs",
             "/api/docs",
@@ -546,6 +549,126 @@ class AuthTests(unittest.TestCase):
             return build_opener(_StopRedirect).open(request, timeout=20)
         except HTTPError as exc:
             return exc
+
+
+class DashboardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.work = Path(tempfile.mkdtemp(prefix="studio-dash-"))
+        cls.studio = Studio(ROOT, work_dir=cls.work, env={})
+        cls.httpd = bind_server(cls.studio, "127.0.0.1", 0)
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.port = cls.httpd.server_address[1]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+
+    def test_dashboard_api_returns_grounded_layers_and_panels(self):
+        with urlopen(f"http://127.0.0.1:{self.port}/api/dashboard", timeout=20) as resp:
+            self.assertEqual(resp.status, 200)
+            payload = json.loads(resp.read())
+        self.assertFalse(payload["worldmonitor_called"])
+        self.assertTrue(payload["local_dashboard"])
+        self.assertEqual(payload["active_run_id"], "retest-2026-12-12")
+        self.assertTrue(payload["generated_at_hkt"].endswith("HKT"))
+        self.assertTrue(payload["snapshot_retrieved_hkt"].endswith("HKT"))
+        self.assertEqual(payload["coverage"]["total_operations"], 270)
+        self.assertEqual(payload["coverage"]["analogues"], 88)
+        layers = payload["layers"]
+        self.assertGreater(len(layers["advisories"]), 50)
+        self.assertGreaterEqual(len(layers["chokepoints"]), 20)
+        self.assertGreater(len(layers["earthquakes"]), 50)
+        self.assertGreater(len(layers["naturalEvents"]), 100)
+        self.assertGreater(len(layers["satellites"]), 10)
+        panels = payload["panels"]
+        self.assertGreater(len(panels["news"]), 50)
+        self.assertGreater(len(panels["predictions"]["polymarket"]), 20)
+        self.assertGreater(len(panels["cyber"]["kev"]), 20)
+        self.assertGreater(len(panels["markets"]["yield_curve"]["points"]), 8)
+        self.assertIsNotNone(panels["markets"]["national_debt"])
+        self.assertFalse(panels["ai"]["ai_configured"])
+
+    def test_dashboard_api_supports_run_switching(self):
+        with urlopen(f"http://127.0.0.1:{self.port}/api/dashboard?run=repo-collector-2026-12-10", timeout=20) as resp:
+            self.assertEqual(resp.status, 200)
+            payload = json.loads(resp.read())
+        self.assertEqual(payload["active_run_id"], "repo-collector-2026-12-10")
+        self.assertIn("2026-12-10", payload["snapshot_retrieved_at"])
+
+    def test_vendored_map_and_globe_assets_served(self):
+        expected = [
+            ("/static/vendor/globe.gl.min.js", "text/javascript"),
+            ("/static/vendor/maplibre-gl.js", "text/javascript"),
+            ("/static/vendor/maplibre-gl.css", "text/css"),
+            ("/static/vendor/earth-night.jpg", "image/jpeg"),
+            ("/static/vendor/earth-topology.png", "image/png"),
+        ]
+        for path, mime_prefix in expected:
+            with urlopen(f"http://127.0.0.1:{self.port}{path}", timeout=20) as resp:
+                self.assertEqual(resp.status, 200, path)
+                self.assertTrue((resp.headers.get("Content-Type") or "").startswith(mime_prefix), path)
+                self.assertGreater(len(resp.read()), 1024, path)
+
+
+class StaticExportTests(unittest.TestCase):
+    def test_export_static_builds_self_contained_cloudflare_bundle(self):
+        from wmcollect.studio.export_static import export_static
+
+        with tempfile.TemporaryDirectory(prefix="studio-static-") as tmp:
+            out_dir = Path(tmp) / "dist"
+            work_dir = Path(tmp) / "work"
+            summary = export_static(ROOT, out_dir, work_dir=work_dir, include_run_bodies=False, include_docs=True, env={})
+            self.assertFalse(summary["worldmonitor_called"])
+            self.assertTrue(summary["static_export"])
+            self.assertEqual(summary["active_run_id"], "retest-2026-12-12")
+            self.assertTrue(summary["exported_at_hkt"].endswith("HKT"))
+            self.assertEqual(summary["operation_bodies_exported"], 0)
+            self.assertGreater(summary["docs_exported"], 5)
+
+            index_html = (out_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("window.__WM_STATIC_MODE__ = true;", index_html)
+            self.assertIn("/static/vendor/globe.gl.min.js", index_html)
+            self.assertTrue((out_dir / "_headers").is_file())
+            self.assertTrue((out_dir / "_redirects").is_file())
+            self.assertTrue((out_dir / "static" / "vendor" / "earth-night.jpg").is_file())
+
+            dash = json.loads((out_dir / "api" / "dashboard.json").read_text(encoding="utf-8"))
+            self.assertTrue(dash["static_export"])
+            self.assertEqual(dash["active_run_id"], "retest-2026-12-12")
+
+            alt_dash = json.loads((out_dir / "api" / "dashboard" / "repo-collector-2026-12-10.json").read_text(encoding="utf-8"))
+            self.assertEqual(alt_dash["active_run_id"], "repo-collector-2026-12-10")
+
+            ops = json.loads((out_dir / "api" / "operations.json").read_text(encoding="utf-8"))
+            self.assertEqual(ops["count"], 270)
+
+            runs = json.loads((out_dir / "api" / "runs.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(runs["runs"]), 2)
+            self.assertTrue((out_dir / "api" / "runs" / "retest-2026-12-12.json").is_file())
+            self.assertTrue((out_dir / "api" / "docs.json").is_file())
+            self.assertTrue((out_dir / "api" / "docs" / "ten-ops-explained-md.json").is_file())
+
+    def test_export_static_refuses_overwriting_repo_root(self):
+        from wmcollect.studio.export_static import export_static
+
+        with self.assertRaises(ValueError):
+            export_static(ROOT, ROOT, work_dir=Path(tempfile.mkdtemp(prefix="studio-static-guard-")), env={})
+
+    def test_cli_export_static_runs_cleanly(self):
+        from wmcollect.cli import main
+
+        with tempfile.TemporaryDirectory(prefix="studio-cli-export-") as tmp:
+            out_dir = Path(tmp) / "site"
+            work_dir = Path(tmp) / "work"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = main(["export-static", "--out", str(out_dir), "--work-dir", str(work_dir), "--no-run-bodies", "--no-docs"])
+            self.assertEqual(code, 0)
+            self.assertIn("Exported static WM Studio", buf.getvalue())
+            self.assertTrue((out_dir / "api" / "dashboard.json").is_file())
 
 
 if __name__ == "__main__":

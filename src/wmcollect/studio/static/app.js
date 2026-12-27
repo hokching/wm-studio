@@ -1,5 +1,10 @@
+/* Main application shell for WM Studio: War-Room Monitor + Snapshot Studio views. */
+
 const state = {
-  view: "operations",
+  view: "dashboard",
+  theme: localStorage.getItem("wm-theme") || "dark",
+  dashboard: null,
+  activeRunId: "",
   ops: [],
   meta: null,
   q: "",
@@ -18,9 +23,75 @@ const state = {
   busy: false,
 };
 
-const app = document.getElementById("app");
+const monitorRoot = document.getElementById("monitor-root");
+const studioRoot = document.getElementById("studio-root");
+let monitorMounted = false;
+
+function applyTheme(theme) {
+  state.theme = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = state.theme;
+  localStorage.setItem("wm-theme", state.theme);
+  if (window.WMMap) window.WMMap.setTheme(state.theme);
+}
+
+applyTheme(state.theme);
+
+function startHktClock() {
+  const tick = () => {
+    const el = document.getElementById("live-hkt-clock");
+    if (!el) return;
+    try {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Hong_Kong",
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+      el.textContent = `${fmt.format(new Date())} HKT`;
+    } catch (_e) {
+      el.textContent = new Date().toISOString();
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+document.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openSearchModal();
+  } else if (event.key === "Escape") {
+    closeSearchModal();
+    const drawer = document.getElementById("panels-drawer");
+    if (drawer) drawer.hidden = true;
+  }
+});
 
 document.body.addEventListener("click", (event) => {
+  // Clickable row that flies the map/globe to coordinates
+  const flyRow = event.target.closest("[data-fly-lat]");
+  if (flyRow && !event.target.closest("a, button")) {
+    const lat = Number(flyRow.dataset.flyLat);
+    const lon = Number(flyRow.dataset.flyLon);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      window.WMMap.flyTo(lat, lon, 5.2);
+      window.WMDashboard.showPopup({
+        lat,
+        lon,
+        title: flyRow.dataset.flyTitle || "",
+        meta: flyRow.dataset.flyMeta || "",
+        detail: flyRow.dataset.flyDetail || "",
+        url: flyRow.dataset.flyUrl || "",
+      });
+    }
+    return;
+  }
+
+  // Operations card selection click
   const card = event.target.closest("article.card");
   if (card && !event.target.closest("input, button, a")) {
     const box = card.querySelector("input[data-op]");
@@ -29,6 +100,8 @@ document.body.addEventListener("click", (event) => {
       box.dispatchEvent(new Event("change", { bubbles: true }));
     }
   }
+
+  // Mode view switch (Dashboard / Operations / Stored Runs / Docs)
   const view = event.target.closest("[data-view]");
   if (view) {
     state.view = view.dataset.view;
@@ -37,9 +110,117 @@ document.body.addEventListener("click", (event) => {
     render();
     return;
   }
+
+  // Preset tab switch
+  const presetBtn = event.target.closest("[data-preset]");
+  if (presetBtn) {
+    window.WMDashboard.applyPreset(presetBtn.dataset.preset);
+    return;
+  }
+
+  // Map 2D / 3D switch
+  const mapMode = event.target.closest("[data-map-mode]");
+  if (mapMode) {
+    window.WMMap.setMode(mapMode.dataset.mapMode);
+    document.querySelectorAll("[data-map-mode]").forEach((b) => {
+      b.classList.toggle("is-on", b.dataset.mapMode === mapMode.dataset.mapMode);
+    });
+    return;
+  }
+
+  // Map time range pills
+  const rangeBtn = event.target.closest("[data-map-range]");
+  if (rangeBtn) {
+    window.WMMap.setRange(rangeBtn.dataset.mapRange);
+    document.querySelectorAll("[data-map-range]").forEach((b) => {
+      b.classList.toggle("is-on", b.dataset.mapRange === rangeBtn.dataset.mapRange);
+    });
+    return;
+  }
+
+  // Panel inner tab switch
+  const ptab = event.target.closest("[data-panel-tab]");
+  if (ptab) {
+    const ui = window.WMDashboard.getUi();
+    ui.panelTabs[ptab.dataset.panelTab] = ptab.dataset.tabKey;
+    window.WMDashboard.renderPanelsOnly();
+    return;
+  }
+
+  // Opt-in live news channel switch
+  const chan = event.target.closest("[data-live-channel]");
+  if (chan) {
+    window.WMDashboard.getUi().liveChannel = chan.dataset.liveChannel;
+    window.WMDashboard.renderPanelsOnly();
+    return;
+  }
+
+  // Global search result click
+  const sres = event.target.closest("[data-search-idx]");
+  if (sres) {
+    handleSearchPick(Number(sres.dataset.searchIdx));
+    return;
+  }
+
   const action = event.target.closest("[data-action]");
   if (!action) return;
   const name = action.dataset.action;
+
+  if (name === "toggle-theme") applyTheme(state.theme === "dark" ? "light" : "dark");
+  if (name === "open-search") openSearchModal();
+  if (name === "close-search") closeSearchModal();
+  if (name === "toggle-panels-drawer") {
+    const drawer = document.getElementById("panels-drawer");
+    if (drawer) {
+      drawer.hidden = !drawer.hidden;
+      if (!drawer.hidden) window.WMDashboard.renderPanelsDrawer();
+    }
+  }
+  if (name === "show-posture" && state.dashboard && state.dashboard.posture) {
+    const p = state.dashboard.posture;
+    window.WMDashboard.showPopup({
+      lat: 20,
+      lon: 20,
+      title: `${p.label} — Local Snapshot Composite (${p.score}/100)`,
+      meta: `L4 Advisories: ${p.findings.level4_advisories} · M6+ Quakes: ${p.findings.m6_earthquakes} · GDACS Red: ${p.findings.gdacs_red} · Degraded Cloud: ${p.findings.degraded_services}`,
+      detail: p.note,
+    });
+  }
+  if (name === "zoom-in") window.WMMap.zoomBy(1);
+  if (name === "zoom-out") window.WMMap.zoomBy(-1);
+  if (name === "zoom-home") {
+    const reg = document.getElementById("region-select");
+    if (reg) reg.value = "global";
+    window.WMMap.flyToRegion("global");
+  }
+  if (name === "toggle-layers-box") {
+    const ui = window.WMDashboard.getUi();
+    ui.layersCollapsed = !ui.layersCollapsed;
+    const box = document.getElementById("wm-layers-box");
+    const caret = document.getElementById("wm-layers-caret");
+    if (box) box.classList.toggle("collapsed", ui.layersCollapsed);
+    if (caret) caret.textContent = ui.layersCollapsed ? "▸" : "▾";
+  }
+  if (name === "close-popup") window.WMDashboard.hidePopup();
+  if (name === "toggle-map-expand") {
+    const cur = window.WMDashboard.getUi().mapLayout;
+    window.WMDashboard.setMapLayout(cur === "expanded" ? "split" : "expanded");
+  }
+  if (name === "hide-map") {
+    window.WMDashboard.setMapLayout("collapsed");
+  }
+  if (name === "show-map") {
+    window.WMDashboard.setMapLayout("split");
+  }
+  if (name === "collapse-panel") {
+    const pid = action.dataset.panelId;
+    const set = window.WMDashboard.getUi().collapsedPanels;
+    if (set.has(pid)) set.delete(pid);
+    else set.add(pid);
+    window.WMDashboard.renderPanelsOnly();
+  }
+
+  // Snapshot Studio actions
   if (name === "select-visible") selectVisible(true);
   if (name === "clear-visible") selectVisible(false);
   if (name === "clear-all") setSelected([]);
@@ -65,6 +246,23 @@ document.body.addEventListener("click", (event) => {
 
 document.body.addEventListener("change", (event) => {
   const target = event.target;
+  if (target.matches("input[data-map-layer]")) {
+    window.WMMap.setLayer(target.dataset.mapLayer, target.checked);
+    return;
+  }
+  if (target.matches("input[data-toggle-panel]")) {
+    window.WMDashboard.togglePanel(target.dataset.togglePanel, target.checked);
+    return;
+  }
+  if (target.id === "region-select") {
+    window.WMMap.flyToRegion(target.value);
+    return;
+  }
+  if (target.id === "run-select") {
+    state.activeRunId = target.value;
+    loadDashboard(target.value);
+    return;
+  }
   if (target.matches("input[data-op]")) {
     const next = new Set(state.selected);
     if (target.checked) next.add(target.dataset.op);
@@ -83,12 +281,89 @@ document.body.addEventListener("input", (event) => {
     state.q = event.target.value;
     paintOps();
   }
+  if (event.target.id === "wm-layers-search") {
+    window.WMDashboard.getUi().layerSearch = event.target.value;
+    window.WMDashboard.renderLayerDrawerRows();
+  }
+  if (event.target.id === "global-search-input") {
+    paintGlobalSearch(event.target.value);
+  }
 });
+
+let lastSearchResults = [];
+
+function openSearchModal() {
+  const modal = document.getElementById("search-modal");
+  const input = document.getElementById("global-search-input");
+  if (!modal || !input) return;
+  modal.hidden = false;
+  input.value = "";
+  paintGlobalSearch("");
+  input.focus();
+}
+
+function closeSearchModal() {
+  const modal = document.getElementById("search-modal");
+  if (modal) modal.hidden = true;
+}
+
+function paintGlobalSearch(query) {
+  const box = document.getElementById("global-search-results");
+  if (!box) return;
+  lastSearchResults = window.WMDashboard.searchAll(query, state.ops);
+  if (!lastSearchResults.length) {
+    box.innerHTML = `<div class="wm-row"><div class="wm-row-sub">No matching intelligence records.</div></div>`;
+    return;
+  }
+  box.innerHTML = lastSearchResults.map((r, idx) => `
+    <div class="wm-row clickable" data-search-idx="${idx}">
+      <div class="wm-row-main">
+        <div class="wm-row-title">${esc(r.title)}</div>
+        <div class="wm-row-sub">${esc(r.meta || "")}</div>
+      </div>
+      <div class="wm-row-right"><span class="wm-sev low">${esc(r.kind)}</span></div>
+    </div>
+  `).join("");
+}
+
+function handleSearchPick(idx) {
+  const item = lastSearchResults[idx];
+  closeSearchModal();
+  if (!item) return;
+  if (item.opId) {
+    state.view = "operations";
+    state.q = item.opId;
+    syncTabs();
+    render();
+    return;
+  }
+  if (typeof item.lat === "number" && typeof item.lon === "number") {
+    if (state.view !== "dashboard") {
+      state.view = "dashboard";
+      syncTabs();
+      render();
+    }
+    setTimeout(() => {
+      window.WMMap.flyTo(item.lat, item.lon, 5.2);
+      window.WMDashboard.showPopup(item);
+    }, 80);
+    return;
+  }
+  if (item.url) {
+    window.open(item.url, "_blank", "noopener,noreferrer");
+  }
+}
 
 function syncTabs() {
   document.querySelectorAll("[data-view]").forEach((button) => {
+    if (button.classList.contains("wm-brand")) return;
     button.classList.toggle("is-on", button.dataset.view === state.view);
   });
+  const isDash = state.view === "dashboard";
+  const subbar = document.getElementById("dashboard-subbar");
+  const hControls = document.getElementById("dashboard-header-controls");
+  if (subbar) subbar.hidden = !isDash;
+  if (hControls) hControls.style.display = isDash ? "inline-flex" : "none";
 }
 
 function setSelected(ids) {
@@ -96,8 +371,26 @@ function setSelected(ids) {
   sessionStorage.setItem("studio-selected", JSON.stringify([...state.selected]));
 }
 
+const STATIC_MODE = Boolean(
+  window.__WM_STATIC_MODE__ || document.querySelector('meta[name="wm-static-mode"]')
+);
+
+function resolveApiUrl(path) {
+  if (!STATIC_MODE) return path;
+  const [rawPath, rawQuery] = path.split("?");
+  if (rawPath === "/api/dashboard") {
+    const params = new URLSearchParams(rawQuery || "");
+    const run = params.get("run");
+    return run ? `/api/dashboard/${encodeURIComponent(run)}.json` : "/api/dashboard.json";
+  }
+  return `${rawPath}.json`;
+}
+
 async function api(path, options) {
-  const response = await fetch(path, options);
+  if (STATIC_MODE && options && options.method && options.method.toUpperCase() !== "GET") {
+    throw new Error("This static export is read-only. Refresh snapshots via GitHub Actions or run wmcollect studio locally.");
+  }
+  const response = await fetch(resolveApiUrl(path), options);
   if (response.status === 401) {
     location.replace("/");
     return new Promise(() => {});
@@ -119,6 +412,92 @@ function esc(value) {
   }[ch]));
 }
 
+function syncHeaderTelemetry(data) {
+  if (!data) return;
+  const p = data.posture || {};
+  const pill = document.getElementById("posture-pill");
+  const lvl = document.getElementById("posture-level");
+  if (pill && lvl) {
+    pill.className = `wm-posture-pill lvl-${p.level || 5}`;
+    lvl.textContent = `${p.level || 5} · ${p.score ?? 0}`;
+  }
+  const findings = document.getElementById("findings-count");
+  if (findings && p.findings) {
+    findings.textContent = `${p.findings.level4_advisories} L4 · ${p.findings.total_signals} SIG`;
+  }
+  const cov = data.coverage || {};
+  const covChip = document.getElementById("coverage-chip");
+  if (covChip) {
+    covChip.textContent = `${cov.fetched || 0}/${cov.total_operations || 270} fetched · ${cov.analogues || 0} analogues · ${cov.needs_key || 0} keyed`;
+  }
+  const ageChip = document.getElementById("snapshot-age-chip");
+  if (ageChip) {
+    ageChip.textContent = `Snapshot: ${data.snapshot_retrieved_hkt || data.active_run_id || "—"}`;
+  }
+  const runSel = document.getElementById("run-select");
+  if (runSel && Array.isArray(data.runs)) {
+    runSel.innerHTML = data.runs
+      .filter((r) => r.id !== "repo-products-2026-12-12")
+      .map((r) => `<option value="${esc(r.id)}" ${r.id === data.active_run_id ? "selected" : ""}>${esc(r.id)} (${r.operation_count})</option>`)
+      .join("");
+  }
+}
+
+async function loadDashboard(runId = "") {
+  const qs = runId ? `?run=${encodeURIComponent(runId)}` : "";
+  try {
+    const data = await api(`/api/dashboard${qs}`);
+    state.dashboard = data;
+    state.activeRunId = data.active_run_id || "";
+    syncHeaderTelemetry(data);
+    if (monitorMounted) {
+      window.WMDashboard.updateData(data);
+    } else if (state.view === "dashboard") {
+      window.WMDashboard.mount(monitorRoot, data, state.theme);
+      monitorMounted = true;
+    }
+  } catch (error) {
+    if (state.view === "dashboard") {
+      monitorRoot.innerHTML = `<div class="studio-wrap"><p class="error">${esc(error.message)}</p></div>`;
+    }
+  }
+}
+
+function render() {
+  state.error = state.error || "";
+  const isDash = state.view === "dashboard";
+  if (monitorRoot) {
+    monitorRoot.hidden = false;
+    monitorRoot.classList.toggle("is-offscreen", !isDash);
+  }
+  if (studioRoot) studioRoot.hidden = isDash;
+
+  if (isDash) {
+    window.scrollTo(0, 0);
+    if (!state.dashboard) {
+      monitorRoot.innerHTML = `<div class="studio-wrap"><p class="panel">Loading Global Situation Dashboard from stored snapshots…</p></div>`;
+      loadDashboard(state.activeRunId);
+      return;
+    }
+    if (!monitorMounted) {
+      window.WMDashboard.mount(monitorRoot, state.dashboard, state.theme);
+      monitorMounted = true;
+    } else {
+      requestAnimationFrame(() => window.WMMap.resize());
+    }
+  } else if (state.view === "operations") {
+    renderOperations();
+  } else if (state.view === "runs") {
+    renderRuns();
+  } else {
+    renderBackground();
+  }
+}
+
+/* ==========================================================================
+   Snapshot Studio Views (Operations / Stored Runs / Background Docs)
+   ========================================================================== */
+
 function filtered() {
   const query = state.q.trim().toLowerCase();
   return state.ops.filter((op) => {
@@ -130,22 +509,20 @@ function filtered() {
   });
 }
 
-function render() {
-  state.error = state.error || "";
-  if (state.view === "operations") renderOperations();
-  else if (state.view === "runs") renderRuns();
-  else renderBackground();
-}
-
 function renderOperations() {
   if (!state.meta) {
-    app.innerHTML = `<p class="panel">Loading the 270 operations…</p>`;
+    studioRoot.innerHTML = `<div class="studio-wrap"><p class="panel">Loading the 270 operations…</p></div>`;
     return;
   }
   const statuses = statusOptions();
-  app.innerHTML = `
+  const staticNotice = STATIC_MODE
+    ? `<article class="banner products"><strong>Static Read-Only Export (Cloudflare Pages)</strong>Live fetching is disabled in static mode. Browse all 270 operations, stored runs, and docs here, or trigger the GitHub Actions workflow to collect fresh snapshots.</article>`
+    : "";
+  studioRoot.innerHTML = `<div class="studio-wrap">
+    ${staticNotice}
     <section class="panel">
-      <p>Select any number, including one or all. <strong>${state.meta.collector_count}</strong> operations use the collector fetch path. <strong>${state.meta.products_count}</strong> use the local products module. Coverage was generated ${esc(state.meta.coverage_generated_at)}. Analogues were generated ${esc(state.meta.products_generated_at)}.</p>
+      <h2>Snapshot studio — Collector &amp; Local Analogues</h2>
+      <p>Select any number, including one or all. <strong>${state.meta.collector_count}</strong> operations use the collector fetch path. <strong>${state.meta.products_count}</strong> use the local products module. Coverage was generated ${esc(state.meta.coverage_generated_at)}. Analogues were generated ${esc(state.meta.products_generated_at)}. WorldMonitor itself is never called.</p>
       <div class="filters">
         <label>Search<input id="q" type="search" value="${esc(state.q)}" placeholder="Operation, source, or key"></label>
         <label>Path<select id="path">
@@ -166,11 +543,11 @@ function renderOperations() {
     ${state.error ? `<p class="error">${esc(state.error)}</p>` : ""}
     <div class="action-bar">
       <strong id="count"></strong>
-      <button type="button" class="secondary" data-action="warn">Check windows</button>
-      <button type="button" class="primary" data-action="fetch" id="fetch-button">Fetch selected</button>
+      <button type="button" class="secondary" data-action="warn" ${STATIC_MODE ? "disabled title='Disabled in static read-only mode'" : ""}>Check windows</button>
+      <button type="button" class="primary" data-action="fetch" id="fetch-button" ${STATIC_MODE ? "disabled title='Disabled in static read-only mode'" : ""}>${STATIC_MODE ? "Read-only export" : "Fetch selected"}</button>
     </div>
     <div id="list"></div>
-  `;
+  </div>`;
   document.getElementById("path").value = state.path;
   document.getElementById("status").value = state.status;
   paintWarnings();
@@ -197,7 +574,7 @@ function paintCount() {
   const button = document.getElementById("fetch-button");
   if (!count) return;
   count.textContent = `${state.selected.size} of ${state.ops.length} selected`;
-  if (button) button.disabled = state.busy || state.selected.size === 0;
+  if (button) button.disabled = STATIC_MODE || state.busy || state.selected.size === 0;
 }
 
 function paintOps() {
@@ -362,6 +739,8 @@ async function poll(id) {
     }
     state.busy = false;
     paintCount();
+    // Refresh dashboard run list after a fetch finishes
+    loadDashboard(state.activeRunId);
   } catch (error) {
     state.error = error.message;
     state.busy = false;
@@ -371,19 +750,17 @@ async function poll(id) {
 
 function renderRuns() {
   if (state.openOp) {
-    app.innerHTML = operationView(state.openOp);
+    studioRoot.innerHTML = `<div class="studio-wrap">${operationView(state.openOp)}</div>`;
     const pre = document.getElementById("stored-body");
     if (pre) pre.textContent = JSON.stringify(state.openOp.body, null, 2);
     return;
   }
   if (state.runs === null) {
-    app.innerHTML = `<p class="panel">Loading stored runs…</p>`;
+    studioRoot.innerHTML = `<div class="studio-wrap"><p class="panel">Loading stored runs…</p></div>`;
     loadRuns();
     return;
   }
-  const archive = state.archive
-    ? `<p>${esc(state.archive.detail)}</p>`
-    : "";
+  const archive = state.archive ? `<p>${esc(state.archive.detail)}</p>` : "";
   const runs = state.runs.map((run) => `
     <button type="button" class="quiet" data-action="open-run" data-id="${esc(run.id)}">
       <strong>${esc(run.title)}</strong><br>
@@ -391,7 +768,7 @@ function renderRuns() {
     </button>
   `).join("");
   const detail = state.openRun ? runView(state.openRun) : `<p>Open a run to read one operation's stored body, status, and time.</p>`;
-  app.innerHTML = `
+  studioRoot.innerHTML = `<div class="studio-wrap">
     <div class="run-layout">
       <section class="panel">
         <h2>Stored runs</h2>
@@ -401,7 +778,7 @@ function renderRuns() {
       <section class="panel" id="run-detail">${detail}</section>
     </div>
     ${state.error ? `<p class="error">${esc(state.error)}</p>` : ""}
-  `;
+  </div>`;
 }
 
 function runView(detail) {
@@ -497,14 +874,14 @@ function kindLabel(kind) {
 
 async function renderBackground() {
   if (state.doc) {
-    app.innerHTML = documentView(state.doc);
+    studioRoot.innerHTML = `<div class="studio-wrap">${documentView(state.doc)}</div>`;
     return;
   }
-  app.innerHTML = `<p class="panel">Loading background material…</p>`;
+  studioRoot.innerHTML = `<div class="studio-wrap"><p class="panel">Loading background material…</p></div>`;
   try {
     state.docs = await api("/api/docs");
   } catch (error) {
-    app.innerHTML = `<p class="error">${esc(error.message)}</p>`;
+    studioRoot.innerHTML = `<div class="studio-wrap"><p class="error">${esc(error.message)}</p></div>`;
     return;
   }
   const sections = state.docs.sections.map((section) => {
@@ -520,13 +897,11 @@ async function renderBackground() {
     }).join("");
     return `<section class="panel"><h2>${esc(section.title)}</h2><p>${esc(section.intro)}</p>${groups}</section>`;
   }).join("");
-  app.innerHTML = sections;
+  studioRoot.innerHTML = `<div class="studio-wrap">${sections}</div>`;
 }
 
 function documentView(doc) {
-  const missing = doc.missing
-    ? `<p class="error">${esc(doc.note)}</p>`
-    : "";
+  const missing = doc.missing ? `<p class="error">${esc(doc.note)}</p>` : "";
   let body = "";
   if (!doc.missing && doc.html) body = `<div class="reader">${doc.html}</div>`;
   else if (!doc.missing && doc.format === "csv") body = csvTable(doc.text);
@@ -591,17 +966,27 @@ async function openDoc(id) {
     const pre = document.querySelector(".doc pre");
     if (pre && state.doc && !state.doc.html) pre.textContent = state.doc.text || "";
   } catch (error) {
-    app.innerHTML = `<p class="error">${esc(error.message)}</p>`;
+    studioRoot.innerHTML = `<div class="studio-wrap"><p class="error">${esc(error.message)}</p></div>`;
   }
 }
 
 async function boot() {
+  startHktClock();
+  syncTabs();
+  if (STATIC_MODE) {
+    const ver = document.querySelector(".wm-brand-ver");
+    if (ver) ver.textContent = "STATIC";
+  }
   try {
-    state.meta = await api("/api/operations");
-    state.ops = state.meta.operations;
+    const [dash, ops] = await Promise.all([api("/api/dashboard"), api("/api/operations")]);
+    state.dashboard = dash;
+    state.activeRunId = dash.active_run_id || "";
+    state.meta = ops;
+    state.ops = ops.operations;
+    syncHeaderTelemetry(dash);
     render();
   } catch (error) {
-    app.innerHTML = `<p class="error">${esc(error.message)}</p>`;
+    monitorRoot.innerHTML = `<div class="studio-wrap"><p class="error">${esc(error.message)}</p></div>`;
   }
 }
 

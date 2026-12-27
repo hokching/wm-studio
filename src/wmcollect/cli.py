@@ -54,7 +54,44 @@ def main(argv: list[str] | None = None) -> int:
     )
     studio.add_argument("--host", default="127.0.0.1")
     studio.add_argument("--port", type=int, default=43123)
+    export = sub.add_parser(
+        "export-static",
+        help="Export a self-contained static site (for Cloudflare Pages or any static host).",
+        description=(
+            "Builds a read-only static copy of the WM Studio dashboard, map/globe assets, "
+            "stored snapshot runs, local analogues, and reference docs."
+        ),
+    )
+    export.add_argument("--out", default="dist", help="Output directory for the static site (default: dist).")
+    export.add_argument("--work-dir", default=None, help="Optional studio runs directory (default: data/studio).")
+    export.add_argument(
+        "--no-run-bodies",
+        action="store_true",
+        help="Skip individual per-operation raw JSON bodies for a smaller static bundle.",
+    )
+    export.add_argument(
+        "--no-docs",
+        action="store_true",
+        help="Skip exporting reference documents into api/docs/.",
+    )
     args = parser.parse_args(argv)
+    if args.command == "export-static":
+        from wmcollect.studio.export_static import export_static
+
+        summary = export_static(
+            root=Path.cwd(),
+            out_dir=args.out,
+            work_dir=args.work_dir,
+            include_run_bodies=not args.no_run_bodies,
+            include_docs=not args.no_docs,
+        )
+        mb = summary["total_bytes"] / (1024 * 1024)
+        print(
+            f"Exported static WM Studio to {summary['out_dir']} "
+            f"({summary['total_files']} files, {mb:.2f} MiB, active run: {summary['active_run_id']}, "
+            f"exported {summary['exported_at_hkt']})."
+        )
+        return 0
     if args.command == "studio":
         from wmcollect.studio.auth import PublicBindError
         from wmcollect.studio.server import serve
