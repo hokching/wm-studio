@@ -756,6 +756,13 @@ class StaticExportTests(unittest.TestCase):
             self.assertGreater(len(dash["panels"]["collected_ops"]), 100)
             self.assertLess(dash["coverage"]["needs_key"], 61)
 
+            # Switching to a full historical run (>=50 ops) must stay pure and not backfill newer live ops
+            hist = build_dashboard(studio, run_id="retest-2026-12-12")
+            self.assertEqual(hist["active_run_id"], "retest-2026-12-12")
+            self.assertEqual(len(hist["layers"]["fires"]), 0)
+            self.assertEqual(len(hist["layers"]["airQuality"]), 0)
+            self.assertIn("2026-12-12", hist["snapshot_retrieved_at"])
+
         # Verify the 3 fixed keyed collector specs
         specs = key_specs()
         eia_calls = specs["GetEnergyCapacity"].build({"EIA_API_KEY": "k"})
