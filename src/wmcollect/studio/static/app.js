@@ -247,6 +247,13 @@ document.body.addEventListener("click", (event) => {
     state.doc = null;
     render();
   }
+  if (name === "show-full-json" && state.openOp) {
+    state.openOpFull = true;
+    renderRuns();
+  }
+  if (name === "download-json" && state.openOp) {
+    downloadOpenOpJson();
+  }
 });
 
 document.body.addEventListener("change", (event) => {
@@ -769,11 +776,40 @@ async function poll(id) {
   }
 }
 
+const JSON_PREVIEW_LIMIT = 250_000;
+
+function formatBytes(n) {
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${n} B`;
+}
+
+function downloadOpenOpJson() {
+  if (!state.openOp) return;
+  const text = JSON.stringify(state.openOp.body, null, 2);
+  const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${state.openOp.operation_id || "snapshot"}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderRuns() {
   if (state.openOp) {
-    studioRoot.innerHTML = `<div class="studio-wrap">${operationView(state.openOp)}</div>`;
+    const fullText = JSON.stringify(state.openOp.body, null, 2) || "";
+    const isLarge = fullText.length > JSON_PREVIEW_LIMIT;
+    const showingPreview = isLarge && !state.openOpFull;
+    studioRoot.innerHTML = `<div class="studio-wrap">${operationView(state.openOp, { totalChars: fullText.length, showingPreview })}</div>`;
     const pre = document.getElementById("stored-body");
-    if (pre) pre.textContent = JSON.stringify(state.openOp.body, null, 2);
+    if (pre) {
+      pre.textContent = showingPreview
+        ? `${fullText.slice(0, JSON_PREVIEW_LIMIT)}\n\n… [preview truncated at ${formatBytes(JSON_PREVIEW_LIMIT)} of ${formatBytes(fullText.length)} — click "Show full JSON" or "Download JSON" above]`
+        : fullText;
+    }
     return;
   }
   if (state.runs === null) {
@@ -822,7 +858,7 @@ function runView(detail) {
   `;
 }
 
-function operationView(record) {
+function operationView(record, opts = {}) {
   const kind = record.result_kind === "products" ? "products" : "collector";
   const title = kind === "products" ? "Local products module" : "Collector fetch";
   const http = (record.http_statuses || []).filter((status) => status !== null && status !== undefined);
@@ -835,8 +871,16 @@ function operationView(record) {
     : !state.openRun && state.prevView === "operations"
       ? "Back to Operations"
       : "Back to the run";
+  const sizeText = opts.totalChars ? ` (${formatBytes(opts.totalChars)})` : "";
+  const largeBanner = opts.showingPreview
+    ? `<article class="banner products"><strong>Large JSON payload${sizeText}</strong>Showing the first ${formatBytes(JSON_PREVIEW_LIMIT)} for fast browsing. Use <strong>Show full JSON</strong> or <strong>Download JSON</strong> to inspect the entire payload.</article>`
+    : "";
   return `
-    <button type="button" class="quiet" data-action="back-ops">${backLabel}</button>
+    <div class="row-actions" style="margin-bottom:0.7rem">
+      <button type="button" class="quiet" data-action="back-ops">${backLabel}</button>
+      <button type="button" class="quiet" data-action="download-json">Download JSON${sizeText}</button>
+      ${opts.showingPreview ? `<button type="button" class="secondary" data-action="show-full-json">Show full JSON</button>` : ""}
+    </div>
     <article class="banner ${kind}">
       <strong>${title}</strong>
       Status: ${esc(record.status)}. ${esc(record.status_note)}
@@ -849,7 +893,8 @@ function operationView(record) {
       <dt>Source</dt><dd>${esc(record.source_name || "")}</dd>
       <dt>Detail</dt><dd>${esc(record.detail || record.error || "")}</dd>
     </dl>
-    <h2>Stored body</h2>
+    <h2>Stored body${sizeText}</h2>
+    ${largeBanner}
     <pre id="stored-body"></pre>
   `;
 }
@@ -870,6 +915,7 @@ async function loadRuns() {
 async function openRun(id) {
   state.error = "";
   state.openOp = null;
+  state.openOpFull = false;
   try {
     state.openRun = await api(`/api/runs/${encodeURIComponent(id)}`);
     state.view = "runs";
@@ -886,6 +932,7 @@ async function openOperation(runId, operationId) {
     const record = await api(`/api/runs/${encodeURIComponent(runId)}/operations/${encodeURIComponent(operationId)}`);
     if (state.view !== "runs") state.prevView = state.view;
     state.openOp = record;
+    state.openOpFull = false;
     state.view = "runs";
     syncTabs();
     render();

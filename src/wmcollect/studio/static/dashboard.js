@@ -881,7 +881,7 @@ window.WMDashboard = (function () {
     if (!rows.length) {
       return `<div class="wm-row-sub">No stored operations match "${esc(query)}".</div>`;
     }
-    return rows.slice(0, 120).map((o) => {
+    return rows.map((o) => {
       const sev = o.status === "fetched" || o.status === "implemented" || o.status === "implemented as proxy"
         ? "normal"
         : o.status === "fetch_failed" ? "critical" : "elevated";
@@ -898,7 +898,7 @@ window.WMDashboard = (function () {
           ${btn}
         </div>
       </div>`;
-    }).join("") + (rows.length > 120 ? `<div class="wm-row-sub" style="padding-top:6px">Showing 120 of ${rows.length} matching operations — type in the box above to narrow down.</div>` : "");
+    }).join("");
   }
 
   function renderOpsExplorerRows() {

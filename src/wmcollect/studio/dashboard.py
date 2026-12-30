@@ -1943,8 +1943,9 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     if active_run_id:
         snapshots = _load_run_documents(studio, active_run_id)
 
-    # Fall back to repo collector snapshots for any operation missing in a partial user run
-    if active_run_id != default_collector and default_collector:
+    # Fall back to default collector snapshots only for partial user runs (< 50 ops),
+    # keeping full historical runs (e.g. retest-2026-12-12, older live-* runs) pure.
+    if active_run_id != default_collector and default_collector and len(snapshots) < 50:
         fallback = _load_run_documents(studio, default_collector)
         for op_id, doc in fallback.items():
             if op_id not in snapshots:
