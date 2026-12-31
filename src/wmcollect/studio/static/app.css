@@ -141,23 +141,31 @@ button, input, select {
 .wm-header-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .wm-header-left,
+  .wm-header-right {
+    flex-wrap: wrap;
+  }
 }
 
 .wm-brand {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 8px;
+  gap: 6px;
+  padding: 4px 7px;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 3px;
   cursor: pointer;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.7px;
   font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
 }
 .wm-brand:hover { border-color: var(--border-strong); background: var(--surface-hover); }
 
@@ -186,16 +194,17 @@ button, input, select {
 }
 
 .wm-nav-btn {
-  padding: 4px 9px;
+  padding: 4px 7px;
   border: none;
   border-radius: 2px;
   background: transparent;
   color: var(--text-dim);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.15s, color 0.15s;
 }
 .wm-nav-btn:hover { color: var(--text); background: var(--surface-hover); }
@@ -208,12 +217,12 @@ button, input, select {
 .wm-header-controls {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .wm-select {
   height: 28px;
-  padding: 0 22px 0 8px;
+  padding: 0 20px 0 7px;
   border: 1px solid var(--border);
   border-radius: 3px;
   background-color: var(--surface);
@@ -223,24 +232,25 @@ button, input, select {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' viewBox='0 0 9 5'%3E%3Cpath fill='%238b929b' d='M0 0l4.5 5L9 0z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 7px center;
+  background-position: right 6px center;
 }
 .wm-select:hover { border-color: var(--border-strong); }
-.wm-select-run { max-width: 195px; }
+#region-select { max-width: 132px; }
+.wm-select-run { max-width: 172px; }
 
 .wm-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   height: 28px;
-  padding: 0 9px;
+  padding: 0 7px;
   border: 1px solid var(--border);
   border-radius: 3px;
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -1140,6 +1150,13 @@ button, input, select {
   background: rgba(68, 255, 136, 0.08);
   border-radius: 3px;
 }
+.wm-refresh-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wm-refresh-session[hidden] { display: none; }
 
 .wm-drawer {
   position: fixed;

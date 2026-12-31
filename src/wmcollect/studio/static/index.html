@@ -107,7 +107,11 @@
         <button type="button" class="wm-btn" data-action="close-refresh">Esc</button>
       </div>
       <div class="wm-refresh-body">
-        <p class="wm-refresh-note">Dispatches <code>deploy-cloudflare-pages.yml</code> via the server-side Cloudflare Pages Function (<code>/api/trigger</code>). Your password is verified server-side and never saved to localStorage.</p>
+        <p class="wm-refresh-note">Dispatches <code>deploy-cloudflare-pages.yml</code> via the server-side Cloudflare Pages Function (<code>/api/trigger</code>). Enter your password once per browser session (stored only as a signed <code>HttpOnly</code> session cookie).</p>
+        <div id="refresh-session-bar" class="wm-refresh-ok wm-refresh-session" hidden>
+          <span>Session unlocked (signed HttpOnly cookie)</span>
+          <button type="button" class="wm-btn" data-action="logout-trigger">Lock</button>
+        </div>
         <label class="wm-refresh-field">
           <span>Operation set</span>
           <select id="refresh-op-set" class="wm-select">
@@ -116,7 +120,7 @@
             <option value="all">All (~21 min · all 164 collector ops)</option>
           </select>
         </label>
-        <label class="wm-refresh-field">
+        <label class="wm-refresh-field" id="refresh-password-field">
           <span>Trigger password</span>
           <input id="refresh-password" type="password" placeholder="Enter TRIGGER_PASSWORD" autocomplete="current-password">
         </label>

@@ -178,6 +178,7 @@ document.body.addEventListener("click", (event) => {
   if (name === "close-refresh") closeRefreshModal();
   if (name === "trigger-fetch") submitRefreshTrigger();
   if (name === "check-trigger-status") checkTriggerStatus(false);
+  if (name === "logout-trigger") logoutTriggerSession();
   if (name === "reload-site") location.reload();
   if (name === "toggle-panels-drawer") {
     const drawer = document.getElementById("panels-drawer");
@@ -1054,6 +1055,7 @@ async function openDoc(id) {
 }
 
 let refreshPollTimer = null;
+let refreshUnlocked = false;
 
 function stopRefreshPoll() {
   if (refreshPollTimer) {
@@ -1062,18 +1064,70 @@ function stopRefreshPoll() {
   }
 }
 
+function syncRefreshSessionUi(unlocked) {
+  refreshUnlocked = Boolean(unlocked);
+  const bar = document.getElementById("refresh-session-bar");
+  const pwdField = document.getElementById("refresh-password-field");
+  const pwdInput = document.getElementById("refresh-password");
+  if (bar) bar.hidden = !refreshUnlocked;
+  if (pwdField) pwdField.hidden = refreshUnlocked;
+  if (refreshUnlocked && pwdInput) pwdInput.value = "";
+}
+
+async function probeTriggerSession() {
+  try {
+    const resp = await fetch("/api/trigger", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "session" }),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok && data.ok) {
+      syncRefreshSessionUi(Boolean(data.authenticated));
+    } else {
+      syncRefreshSessionUi(false);
+    }
+  } catch (_e) {
+    syncRefreshSessionUi(false);
+  }
+}
+
 function openRefreshModal() {
   const modal = document.getElementById("refresh-modal");
   if (!modal) return;
   modal.hidden = false;
-  const pwd = document.getElementById("refresh-password");
-  if (pwd) pwd.focus();
+  syncRefreshSessionUi(refreshUnlocked);
+  probeTriggerSession().then(() => {
+    if (!refreshUnlocked) {
+      const pwd = document.getElementById("refresh-password");
+      if (pwd) pwd.focus();
+    }
+  });
 }
 
 function closeRefreshModal() {
   stopRefreshPoll();
   const modal = document.getElementById("refresh-modal");
   if (modal) modal.hidden = true;
+}
+
+async function logoutTriggerSession() {
+  stopRefreshPoll();
+  try {
+    await fetch("/api/trigger", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "logout" }),
+    });
+  } catch (_e) {
+    // Ignore network errors on lock
+  }
+  syncRefreshSessionUi(false);
+  setRefreshStatusHtml(`<div class="wm-row-sub">Session locked. Enter your password next time to trigger a fetch.</div>`);
+  const pwd = document.getElementById("refresh-password");
+  if (pwd) pwd.focus();
 }
 
 function fmtHktShort(isoStr) {
@@ -1113,7 +1167,7 @@ async function submitRefreshTrigger() {
   const setEl = document.getElementById("refresh-op-set");
   const password = pwdEl ? pwdEl.value : "";
   const opSet = setEl ? setEl.value : "fast";
-  if (!password) {
+  if (!refreshUnlocked && !password) {
     setRefreshStatusHtml(`<div class="wm-refresh-err">Please enter the trigger password.</div>`);
     return;
   }
@@ -1121,16 +1175,21 @@ async function submitRefreshTrigger() {
   setRefreshBusy(true);
   setRefreshStatusHtml(`<div>Dispatching <strong>${esc(opSet)}</strong> fetch to GitHub Actions…</div>`);
   try {
+    const payload = { action: "dispatch", op_set: opSet, include_run_bodies: true };
+    if (password) payload.password = password;
     const resp = await fetch("/api/trigger", {
       method: "POST",
+      credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "dispatch", password, op_set: opSet, include_run_bodies: true }),
+      body: JSON.stringify(payload),
     });
     const data = await resp.json().catch(() => ({}));
+    if (resp.status === 401) syncRefreshSessionUi(false);
     if (!resp.ok || !data.ok) {
       setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(data.error || `Request failed (HTTP ${resp.status})`)}</div>`);
       return;
     }
+    syncRefreshSessionUi(true);
     setRefreshStatusHtml(`
       <div class="wm-refresh-ok">
         Dispatched <strong>${esc(data.op_set)}</strong> fetch at ${esc(fmtHktShort(data.triggered_at_utc))}.
@@ -1149,7 +1208,7 @@ async function submitRefreshTrigger() {
 async function checkTriggerStatus(autoPoll) {
   const pwdEl = document.getElementById("refresh-password");
   const password = pwdEl ? pwdEl.value : "";
-  if (!password) {
+  if (!refreshUnlocked && !password) {
     if (!autoPoll) setRefreshStatusHtml(`<div class="wm-refresh-err">Enter the trigger password to check workflow status.</div>`);
     return;
   }
@@ -1159,17 +1218,22 @@ async function checkTriggerStatus(autoPoll) {
     setRefreshStatusHtml(`<div>Checking latest GitHub Actions runs…</div>`);
   }
   try {
+    const payload = { action: "status" };
+    if (password) payload.password = password;
     const resp = await fetch("/api/trigger", {
       method: "POST",
+      credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "status", password }),
+      body: JSON.stringify(payload),
     });
     const data = await resp.json().catch(() => ({}));
+    if (resp.status === 401) syncRefreshSessionUi(false);
     if (!resp.ok || !data.ok) {
       stopRefreshPoll();
       setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(data.error || `Status check failed (HTTP ${resp.status})`)}</div>`);
       return;
     }
+    syncRefreshSessionUi(true);
     const runs = data.runs || [];
     const latest = runs[0];
     const running = latest && (latest.status === "queued" || latest.status === "in_progress");
