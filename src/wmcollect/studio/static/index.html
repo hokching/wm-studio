@@ -52,6 +52,9 @@
       <button type="button" class="wm-btn" id="open-search-btn" data-action="open-search" title="Search headlines, countries, chokepoints, CVEs, markets (Cmd/Ctrl+K)">
         <kbd>⌘K</kbd> <span>Search</span>
       </button>
+      <button type="button" class="wm-btn" id="open-refresh-btn" data-action="open-refresh" hidden title="Trigger a password-protected GitHub Actions data refresh">
+        <span>↻ Refresh</span>
+      </button>
       <button type="button" class="wm-btn" id="open-panels-btn" data-action="toggle-panels-drawer" title="Configure visible dashboard panels and opt-in Live News">
         <span>+ Panels</span>
       </button>
@@ -92,6 +95,37 @@
         <button type="button" class="wm-btn" data-action="close-search">Esc</button>
       </div>
       <div id="global-search-results" class="wm-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Password-Protected Refresh Modal (Cloudflare Pages Function /api/trigger) -->
+  <div id="refresh-modal" class="wm-modal" hidden role="dialog" aria-modal="true" aria-label="Trigger Fresh Data Collection">
+    <div class="wm-modal-backdrop" data-action="close-refresh"></div>
+    <div class="wm-modal-sheet" style="width:min(480px, calc(100vw - 24px))">
+      <div class="wm-modal-head">
+        <strong style="flex:1;font-size:12px;letter-spacing:0.08em">TRIGGER DATA REFRESH (GITHUB ACTIONS)</strong>
+        <button type="button" class="wm-btn" data-action="close-refresh">Esc</button>
+      </div>
+      <div class="wm-refresh-body">
+        <p class="wm-refresh-note">Dispatches <code>deploy-cloudflare-pages.yml</code> via the server-side Cloudflare Pages Function (<code>/api/trigger</code>). Your password is verified server-side and never saved to localStorage.</p>
+        <label class="wm-refresh-field">
+          <span>Operation set</span>
+          <select id="refresh-op-set" class="wm-select">
+            <option value="fast" selected>Fast (~4 min · 141 fast ops — 98% of dashboard)</option>
+            <option value="slow">Slow (~18–20 min · 23 slow GDELT / BIS / ECB / IMF ops)</option>
+            <option value="all">All (~21 min · all 164 collector ops)</option>
+          </select>
+        </label>
+        <label class="wm-refresh-field">
+          <span>Trigger password</span>
+          <input id="refresh-password" type="password" placeholder="Enter TRIGGER_PASSWORD" autocomplete="current-password">
+        </label>
+        <div class="wm-refresh-actions">
+          <button type="button" class="primary" id="refresh-submit-btn" data-action="trigger-fetch">Start Fetch</button>
+          <button type="button" class="wm-btn" id="refresh-status-btn" data-action="check-trigger-status">Check Latest Run</button>
+        </div>
+        <div id="refresh-status" class="wm-refresh-status" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 

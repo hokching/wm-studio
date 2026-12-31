@@ -38,6 +38,9 @@ _CLOUDFLARE_HEADERS = """/*
 /static/*
   Cache-Control: public, max-age=3600
 
+/api/trigger
+  Cache-Control: no-store, max-age=0
+
 /api/*
   Cache-Control: public, max-age=60
 """

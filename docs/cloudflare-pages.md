@@ -48,17 +48,36 @@ python3 -m http.server -d dist 8080
 
 ---
 
-## 3. Optional Free Login Protection (Cloudflare Access)
+## 3. Password-Protected Web Refresh Button (`/api/trigger`)
 
-Because Cloudflare Pages serves static files without the Python `WM_STUDIO_PASSWORD` server middleware, protect your deployment URL for free with **Cloudflare Zero Trust Access** (Free tier covers up to 50 users):
+WM Studio includes a server-side Cloudflare Pages Function at `functions/api/trigger.js` (automatically deployed alongside `dist/` by Wrangler). It lets you trigger **`fast`**, **`slow`**, or **`all`** GitHub Actions fetches directly from the **`↻ Refresh`** button in the dashboard header using a password you choose — no Cloudflare Zero Trust required.
+
+1. **Create a fine-grained GitHub Personal Access Token:**
+   - Open GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - **Repository access:** Only select repositories → `hokching/wm-studio`.
+   - **Permissions → Repository permissions:** **Actions: Read and write** (no other permissions needed).
+   - Copy the generated token.
+2. **Add two encrypted secrets in Cloudflare Pages:**
+   - Open **Cloudflare Dashboard → Workers & Pages → `wm-studio` → Settings → Variables and Secrets → Add** (under **Production**):
+     - `TRIGGER_PASSWORD` *(Type: Secret)* — any strong password you want to enter in the Refresh modal.
+     - `GITHUB_DISPATCH_TOKEN` *(Type: Secret)* — the fine-grained GitHub PAT from step 1.
+   - *(Optional Variables if forked/renamed: `GITHUB_REPO`, `GITHUB_WORKFLOW`, `GITHUB_REF`.)*
+3. **Trigger from the web app:**
+   - Click **`↻ Refresh`** in the top-right header on `wm-studio-4uk.pages.dev`, pick `Fast`, `Slow`, or `All`, enter your `TRIGGER_PASSWORD`, and click **Start Fetch**. The modal automatically polls GitHub Actions until the new snapshot is deployed.
+
+---
+
+## 4. Optional Free Login Protection (Cloudflare Access)
+
+If you also want to require login before viewing the dashboard itself, you can optionally protect your deployment URL with **Cloudflare Zero Trust Access** (Free tier covers up to 50 users):
 
 1. Open **Cloudflare Zero Trust → Access → Applications → Add an application → Self-hosted**.
-2. Set the **Application domain** to your Pages domain (e.g. `wm-studio.pages.dev` or a custom subdomain).
+2. Set the **Application domain** to your Pages domain (e.g. `wm-studio-4uk.pages.dev` or a custom subdomain).
 3. Add an **Allow** policy matching **Emails** = your personal email address (uses a one-time PIN sent to your email — no external identity provider required).
 4. Save. Every request to `/` and `/api/*` will require your verified Cloudflare Access session before Cloudflare serves any static file.
 
 ---
 
-## 4. Optional Scheduled Refreshes
+## 5. Optional Scheduled Refreshes
 
 Automatic scheduled fetching is disabled by default in `.github/workflows/deploy-cloudflare-pages.yml` so GitHub Actions does not run live upstream requests unexpectedly. To enable a polite daily refresh at **08:00 HKT (00:00 UTC)**, uncomment the `schedule:` block in `.github/workflows/deploy-cloudflare-pages.yml`.

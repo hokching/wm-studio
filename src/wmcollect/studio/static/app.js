@@ -67,8 +67,12 @@ document.addEventListener("keydown", (event) => {
     openSearchModal();
   } else if (event.key === "Escape") {
     closeSearchModal();
+    closeRefreshModal();
     const drawer = document.getElementById("panels-drawer");
     if (drawer) drawer.hidden = true;
+  } else if (event.key === "Enter" && event.target && event.target.id === "refresh-password") {
+    event.preventDefault();
+    submitRefreshTrigger();
   }
 });
 
@@ -170,6 +174,11 @@ document.body.addEventListener("click", (event) => {
   if (name === "toggle-theme") applyTheme(state.theme === "dark" ? "light" : "dark");
   if (name === "open-search") openSearchModal();
   if (name === "close-search") closeSearchModal();
+  if (name === "open-refresh") openRefreshModal();
+  if (name === "close-refresh") closeRefreshModal();
+  if (name === "trigger-fetch") submitRefreshTrigger();
+  if (name === "check-trigger-status") checkTriggerStatus(false);
+  if (name === "reload-site") location.reload();
   if (name === "toggle-panels-drawer") {
     const drawer = document.getElementById("panels-drawer");
     if (drawer) {
@@ -1044,12 +1053,171 @@ async function openDoc(id) {
   }
 }
 
+let refreshPollTimer = null;
+
+function stopRefreshPoll() {
+  if (refreshPollTimer) {
+    clearTimeout(refreshPollTimer);
+    refreshPollTimer = null;
+  }
+}
+
+function openRefreshModal() {
+  const modal = document.getElementById("refresh-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  const pwd = document.getElementById("refresh-password");
+  if (pwd) pwd.focus();
+}
+
+function closeRefreshModal() {
+  stopRefreshPoll();
+  const modal = document.getElementById("refresh-modal");
+  if (modal) modal.hidden = true;
+}
+
+function fmtHktShort(isoStr) {
+  if (!isoStr) return "—";
+  try {
+    return (
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Hong_Kong",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date(isoStr)) + " HKT"
+    );
+  } catch (_e) {
+    return isoStr;
+  }
+}
+
+function setRefreshBusy(busy) {
+  const b1 = document.getElementById("refresh-submit-btn");
+  const b2 = document.getElementById("refresh-status-btn");
+  if (b1) b1.disabled = busy;
+  if (b2) b2.disabled = busy;
+}
+
+function setRefreshStatusHtml(html) {
+  const el = document.getElementById("refresh-status");
+  if (el) el.innerHTML = html;
+}
+
+async function submitRefreshTrigger() {
+  const pwdEl = document.getElementById("refresh-password");
+  const setEl = document.getElementById("refresh-op-set");
+  const password = pwdEl ? pwdEl.value : "";
+  const opSet = setEl ? setEl.value : "fast";
+  if (!password) {
+    setRefreshStatusHtml(`<div class="wm-refresh-err">Please enter the trigger password.</div>`);
+    return;
+  }
+  stopRefreshPoll();
+  setRefreshBusy(true);
+  setRefreshStatusHtml(`<div>Dispatching <strong>${esc(opSet)}</strong> fetch to GitHub Actions…</div>`);
+  try {
+    const resp = await fetch("/api/trigger", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "dispatch", password, op_set: opSet, include_run_bodies: true }),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.ok) {
+      setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(data.error || `Request failed (HTTP ${resp.status})`)}</div>`);
+      return;
+    }
+    setRefreshStatusHtml(`
+      <div class="wm-refresh-ok">
+        Dispatched <strong>${esc(data.op_set)}</strong> fetch at ${esc(fmtHktShort(data.triggered_at_utc))}.
+        <a href="${esc(data.actions_url)}" target="_blank" rel="noopener noreferrer">Open GitHub Actions ↗</a>
+      </div>
+      <div style="margin-top:6px;color:var(--text-dim)">Polling workflow status every 10s…</div>
+    `);
+    refreshPollTimer = setTimeout(() => checkTriggerStatus(true), 4000);
+  } catch (err) {
+    setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(err.message || "Network error calling /api/trigger")}</div>`);
+  } finally {
+    setRefreshBusy(false);
+  }
+}
+
+async function checkTriggerStatus(autoPoll) {
+  const pwdEl = document.getElementById("refresh-password");
+  const password = pwdEl ? pwdEl.value : "";
+  if (!password) {
+    if (!autoPoll) setRefreshStatusHtml(`<div class="wm-refresh-err">Enter the trigger password to check workflow status.</div>`);
+    return;
+  }
+  if (!autoPoll) {
+    stopRefreshPoll();
+    setRefreshBusy(true);
+    setRefreshStatusHtml(`<div>Checking latest GitHub Actions runs…</div>`);
+  }
+  try {
+    const resp = await fetch("/api/trigger", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "status", password }),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.ok) {
+      stopRefreshPoll();
+      setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(data.error || `Status check failed (HTTP ${resp.status})`)}</div>`);
+      return;
+    }
+    const runs = data.runs || [];
+    const latest = runs[0];
+    const running = latest && (latest.status === "queued" || latest.status === "in_progress");
+    const reloadBanner =
+      latest && latest.status === "completed" && latest.conclusion === "success"
+        ? `<div class="wm-refresh-ok" style="margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span>Latest workflow run succeeded!</span>
+            <button type="button" class="wm-btn" data-action="reload-site">Reload Dashboard</button>
+          </div>`
+        : "";
+    const rowsHtml = runs
+      .map((r) => {
+        const badge = r.conclusion || r.status;
+        const sev = badge === "success" ? "normal" : badge === "failure" ? "critical" : "elevated";
+        return `<div class="wm-row">
+          <div class="wm-row-main">
+            <div class="wm-row-title"><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Run #${esc(r.id)} ↗</a></div>
+            <div class="wm-row-sub"><span>${esc(fmtHktShort(r.created_at))}</span><span>${esc(r.event)}</span></div>
+          </div>
+          <div class="wm-row-right"><span class="wm-sev ${sev}">${esc(badge)}</span></div>
+        </div>`;
+      })
+      .join("");
+    setRefreshStatusHtml(`
+      ${reloadBanner}
+      <div class="wm-item-list">${rowsHtml || `<div class="wm-row-sub">No recent runs found.</div>`}</div>
+      ${running ? `<div style="margin-top:6px;color:var(--text-dim)">Workflow is <strong>${esc(latest.status)}</strong> — auto-refreshing every 10s…</div>` : ""}
+    `);
+    const modal = document.getElementById("refresh-modal");
+    if (running && modal && !modal.hidden) {
+      refreshPollTimer = setTimeout(() => checkTriggerStatus(true), 10000);
+    }
+  } catch (err) {
+    stopRefreshPoll();
+    setRefreshStatusHtml(`<div class="wm-refresh-err">${esc(err.message || "Network error checking status")}</div>`);
+  } finally {
+    if (!autoPoll) setRefreshBusy(false);
+  }
+}
+
 async function boot() {
   startHktClock();
   syncTabs();
   if (STATIC_MODE) {
     const ver = document.querySelector(".wm-brand-ver");
     if (ver) ver.textContent = "STATIC";
+    const refreshBtn = document.getElementById("open-refresh-btn");
+    if (refreshBtn) refreshBtn.hidden = false;
   }
   try {
     const [dash, ops] = await Promise.all([api("/api/dashboard"), api("/api/operations")]);
