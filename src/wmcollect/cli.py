@@ -10,6 +10,7 @@ from pathlib import Path
 from wmcollect.catalog import load_catalog
 from wmcollect.classify import build_plans
 from wmcollect.keyed import key_specs
+from wmcollect.opsets import OP_SET_CHOICES, filter_plans_by_op_set
 from wmcollect.report import write_report
 from wmcollect.runner import run_plans
 
@@ -21,6 +22,12 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--catalog", default="catalog/worldmonitor-free-alternatives.csv")
     run.add_argument("--out", default="coverage")
     run.add_argument("--workers", type=int, default=6)
+    run.add_argument(
+        "--op-set",
+        choices=OP_SET_CHOICES,
+        default="all",
+        help="Operation speed profile: 'fast' (~1-2 min, skips 23 slow ops), 'slow' (only the 23 slow ops), or 'all' (default).",
+    )
     run.add_argument(
         "--only",
         nargs="+",
@@ -129,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "run":
         rows = load_catalog(args.catalog)
         plans = build_plans(rows, os.environ)
+        if args.op_set != "all":
+            plans = filter_plans_by_op_set(plans, args.op_set)
+            print(f"Selected op-set '{args.op_set}': {len(plans)} catalog operations.", flush=True)
         if args.only:
             wanted = set(args.only)
             plans = [plan for plan in plans if plan.row.operation_id in wanted]

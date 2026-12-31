@@ -1915,9 +1915,10 @@ def _pick_default_runs(runs: list[dict]) -> tuple[str | None, str | None]:
     products_run = None
     by_id = {r["id"]: r for r in runs}
 
-    # Prefer latest completed user fetch run with >= 20 operations, else retest-2026-12-12, else repo-collector
+    # Prefer latest completed user fetch run with >= 100 operations (full or fast set, not a 23-op slow-only run),
+    # else retest-2026-12-12, else repo-collector
     for r in runs:
-        if r.get("origin") == "fetch" and r.get("status") == "complete" and (r.get("operation_count") or 0) >= 20:
+        if r.get("origin") == "fetch" and r.get("status") == "complete" and (r.get("operation_count") or 0) >= 100:
             collector_run = r["id"]
             break
     if collector_run is None:

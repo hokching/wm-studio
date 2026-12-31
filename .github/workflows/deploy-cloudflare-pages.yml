@@ -8,6 +8,15 @@ on:
         required: false
         default: false
         type: boolean
+      op_set:
+        description: "Operation set when collect_fresh=true: fast (~1-2m, 141 ops), slow (~18m, 23 ops), or all (~21m, 164 ops)"
+        required: false
+        default: "fast"
+        type: choice
+        options:
+          - fast
+          - all
+          - slow
       include_run_bodies:
         description: "Include per-operation raw snapshot JSONs for Stored Runs drill-down"
         required: false
@@ -87,13 +96,16 @@ jobs:
           TRADE_GOV_API_KEY: ${{ secrets.TRADE_GOV_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 -m wmcollect run --out data/fresh-coverage
+          OP_SET="${{ github.event_name == 'schedule' && 'all' || inputs.op_set || 'fast' }}"
+          echo "Collecting op_set=$OP_SET"
+          python3 -m wmcollect run --out data/fresh-coverage --op-set "$OP_SET"
           python3 -m wmcollect products --snapshots data/fresh-coverage/snapshots --out data/fresh-coverage/products --report data/fresh-coverage/ANALOGUES.md
           KEEP="${{ inputs.keep_live_runs || '30' }}"
           python3 -m wmcollect.studio.snapshot_archive \
             --snapshots data/fresh-coverage/snapshots \
             --runs-dir data/studio/runs \
-            --keep "$KEEP"
+            --keep "$KEEP" \
+            --op-set "$OP_SET"
 
       - name: Commit updated history to snapshots branch
         if: ${{ inputs.collect_fresh == true || github.event_name == 'schedule' }}

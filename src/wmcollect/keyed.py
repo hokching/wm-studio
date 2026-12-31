@@ -237,11 +237,14 @@ def _wto_indicators(env: Env, label: str, query: str) -> Call:
     )
 
 
-def _cloudflare(env: Env, path: str, label: str) -> Call:
+def _cloudflare(env: Env, path: str, label: str, extra_params: dict[str, str] | None = None) -> Call:
+    params = {"limit": "5"}
+    if extra_params:
+        params.update(extra_params)
     return _get(
         f"https://api.cloudflare.com/client/v4/radar/{path}",
         label,
-        params={"limit": "5"},
+        params=params,
         headers={"Authorization": f"Bearer {env['CLOUDFLARE_API_TOKEN']}"},
         note="Cloudflare Radar.",
     )
@@ -469,7 +472,7 @@ def key_specs() -> dict[str, KeySpec]:
                 )
             ],
         ),
-        _spec("ListInternetDdosAttacks", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "attacks/layer3/top/locations/target", "radar_l3")]),
+        _spec("ListInternetDdosAttacks", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "attacks/layer3/top/locations/target", "radar_l3", {"dateRange": "7d"})]),
         _spec("ListInternetOutages", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations/outages", "radar_outages")]),
         _spec("ListInternetTrafficAnomalies", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations", "radar_annotations")]),
         _spec(

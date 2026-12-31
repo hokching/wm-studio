@@ -24,6 +24,7 @@ def archive_snapshot_dir(
     *,
     now: datetime | None = None,
     keep: int = 30,
+    op_set: str = "all",
 ) -> dict:
     """Copy ``snapshot_dir/*.json`` into ``runs_dir/live-YYYYMMDD-HHMM/`` and prune old ``live-*`` runs."""
     src = Path(snapshot_dir)
@@ -31,10 +32,13 @@ def archive_snapshot_dir(
     if not src.is_dir():
         raise FileNotFoundError(f"Snapshot directory not found: {src}")
 
+    mode = (op_set or "all").strip().lower()
     moment = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    run_id = moment.strftime("live-%Y%m%d-%H%M")
+    suffix = f"-{mode}" if mode in {"fast", "slow"} else ""
+    run_id = moment.strftime("live-%Y%m%d-%H%M") + suffix
     iso_now = moment.replace(microsecond=0).isoformat().replace("+00:00", "Z")
     hkt_label = moment.astimezone(_HKT).strftime("%Y-%m-%d %H:%M HKT")
+    mode_tag = f" [{mode}]" if mode in {"fast", "slow"} else ""
 
     run_dir = dest_root / run_id
     ops_dir = run_dir / "operations"
@@ -58,14 +62,15 @@ def archive_snapshot_dir(
 
     manifest = {
         "id": run_id,
-        "title": f"Live fetch ({hkt_label})",
+        "title": f"Live fetch{mode_tag} ({hkt_label})",
         "created_at": iso_now,
         "finished_at": iso_now,
         "updated_at": iso_now,
         "status": "complete",
         "origin": "fetch",
+        "op_set": mode,
         "note": (
-            f"Scheduled or manual GitHub Actions fetch completed {hkt_label} "
+            f"Scheduled or manual GitHub Actions fetch ({mode} op set) completed {hkt_label} "
             f"({len(op_ids)} collector snapshots stored). WorldMonitor API was not called."
         ),
         "warnings": [],
@@ -95,8 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--snapshots", default="coverage/snapshots")
     parser.add_argument("--runs-dir", default="data/studio/runs")
     parser.add_argument("--keep", type=int, default=30, help="Keep only the latest N live-* run folders.")
+    parser.add_argument("--op-set", default="all", help="Operation set label: all, fast, or slow.")
     args = parser.parse_args(argv)
-    result = archive_snapshot_dir(args.snapshots, args.runs_dir, keep=args.keep)
+    result = archive_snapshot_dir(args.snapshots, args.runs_dir, keep=args.keep, op_set=args.op_set)
     print(f"Archived {result['count']} snapshots as {result['run_id']} (pruned {len(result['pruned'])} old runs).")
     return 0
 
