@@ -769,9 +769,54 @@ class StaticExportTests(unittest.TestCase):
         self.assertEqual(eia_calls[0].params.get("frequency"), "monthly")
         radar_calls = specs["ListInternetDdosAttacks"].build({"CLOUDFLARE_API_TOKEN": "t"})
         self.assertTrue(radar_calls[0].url.endswith("/attacks/layer3/top/locations/target"))
+        self.assertEqual(radar_calls[0].params.get("dateRange"), "7d")
         ember_calls = specs["GetCountryEnergyProfile"].build({"EMBER_API_KEY": "ek"})
         self.assertEqual(ember_calls[0].params.get("api_key"), "ek")
         self.assertIsNone(ember_calls[0].headers)
+
+    def test_op_sets_partition_catalog_and_archive_labels(self):
+        from wmcollect.catalog import load_catalog
+        from wmcollect.classify import build_plans
+        from wmcollect.opsets import SLOW_OPS, filter_plans_by_op_set
+        from wmcollect.studio.dashboard import _pick_default_runs
+        from wmcollect.studio.snapshot_archive import archive_snapshot_dir
+
+        rows = load_catalog(ROOT / "catalog" / "worldmonitor-free-alternatives.csv")
+        plans = build_plans(rows, {})
+        all_ids = {p.row.operation_id for p in plans}
+        self.assertTrue(SLOW_OPS.issubset(all_ids), f"Unknown SLOW_OPS: {SLOW_OPS - all_ids}")
+
+        fast_plans = filter_plans_by_op_set(plans, "fast")
+        slow_plans = filter_plans_by_op_set(plans, "slow")
+        all_plans = filter_plans_by_op_set(plans, "all")
+        self.assertEqual(len(slow_plans), len(SLOW_OPS))
+        self.assertEqual(len(fast_plans) + len(slow_plans), len(all_plans))
+        self.assertEqual({p.row.operation_id for p in fast_plans} & {p.row.operation_id for p in slow_plans}, set())
+
+        with tempfile.TemporaryDirectory(prefix="studio-opset-arch-") as tmp:
+            snaps = Path(tmp) / "snaps"
+            runs = Path(tmp) / "runs"
+            snaps.mkdir()
+            (snaps / "ListEarthquakes.json").write_text(
+                json.dumps({"worldmonitor_operation_id": "ListEarthquakes", "status": "fetched", "retrieved_at": "2026-12-31T02:00:00Z", "calls": []}),
+                encoding="utf-8",
+            )
+            r_fast = archive_snapshot_dir(snaps, runs, now=datetime(2026, 12, 31, 2, 0, tzinfo=timezone.utc), op_set="fast")
+            r_slow = archive_snapshot_dir(snaps, runs, now=datetime(2026, 12, 31, 2, 5, tzinfo=timezone.utc), op_set="slow")
+            self.assertEqual(r_fast["run_id"], "live-20261231-0200-fast")
+            self.assertIn("[fast]", r_fast["manifest"]["title"])
+            self.assertEqual(r_fast["manifest"]["op_set"], "fast")
+            self.assertEqual(r_slow["run_id"], "live-20261231-0205-slow")
+            self.assertIn("[slow]", r_slow["manifest"]["title"])
+            self.assertEqual(r_slow["manifest"]["op_set"], "slow")
+
+        # _pick_default_runs should prefer >=100-op fast/all runs over a 23-op slow run
+        default_coll, _ = _pick_default_runs([
+            {"id": "live-20261231-0300-slow", "origin": "fetch", "status": "complete", "operation_count": 23},
+            {"id": "live-20261231-0200-fast", "origin": "fetch", "status": "complete", "operation_count": 141},
+            {"id": "retest-2026-12-12", "origin": "reference", "status": "stored", "operation_count": 117},
+        ])
+        self.assertEqual(default_coll, "live-20261231-0200-fast")
 
 
 if __name__ == "__main__":
