@@ -862,10 +862,31 @@ class StaticExportTests(unittest.TestCase):
                     ]}}],
                 },
                 "ListInternetDdosAttacks": {
-                    "calls": [{"label": "radar_l3", "ok": True, "status": 200, "sample": {"result": {"top_0": [
-                        {"targetCountryAlpha2": "HK", "targetCountryName": "Hong Kong", "value": str(hk_ddos), "rank": 1},
-                        {"targetCountryAlpha2": "TW", "targetCountryName": "Taiwan", "value": "4.26", "rank": 2},
-                    ]}}}],
+                    "calls": [
+                        {"label": "radar_l3", "ok": True, "status": 200, "sample": {"result": {"top_0": [
+                            {"targetCountryAlpha2": "HK", "targetCountryName": "Hong Kong", "value": str(hk_ddos), "rank": 1},
+                            {"targetCountryAlpha2": "TW", "targetCountryName": "Taiwan", "value": "4.26", "rank": 2},
+                        ]}}},
+                        {"label": "radar_l7_target", "ok": True, "status": 200, "sample": {"result": {"top_0": [
+                            {"targetCountryAlpha2": "US", "targetCountryName": "United States", "value": "28.5", "rank": 1},
+                            {"targetCountryAlpha2": "HK", "targetCountryName": "Hong Kong", "value": "6.1", "rank": 2},
+                        ]}}},
+                        {"label": "radar_l3_protocol", "ok": True, "status": 200, "sample": {"result": {"summary_0": {"UDP": "88.4", "TCP": "10.2", "ICMP": "1.4"}}}},
+                        {"label": "radar_l3_vector", "ok": True, "status": 200, "sample": {"result": {"summary_0": {"mirai": "52.1", "syn_flood": "9.8"}}}},
+                    ],
+                },
+                "ListCyberThreats": {
+                    "calls": [
+                        {"label": "ransomware_live", "ok": True, "status": 200, "sample": [
+                            {"victim": "Example APAC Corp", "group": "Paradox", "country": "HK", "activity": "Finance", "data_size": "12 GB", "discovered": "2027-01-01T01:00:00Z", "url": "https://www.ransomware.live/id/1"},
+                            {"victim": "Onion Only Test", "group": "osiris", "country": "US", "activity": "Tech", "discovered": "2027-01-01T02:00:00Z", "url": "http://badexample.onion/post"},
+                        ]},
+                        {"label": "abusech_feodo_c2", "ok": True, "status": 200, "sample": [
+                            {"ip_address": "198.51.100.10", "port": 8080, "status": "online", "malware": "Emotet", "country": "US", "as_name": "TEST-ASN", "last_online": "2027-01-01"},
+                        ]},
+                        {"label": "hkcert_alerts_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>HKCERT Critical Patch Alert</title><link>https://www.hkcert.org/alert/1</link><pubDate>Fri, 01 Jan 2027 08:00:00 +0800</pubDate></item></channel></rss>"},
+                        {"label": "bleepingcomputer_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Major Zero-Day Exploited</title><link>https://www.bleepingcomputer.com/news/1</link></item></channel></rss>"},
+                    ],
                 },
                 "GetCountryEnergyProfile": {
                     "calls": [{"label": "ember_generation", "ok": True, "status": 200, "sample": {"data": [
@@ -962,10 +983,23 @@ class StaticExportTests(unittest.TestCase):
             self.assertTrue(panels["macro"]["arctic_ice"]["below_10th"])
             self.assertEqual(panels["macro"]["customs"]["fytd_yoy_pct"], -37.0)
 
-            # #5 Signal-to-noise Polymarket filter + Cloudflare L3 DDoS
+            # #5 Signal-to-noise Polymarket filter + Cloudflare L3/L7 DDoS & Hacking Intel
             self.assertEqual(len(panels["predictions"]["contested"]), 1)
             self.assertEqual(panels["predictions"]["filtered_out_count"], 1)
             self.assertEqual(panels["cyber"]["ddos_targets"][0]["alpha2"], "HK")
+            self.assertEqual(panels["cyber"]["ddos_l7_targets"][0]["alpha2"], "US")
+            self.assertEqual(panels["cyber"]["ddos_l3_protocols"][0]["label"], "UDP")
+            self.assertEqual(panels["cyber"]["ddos_l3_vectors"][0]["key"], "mirai")
+            hack = panels["cyber"]["hacking"]
+            self.assertEqual(hack["ransomware_total"], 2)
+            self.assertEqual(hack["ransomware"][0]["url"], "https://www.ransomware.live/id/1")
+            self.assertEqual(hack["ransomware"][1]["url"], "")  # .onion links must never be exposed
+            self.assertEqual(hack["botnet_online"], 1)
+            self.assertEqual(len(hack["hkcert"]), 1)
+            self.assertEqual(len(hack["breach_news"]), 1)
+            self.assertEqual(panels["apac"]["hk_l7_ddos_pct"], 6.1)
+            self.assertEqual(len(panels["apac"]["apac_ransomware"]), 1)
+            self.assertEqual(len(panels["apac"]["hkcert"]), 1)
 
             # #6 Corporate Radar (Earnings + paired Form 4 + 8-K Item parsing)
             self.assertEqual(panels["corporate"]["earnings"][0]["symbol"], "SNX")
