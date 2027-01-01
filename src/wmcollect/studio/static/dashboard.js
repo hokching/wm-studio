@@ -424,6 +424,7 @@ window.WMDashboard = (function () {
       const advs = apac.advisories || [];
       const newsItems = apac.news || [];
       const hkcert = apac.hkcert || [];
+      const hkNotices = apac.hk_notices || [];
       const apacRansom = apac.apac_ransomware || [];
       let body = "";
       if (tab === "overview") {
@@ -431,7 +432,7 @@ window.WMDashboard = (function () {
         body = `
           <div class="wm-kpi-grid">
             <div class="wm-kpi"><div class="wm-kpi-label">HK L3 DDoS Share</div><div class="wm-kpi-val ${apac.hk_ddos_pct >= 20 ? "val-neg" : ""}">${apac.hk_ddos_pct != null ? apac.hk_ddos_pct.toFixed(1) + "%" : "—"}</div><div class="wm-kpi-sub">TW ${apac.tw_ddos_pct != null ? apac.tw_ddos_pct.toFixed(1) + "%" : "—"}${l7Sub}</div></div>
-            <div class="wm-kpi"><div class="wm-kpi-label">APAC Seismic / Alerts</div><div class="wm-kpi-val">${quakes.length} / ${events.length}</div><div class="wm-kpi-sub">${advs.filter((a) => a.level >= 4).length} L4 · ${hkcert.length} HKCERT · ${apacRansom.length} ransom</div></div>
+            <div class="wm-kpi"><div class="wm-kpi-label">APAC Seismic / Alerts</div><div class="wm-kpi-val">${quakes.length} / ${events.length}</div><div class="wm-kpi-sub">${advs.filter((a) => a.level >= 4).length} L4 · ${hkNotices.length + hkcert.length} HK cyber · ${apacRansom.length} ransom</div></div>
             ${apac.gps_latest ? `<div class="wm-kpi"><div class="wm-kpi-label">GPSJAM Global Hexes</div><div class="wm-kpi-val" style="color:var(--amber)">${apac.gps_latest.bad_hexes.toLocaleString()}</div><div class="wm-kpi-sub">${esc(apac.gps_latest.date)}</div></div>` : ""}
             ${apac.csl_total != null ? `<div class="wm-kpi"><div class="wm-kpi-label">US CSL Sanctions</div><div class="wm-kpi-val">${Number(apac.csl_total).toLocaleString()}</div><div class="wm-kpi-sub">Trade.gov Consolidated</div></div>` : ""}
           </div>
@@ -482,7 +483,17 @@ window.WMDashboard = (function () {
         `;
       } else {
         body = `
-          ${hkcert.length ? `<div class="wm-kpi-label" style="margin-bottom:4px">HKCERT Security Bulletins (${hkcert.length})</div>
+          ${hkNotices.length ? `<div class="wm-kpi-label" style="margin-bottom:4px">HK Official Cyber Notices — HKMA, HKSAR Gov &amp; HKCERT News (${hkNotices.length})</div>
+          <div class="wm-item-list">${hkNotices.slice(0, 8).map((h) => `
+            <div class="wm-row">
+              <div class="wm-row-main">
+                <div class="wm-row-title">${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)}</div>
+                <div class="wm-row-sub"><span>${esc(h.source || "GovCERT.HK")}</span>${h.published_hkt ? `<span>${esc(h.published_hkt)}</span>` : ""}</div>
+              </div>
+              <div class="wm-row-right"><span class="wm-sev ${h.agency === "HKMA" ? "critical" : "high"}">${esc(h.agency || "HK GOV")}</span></div>
+            </div>
+          `).join("")}</div>` : ""}
+          ${hkcert.length ? `<div class="wm-kpi-label" style="margin:${hkNotices.length ? "8px 0 4px" : "0 0 4px"}">HKCERT Security Bulletins (${hkcert.length})</div>
           <div class="wm-item-list">${hkcert.slice(0, 6).map((h) => `
             <div class="wm-row">
               <div class="wm-row-main">
@@ -511,13 +522,13 @@ window.WMDashboard = (function () {
         `;
       }
       return panelShell("apac", "HK / APAC Corridor Threat Watch", {
-        count: quakes.length + events.length + cps.length + ddos.length + hkcert.length + apacRansom.length,
+        count: quakes.length + events.length + cps.length + ddos.length + hkcert.length + hkNotices.length + apacRansom.length,
         badge: apac.hk_ddos_pct != null ? `HK DDOS ${apac.hk_ddos_pct.toFixed(1)}%` : "APAC WATCH",
         badgeClass: apac.hk_ddos_pct >= 25 ? "critical" : "",
         tabs: [
           { key: "overview", label: "Overview" },
           { key: "hazards", label: `Seismic & Events (${quakes.length + events.length})` },
-          { key: "intel", label: `HKCERT, Advisories & Fleet (${hkcert.length + advs.length + newsItems.length})` },
+          { key: "intel", label: `HK Cyber, Advisories & Fleet (${hkNotices.length + hkcert.length + advs.length + newsItems.length})` },
         ],
         activeTab: tab,
         body,
@@ -913,10 +924,11 @@ window.WMDashboard = (function () {
       const ddosL7 = cyber.ddos_l7_targets || [];
       const ddosProto = cyber.ddos_l3_protocols || [];
       const ddosVec = cyber.ddos_l3_vectors || [];
-      const hack = cyber.hacking || { ransomware: [], top_groups: [], botnet_c2: [], botnet_online: 0, hkcert: [], breach_news: [], sec_cyber_8k: [] };
+      const hack = cyber.hacking || { ransomware: [], top_groups: [], botnet_c2: [], botnet_online: 0, hkcert: [], hk_notices: [], breach_news: [], sec_cyber_8k: [] };
       const ransom = hack.ransomware || [];
       const c2 = hack.botnet_c2 || [];
       const hkcert = hack.hkcert || [];
+      const hkNotices = hack.hk_notices || [];
       const bnews = hack.breach_news || [];
       const sec105 = hack.sec_cyber_8k || [];
       const hasHacks = ransom.length > 0 || c2.length > 0 || sec105.length > 0;
@@ -929,7 +941,7 @@ window.WMDashboard = (function () {
           <div class="wm-kpi-grid">
             <div class="wm-kpi"><div class="wm-kpi-label">Ransomware Claims</div><div class="wm-kpi-val val-neg">${(hack.ransomware_total || ransom.length).toLocaleString()}</div><div class="wm-kpi-sub">ransomware.live recent</div></div>
             <div class="wm-kpi"><div class="wm-kpi-label">Feodo Botnet C2s</div><div class="wm-kpi-val">${hack.botnet_online || 0} / ${c2.length}</div><div class="wm-kpi-sub">online / tracked · abuse.ch</div></div>
-            <div class="wm-kpi"><div class="wm-kpi-label">HKCERT / SEC 1.05</div><div class="wm-kpi-val">${hkcert.length} / ${sec105.length}</div><div class="wm-kpi-sub">HK alerts / 8-K breaches</div></div>
+            <div class="wm-kpi"><div class="wm-kpi-label">HK Alerts / SEC 1.05</div><div class="wm-kpi-val">${hkNotices.length + hkcert.length} / ${sec105.length}</div><div class="wm-kpi-sub">HK Gov+HKCERT / 8-K breaches</div></div>
           </div>
           ${topGrp ? `<div class="wm-row-sub" style="margin:4px 0 6px"><strong>Active groups:</strong> ${esc(topGrp)}</div>` : ""}
           ${sec105.length ? `<div class="wm-kpi-label" style="margin:6px 0 4px">SEC Form 8-K Item 1.05 (Material Cybersecurity Incidents)</div>
@@ -971,8 +983,19 @@ window.WMDashboard = (function () {
           </table>` : ""}
         `;
       } else if (tab === "breaches") {
+        const hkApacRe = /\b(hong kong|hkma|pcpd|apac|asia|singapore|taiwan|china|chinese|seoul|beijing|shanghai)\b/i;
         body = `
-          ${hkcert.length ? `<div class="wm-kpi-label" style="margin-bottom:4px">HKCERT Security Bulletins (${hkcert.length})</div>
+          ${hkNotices.length ? `<div class="wm-kpi-label" style="margin-bottom:4px">HK Official Cyber Notices — HKMA, HKSAR Gov &amp; HKCERT News (${hkNotices.length})</div>
+          <div class="wm-item-list">${hkNotices.slice(0, 10).map((h) => `
+            <div class="wm-row">
+              <div class="wm-row-main">
+                <div class="wm-row-title">${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)}</div>
+                <div class="wm-row-sub"><span>${esc(h.source || "GovCERT.HK")}</span>${h.published_hkt ? `<span>${esc(h.published_hkt)}</span>` : ""}</div>
+              </div>
+              <div class="wm-row-right"><span class="wm-sev ${h.agency === "HKMA" ? "critical" : "high"}">${esc(h.agency || "HK GOV")}</span></div>
+            </div>
+          `).join("")}</div>` : ""}
+          ${hkcert.length ? `<div class="wm-kpi-label" style="margin:${hkNotices.length ? "8px 0 4px" : "0 0 4px"}">HKCERT Security Bulletins (${hkcert.length})</div>
           <div class="wm-item-list">${hkcert.slice(0, 10).map((h) => `
             <div class="wm-row">
               <div class="wm-row-main">
@@ -982,16 +1005,19 @@ window.WMDashboard = (function () {
               <div class="wm-row-right"><span class="wm-sev high">HKCERT</span></div>
             </div>
           `).join("")}</div>` : ""}
-          <div class="wm-kpi-label" style="margin:8px 0 4px">Breach &amp; Exploit Coverage — BleepingComputer &amp; The Hacker News (${bnews.length})</div>
-          <div class="wm-item-list">${bnews.slice(0, 20).map((n) => `
+          <div class="wm-kpi-label" style="margin:8px 0 4px">Breach &amp; Exploit Coverage — BleepingComputer, The Hacker News, Dark Reading &amp; The Record (${bnews.length})</div>
+          <div class="wm-item-list">${bnews.slice(0, 28).map((n) => {
+            const isHkApac = hkApacRe.test(`${n.title || ""} ${n.summary || ""}`);
+            return `
             <div class="wm-row">
               <div class="wm-row-main">
                 <div class="wm-row-title">${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : esc(n.title)}</div>
                 <div class="wm-row-sub"><span>${esc(n.source)}</span>${n.published_hkt ? `<span>${esc(n.published_hkt)}</span>` : ""}</div>
               </div>
-              <div class="wm-row-right"><span class="wm-sev elevated">BREACH</span></div>
+              <div class="wm-row-right"><span class="wm-sev ${isHkApac ? "high" : "elevated"}">${isHkApac ? "HK/APAC" : "BREACH"}</span></div>
             </div>
-          `).join("") || `<div class="wm-row-sub">No breach RSS feeds stored in this run.</div>`}</div>
+          `;
+          }).join("") || `<div class="wm-row-sub">No breach RSS feeds stored in this run.</div>`}</div>
         `;
       } else if (tab === "kev") {
         const meta = cyber.meta || {};
@@ -1069,7 +1095,7 @@ window.WMDashboard = (function () {
       }
       const badgeMap = {
         hacks: "RANSOM + FEODO",
-        breaches: "HKCERT + BREACHES",
+        breaches: "HK + BREACH NEWS",
         ddos: "CF RADAR L3/L7",
         radar: "CF RADAR",
         kev: "CISA + NVD",
@@ -1077,7 +1103,7 @@ window.WMDashboard = (function () {
       };
       const countMap = {
         hacks: ransom.length + c2.length + sec105.length,
-        breaches: hkcert.length + bnews.length,
+        breaches: hkNotices.length + hkcert.length + bnews.length,
         kev: (cyber.kev || []).length,
         ddos: ddos.length + ddosL7.length,
         radar: radar.length,
@@ -1088,7 +1114,7 @@ window.WMDashboard = (function () {
         badge: badgeMap[tab] || "CYBER INTEL",
         tabs: [
           { key: "hacks", label: `Hacks (${ransom.length + c2.length})` },
-          { key: "breaches", label: `HKCERT/News (${hkcert.length + bnews.length})` },
+          { key: "breaches", label: `HK/News (${hkNotices.length + hkcert.length + bnews.length})` },
           { key: "ddos", label: `L3/L7 DDoS (${ddos.length + ddosL7.length})` },
           { key: "kev", label: `KEV (${(cyber.kev || []).length})` },
           { key: "radar", label: `Outages (${radar.length})` },
