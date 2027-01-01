@@ -818,6 +818,158 @@ class StaticExportTests(unittest.TestCase):
         ])
         self.assertEqual(default_coll, "live-20261231-0200-fast")
 
+    def test_analytics_suite_extractors_and_cross_run_diff(self):
+        from wmcollect import endpoints
+        from wmcollect.studio.archive import Studio
+        from wmcollect.studio.dashboard import build_dashboard
+        from wmcollect.studio.snapshot_archive import archive_snapshot_dir
+
+        # CFTC Socrata endpoint must sort descending by report date
+        self.assertIn("$order=report_date_as_yyyy_mm_dd%20DESC", endpoints.CFTC)
+
+        def write_run(base_dir: Path, btc_price: float, brent: float, hk_ddos: float, pm_yes: float, retrieved: str) -> None:
+            base_dir.mkdir(parents=True, exist_ok=True)
+            # Create >= 100 synthetic ops so both runs qualify as full/fast comparable runs
+            for idx in range(95):
+                (base_dir / f"SyntheticOp{idx}.json").write_text(
+                    json.dumps({"worldmonitor_operation_id": f"SyntheticOp{idx}", "status": "fetched", "retrieved_at": retrieved, "calls": []}),
+                    encoding="utf-8",
+                )
+            docs = {
+                "ListCryptoQuotes": {
+                    "calls": [{"label": "coinpaprika_btc", "ok": True, "status": 200, "sample": {"symbol": "BTC", "name": "Bitcoin", "quotes": {"USD": {"price": btc_price, "percent_change_24h": 1.2, "percent_change_7d": 2.5, "market_cap": 1.7e12, "ath_price": 126000}}}}],
+                },
+                "GetEnergyPrices": {
+                    "calls": [{"label": "eia_rbrte", "ok": True, "status": 200, "sample": {"response": {"data": [
+                        {"series": "RBRTE", "series-description": "Europe Brent Spot", "period": "2026-12-29", "value": str(brent), "units": "$/BBL"},
+                        {"series": "RBRTE", "series-description": "Europe Brent Spot", "period": "2026-12-24", "value": "90.11", "units": "$/BBL"},
+                    ]}}}],
+                },
+                "GetCustomsRevenue": {
+                    "calls": [{"label": "treasury_mts_customs", "ok": True, "status": 200, "sample": {"data": [
+                        {"record_date": "2026-11-30", "classification_desc": "Customs Duties", "current_month_rcpt_outly_amt": "19903224272.34", "current_fytd_rcpt_outly_amt": "39120452732.52", "prior_fytd_rcpt_outly_amt": "62109453102.17"},
+                    ]}}],
+                },
+                "GetCotPositioning": {
+                    "calls": [{"label": "cftc_cot", "ok": True, "status": 200, "sample": {"lines": [
+                        '"market_and_exchange_names","report_date_as_yyyy_mm_dd","open_interest_all","noncomm_positions_long_all","noncomm_positions_short_all","comm_positions_long_all","comm_positions_short_all"',
+                        '"GOLD - COMMODITY EXCHANGE INC.","2026-12-22T00:00:00.000","450000","250000","100000","150000","310000"',
+                        '"E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE","2026-12-22T00:00:00.000","2100000","350000","490000","1500000","1350000"',
+                    ]}}],
+                },
+                "ListInternetDdosAttacks": {
+                    "calls": [{"label": "radar_l3", "ok": True, "status": 200, "sample": {"result": {"top_0": [
+                        {"targetCountryAlpha2": "HK", "targetCountryName": "Hong Kong", "value": str(hk_ddos), "rank": 1},
+                        {"targetCountryAlpha2": "TW", "targetCountryName": "Taiwan", "value": "4.26", "rank": 2},
+                    ]}}}],
+                },
+                "GetCountryEnergyProfile": {
+                    "calls": [{"label": "ember_generation", "ok": True, "status": 200, "sample": {"data": [
+                        {"entity": "United States", "date": "2023", "series": "Demand", "generation_twh": 4272.81, "share_of_generation_pct": 100.4},
+                        {"entity": "United States", "date": "2023", "series": "Clean", "generation_twh": 1739.61, "share_of_generation_pct": 40.89},
+                        {"entity": "United States", "date": "2025", "series": "Demand", "generation_twh": 4532.14, "share_of_generation_pct": 100.3},
+                        {"entity": "United States", "date": "2025", "series": "Clean", "generation_twh": 1943.58, "share_of_generation_pct": 43.0},
+                        {"entity": "United States", "date": "2025", "series": "Wind and solar", "generation_twh": 853.21, "share_of_generation_pct": 18.88},
+                        {"entity": "United States", "date": "2025", "series": "Fossil", "generation_twh": 2576.21, "share_of_generation_pct": 57.0},
+                    ]}}],
+                },
+                "GetOceanIceData": {
+                    "calls": [
+                        {"label": "nsidc_arctic_extent_daily", "ok": True, "status": 200, "sample": {"lines": [
+                            "Year, Month, Day, Extent, Missing, Source",
+                            "2026, 12, 28, 11.900, 0.0, NSIDC",
+                            "2026, 12, 29, 11.952, 0.0, NSIDC",
+                        ]}},
+                        {"label": "nsidc_arctic_climatology", "ok": True, "status": 200, "sample": "DOY, Average Extent, Std Deviation, 10th, 25th, 50th, 75th, 90th\n363, 13.518, 0.440, 12.969, 13.200, 13.500, 13.800, 14.000\n"},
+                    ],
+                },
+                "ListPredictionMarkets": {
+                    "calls": [{"label": "polymarket_markets", "ok": True, "status": 200, "sample": [
+                        {"question": "Will Fed cut 25bps?", "outcomePrices": json.dumps([str(pm_yes), str(1 - pm_yes)]), "outcomes": '["Yes","No"]', "volumeNum": 5000000, "slug": "fed-cut"},
+                        {"question": "Novelty 0.1% meme bet?", "outcomePrices": '["0.001","0.999"]', "outcomes": '["Yes","No"]', "volumeNum": 9000000, "slug": "meme"},
+                    ]}],
+                },
+                "ListEarningsCalendar": {
+                    "calls": [{"label": "finnhub_earnings", "ok": True, "status": 200, "sample": {"earningsCalendar": [
+                        {"symbol": "SNX", "date": "2027-01-08", "hour": "bmo", "quarter": 4, "year": 2026, "epsEstimate": 3.55, "revenueEstimate": 22470000000},
+                    ]}}],
+                },
+                "GetInsiderTransactions": {
+                    "calls": [{"label": "sec_form4_current", "ok": True, "status": 200, "sample": """<feed>
+                        <entry><title>4 - Musk Elon (0001494730) (Reporting)</title><link href="https://www.sec.gov/1"/><summary>Filed: 2026-12-30 AccNo: 0001104659-26-141783</summary><updated>2026-12-30T21:45:09-05:00</updated></entry>
+                        <entry><title>4 - SPACE EXPLORATION TECHNOLOGIES CORP (0001181412) (Issuer)</title><link href="https://www.sec.gov/1"/><summary>Filed: 2026-12-30 AccNo: 0001104659-26-141783</summary><updated>2026-12-30T21:45:09-05:00</updated></entry>
+                    </feed>"""}],
+                },
+                "ListMaterialEvents": {
+                    "calls": [{"label": "sec_8k_current", "ok": True, "status": 200, "sample": """<feed>
+                        <entry><title>8-K - Acme Corp (0001838163) (Filer)</title><link href="https://www.sec.gov/2"/><summary>Filed: 2026-12-30 AccNo: 0001493152-26-058915 &lt;br&gt;Item 1.01: Entry into a Material Definitive Agreement</summary><updated>2026-12-30T21:00:00-05:00</updated></entry>
+                    </feed>"""}],
+                },
+                "ListEarthquakes": {
+                    "calls": [{"label": "usgs_fdsn", "ok": True, "status": 200, "sample": {"features": [
+                        {"id": "us_taiwan_1", "properties": {"mag": 5.6, "place": "40 km E of Hualien, Taiwan", "time": 1798675200000, "url": "https://usgs.gov/1"}, "geometry": {"coordinates": [121.8, 24.0, 18.0]}},
+                    ]}}],
+                },
+            }
+            for op_id, body in docs.items():
+                (base_dir / f"{op_id}.json").write_text(
+                    json.dumps({"worldmonitor_operation_id": op_id, "status": "fetched", "retrieved_at": retrieved, **body}),
+                    encoding="utf-8",
+                )
+
+        with tempfile.TemporaryDirectory(prefix="studio-analytics-") as tmp:
+            work_dir = Path(tmp) / "work"
+            s1, s2 = Path(tmp) / "s1", Path(tmp) / "s2"
+            write_run(s1, btc_price=87100.0, brent=90.11, hk_ddos=40.0, pm_yes=0.45, retrieved="2026-12-27T10:45:00Z")
+            write_run(s2, btc_price=88100.0, brent=88.09, hk_ddos=65.29, pm_yes=0.55, retrieved="2026-12-31T07:36:00Z")
+            archive_snapshot_dir(s1, work_dir / "runs", now=datetime(2026, 12, 27, 10, 45, tzinfo=timezone.utc), keep=5)
+            archive_snapshot_dir(s2, work_dir / "runs", now=datetime(2026, 12, 31, 7, 36, tzinfo=timezone.utc), op_set="fast", keep=5)
+
+            studio = Studio(ROOT, work_dir=work_dir, env={})
+            dash = build_dashboard(studio)
+            panels = dash["panels"]
+
+            # #1 Cross-run diff
+            diff_md = panels["diff"]["prior"]
+            self.assertIsNotNone(diff_md)
+            self.assertEqual(diff_md["baseline_run_id"], "live-20261227-1045")
+            btc_m = next(m for m in diff_md["metrics"] if m["label"] == "BTC / USD")
+            self.assertEqual(btc_m["delta"], 1000.0)
+            self.assertEqual(len(diff_md["pm_movers"]), 1)
+            self.assertEqual(diff_md["pm_movers"][0]["delta_pp"], 10.0)
+
+            # #2 CFTC COT + EIA deltas
+            cot = panels["markets"]["cot"]
+            self.assertEqual(cot["latest_report_date"], "2026-12-22")
+            self.assertFalse(cot["stale_warning"])
+            gold = next(c for c in cot["contracts"] if c["label"] == "GOLD")
+            self.assertEqual(gold["spec_net"], 150000)
+            brent_row = next(e for e in panels["macro"]["energy"] if e["series"] == "RBRTE")
+            self.assertEqual(brent_row["delta"], -2.02)
+
+            # #3 HK / APAC Corridor Watch
+            self.assertEqual(panels["apac"]["hk_ddos_pct"], 65.29)
+            self.assertEqual(panels["apac"]["tw_ddos_pct"], 4.26)
+            self.assertEqual(len(panels["apac"]["earthquakes"]), 1)
+
+            # #4 Ember + NSIDC Arctic Sea Ice + Customs YoY
+            self.assertEqual(panels["macro"]["ember"]["latest"]["clean_pct"], 43.0)
+            self.assertAlmostEqual(panels["macro"]["arctic_ice"]["anomaly_m_km2"], -1.566, places=3)
+            self.assertTrue(panels["macro"]["arctic_ice"]["below_10th"])
+            self.assertEqual(panels["macro"]["customs"]["fytd_yoy_pct"], -37.0)
+
+            # #5 Signal-to-noise Polymarket filter + Cloudflare L3 DDoS
+            self.assertEqual(len(panels["predictions"]["contested"]), 1)
+            self.assertEqual(panels["predictions"]["filtered_out_count"], 1)
+            self.assertEqual(panels["cyber"]["ddos_targets"][0]["alpha2"], "HK")
+
+            # #6 Corporate Radar (Earnings + paired Form 4 + 8-K Item parsing)
+            self.assertEqual(panels["corporate"]["earnings"][0]["symbol"], "SNX")
+            self.assertEqual(panels["corporate"]["insiders"][0]["reporter"], "Musk Elon")
+            self.assertEqual(panels["corporate"]["insiders"][0]["issuer"], "SPACE EXPLORATION TECHNOLOGIES CORP")
+            self.assertTrue(panels["corporate"]["filings_8k"][0]["high_impact"])
+            self.assertIn("1.01", panels["corporate"]["filings_8k"][0]["item_codes"])
+
 
 if __name__ == "__main__":
     unittest.main()

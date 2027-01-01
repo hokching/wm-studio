@@ -791,6 +791,10 @@ button, input, select {
   background: var(--amber-dim);
   color: var(--amber);
 }
+.wm-fresh.critical {
+  background: var(--red-dim);
+  color: var(--red);
+}
 
 .wm-panel-actions {
   display: flex;
