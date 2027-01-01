@@ -885,7 +885,13 @@ class StaticExportTests(unittest.TestCase):
                             {"ip_address": "198.51.100.10", "port": 8080, "status": "online", "malware": "Emotet", "country": "US", "as_name": "TEST-ASN", "last_online": "2027-01-01"},
                         ]},
                         {"label": "hkcert_alerts_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>HKCERT Critical Patch Alert</title><link>https://www.hkcert.org/alert/1</link><pubDate>Fri, 01 Jan 2027 08:00:00 +0800</pubDate></item></channel></rss>"},
-                        {"label": "bleepingcomputer_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Major Zero-Day Exploited</title><link>https://www.bleepingcomputer.com/news/1</link></item></channel></rss>"},
+                        {"label": "bleepingcomputer_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Major Zero-Day Exploited</title><link>https://www.bleepingcomputer.com/news/1</link><pubDate>Thu, 31 Dec 2026 20:00:00 +0000</pubDate></item></channel></rss>"},
+                        {"label": "thehackernews_rss", "ok": True, "status": 200, "sample": {"lines": [
+                            '<?xml version="1.0" encoding="UTF-8"?>',
+                            "<rss><channel>",
+                            "<item><title>iOS Malware Campaign Hits Hong Kong Users</title><link>https://thehackernews.com/2027/01/hk-ios.html</link><pubDate>Fri, 01 Jan 2027 11:00:00 +0000</pubDate><description><![CDATA[<p>Stealer targets &amp; exfiltrates keys.</p>]]></description></item>",
+                            "<item><title>Truncated trailing item without closing",
+                        ], "line_count_in_sample": 4, "complete": False}},
                     ],
                 },
                 "GetCountryEnergyProfile": {
@@ -996,7 +1002,11 @@ class StaticExportTests(unittest.TestCase):
             self.assertEqual(hack["ransomware"][1]["url"], "")  # .onion links must never be exposed
             self.assertEqual(hack["botnet_online"], 1)
             self.assertEqual(len(hack["hkcert"]), 1)
-            self.assertEqual(len(hack["breach_news"]), 1)
+            self.assertEqual(len(hack["breach_news"]), 2)
+            self.assertEqual(hack["breach_news"][0]["source"], "The Hacker News")
+            self.assertEqual(hack["breach_news"][0]["title"], "iOS Malware Campaign Hits Hong Kong Users")
+            self.assertEqual(hack["breach_news"][0]["summary"], "Stealer targets & exfiltrates keys.")
+            self.assertEqual(hack["breach_news"][1]["source"], "BleepingComputer")
             self.assertEqual(panels["apac"]["hk_l7_ddos_pct"], 6.1)
             self.assertEqual(len(panels["apac"]["apac_ransomware"]), 1)
             self.assertEqual(len(panels["apac"]["hkcert"]), 1)
@@ -1007,6 +1017,40 @@ class StaticExportTests(unittest.TestCase):
             self.assertEqual(panels["corporate"]["insiders"][0]["issuer"], "SPACE EXPLORATION TECHNOLOGIES CORP")
             self.assertTrue(panels["corporate"]["filings_8k"][0]["high_impact"])
             self.assertIn("1.01", panels["corporate"]["filings_8k"][0]["item_codes"])
+
+    def test_rss_dict_lines_truncated_and_rdf(self):
+        from wmcollect.studio.dashboard import _parse_rss_or_atom
+
+        # Truncated Atom feed stored as dict-lines
+        atom_sample = {
+            "lines": [
+                '<feed xmlns="http://www.w3.org/2005/Atom">',
+                '<entry><title>Advisory &#8217;27</title><link href="https://example.test/a1"/><updated>2027-01-01T08:00:00Z</updated><summary>&lt;p&gt;Body&lt;/p&gt;</summary></entry>',
+                '<entry><title>Cut off mid-entry',
+            ],
+            "complete": False,
+        }
+        atom_items = _parse_rss_or_atom(atom_sample, "Atom Test", "cyber", limit=10)
+        self.assertEqual(len(atom_items), 1)
+        self.assertEqual(atom_items[0]["title"], "Advisory ’27")
+        self.assertEqual(atom_items[0]["url"], "https://example.test/a1")
+        self.assertEqual(atom_items[0]["summary"], "Body")
+
+        # RSS 1.0 RDF namespaced feed (e.g. JPCERT/CC)
+        rdf_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+            'xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+            '<item rdf:about="https://jpcert.example/1">'
+            '<title>JPCERT Alert</title><link>https://jpcert.example/1</link>'
+            '<dc:date>2027-01-01T09:00:00+09:00</dc:date>'
+            '<description>Patch immediately</description></item></rdf:RDF>'
+        )
+        rdf_items = _parse_rss_or_atom(rdf_xml, "JPCERT/CC", "cyber", limit=10)
+        self.assertEqual(len(rdf_items), 1)
+        self.assertEqual(rdf_items[0]["title"], "JPCERT Alert")
+        self.assertEqual(rdf_items[0]["url"], "https://jpcert.example/1")
+        self.assertEqual(rdf_items[0]["published_hkt"], "2027-01-01 08:00 HKT")
 
 
 if __name__ == "__main__":

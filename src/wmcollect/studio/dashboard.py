@@ -278,9 +278,49 @@ def _epoch_to_iso(value: Any) -> str:
 def _strip_html(text: str | None) -> str:
     if not text:
         return ""
-    cleaned = re.sub(r"<[^>]+>", " ", str(text))
-    cleaned = cleaned.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&#39;", "'").replace("&nbsp;", " ")
+    cleaned = _html.unescape(str(text))
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    cleaned = _html.unescape(cleaned).replace("\xa0", " ")
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _parse_pub_timestamp(value: str | None) -> float:
+    """Parse ISO-8601 or RFC-2822 publication timestamps into UTC epoch seconds."""
+    if not value:
+        return 0.0
+    raw = str(value).strip()
+    if not raw:
+        return 0.0
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _sample_as_text(sample: Any) -> str:
+    """Unwrap a stored call sample into text whether stored as str or {'lines': [...]}."""
+    if isinstance(sample, str):
+        return sample
+    if isinstance(sample, dict):
+        lines = sample.get("lines")
+        if isinstance(lines, list):
+            return "\n".join(str(line) for line in lines)
+        text = sample.get("text")
+        if isinstance(text, str):
+            return text
+    return ""
 
 
 def _parse_complete_json_objects_from_array(raw: str, array_key: str | None = None, limit: int = 200) -> list[dict]:
@@ -332,14 +372,63 @@ def _call_sample(doc: dict | None, label: str | None = None) -> tuple[Any, dict 
     return None, None
 
 
-def _parse_rss_or_atom(xml_text: str, source_label: str, category: str, limit: int = 30) -> list[dict]:
-    if not isinstance(xml_text, str) or not xml_text.strip():
+def _xml_tag_text(block: str, tag_names: tuple[str, ...]) -> str:
+    """Extract inner text (unwrapping CDATA) from the first matching XML tag in a block."""
+    for name in tag_names:
+        m = re.search(rf"<(?:[\w.-]+:)?{re.escape(name)}(?:\s[^>]*)?>(.*?)</(?:[\w.-]+:)?{re.escape(name)}>", block, re.S | re.I)
+        if m:
+            val = m.group(1).strip()
+            cdata = re.match(r"^<!\[CDATA\[(.*)\]\]>$", val, re.S)
+            if cdata:
+                val = cdata.group(1)
+            return val.strip()
+    return ""
+
+
+def _parse_rss_or_atom_fallback(cleaned: str, source_label: str, category: str, limit: int = 30) -> list[dict]:
+    """Recover complete <item> or <entry> blocks from truncated or malformed RSS/Atom XML."""
+    blocks = re.findall(r"<item(?:\s[^>]*)?>.*?</item>", cleaned, re.S | re.I)
+    is_atom = False
+    if not blocks:
+        blocks = re.findall(r"<entry(?:\s[^>]*)?>.*?</entry>", cleaned, re.S | re.I)
+        is_atom = bool(blocks)
+    items: list[dict] = []
+    for block in blocks:
+        title = _strip_html(_xml_tag_text(block, ("title",)))
+        if not title:
+            continue
+        url = ""
+        if is_atom:
+            href_m = re.search(r'<link\b[^>]*\bhref=["\']([^"\']+)["\']', block, re.I)
+            if href_m:
+                url = _html.unescape(href_m.group(1)).strip()
+        if not url:
+            url = _html.unescape(_xml_tag_text(block, ("link",))).strip()
+        pub = _html.unescape(_xml_tag_text(block, ("pubDate", "updated", "published", "date"))).strip()
+        summary = _strip_html(_xml_tag_text(block, ("description", "summary", "content")))[:220]
+        items.append({
+            "title": title,
+            "url": url,
+            "source": source_label,
+            "category": category,
+            "published_at": pub,
+            "published_hkt": format_hkt(pub),
+            "summary": summary,
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def _parse_rss_or_atom(xml_sample: Any, source_label: str, category: str, limit: int = 30) -> list[dict]:
+    xml_text = _sample_as_text(xml_sample)
+    if not xml_text.strip():
         return []
     cleaned = xml_text.lstrip("\ufeff").strip()
     try:
         root = ET.fromstring(cleaned)
     except ET.ParseError:
-        return []
+        return _parse_rss_or_atom_fallback(cleaned, source_label, category, limit=limit)
     items: list[dict] = []
     tag_lower = root.tag.lower()
     if tag_lower.endswith("feed"):
@@ -365,13 +454,20 @@ def _parse_rss_or_atom(xml_text: str, source_label: str, category: str, limit: i
             if len(items) >= limit:
                 break
     else:
-        for item in root.findall(".//item"):
-            title = _strip_html(item.findtext("title"))
+        xml_items = root.findall(".//item") or root.findall(".//{*}item")
+        for item in xml_items:
+            title = _strip_html(item.findtext("title") or item.findtext("{*}title"))
             if not title:
                 continue
-            url = (item.findtext("link") or "").strip()
-            pub = (item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date") or "").strip()
-            summary = _strip_html(item.findtext("description"))[:220]
+            url = (item.findtext("link") or item.findtext("{*}link") or "").strip()
+            pub = (
+                item.findtext("pubDate")
+                or item.findtext("{http://purl.org/dc/elements/1.1/}date")
+                or item.findtext("{*}pubDate")
+                or item.findtext("{*}date")
+                or ""
+            ).strip()
+            summary = _strip_html(item.findtext("description") or item.findtext("{*}description"))[:220]
             items.append({
                 "title": title,
                 "url": url,
@@ -384,6 +480,7 @@ def _parse_rss_or_atom(xml_text: str, source_label: str, category: str, limit: i
             if len(items) >= limit:
                 break
     return items
+
 
 
 def _parse_gdacs_rss(xml_text: str) -> list[dict]:
@@ -1272,33 +1369,27 @@ def _extract_news(snapshots: dict[str, dict]) -> list[dict]:
 
     # BBC World RSS
     bbc_raw, _ = _call_sample(snapshots.get("ListFeedDigest"), "bbc_world_rss")
-    if isinstance(bbc_raw, str):
-        items.extend(_parse_rss_or_atom(bbc_raw, "BBC World", "world", limit=25))
+    items.extend(_parse_rss_or_atom(bbc_raw, "BBC World", "world", limit=25))
 
     # USNI Fleet Tracker RSS
     usni_raw, _ = _call_sample(snapshots.get("GetUSNIFleetReport"), "usni_fleet_tracker_rss")
-    if isinstance(usni_raw, str):
-        items.extend(_parse_rss_or_atom(usni_raw, "USNI Fleet Tracker", "defense", limit=18))
+    items.extend(_parse_rss_or_atom(usni_raw, "USNI Fleet Tracker", "defense", limit=18))
 
     # Carbon Brief RSS
     cb_raw, _ = _call_sample(snapshots.get("ListClimateNews"), "carbon_brief_feed")
-    if isinstance(cb_raw, str):
-        items.extend(_parse_rss_or_atom(cb_raw, "Carbon Brief", "climate", limit=15))
+    items.extend(_parse_rss_or_atom(cb_raw, "Carbon Brief", "climate", limit=15))
 
     # Techmeme RSS
     tm_raw, _ = _call_sample(snapshots.get("ListTechEvents"), "techmeme_rss")
-    if isinstance(tm_raw, str):
-        items.extend(_parse_rss_or_atom(tm_raw, "Techmeme", "tech", limit=18))
+    items.extend(_parse_rss_or_atom(tm_raw, "Techmeme", "tech", limit=18))
 
     # arXiv Papers Atom
     ax_raw, _ = _call_sample(snapshots.get("ListArxivPapers"), "arxiv_query")
-    if isinstance(ax_raw, str):
-        items.extend(_parse_rss_or_atom(ax_raw, "arXiv", "tech", limit=10))
+    items.extend(_parse_rss_or_atom(ax_raw, "arXiv", "tech", limit=10))
 
     # SEC 8-K Atom
     sec_raw, _ = _call_sample(snapshots.get("ListMaterialEvents"), "sec_8k_current")
-    if isinstance(sec_raw, str):
-        items.extend(_parse_rss_or_atom(sec_raw, "SEC EDGAR 8-K", "markets", limit=16))
+    items.extend(_parse_rss_or_atom(sec_raw, "SEC EDGAR 8-K", "markets", limit=16))
 
     # GDELT Economy articles
     gdelt_sample, _ = _call_sample(snapshots.get("ListNewsPool"), "gdelt_economy")
@@ -2135,14 +2226,12 @@ def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None
     breach_news: list[dict] = []
     if cyber_doc:
         hk_raw, _ = _call_sample(cyber_doc, "hkcert_alerts_rss")
-        if isinstance(hk_raw, str):
-            hkcert = _parse_rss_or_atom(hk_raw, "HKCERT", "cyber", limit=18)
+        hkcert = _parse_rss_or_atom(hk_raw, "HKCERT", "cyber", limit=18)
         for label, src_name in (("bleepingcomputer_rss", "BleepingComputer"), ("thehackernews_rss", "The Hacker News")):
             raw_feed, _ = _call_sample(cyber_doc, label)
-            if isinstance(raw_feed, str):
-                breach_news.extend(_parse_rss_or_atom(raw_feed, src_name, "cyber", limit=15))
+            breach_news.extend(_parse_rss_or_atom(raw_feed, src_name, "cyber", limit=15))
 
-    # Deduplicate breach news by normalized title
+    # Deduplicate breach news by normalized title and sort newest-first so sources interleave
     seen_titles: set[str] = set()
     dedup_news: list[dict] = []
     for item in breach_news:
@@ -2151,6 +2240,7 @@ def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None
             continue
         seen_titles.add(key)
         dedup_news.append(item)
+    dedup_news.sort(key=lambda item: _parse_pub_timestamp(item.get("published_at")), reverse=True)
 
     sec_cyber_8k = [
         f for f in ((corporate or {}).get("filings_8k") or [])
@@ -2164,7 +2254,7 @@ def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None
         "botnet_c2": botnet_c2[:30],
         "botnet_online": sum(1 for c in botnet_c2 if c["status"] == "online"),
         "hkcert": hkcert,
-        "breach_news": dedup_news[:25],
+        "breach_news": dedup_news[:30],
         "sec_cyber_8k": sec_cyber_8k,
     }
 
