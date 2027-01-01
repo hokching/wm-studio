@@ -138,7 +138,7 @@ def _port(service: str, label: str, count: str, order_by_date: bool = True) -> C
 
 FAA_EVENTS = "https://nasstatus.faa.gov/api/airport-events"
 EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?limit=500&status=open"
-CFTC = "https://publicreporting.cftc.gov/resource/6dca-aqww.csv?$limit=50000"
+CFTC = "https://publicreporting.cftc.gov/resource/6dca-aqww.csv?$limit=2000&$order=report_date_as_yyyy_mm_dd%20DESC"
 ECB_FX = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=120&format=csvdata"
 ECB_10Y = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=120&format=csvdata"
 FAO_FPI = "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv"

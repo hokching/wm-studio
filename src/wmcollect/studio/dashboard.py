@@ -9,12 +9,13 @@ yield only complete parsed objects and keep explicit provenance.
 from __future__ import annotations
 
 import csv
+import html as _html
 import io
 import json
 import math
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -985,7 +986,13 @@ def _extract_prediction_markets(doc: dict | None) -> dict:
                 "source": "Metaculus",
             })
 
-    return {"polymarket": poly_items[:35], "metaculus": meta_items[:25]}
+    contested_all = [m for m in poly_items if 15.0 <= m["yes_pct"] <= 85.0]
+    return {
+        "polymarket": poly_items[:35],
+        "contested": contested_all[:25],
+        "filtered_out_count": max(0, len(poly_items) - len(contested_all)),
+        "metaculus": meta_items[:25],
+    }
 
 
 def _extract_markets(
@@ -1665,11 +1672,21 @@ def _extract_keyed_macro_energy(snapshots: dict[str, dict]) -> dict:
         if not rows or not isinstance(rows[0], dict):
             continue
         first = rows[0]
+        cur_num = _safe_float(first.get("value"))
+        prev_row = rows[1] if len(rows) > 1 and isinstance(rows[1], dict) else None
+        prev_num = _safe_float(prev_row.get("value")) if prev_row else None
+        delta = round(cur_num - prev_num, 2) if (cur_num is not None and prev_num is not None) else None
+        delta_pct = round(((cur_num - prev_num) / prev_num) * 100.0, 2) if (cur_num is not None and prev_num not in (None, 0.0)) else None
         energy.append({
             "series": str(first.get("series") or op_id),
             "label": str(first.get("series-description") or fallback_label),
             "period": str(first.get("period") or ""),
             "value": str(first.get("value") or ""),
+            "value_num": cur_num,
+            "prev_period": str(prev_row.get("period") or "") if prev_row else "",
+            "prev_value": str(prev_row.get("value") or "") if prev_row else "",
+            "delta": delta,
+            "delta_pct": delta_pct,
             "units": str(first.get("units") or ""),
             "source": "EIA v2",
         })
@@ -1695,12 +1712,20 @@ def _extract_keyed_macro_energy(snapshots: dict[str, dict]) -> dict:
         rows = _unwrap_list(s.get("data") if isinstance(s, dict) else None)
         if rows and isinstance(rows[0], dict):
             r0 = rows[0]
+            fytd_usd = _safe_float(r0.get("current_fytd_rcpt_outly_amt"))
+            prior_fytd_usd = _safe_float(r0.get("prior_fytd_rcpt_outly_amt"))
+            fytd_yoy_pct = (
+                round(((fytd_usd - prior_fytd_usd) / prior_fytd_usd) * 100.0, 1)
+                if (fytd_usd is not None and prior_fytd_usd not in (None, 0.0))
+                else None
+            )
             customs = {
                 "date": str(r0.get("record_date") or ""),
                 "label": str(r0.get("classification_desc") or "US Customs Duties"),
                 "month_usd": _safe_float(r0.get("current_month_rcpt_outly_amt")),
-                "fytd_usd": _safe_float(r0.get("current_fytd_rcpt_outly_amt")),
-                "prior_fytd_usd": _safe_float(r0.get("prior_fytd_rcpt_outly_amt")),
+                "fytd_usd": fytd_usd,
+                "prior_fytd_usd": prior_fytd_usd,
+                "fytd_yoy_pct": fytd_yoy_pct,
                 "source": "US Treasury MTS",
             }
 
@@ -1837,6 +1862,738 @@ def _extract_tech_and_webcams(snapshots: dict[str, dict]) -> dict:
                 "source": "Windy Webcams",
             })
     return {"repos": repos, "who": who_items, "webcams": webcams}
+
+
+_COT_BENCHMARKS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("GOLD", "Metals", ("GOLD - COMMODITY EXCHANGE INC.",)),
+    ("SILVER", "Metals", ("SILVER - COMMODITY EXCHANGE INC.", "SILVER - CHICAGO BOARD OF TRADE")),
+    ("WTI CRUDE", "Energy", ("WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE", "CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE", "CRUDE OIL, LIGHT SWEET")),
+    ("COPPER", "Metals", ("COPPER- #1 - COMMODITY EXCHANGE INC.", "COPPER-GRADE #1 - COMMODITY EXCHANGE INC.")),
+    ("NAT GAS", "Energy", ("NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE", "HENRY HUB - NEW YORK MERCANTILE EXCHANGE", "NAT GAS ICE LD1 - ICE FUTURES ENERGY DIV")),
+    ("S&P 500 E-MINI", "Equities", ("E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE", "E-MINI S&P 500 STOCK INDEX")),
+    ("UST 10Y NOTE", "Rates", ("UST 10Y NOTE - CHICAGO BOARD OF TRADE", "ULTRA UST 10Y - CHICAGO BOARD OF TRADE")),
+    ("EURO FX", "FX", ("EURO FX - CHICAGO MERCANTILE EXCHANGE",)),
+    ("JAPANESE YEN", "FX", ("JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",)),
+    ("BITCOIN (CME)", "Crypto", ("BITCOIN - CHICAGO MERCANTILE EXCHANGE",)),
+)
+
+
+def _extract_cot_positioning(cot_doc: dict | None, gold_doc: dict | None) -> dict:
+    """Parse CFTC Legacy Futures Commitments of Traders CSV for major global benchmarks."""
+    lines: list[str] = []
+    for doc in (cot_doc, gold_doc):
+        if not doc:
+            continue
+        sample, _ = _call_sample(doc, "cftc_cot")
+        if isinstance(sample, dict) and isinstance(sample.get("lines"), list) and len(sample["lines"]) >= 2:
+            lines = [str(ln) for ln in sample["lines"]]
+            break
+        if isinstance(sample, str) and "market_and_exchange_names" in sample:
+            lines = sample.splitlines()
+            break
+    if len(lines) < 2:
+        return {"contracts": [], "latest_report_date": "", "stale_warning": False, "source": "CFTC Socrata COT"}
+
+    # Build lookup by normalized contract name keeping the newest report_date per market.
+    by_market: dict[str, dict[str, Any]] = {}
+    reader = csv.DictReader(io.StringIO("\n".join(lines)))
+    for row in reader:
+        if not isinstance(row, dict):
+            continue
+        mname = (row.get("market_and_exchange_names") or "").strip()
+        rdate = (row.get("report_date_as_yyyy_mm_dd") or "").strip()[:10]
+        if not mname or len(rdate) < 10:
+            continue
+        oi = _safe_float(row.get("open_interest_all"))
+        nc_long = _safe_float(row.get("noncomm_positions_long_all"))
+        nc_short = _safe_float(row.get("noncomm_positions_short_all"))
+        c_long = _safe_float(row.get("comm_positions_long_all"))
+        c_short = _safe_float(row.get("comm_positions_short_all"))
+        if oi is None or nc_long is None or nc_short is None:
+            continue
+        key = mname.upper()
+        prev = by_market.get(key)
+        if prev is None or rdate > prev["report_date"]:
+            spec_net = int(round(nc_long - nc_short))
+            comm_net = int(round((c_long or 0.0) - (c_short or 0.0)))
+            spec_pct = round((spec_net / oi) * 100.0, 1) if oi > 0 else 0.0
+            by_market[key] = {
+                "market": mname,
+                "report_date": rdate,
+                "open_interest": int(round(oi)),
+                "noncomm_long": int(round(nc_long)),
+                "noncomm_short": int(round(nc_short)),
+                "spec_net": spec_net,
+                "spec_net_pct_oi": spec_pct,
+                "comm_net": comm_net,
+            }
+
+    contracts: list[dict] = []
+    for label, asset_class, patterns in _COT_BENCHMARKS:
+        chosen = None
+        for pat in patterns:
+            pat_u = pat.upper()
+            if pat_u in by_market:
+                chosen = by_market[pat_u]
+                break
+            for mk, entry in by_market.items():
+                if pat_u in mk:
+                    if chosen is None or entry["report_date"] > chosen["report_date"]:
+                        chosen = entry
+            if chosen is not None:
+                break
+        if chosen is not None:
+            contracts.append({
+                "label": label,
+                "asset_class": asset_class,
+                **chosen,
+            })
+
+    latest_date = max((c["report_date"] for c in contracts), default="")
+    return {
+        "contracts": contracts,
+        "latest_report_date": latest_date,
+        "stale_warning": bool(latest_date and latest_date < "2026-01-01"),
+        "source": "CFTC Socrata COT",
+    }
+
+
+def _extract_ddos_targets(ddos_doc: dict | None) -> list[dict]:
+    """Extract Cloudflare Radar L3 DDoS top target countries."""
+    if not ddos_doc:
+        return []
+    sample, _ = _call_sample(ddos_doc, "radar_l3")
+    if not isinstance(sample, dict):
+        return []
+    res = sample.get("result") if isinstance(sample.get("result"), dict) else {}
+    top = _unwrap_list(res.get("top_0"))
+    items: list[dict] = []
+    for row in top[:12]:
+        if not isinstance(row, dict):
+            continue
+        pct = _safe_float(row.get("value"))
+        if pct is None:
+            continue
+        items.append({
+            "rank": int(row.get("rank") or len(items) + 1),
+            "alpha2": str(row.get("targetCountryAlpha2") or "").upper(),
+            "country": str(row.get("targetCountryName") or ""),
+            "share_pct": round(pct, 2),
+            "source": "Cloudflare Radar (7d L3)",
+        })
+    items.sort(key=lambda x: (-x["share_pct"], x["rank"]))
+    return items
+
+
+def _extract_ember_energy(ember_doc: dict | None) -> dict | None:
+    """Extract multi-year US electricity generation mix from Ember Energy."""
+    if not ember_doc:
+        return None
+    sample, _ = _call_sample(ember_doc, "ember_generation")
+    rows = _unwrap_list(sample.get("data") if isinstance(sample, dict) else None)
+    if not rows:
+        return None
+    entity = ""
+    by_year: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        yr = str(row.get("date") or "").strip()
+        ser = str(row.get("series") or "").strip()
+        if not yr or not ser:
+            continue
+        if not entity and row.get("entity"):
+            entity = str(row["entity"])
+        bucket = by_year.setdefault(yr, {"year": yr})
+        twh = _safe_float(row.get("generation_twh"))
+        pct = _safe_float(row.get("share_of_generation_pct"))
+        low = ser.lower()
+        if low == "demand":
+            bucket["demand_twh"] = round(twh, 1) if twh is not None else None
+        elif low == "total generation":
+            bucket["total_twh"] = round(twh, 1) if twh is not None else None
+        elif low == "clean":
+            bucket["clean_twh"] = round(twh, 1) if twh is not None else None
+            bucket["clean_pct"] = round(pct, 2) if pct is not None else None
+        elif low == "fossil":
+            bucket["fossil_twh"] = round(twh, 1) if twh is not None else None
+            bucket["fossil_pct"] = round(pct, 2) if pct is not None else None
+        elif low == "wind and solar":
+            bucket["wind_solar_twh"] = round(twh, 1) if twh is not None else None
+            bucket["wind_solar_pct"] = round(pct, 2) if pct is not None else None
+        elif low == "renewables":
+            bucket["renewables_twh"] = round(twh, 1) if twh is not None else None
+            bucket["renewables_pct"] = round(pct, 2) if pct is not None else None
+    years = [by_year[y] for y in sorted(by_year.keys())]
+    if not years:
+        return None
+    demand_growth_pct = None
+    if len(years) >= 2 and years[0].get("demand_twh") and years[-1].get("demand_twh"):
+        d0, d1 = years[0]["demand_twh"], years[-1]["demand_twh"]
+        if d0 > 0:
+            demand_growth_pct = round(((d1 - d0) / d0) * 100.0, 2)
+    return {
+        "entity": entity or "United States",
+        "years": years,
+        "latest": years[-1],
+        "demand_growth_pct": demand_growth_pct,
+        "source": "Ember Energy API",
+    }
+
+
+def _extract_arctic_ice(ice_doc: dict | None) -> dict | None:
+    """Compute NSIDC Arctic Sea Ice latest extent vs 1981-2010 daily climatology anomaly."""
+    if not ice_doc:
+        return None
+    daily_sample, _ = _call_sample(ice_doc, "nsidc_arctic_extent_daily")
+    clim_sample, _ = _call_sample(ice_doc, "nsidc_arctic_climatology")
+
+    daily_lines: list[str] = []
+    if isinstance(daily_sample, dict) and isinstance(daily_sample.get("lines"), list):
+        daily_lines = [str(ln) for ln in daily_sample["lines"]]
+    elif isinstance(daily_sample, str):
+        daily_lines = daily_sample.splitlines()
+
+    daily_points: list[dict] = []
+    for ln in daily_lines:
+        parts = [p.strip() for p in ln.split(",")]
+        if len(parts) < 4 or not parts[0].isdigit():
+            continue
+        yr, mo, dy = int(parts[0]), int(parts[1]), int(parts[2])
+        ext = _safe_float(parts[3])
+        if ext is None:
+            continue
+        daily_points.append({
+            "year": yr,
+            "month": mo,
+            "day": dy,
+            "date": f"{yr:04d}-{mo:02d}-{dy:02d}",
+            "extent": round(ext, 3),
+        })
+    if not daily_points:
+        return None
+
+    latest = daily_points[-1]
+    try:
+        doy = date(latest["year"], latest["month"], latest["day"]).timetuple().tm_yday
+    except ValueError:
+        doy = 1
+
+    clim_lines: list[str] = []
+    if isinstance(clim_sample, str):
+        clim_lines = clim_sample.splitlines()
+    elif isinstance(clim_sample, dict) and isinstance(clim_sample.get("lines"), list):
+        clim_lines = [str(ln) for ln in clim_sample["lines"]]
+
+    baseline = None
+    for ln in clim_lines:
+        parts = [p.strip() for p in ln.split(",")]
+        if len(parts) >= 4 and parts[0].isdigit() and int(parts[0]) == doy:
+            baseline = {
+                "avg": _safe_float(parts[1]),
+                "std": _safe_float(parts[2]),
+                "p10": _safe_float(parts[3]),
+                "p50": _safe_float(parts[5]) if len(parts) >= 6 else None,
+            }
+            break
+
+    avg = baseline["avg"] if baseline else None
+    std = baseline["std"] if baseline else None
+    p10 = baseline["p10"] if baseline else None
+    anomaly = round(latest["extent"] - avg, 3) if avg is not None else None
+    sigma = round((latest["extent"] - avg) / std, 2) if (avg is not None and std not in (None, 0.0)) else None
+    below_10th = bool(p10 is not None and latest["extent"] < p10)
+
+    return {
+        "date": latest["date"],
+        "doy": doy,
+        "extent_m_km2": latest["extent"],
+        "baseline_m_km2": round(avg, 3) if avg is not None else None,
+        "p10_m_km2": round(p10, 3) if p10 is not None else None,
+        "anomaly_m_km2": anomaly,
+        "sigma": sigma,
+        "below_10th": below_10th,
+        "trend": [{"date": p["date"][5:], "extent": p["extent"]} for p in daily_points[-30:]],
+        "source": "NSIDC Sea Ice Index (1981–2010 baseline)",
+    }
+
+
+_HIGH_IMPACT_8K_ITEMS = {"1.01", "1.02", "1.03", "1.05", "2.01", "2.02", "2.06", "4.02", "5.01", "5.02"}
+
+
+def _parse_sec_atom_entries(raw_xml: str) -> list[dict]:
+    """Parse SEC EDGAR Atom feed entries cleanly even when truncated."""
+    if not isinstance(raw_xml, str) or "<entry" not in raw_xml:
+        return []
+    entries: list[dict] = []
+    for block in re.findall(r"<entry[^>]*>(.*?)</entry>", raw_xml, re.S):
+        tm = re.search(r"<title[^>]*>(.*?)</title>", block, re.S)
+        lm = re.search(r'<link[^>]+href="([^"]+)"', block)
+        sm = re.search(r"<summary[^>]*>(.*?)</summary>", block, re.S)
+        um = re.search(r"<updated[^>]*>(.*?)</updated>", block, re.S)
+        title = _html.unescape(tm.group(1)).strip() if tm else ""
+        if not title:
+            continue
+        summary_raw = _html.unescape(sm.group(1)) if sm else ""
+        summary_clean = re.sub(r"<[^>]+>", " ", summary_raw)
+        summary_clean = re.sub(r"\s+", " ", summary_clean).strip()
+        acc_m = re.search(r"AccNo:\s*([0-9-]+)", summary_clean)
+        filed_m = re.search(r"Filed:\s*(\d{4}-\d{2}-\d{2})", summary_clean)
+        updated_raw = um.group(1).strip() if um else ""
+        entries.append({
+            "title": title,
+            "url": _html.unescape(lm.group(1)).strip() if lm else "",
+            "summary": summary_clean,
+            "accession": acc_m.group(1) if acc_m else "",
+            "filed": filed_m.group(1) if filed_m else updated_raw[:10],
+            "updated_at": updated_raw,
+            "updated_hkt": format_hkt(updated_raw) if updated_raw else "",
+        })
+    return entries
+
+
+def _extract_corporate_radar(
+    earn_doc: dict | None,
+    ins_doc: dict | None,
+    mat_doc: dict | None,
+    sig_doc: dict | None,
+) -> dict:
+    """Extract Finnhub upcoming earnings, SEC Form 4 insider pairs, and SEC 8-K material events."""
+    earnings: list[dict] = []
+    if earn_doc:
+        sample, _ = _call_sample(earn_doc, "finnhub_earnings")
+        rows = _unwrap_list(sample.get("earningsCalendar") if isinstance(sample, dict) else sample)
+        for row in rows:
+            if not isinstance(row, dict) or not row.get("symbol"):
+                continue
+            rev_est = _safe_float(row.get("revenueEstimate"))
+            eps_est = _safe_float(row.get("epsEstimate"))
+            earnings.append({
+                "symbol": str(row.get("symbol") or "").upper(),
+                "date": str(row.get("date") or ""),
+                "hour": str(row.get("hour") or "").upper(),
+                "quarter": row.get("quarter"),
+                "year": row.get("year"),
+                "eps_est": round(eps_est, 2) if eps_est is not None else None,
+                "eps_act": _safe_float(row.get("epsActual")),
+                "rev_est": rev_est,
+                "rev_act": _safe_float(row.get("revenueActual")),
+                "has_est": rev_est is not None or eps_est is not None,
+                "source": "Finnhub",
+            })
+        earnings.sort(key=lambda e: (not e["has_est"], -(e["rev_est"] or 0.0), e["date"], e["symbol"]))
+
+    # Pair SEC Form 4 (Reporting) + (Issuer) entries sharing an Accession Number
+    insiders: list[dict] = []
+    if ins_doc:
+        raw_ins, _ = _call_sample(ins_doc, "sec_form4_current")
+        if isinstance(raw_ins, str):
+            by_acc: dict[str, dict[str, Any]] = {}
+            order: list[str] = []
+            for ent in _parse_sec_atom_entries(raw_ins):
+                acc = ent["accession"] or ent["title"]
+                if acc not in by_acc:
+                    by_acc[acc] = {
+                        "accession": ent["accession"],
+                        "reporter": "",
+                        "issuer": "",
+                        "filed": ent["filed"],
+                        "updated_hkt": ent["updated_hkt"],
+                        "url": ent["url"],
+                        "source": "SEC EDGAR Form 4",
+                    }
+                    order.append(acc)
+                rec = by_acc[acc]
+                cleaned = re.sub(r"^4(?:/A)?\s*-\s*", "", ent["title"]).strip()
+                cleaned_no_cik = re.sub(r"\s*\(\d{10}\)\s*\((Reporting|Issuer)\)\s*$", "", cleaned).strip()
+                if "(Issuer)" in ent["title"]:
+                    rec["issuer"] = cleaned_no_cik
+                elif "(Reporting)" in ent["title"]:
+                    rec["reporter"] = cleaned_no_cik
+                elif not rec["reporter"]:
+                    rec["reporter"] = cleaned_no_cik
+            for acc in order:
+                rec = by_acc[acc]
+                if rec["reporter"] or rec["issuer"]:
+                    insiders.append(rec)
+
+    filings_8k: list[dict] = []
+    for doc in (mat_doc, sig_doc):
+        if not doc:
+            continue
+        raw_8k, _ = _call_sample(doc, "sec_8k_current")
+        if isinstance(raw_8k, str):
+            seen_acc: set[str] = set()
+            for ent in _parse_sec_atom_entries(raw_8k):
+                acc = ent["accession"] or ent["title"]
+                if acc in seen_acc:
+                    continue
+                seen_acc.add(acc)
+                company = re.sub(r"^8-K(?:/A)?\s*-\s*", "", ent["title"]).strip()
+                company = re.sub(r"\s*\(\d{10}\)\s*\([^)]+\)\s*$", "", company).strip()
+                item_matches = re.findall(r"Item\s+(\d+\.\d+):\s*([^|]+?)(?=\s*Item\s+\d+\.\d+:|$)", ent["summary"])
+                codes = [m[0] for m in item_matches]
+                descs = [f"Item {m[0]}: {m[1].strip()}" for m in item_matches]
+                high_impact = any(c in _HIGH_IMPACT_8K_ITEMS for c in codes)
+                filings_8k.append({
+                    "company": company,
+                    "accession": ent["accession"],
+                    "filed": ent["filed"],
+                    "updated_hkt": ent["updated_hkt"],
+                    "item_codes": codes[:5],
+                    "items": descs[:4],
+                    "high_impact": high_impact,
+                    "url": ent["url"],
+                    "source": "SEC EDGAR 8-K",
+                })
+            if filings_8k:
+                break
+    filings_8k.sort(key=lambda f: (not f["high_impact"],))
+
+    return {
+        "earnings": earnings[:30],
+        "earnings_total": len(earnings),
+        "earnings_with_est": sum(1 for e in earnings if e["has_est"]),
+        "insiders": insiders[:30],
+        "filings_8k": filings_8k[:30],
+        "high_impact_8k_count": sum(1 for f in filings_8k if f["high_impact"]),
+    }
+
+
+_APAC_ISO2 = {"HK", "TW", "CN", "JP", "KR", "KP", "SG", "PH", "VN", "TH", "MY", "ID", "AU", "NZ", "IN", "MM", "KH", "LA", "BN", "PG"}
+_APAC_CHOKEPOINT_KEYS = ("malacca", "taiwan", "lombok", "sunda", "hormuz", "luzon", "south china", "korea", "tsugaru", "singapore")
+_APAC_NEWS_KEYS = (
+    "hong kong", "taiwan", "china", "chinese", "beijing", "south china sea", "indo-pacific",
+    "japan", "tokyo", "korea", "pyongyang", "seoul", "philippines", "manila", "malacca",
+    "singapore", "asean", "pacific", "australia", "usni", "7th fleet", "pla", "plan ",
+)
+
+
+def _in_apac_box(lat: float | None, lon: float | None) -> bool:
+    return lat is not None and lon is not None and (-10.0 <= lat <= 55.0) and (95.0 <= lon <= 155.0)
+
+
+def _extract_apac_watch(
+    ddos_targets: list[dict],
+    chokepoints: list[dict],
+    earthquakes: list[dict],
+    natural_events: list[dict],
+    advisories: list[dict],
+    military_flights: list[dict],
+    gps_jamming: dict,
+    news: list[dict],
+    trade: dict,
+) -> dict:
+    """Build a focused Hong Kong / APAC Corridor Threat Watch composite from stored snapshots."""
+    apac_ddos = [d for d in ddos_targets if d.get("alpha2") in _APAC_ISO2]
+    hk_share = next((d["share_pct"] for d in ddos_targets if d.get("alpha2") == "HK"), None)
+    tw_share = next((d["share_pct"] for d in ddos_targets if d.get("alpha2") == "TW"), None)
+    apac_ddos_total = round(sum(d["share_pct"] for d in apac_ddos), 2)
+
+    apac_quakes = [q for q in earthquakes if _in_apac_box(q.get("lat"), q.get("lon"))]
+    apac_events = [e for e in natural_events if _in_apac_box(e.get("lat"), e.get("lon"))]
+    apac_flights = [f for f in military_flights if _in_apac_box(f.get("lat"), f.get("lon"))]
+    apac_chokepoints = [
+        c for c in chokepoints
+        if _in_apac_box(c.get("lat"), c.get("lon"))
+        or any(k in str(c.get("name") or "").lower() for k in _APAC_CHOKEPOINT_KEYS)
+    ]
+    apac_advisories = [
+        a for a in advisories
+        if (a.get("iso2") in _APAC_ISO2 or _in_apac_box(a.get("lat"), a.get("lon")))
+        and int(a.get("level") or 0) >= 2
+    ]
+    apac_news: list[dict] = []
+    for n in news:
+        src = str(n.get("source") or "").lower()
+        title_low = str(n.get("title") or "").lower()
+        if "usni" in src or any(k in title_low for k in _APAC_NEWS_KEYS):
+            apac_news.append(n)
+
+    sanctions = (trade or {}).get("sanctions") or {}
+    return {
+        "hk_ddos_pct": hk_share,
+        "tw_ddos_pct": tw_share,
+        "apac_ddos_pct": apac_ddos_total,
+        "apac_ddos": apac_ddos,
+        "chokepoints": apac_chokepoints[:10],
+        "earthquakes": apac_quakes[:15],
+        "natural_events": apac_events[:12],
+        "advisories": apac_advisories[:15],
+        "flights": apac_flights[:12],
+        "news": apac_news[:16],
+        "gps_latest": (gps_jamming or {}).get("latest"),
+        "csl_total": sanctions.get("total"),
+    }
+
+
+_DIFF_OPS = (
+    "ListCryptoQuotes",
+    "ListMarketQuotes",
+    "GetSectorSummary",
+    "GetCountryStockIndex",
+    "GetUsTreasuryParYieldCurve",
+    "GetEnergyPrices",
+    "GetCrudeInventories",
+    "GetNatGasStorage",
+    "ListEarthquakes",
+    "ListNaturalEvents",
+    "ListSecurityAdvisories",
+    "ListCyberThreats",
+    "ListInternetDdosAttacks",
+    "ListPredictionMarkets",
+)
+
+
+def _load_selected_run_docs(studio, run_id: str, op_ids: tuple[str, ...]) -> dict[str, dict]:
+    """Load only a small subset of operation JSON files from a run for fast cross-run diffing."""
+    try:
+        manifest = studio.manifest(run_id)
+    except KeyError:
+        return {}
+    if manifest.get("origin") == "reference" and manifest.get("source_dir"):
+        run_dir = studio._resolve(manifest["source_dir"])
+    else:
+        run_dir = studio.runs_dir / run_id / "operations"
+    if not run_dir.is_dir():
+        return {}
+    docs: dict[str, dict] = {}
+    for op_id in op_ids:
+        path = run_dir / f"{op_id}.json"
+        if not path.is_file():
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(payload, dict):
+            docs[op_id] = payload.get("body") if isinstance(payload.get("body"), dict) else payload
+    return docs
+
+
+def _parse_iso_dt(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _build_single_diff(
+    baseline_run: dict,
+    base_docs: dict[str, dict],
+    active_run_id: str,
+    active_hkt: str,
+    active_markets: dict,
+    active_macro: dict,
+    active_quakes: list[dict],
+    active_events: list[dict],
+    active_advisories: list[dict],
+    active_cyber_meta: dict,
+    active_ddos: list[dict],
+    active_predictions: dict,
+) -> dict:
+    """Compute grounded numeric and item-level deltas between active run and one baseline run."""
+    base_markets = _extract_markets(
+        base_docs.get("ListCryptoQuotes"),
+        None,
+        base_docs.get("GetUsTreasuryParYieldCurve"),
+        None,
+        None,
+        None,
+        None,
+    )
+    base_keyed_m = _extract_keyed_markets(base_docs)
+    base_keyed_mac = _extract_keyed_macro_energy(base_docs)
+    base_quakes = _extract_earthquakes(base_docs.get("ListEarthquakes"))
+    base_events = _extract_natural_events(base_docs.get("ListNaturalEvents"))
+    base_adv = _extract_travel_advisories(base_docs.get("ListSecurityAdvisories"))
+    _, base_cyber_meta = _extract_cisa_kev(base_docs.get("ListCyberThreats"))
+    base_ddos = _extract_ddos_targets(base_docs.get("ListInternetDdosAttacks"))
+    base_preds = _extract_prediction_markets(base_docs.get("ListPredictionMarkets"))
+
+    metrics: list[dict] = []
+
+    def add_metric(label: str, cur: float | None, prev: float | None, fmt: str = "num", unit: str = "") -> None:
+        if cur is None and prev is None:
+            return
+        delta = round(cur - prev, 2) if (cur is not None and prev is not None) else None
+        pct = round(((cur - prev) / abs(prev)) * 100.0, 2) if (cur is not None and prev not in (None, 0.0)) else None
+        metrics.append({
+            "label": label,
+            "current": cur,
+            "previous": prev,
+            "delta": delta,
+            "delta_pct": pct,
+            "fmt": fmt,
+            "unit": unit,
+        })
+
+    # Crypto & Equities
+    cur_btc = (active_markets.get("btc") or {}).get("price")
+    prev_btc = (base_markets.get("btc") or {}).get("price")
+    add_metric("BTC / USD", cur_btc, prev_btc, fmt="usd")
+
+    cur_eq = {e["symbol"]: e.get("price") for e in active_markets.get("equities") or []}
+    prev_eq = {e["symbol"]: e.get("price") for e in base_keyed_m.get("equities") or []}
+    for sym, label in (("SPY", "S&P 500 (SPY)"), ("QQQ", "Nasdaq 100 (QQQ)"), ("GLD", "Gold ETF (GLD)"), ("USO", "Oil ETF (USO)")):
+        if sym in cur_eq or sym in prev_eq:
+            add_metric(label, cur_eq.get(sym), prev_eq.get(sym), fmt="usd")
+
+    # Rates & Energy
+    cur_sp = (active_markets.get("yield_curve") or {}).get("spread_10y_2y")
+    prev_sp = (base_markets.get("yield_curve") or {}).get("spread_10y_2y")
+    add_metric("US 10Y–2Y Spread", cur_sp, prev_sp, fmt="pct", unit="pp")
+
+    cur_en = {e["series"]: e.get("value_num") for e in active_macro.get("energy") or [] if e.get("value_num") is not None}
+    prev_en = {e["series"]: e.get("value_num") for e in base_keyed_mac.get("energy") or [] if e.get("value_num") is not None}
+    for ser, label, fmt, unit in (
+        ("RBRTE", "Brent Crude Spot", "usd", "/bbl"),
+        ("WCESTUS1", "US Crude Stocks", "int", " MBBL"),
+        ("NW2_EPG0_SWO_R48_BCF", "US NatGas Storage", "int", " BCF"),
+    ):
+        if ser in cur_en or ser in prev_en:
+            add_metric(label, cur_en.get(ser), prev_en.get(ser), fmt=fmt, unit=unit)
+
+    # Threat & Cyber counters
+    cur_l4 = sum(1 for a in active_advisories if a["level"] >= 4)
+    prev_l4 = sum(1 for a in base_adv if a["level"] >= 4)
+    add_metric("Level-4 Advisories", float(cur_l4), float(prev_l4), fmt="int")
+
+    cur_m5 = sum(1 for q in active_quakes if q["mag"] >= 5.0)
+    prev_m5 = sum(1 for q in base_quakes if q["mag"] >= 5.0)
+    add_metric("M5.0+ Earthquakes", float(cur_m5), float(prev_m5), fmt="int")
+
+    cur_red = sum(1 for e in active_events if str(e.get("alert_level", "")).lower() == "red")
+    prev_red = sum(1 for e in base_events if str(e.get("alert_level", "")).lower() == "red")
+    add_metric("GDACS Red Alerts", float(cur_red), float(prev_red), fmt="int")
+
+    add_metric(
+        "CISA KEV Total",
+        _safe_float(active_cyber_meta.get("catalog_total")),
+        _safe_float(base_cyber_meta.get("catalog_total")),
+        fmt="int",
+    )
+
+    cur_hk = next((d["share_pct"] for d in active_ddos if d.get("alpha2") == "HK"), None)
+    prev_hk = next((d["share_pct"] for d in base_ddos if d.get("alpha2") == "HK"), None)
+    if cur_hk is not None or prev_hk is not None:
+        add_metric("HK L3 DDoS Share", cur_hk, prev_hk, fmt="pct", unit="pp")
+
+    # New M5.0+ earthquakes not in baseline
+    prev_quake_keys = {(q.get("id") or q.get("place")) for q in base_quakes}
+    new_quakes = [
+        {"mag": q["mag"], "place": q["place"], "time_hkt": q.get("time_hkt", ""), "lat": q["lat"], "lon": q["lon"], "url": q.get("url", "")}
+        for q in active_quakes
+        if q["mag"] >= 5.0 and (q.get("id") or q.get("place")) not in prev_quake_keys
+    ][:8]
+
+    # Newly added or removed Level-4 advisories
+    cur_l4_set = {a["country"] for a in active_advisories if a["level"] >= 4}
+    prev_l4_set = {a["country"] for a in base_adv if a["level"] >= 4}
+    advisory_changes = {
+        "added_l4": sorted(cur_l4_set - prev_l4_set),
+        "removed_l4": sorted(prev_l4_set - cur_l4_set),
+    }
+
+    # Polymarket probability movers (>= 1.5 percentage points)
+    prev_pm = {m["question"]: m["yes_pct"] for m in base_preds.get("polymarket") or []}
+    pm_movers: list[dict] = []
+    for m in active_predictions.get("polymarket") or []:
+        q = m["question"]
+        if q in prev_pm:
+            diff_pp = round(m["yes_pct"] - prev_pm[q], 1)
+            if abs(diff_pp) >= 1.5:
+                pm_movers.append({
+                    "question": q,
+                    "current_pct": m["yes_pct"],
+                    "previous_pct": prev_pm[q],
+                    "delta_pp": diff_pp,
+                    "volume_usd": m.get("volume_usd", 0),
+                    "url": m.get("url", ""),
+                })
+    pm_movers.sort(key=lambda x: abs(x["delta_pp"]), reverse=True)
+
+    return {
+        "active_run_id": active_run_id,
+        "active_hkt": active_hkt,
+        "baseline_run_id": baseline_run["id"],
+        "baseline_title": baseline_run.get("title") or baseline_run["id"],
+        "baseline_hkt": format_hkt(baseline_run.get("created_at")),
+        "metrics": metrics,
+        "new_quakes": new_quakes,
+        "advisory_changes": advisory_changes,
+        "pm_movers": pm_movers[:10],
+    }
+
+
+def _extract_cross_run_diff(
+    studio,
+    runs: list[dict],
+    active_run_id: str | None,
+    active_retrieved_at: str,
+    active_markets: dict,
+    active_macro: dict,
+    active_quakes: list[dict],
+    active_events: list[dict],
+    active_advisories: list[dict],
+    active_cyber_meta: dict,
+    active_ddos: list[dict],
+    active_predictions: dict,
+) -> dict:
+    """Compare the active run against both a recent prior run (>=30m earlier) and a multi-day baseline (>=24h earlier)."""
+    if not active_run_id:
+        return {"prior": None, "multi_day": None}
+    active_meta = next((r for r in runs if r["id"] == active_run_id), None)
+    active_dt = _parse_iso_dt((active_meta or {}).get("created_at") or active_retrieved_at)
+    active_hkt = format_hkt(active_retrieved_at or (active_meta or {}).get("created_at"))
+
+    candidates: list[tuple[dict, float]] = []
+    for r in runs:
+        rid = r["id"]
+        if rid == active_run_id or rid == "repo-products-2026-12-12":
+            continue
+        if (r.get("operation_count") or 0) < 100:
+            continue
+        rdt = _parse_iso_dt(r.get("created_at"))
+        if active_dt and rdt:
+            age_min = (active_dt - rdt).total_seconds() / 60.0
+            if age_min <= 0:
+                continue
+        else:
+            age_min = 9999.0
+        candidates.append((r, age_min))
+
+    if not candidates:
+        return {"prior": None, "multi_day": None}
+
+    # Sort closest earlier run first
+    candidates.sort(key=lambda pair: pair[1])
+    prior_run = next((r for r, mins in candidates if mins >= 30.0), candidates[0][0])
+    multi_day_run = next((r for r, mins in candidates if mins >= 1440.0 and r["id"] != prior_run["id"]), None)
+
+    result: dict[str, Any] = {"prior": None, "multi_day": None}
+    for slot, target in (("prior", prior_run), ("multi_day", multi_day_run)):
+        if target is None:
+            continue
+        base_docs = _load_selected_run_docs(studio, target["id"], _DIFF_OPS)
+        result[slot] = _build_single_diff(
+            target,
+            base_docs,
+            active_run_id,
+            active_hkt,
+            active_markets,
+            active_macro,
+            active_quakes,
+            active_events,
+            active_advisories,
+            active_cyber_meta,
+            active_ddos,
+            active_predictions,
+        )
+    return result
 
 
 def _summarize_doc_preview(doc: dict) -> str:
@@ -1986,6 +2743,7 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     cisa_kev, cyber_meta = _extract_cisa_kev(snapshots.get("ListCyberThreats"))
     services = _extract_service_statuses(snapshots.get("ListServiceStatuses"))
     radar_outages = _extract_radar_outages(snapshots.get("ListInternetOutages"), snapshots.get("ListInternetTrafficAnomalies"))
+    ddos_targets = _extract_ddos_targets(snapshots.get("ListInternetDdosAttacks"))
     predictions = _extract_prediction_markets(snapshots.get("ListPredictionMarkets"))
     markets = _extract_markets(
         snapshots.get("ListCryptoQuotes"),
@@ -1999,6 +2757,7 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     keyed_markets = _extract_keyed_markets(snapshots)
     markets["coingecko"] = keyed_markets["coingecko"]
     markets["equities"] = keyed_markets["equities"]
+    markets["cot"] = _extract_cot_positioning(snapshots.get("GetCotPositioning"), snapshots.get("GetGoldIntelligence"))
     macro = _extract_macro_food_prices(
         snapshots.get("GetFaoFoodPriceIndex"),
         snapshots.get("ListBigMacPrices"),
@@ -2009,6 +2768,8 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     macro["energy"] = keyed_macro["energy"]
     macro["customs"] = keyed_macro["customs"]
     macro["co2"] = keyed_macro["co2"]
+    macro["ember"] = _extract_ember_energy(snapshots.get("GetCountryEnergyProfile"))
+    macro["arctic_ice"] = _extract_arctic_ice(snapshots.get("GetOceanIceData"))
     trade = _extract_trade_and_sanctions(snapshots)
     tech_webcams = _extract_tech_and_webcams(snapshots)
     gps_jamming = _extract_gps_jamming(snapshots.get("ListGpsInterference"))
@@ -2016,6 +2777,37 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     news = _extract_news(snapshots)
     if tech_webcams["who"]:
         news = news + tech_webcams["who"]
+    corporate = _extract_corporate_radar(
+        snapshots.get("ListEarningsCalendar"),
+        snapshots.get("GetInsiderTransactions"),
+        snapshots.get("ListMaterialEvents"),
+        snapshots.get("ListCompanySignals"),
+    )
+    apac_watch = _extract_apac_watch(
+        ddos_targets,
+        chokepoints,
+        earthquakes,
+        natural_events,
+        advisories,
+        military_flights,
+        gps_jamming,
+        news,
+        trade,
+    )
+    cross_run_diff = _extract_cross_run_diff(
+        studio,
+        runs,
+        active_run_id,
+        latest_retrieved,
+        markets,
+        macro,
+        earthquakes,
+        natural_events,
+        advisories,
+        cyber_meta,
+        ddos_targets,
+        predictions,
+    )
     china_intel = _extract_china_intel(products)
     ai_analogues = _extract_ai_and_analogues(products)
     collected_ops = _extract_collected_ops_index(snapshots, products, active_run_id, default_products, studio.plans)
@@ -2122,6 +2914,9 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
             "climate": [climate_era5] if climate_era5 else [],
         },
         "panels": {
+            "diff": cross_run_diff,
+            "apac": apac_watch,
+            "corporate": corporate,
             "news": news,
             "advisories": advisories,
             "chokepoints": chokepoints,
@@ -2138,6 +2933,7 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
                 "meta": cyber_meta,
                 "services": services,
                 "radar_outages": radar_outages,
+                "ddos_targets": ddos_targets,
             },
             "aviation": {
                 "airports": airports,
