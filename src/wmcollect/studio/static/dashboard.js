@@ -53,10 +53,40 @@ window.WMDashboard = (function () {
     { id: "cna", label: "CNA ASIA", embed: "https://www.youtube.com/embed/live_stream?channel=UCo8bcnLyZH8tBIH9V1mLgqQ&autoplay=0" },
   ];
 
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed != null ? parsed : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {
+      // Ignore private-mode storage quota errors.
+    }
+  }
+
+  const savedOrderRaw = loadJson("wm-panel-order", []);
+  const savedCollapsedRaw = loadJson("wm-panel-collapsed", []);
+  const savedHeightsRaw = loadJson("wm-panel-heights", {});
+  const savedSpansRaw = loadJson("wm-panel-spans", {});
+  const savedGridCols = localStorage.getItem("wm-grid-cols") || "auto";
+
   const ui = {
     preset: "main",
     enabledPanels: new Set(PANEL_DEFS.filter((p) => p.defaultOn).map((p) => p.id)),
-    collapsedPanels: new Set(),
+    collapsedPanels: new Set(Array.isArray(savedCollapsedRaw) ? savedCollapsedRaw : []),
+    panelOrder: Array.isArray(savedOrderRaw) ? savedOrderRaw : [],
+    panelHeights: savedHeightsRaw && typeof savedHeightsRaw === "object" ? savedHeightsRaw : {},
+    panelSpans: savedSpansRaw && typeof savedSpansRaw === "object" ? savedSpansRaw : {},
+    gridCols: ["auto", "1", "2", "3"].includes(savedGridCols) ? savedGridCols : "auto",
+    focusedPanel: null,
     panelTabs: {
       diff: "multi_day",
       apac: "overview",
@@ -80,6 +110,32 @@ window.WMDashboard = (function () {
     mapWidthPct: Number(localStorage.getItem("wm-map-col-w") || 54),
     data: null,
   };
+
+  function getOrderedDefs() {
+    const byId = new Map(PANEL_DEFS.map((d) => [d.id, d]));
+    const ordered = [];
+    const seen = new Set();
+    ui.panelOrder.forEach((id) => {
+      if (byId.has(id) && !seen.has(id)) {
+        ordered.push(byId.get(id));
+        seen.add(id);
+      }
+    });
+    PANEL_DEFS.forEach((d) => {
+      if (!seen.has(d.id)) ordered.push(d);
+    });
+    return ordered;
+  }
+
+  function persistPanelState() {
+    saveJson("wm-panel-order", ui.panelOrder);
+    saveJson("wm-panel-collapsed", Array.from(ui.collapsedPanels));
+    saveJson("wm-panel-heights", ui.panelHeights);
+    saveJson("wm-panel-spans", ui.panelSpans);
+    try {
+      localStorage.setItem("wm-grid-cols", ui.gridCols);
+    } catch (_) {}
+  }
 
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -227,25 +283,37 @@ window.WMDashboard = (function () {
   }
 
   function panelShell(id, title, { count = "", badge = "", badgeClass = "", tabs = null, activeTab = "", body = "", spanFull = false }) {
-    const collapsed = ui.collapsedPanels.has(id);
+    const focused = ui.focusedPanel === id;
+    const collapsed = !focused && ui.collapsedPanels.has(id);
+    const savedSpan = ui.panelSpans[id];
+    const isWide = savedSpan === 2 || (savedSpan !== 1 && spanFull);
+    const customH = Number(ui.panelHeights[id]);
+    const hasCustomH = !focused && Number.isFinite(customH) && customH >= 140 && customH <= 900;
+    const spanClass = spanFull && savedSpan !== 1 ? "span-full" : isWide ? "col-span-2" : "";
     const tabsHtml = tabs
       ? `<div class="wm-panel-tabs">${tabs.map((t) =>
           `<button type="button" class="wm-ptab ${activeTab === t.key ? "is-on" : ""}" data-panel-tab="${esc(id)}" data-tab-key="${esc(t.key)}">${esc(t.label)}</button>`
         ).join("")}</div>`
       : "";
-    return `<section class="wm-panel ${spanFull ? "span-full" : ""} ${collapsed ? "collapsed" : ""}" data-panel-id="${esc(id)}">
-      <div class="wm-panel-head">
+    return `<section class="wm-panel ${spanClass} ${collapsed ? "collapsed" : ""} ${focused ? "is-focused" : ""} ${hasCustomH ? "has-custom-height" : ""}" data-panel-id="${esc(id)}">
+      <div class="wm-panel-head" draggable="${focused ? "false" : "true"}" data-drag-panel="${esc(id)}" title="Drag to reorder · Double-click to collapse">
         <div class="wm-panel-title-wrap">
+          <span class="wm-drag-grip" aria-hidden="true">⋮⋮</span>
           <h2 class="wm-panel-title">${esc(title)}</h2>
           ${count !== "" ? `<span class="wm-count">${esc(count)}</span>` : ""}
           ${badge ? `<span class="wm-fresh ${badgeClass}">${esc(badge)}</span>` : ""}
         </div>
         <div class="wm-panel-actions">
-          <button type="button" class="wm-panel-mini-btn" data-action="collapse-panel" data-panel-id="${esc(id)}" title="Collapse or expand">${collapsed ? "▸" : "▾"}</button>
+          ${!focused ? `<button type="button" class="wm-panel-mini-btn ${isWide ? "is-on" : ""}" data-action="span-panel" data-panel-id="${esc(id)}" title="${isWide ? "Normal width (1 col)" : "Wide width (2 cols)"}">↔</button>` : ""}
+          <button type="button" class="wm-panel-mini-btn ${focused ? "is-on" : ""}" data-action="focus-panel" data-panel-id="${esc(id)}" title="${focused ? "Restore panel (Esc)" : "Maximize panel"}">${focused ? "⤡" : "⛶"}</button>
+          ${!focused ? `<button type="button" class="wm-panel-mini-btn" data-action="collapse-panel" data-panel-id="${esc(id)}" title="${collapsed ? "Expand panel" : "Collapse panel"}">${collapsed ? "▸" : "▾"}</button>` : ""}
+          ${!focused ? `<button type="button" class="wm-panel-mini-btn danger" data-action="close-panel" data-panel-id="${esc(id)}" title="Hide panel (re-enable via + Panels)">✕</button>` : ""}
         </div>
       </div>
       ${tabsHtml}
-      <div class="wm-panel-body">${body}</div>
+      <div class="wm-panel-body"${hasCustomH ? ` style="height:${Math.round(customH)}px"` : ""}>${body}</div>
+      <div class="wm-resize-row" data-resize-row="${esc(id)}" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize ${esc(title)} height" title="Drag to resize height (double-click to reset)"></div>
+      <div class="wm-resize-col" data-resize-col="${esc(id)}" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Resize ${esc(title)} width" title="Drag right/left to toggle wide width (double-click to reset)"></div>
     </section>`;
   }
 
@@ -1383,14 +1451,323 @@ window.WMDashboard = (function () {
     list.innerHTML = buildOpsExplorerHtml(allOps, tab, ui.opsExplorerQuery);
   }
 
+  function syncFocusBackdrop() {
+    const backdrop = document.getElementById("wm-focus-backdrop");
+    if (backdrop) backdrop.hidden = !ui.focusedPanel;
+  }
+
+  function syncGridColsUI() {
+    const grid = document.getElementById("wm-panel-grid");
+    if (grid) {
+      grid.classList.remove("cols-1", "cols-2", "cols-3");
+      if (ui.gridCols !== "auto") grid.classList.add(`cols-${ui.gridCols}`);
+    }
+    document.querySelectorAll("[data-grid-cols]").forEach((btn) => {
+      btn.classList.toggle("is-on", btn.dataset.gridCols === ui.gridCols);
+    });
+  }
+
   function renderPanelsOnly() {
     const grid = document.getElementById("wm-panel-grid");
     if (!grid || !ui.data) return;
-    const html = PANEL_DEFS
+    if (ui.focusedPanel && !ui.enabledPanels.has(ui.focusedPanel)) {
+      ui.focusedPanel = null;
+    }
+    const html = getOrderedDefs()
       .filter((def) => ui.enabledPanels.has(def.id))
       .map((def) => renderPanel(def.id, ui.data))
       .join("");
     grid.innerHTML = html || `<div class="wm-panel"><div class="wm-panel-body">No panels enabled. Click <strong>+ Panels</strong> to add modules.</div></div>`;
+    syncGridColsUI();
+    syncFocusBackdrop();
+  }
+
+  function toggleCollapse(panelId) {
+    if (!panelId) return;
+    if (ui.collapsedPanels.has(panelId)) ui.collapsedPanels.delete(panelId);
+    else ui.collapsedPanels.add(panelId);
+    persistPanelState();
+    renderPanelsOnly();
+  }
+
+  function toggleSpan(panelId) {
+    if (!panelId) return;
+    const isCurrentlyWide = ui.panelSpans[panelId] === 2;
+    if (isCurrentlyWide) ui.panelSpans[panelId] = 1;
+    else ui.panelSpans[panelId] = 2;
+    persistPanelState();
+    renderPanelsOnly();
+  }
+
+  function setPanelFocus(panelId) {
+    ui.focusedPanel = panelId && ui.focusedPanel !== panelId ? panelId : null;
+    renderPanelsOnly();
+  }
+
+  function closePanel(panelId) {
+    if (!panelId) return;
+    if (ui.focusedPanel === panelId) ui.focusedPanel = null;
+    ui.enabledPanels.delete(panelId);
+    renderPanelsOnly();
+    renderPanelsDrawer();
+  }
+
+  function setGridCols(mode) {
+    if (!["auto", "1", "2", "3"].includes(mode)) return;
+    ui.gridCols = mode;
+    persistPanelState();
+    syncGridColsUI();
+  }
+
+  function expandAllPanels() {
+    ui.collapsedPanels.clear();
+    persistPanelState();
+    renderPanelsOnly();
+  }
+
+  function collapseAllPanels() {
+    ui.focusedPanel = null;
+    ui.enabledPanels.forEach((id) => ui.collapsedPanels.add(id));
+    persistPanelState();
+    renderPanelsOnly();
+  }
+
+  function resetLayout() {
+    ui.panelOrder = [];
+    ui.panelHeights = {};
+    ui.panelSpans = {};
+    ui.collapsedPanels.clear();
+    ui.gridCols = "auto";
+    ui.focusedPanel = null;
+    ui.mapWidthPct = 54;
+    document.documentElement.style.setProperty("--map-col-w", "54%");
+    try {
+      localStorage.removeItem("wm-panel-order");
+      localStorage.removeItem("wm-panel-heights");
+      localStorage.removeItem("wm-panel-spans");
+      localStorage.removeItem("wm-panel-collapsed");
+      localStorage.removeItem("wm-grid-cols");
+      localStorage.removeItem("wm-map-col-w");
+    } catch (_) {}
+    if (ui.mapLayout !== "split") setMapLayout("split");
+    applyPreset(ui.preset || "main");
+    window.WMMap.resize();
+  }
+
+  function reorderPanel(sourceId, targetId, insertAfter) {
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const order = getOrderedDefs().map((d) => d.id);
+    const fromIdx = order.indexOf(sourceId);
+    if (fromIdx === -1) return;
+    order.splice(fromIdx, 1);
+    let toIdx = order.indexOf(targetId);
+    if (toIdx === -1) return;
+    if (insertAfter) toIdx += 1;
+    order.splice(toIdx, 0, sourceId);
+    ui.panelOrder = order;
+    persistPanelState();
+    renderPanelsOnly();
+  }
+
+  function bindPanelInteractions() {
+    const grid = document.getElementById("wm-panel-grid");
+    if (!grid || grid.dataset.bound === "1") return;
+    grid.dataset.bound = "1";
+
+    // Double-click panel header (outside buttons) to collapse/expand
+    grid.addEventListener("dblclick", (e) => {
+      const rowHandle = e.target.closest("[data-resize-row]");
+      if (rowHandle) {
+        const pid = rowHandle.dataset.resizeRow;
+        delete ui.panelHeights[pid];
+        persistPanelState();
+        renderPanelsOnly();
+        return;
+      }
+      const colHandle = e.target.closest("[data-resize-col]");
+      if (colHandle) {
+        const pid = colHandle.dataset.resizeCol;
+        delete ui.panelSpans[pid];
+        persistPanelState();
+        renderPanelsOnly();
+        return;
+      }
+      const head = e.target.closest(".wm-panel-head");
+      if (head && !e.target.closest("button")) {
+        const pid = head.dataset.dragPanel;
+        if (pid && ui.focusedPanel !== pid) toggleCollapse(pid);
+      }
+    });
+
+    // HTML5 Drag-and-Drop panel reordering
+    let dragId = null;
+    const clearDropMarks = () => {
+      grid.querySelectorAll(".wm-panel.drop-before, .wm-panel.drop-after, .wm-panel.is-dragging").forEach((el) => {
+        el.classList.remove("drop-before", "drop-after", "is-dragging");
+      });
+    };
+
+    grid.addEventListener("dragstart", (e) => {
+      const head = e.target.closest(".wm-panel-head[data-drag-panel]");
+      if (!head || e.target.closest("button")) {
+        e.preventDefault();
+        return;
+      }
+      dragId = head.dataset.dragPanel;
+      const panel = head.closest(".wm-panel");
+      if (panel) panel.classList.add("is-dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        try {
+          e.dataTransfer.setData("text/plain", dragId);
+        } catch (_) {}
+      }
+    });
+
+    grid.addEventListener("dragover", (e) => {
+      if (!dragId) return;
+      const targetPanel = e.target.closest(".wm-panel[data-panel-id]");
+      if (!targetPanel || targetPanel.dataset.panelId === dragId) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      grid.querySelectorAll(".wm-panel.drop-before, .wm-panel.drop-after").forEach((el) => {
+        if (el !== targetPanel) el.classList.remove("drop-before", "drop-after");
+      });
+      const rect = targetPanel.getBoundingClientRect();
+      const after = (e.clientY - rect.top) > rect.height * 0.55 || (e.clientX - rect.left) > rect.width * 0.65;
+      targetPanel.classList.toggle("drop-after", after);
+      targetPanel.classList.toggle("drop-before", !after);
+    });
+
+    grid.addEventListener("drop", (e) => {
+      if (!dragId) return;
+      const targetPanel = e.target.closest(".wm-panel[data-panel-id]");
+      const src = dragId;
+      dragId = null;
+      if (!targetPanel || targetPanel.dataset.panelId === src) {
+        clearDropMarks();
+        return;
+      }
+      e.preventDefault();
+      const after = targetPanel.classList.contains("drop-after");
+      clearDropMarks();
+      reorderPanel(src, targetPanel.dataset.panelId, after);
+    });
+
+    grid.addEventListener("dragend", () => {
+      dragId = null;
+      clearDropMarks();
+    });
+
+    // Pointer-based bottom height resize & right width (col-span) resize
+    grid.addEventListener("pointerdown", (e) => {
+      const rowHandle = e.target.closest("[data-resize-row]");
+      if (rowHandle) {
+        e.preventDefault();
+        const pid = rowHandle.dataset.resizeRow;
+        const panel = rowHandle.closest(".wm-panel");
+        const bodyEl = panel && panel.querySelector(".wm-panel-body");
+        if (!panel || !bodyEl) return;
+        const startY = e.clientY;
+        const startH = bodyEl.getBoundingClientRect().height;
+        panel.classList.add("is-resizing", "has-custom-height");
+        document.body.style.cursor = "ns-resize";
+
+        const onMove = (ev) => {
+          const nextH = Math.max(140, Math.min(900, Math.round(startH + (ev.clientY - startY))));
+          bodyEl.style.height = `${nextH}px`;
+          ui.panelHeights[pid] = nextH;
+        };
+        const onUp = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+          panel.classList.remove("is-resizing");
+          document.body.style.cursor = "";
+          persistPanelState();
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+        return;
+      }
+
+      const colHandle = e.target.closest("[data-resize-col]");
+      if (colHandle) {
+        e.preventDefault();
+        const pid = colHandle.dataset.resizeCol;
+        const panel = colHandle.closest(".wm-panel");
+        if (!panel) return;
+        const startX = e.clientX;
+        const wasWide = panel.classList.contains("col-span-2") || panel.classList.contains("span-full");
+        let nextWide = wasWide;
+        panel.classList.add("is-resizing-col");
+        document.body.style.cursor = "ew-resize";
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          if (!wasWide && dx >= 65) nextWide = true;
+          else if (wasWide && dx <= -65) nextWide = false;
+          panel.classList.toggle("col-span-2", nextWide);
+          if (!nextWide) panel.classList.remove("span-full");
+        };
+        const onUp = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+          panel.classList.remove("is-resizing-col");
+          document.body.style.cursor = "";
+          if (nextWide !== wasWide) {
+            ui.panelSpans[pid] = nextWide ? 2 : 1;
+            persistPanelState();
+            renderPanelsOnly();
+          }
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+      }
+    });
+
+    // Keyboard resize support on resize separators (accessibility parity with worldmonitor.app)
+    grid.addEventListener("keydown", (e) => {
+      const rowHandle = e.target.closest("[data-resize-row]");
+      if (rowHandle) {
+        const pid = rowHandle.dataset.resizeRow;
+        const panel = rowHandle.closest(".wm-panel");
+        const bodyEl = panel && panel.querySelector(".wm-panel-body");
+        if (!bodyEl) return;
+        const cur = Number(ui.panelHeights[pid]) || Math.round(bodyEl.getBoundingClientRect().height) || 320;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const nextH = Math.max(140, Math.min(900, cur + (e.key === "ArrowDown" ? 40 : -40)));
+          ui.panelHeights[pid] = nextH;
+          persistPanelState();
+          renderPanelsOnly();
+        } else if (e.key === "Home" || e.key === "0") {
+          e.preventDefault();
+          delete ui.panelHeights[pid];
+          persistPanelState();
+          renderPanelsOnly();
+        }
+        return;
+      }
+      const colHandle = e.target.closest("[data-resize-col]");
+      if (colHandle) {
+        const pid = colHandle.dataset.resizeCol;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          ui.panelSpans[pid] = 2;
+          persistPanelState();
+          renderPanelsOnly();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          ui.panelSpans[pid] = 1;
+          persistPanelState();
+          renderPanelsOnly();
+        }
+      }
+    });
   }
 
   function bindSplitter() {
@@ -1427,8 +1804,8 @@ window.WMDashboard = (function () {
     if (!ws) return;
     ws.classList.toggle("map-collapsed", layout === "collapsed");
     ws.classList.toggle("map-expanded", layout === "expanded");
-    const showBar = document.getElementById("show-map-bar");
-    if (showBar) showBar.hidden = layout !== "collapsed";
+    const showBtn = document.getElementById("show-map-btn");
+    if (showBtn) showBtn.hidden = layout !== "collapsed";
     setTimeout(() => window.WMMap.resize(), 60);
   }
 
@@ -1504,16 +1881,34 @@ window.WMDashboard = (function () {
         <div class="wm-splitter" id="wm-splitter" title="Drag to resize map width"></div>
 
         <section class="wm-panels-pane" aria-label="Intelligence Panels">
-          <div id="show-map-bar" style="margin-bottom:8px" ${ui.mapLayout === "collapsed" ? "" : "hidden"}><button type="button" class="wm-btn" data-action="show-map">Show Global Map</button></div>
+          <div class="wm-panels-toolbar" role="toolbar" aria-label="Panel layout controls">
+            <div class="wm-panels-toolbar-group">
+              <button type="button" class="wm-btn" id="show-map-btn" data-action="show-map" ${ui.mapLayout === "collapsed" ? "" : "hidden"}>Show Map</button>
+              <span class="wm-panels-toolbar-label">Grid</span>
+              <div class="wm-seg" role="group" aria-label="Panel columns">
+                <button type="button" class="wm-seg-btn ${ui.gridCols === "auto" ? "is-on" : ""}" data-grid-cols="auto" title="Auto-fit columns">Auto</button>
+                <button type="button" class="wm-seg-btn ${ui.gridCols === "1" ? "is-on" : ""}" data-grid-cols="1" title="1 column">1</button>
+                <button type="button" class="wm-seg-btn ${ui.gridCols === "2" ? "is-on" : ""}" data-grid-cols="2" title="2 columns">2</button>
+                <button type="button" class="wm-seg-btn ${ui.gridCols === "3" ? "is-on" : ""}" data-grid-cols="3" title="3 columns">3</button>
+              </div>
+            </div>
+            <div class="wm-panels-toolbar-group">
+              <button type="button" class="wm-panel-mini-btn" data-action="expand-all-panels" title="Expand all panels">Expand All</button>
+              <button type="button" class="wm-panel-mini-btn" data-action="collapse-all-panels" title="Collapse all panels">Collapse All</button>
+              <button type="button" class="wm-panel-mini-btn" data-action="reset-layout" title="Reset panel order, sizes, and map split">Reset Layout</button>
+            </div>
+          </div>
           <div class="wm-panel-grid" id="wm-panel-grid"></div>
         </section>
       </div>
+      <div id="wm-focus-backdrop" class="wm-focus-backdrop" data-action="unfocus-panel" hidden></div>
     `;
 
     renderLayerDrawerRows();
     renderPanelsOnly();
     renderPanelsDrawer();
     bindSplitter();
+    bindPanelInteractions();
     window.WMMap.mount(data, { onSelect: showPopup, theme });
   }
 
@@ -1640,6 +2035,15 @@ window.WMDashboard = (function () {
     updateData,
     applyPreset,
     togglePanel,
+    toggleCollapse,
+    toggleSpan,
+    setPanelFocus,
+    closePanel,
+    setGridCols,
+    expandAllPanels,
+    collapseAllPanels,
+    resetLayout,
+    reorderPanel,
     renderPanelsOnly,
     renderLayerDrawerRows,
     renderOpsExplorerRows,
