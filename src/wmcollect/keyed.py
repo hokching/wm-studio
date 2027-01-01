@@ -237,8 +237,15 @@ def _wto_indicators(env: Env, label: str, query: str) -> Call:
     )
 
 
-def _cloudflare(env: Env, path: str, label: str, extra_params: dict[str, str] | None = None) -> Call:
-    params = {"limit": "5"}
+def _cloudflare(
+    env: Env,
+    path: str,
+    label: str,
+    extra_params: dict[str, str] | None = None,
+    *,
+    include_limit: bool = True,
+) -> Call:
+    params: dict[str, str] = {"limit": "5"} if include_limit else {}
     if extra_params:
         params.update(extra_params)
     return _get(
@@ -472,7 +479,18 @@ def key_specs() -> dict[str, KeySpec]:
                 )
             ],
         ),
-        _spec("ListInternetDdosAttacks", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "attacks/layer3/top/locations/target", "radar_l3", {"dateRange": "7d"})]),
+        _spec(
+            "ListInternetDdosAttacks",
+            (("CLOUDFLARE_API_TOKEN",),),
+            "https://developers.cloudflare.com/radar/",
+            "Cloudflare Radar API token.",
+            lambda env: [
+                _cloudflare(env, "attacks/layer3/top/locations/target", "radar_l3", {"dateRange": "7d"}),
+                _cloudflare(env, "attacks/layer7/top/locations/target", "radar_l7_target", {"dateRange": "7d"}),
+                _cloudflare(env, "attacks/layer3/summary/protocol", "radar_l3_protocol", {"dateRange": "7d"}, include_limit=False),
+                _cloudflare(env, "attacks/layer3/summary/vector", "radar_l3_vector", {"dateRange": "7d"}, include_limit=False),
+            ],
+        ),
         _spec("ListInternetOutages", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations/outages", "radar_outages")]),
         _spec("ListInternetTrafficAnomalies", (("CLOUDFLARE_API_TOKEN",),), "https://developers.cloudflare.com/radar/", "Cloudflare Radar API token.", lambda env: [_cloudflare(env, "annotations", "radar_annotations")]),
         _spec(

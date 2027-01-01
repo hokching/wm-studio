@@ -1985,6 +1985,190 @@ def _extract_ddos_targets(ddos_doc: dict | None) -> list[dict]:
     return items
 
 
+def _extract_radar_summary_pairs(sample: Any, source_label: str) -> list[dict]:
+    """Parse Cloudflare Radar summary_0 key->percentage dictionaries into sorted rows."""
+    if not isinstance(sample, dict):
+        return []
+    res = sample.get("result") if isinstance(sample.get("result"), dict) else {}
+    mapping = res.get("summary_0")
+    if not isinstance(mapping, dict):
+        for k, v in res.items():
+            if k != "meta" and isinstance(v, dict):
+                mapping = v
+                break
+    if not isinstance(mapping, dict):
+        return []
+    rows: list[dict] = []
+    for k, v in mapping.items():
+        pct = _safe_float(v)
+        if pct is None:
+            continue
+        pretty = str(k).replace("_", " ").strip()
+        if pretty.lower() in {"udp", "tcp", "icmp", "gre", "esp", "dns", "ntp", "ssdp", "cldap", "syn", "ack", "rst"}:
+            pretty = pretty.upper()
+        elif pretty.islower():
+            pretty = pretty.title()
+        rows.append({
+            "key": str(k),
+            "label": pretty,
+            "share_pct": round(pct, 2),
+            "source": source_label,
+        })
+    rows.sort(key=lambda r: -r["share_pct"])
+    return rows
+
+
+def _extract_ddos_details(ddos_doc: dict | None) -> dict:
+    """Extract Cloudflare Radar L3 targets, L7 HTTP targets, and L3 protocol/vector summaries."""
+    l3_targets = _extract_ddos_targets(ddos_doc)
+    l7_targets: list[dict] = []
+    l3_protocols: list[dict] = []
+    l3_vectors: list[dict] = []
+    if ddos_doc:
+        s7, _ = _call_sample(ddos_doc, "radar_l7_target")
+        if isinstance(s7, dict):
+            res7 = s7.get("result") if isinstance(s7.get("result"), dict) else {}
+            top7 = _unwrap_list(res7.get("top_0"))
+            for row in top7[:12]:
+                if not isinstance(row, dict):
+                    continue
+                pct = _safe_float(row.get("value"))
+                if pct is None:
+                    continue
+                l7_targets.append({
+                    "rank": int(row.get("rank") or len(l7_targets) + 1),
+                    "alpha2": str(row.get("targetCountryAlpha2") or "").upper(),
+                    "country": str(row.get("targetCountryName") or ""),
+                    "share_pct": round(pct, 2),
+                    "source": "Cloudflare Radar (7d L7 HTTP)",
+                })
+            l7_targets.sort(key=lambda x: (-x["share_pct"], x["rank"]))
+        sp, _ = _call_sample(ddos_doc, "radar_l3_protocol")
+        l3_protocols = _extract_radar_summary_pairs(sp, "Cloudflare Radar (7d L3 Protocol)")
+        sv, _ = _call_sample(ddos_doc, "radar_l3_vector")
+        l3_vectors = _extract_radar_summary_pairs(sv, "Cloudflare Radar (7d L3 Vector)")[:10]
+    return {
+        "l3_targets": l3_targets,
+        "l7_targets": l7_targets,
+        "l3_protocols": l3_protocols,
+        "l3_vectors": l3_vectors,
+    }
+
+
+def _safe_public_url(value: Any) -> str:
+    url = str(value or "").strip()
+    if not url:
+        return ""
+    low = url.lower()
+    if ".onion" in low or not (low.startswith("https://") or low.startswith("http://")):
+        return ""
+    return url
+
+
+def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None) -> dict:
+    """Extract ransomware victims, Feodo botnet C2s, HKCERT alerts, breach news, and SEC 8-K Item 1.05."""
+    ransomware: list[dict] = []
+    group_counts: dict[str, int] = {}
+    if cyber_doc:
+        rv_raw, _ = _call_sample(cyber_doc, "ransomware_live")
+        if isinstance(rv_raw, list):
+            rv_objs = [x for x in rv_raw if isinstance(x, dict)]
+        elif isinstance(rv_raw, str):
+            rv_objs = _parse_complete_json_objects_from_array(rv_raw, None, limit=100)
+        else:
+            rv_objs = []
+        for row in rv_objs:
+            victim = str(row.get("victim") or row.get("post_title") or "").strip()
+            group = str(row.get("group") or row.get("group_name") or "").strip()
+            if not victim:
+                continue
+            if group:
+                group_counts[group] = group_counts.get(group, 0) + 1
+            country = str(row.get("country") or "").strip().upper()
+            discovered = str(row.get("discovered") or row.get("attackdate") or "")
+            ransomware.append({
+                "victim": victim,
+                "group": group or "Unknown",
+                "country": country,
+                "sector": str(row.get("activity") or "").strip(),
+                "data_size": str(row.get("data_size") or "").strip(),
+                "attack_date": str(row.get("attackdate") or "")[:10],
+                "discovered_hkt": format_hkt(discovered) if discovered else "",
+                "url": _safe_public_url(row.get("url")),
+                "source": "ransomware.live",
+            })
+
+    top_groups = [
+        {"group": g, "count": c}
+        for g, c in sorted(group_counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:6]
+    ]
+
+    botnet_c2: list[dict] = []
+    if cyber_doc:
+        fc_raw, _ = _call_sample(cyber_doc, "abusech_feodo_c2")
+        if isinstance(fc_raw, list):
+            fc_objs = [x for x in fc_raw if isinstance(x, dict)]
+        elif isinstance(fc_raw, str):
+            fc_objs = _parse_complete_json_objects_from_array(fc_raw, None, limit=60)
+        else:
+            fc_objs = []
+        for row in fc_objs:
+            ip = str(row.get("ip_address") or "").strip()
+            if not ip:
+                continue
+            status = str(row.get("status") or "unknown").lower()
+            botnet_c2.append({
+                "ip": ip,
+                "port": row.get("port"),
+                "malware": str(row.get("malware") or "Unknown"),
+                "status": status,
+                "country": str(row.get("country") or "").upper(),
+                "as_name": str(row.get("as_name") or ""),
+                "last_online": str(row.get("last_online") or ""),
+                "severity": "critical" if status == "online" else "elevated",
+                "source": "abuse.ch Feodo",
+            })
+        botnet_c2.sort(key=lambda r: (r["status"] != "online", r["last_online"] or ""), reverse=False)
+        botnet_c2.sort(key=lambda r: 0 if r["status"] == "online" else 1)
+
+    hkcert: list[dict] = []
+    breach_news: list[dict] = []
+    if cyber_doc:
+        hk_raw, _ = _call_sample(cyber_doc, "hkcert_alerts_rss")
+        if isinstance(hk_raw, str):
+            hkcert = _parse_rss_or_atom(hk_raw, "HKCERT", "cyber", limit=18)
+        for label, src_name in (("bleepingcomputer_rss", "BleepingComputer"), ("thehackernews_rss", "The Hacker News")):
+            raw_feed, _ = _call_sample(cyber_doc, label)
+            if isinstance(raw_feed, str):
+                breach_news.extend(_parse_rss_or_atom(raw_feed, src_name, "cyber", limit=15))
+
+    # Deduplicate breach news by normalized title
+    seen_titles: set[str] = set()
+    dedup_news: list[dict] = []
+    for item in breach_news:
+        key = item["title"].strip().lower()
+        if not key or key in seen_titles:
+            continue
+        seen_titles.add(key)
+        dedup_news.append(item)
+
+    sec_cyber_8k = [
+        f for f in ((corporate or {}).get("filings_8k") or [])
+        if "1.05" in (f.get("item_codes") or [])
+    ]
+
+    return {
+        "ransomware": ransomware[:40],
+        "ransomware_total": len(ransomware),
+        "top_groups": top_groups,
+        "botnet_c2": botnet_c2[:30],
+        "botnet_online": sum(1 for c in botnet_c2 if c["status"] == "online"),
+        "hkcert": hkcert,
+        "breach_news": dedup_news[:25],
+        "sec_cyber_8k": sec_cyber_8k,
+    }
+
+
 def _extract_ember_energy(ember_doc: dict | None) -> dict | None:
     """Extract multi-year US electricity generation mix from Ember Energy."""
     if not ember_doc:
@@ -2283,12 +2467,16 @@ def _extract_apac_watch(
     gps_jamming: dict,
     news: list[dict],
     trade: dict,
+    hacking: dict | None = None,
+    ddos_details: dict | None = None,
 ) -> dict:
     """Build a focused Hong Kong / APAC Corridor Threat Watch composite from stored snapshots."""
     apac_ddos = [d for d in ddos_targets if d.get("alpha2") in _APAC_ISO2]
     hk_share = next((d["share_pct"] for d in ddos_targets if d.get("alpha2") == "HK"), None)
     tw_share = next((d["share_pct"] for d in ddos_targets if d.get("alpha2") == "TW"), None)
     apac_ddos_total = round(sum(d["share_pct"] for d in apac_ddos), 2)
+    l7_targets = (ddos_details or {}).get("l7_targets") or []
+    hk_l7_share = next((d["share_pct"] for d in l7_targets if d.get("alpha2") == "HK"), None)
 
     apac_quakes = [q for q in earthquakes if _in_apac_box(q.get("lat"), q.get("lon"))]
     apac_events = [e for e in natural_events if _in_apac_box(e.get("lat"), e.get("lon"))]
@@ -2307,12 +2495,19 @@ def _extract_apac_watch(
     for n in news:
         src = str(n.get("source") or "").lower()
         title_low = str(n.get("title") or "").lower()
-        if "usni" in src or any(k in title_low for k in _APAC_NEWS_KEYS):
+        if "usni" in src or "hkcert" in src or any(k in title_low for k in _APAC_NEWS_KEYS):
             apac_news.append(n)
+
+    hkcert = ((hacking or {}).get("hkcert") or [])[:10]
+    apac_ransomware = [
+        r for r in ((hacking or {}).get("ransomware") or [])
+        if r.get("country") in _APAC_ISO2
+    ][:12]
 
     sanctions = (trade or {}).get("sanctions") or {}
     return {
         "hk_ddos_pct": hk_share,
+        "hk_l7_ddos_pct": hk_l7_share,
         "tw_ddos_pct": tw_share,
         "apac_ddos_pct": apac_ddos_total,
         "apac_ddos": apac_ddos,
@@ -2322,6 +2517,8 @@ def _extract_apac_watch(
         "advisories": apac_advisories[:15],
         "flights": apac_flights[:12],
         "news": apac_news[:16],
+        "hkcert": hkcert,
+        "apac_ransomware": apac_ransomware,
         "gps_latest": (gps_jamming or {}).get("latest"),
         "csl_total": sanctions.get("total"),
     }
@@ -2743,7 +2940,8 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
     cisa_kev, cyber_meta = _extract_cisa_kev(snapshots.get("ListCyberThreats"))
     services = _extract_service_statuses(snapshots.get("ListServiceStatuses"))
     radar_outages = _extract_radar_outages(snapshots.get("ListInternetOutages"), snapshots.get("ListInternetTrafficAnomalies"))
-    ddos_targets = _extract_ddos_targets(snapshots.get("ListInternetDdosAttacks"))
+    ddos_details = _extract_ddos_details(snapshots.get("ListInternetDdosAttacks"))
+    ddos_targets = ddos_details["l3_targets"]
     predictions = _extract_prediction_markets(snapshots.get("ListPredictionMarkets"))
     markets = _extract_markets(
         snapshots.get("ListCryptoQuotes"),
@@ -2783,6 +2981,14 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
         snapshots.get("ListMaterialEvents"),
         snapshots.get("ListCompanySignals"),
     )
+    hacking = _extract_hacking_intel(snapshots.get("ListCyberThreats"), corporate)
+    if hacking["hkcert"] or hacking["breach_news"]:
+        seen_news = {n["title"].strip().lower() for n in news if n.get("title")}
+        for item in hacking["hkcert"] + hacking["breach_news"]:
+            key = item["title"].strip().lower()
+            if key and key not in seen_news:
+                seen_news.add(key)
+                news.append(item)
     apac_watch = _extract_apac_watch(
         ddos_targets,
         chokepoints,
@@ -2793,6 +2999,8 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
         gps_jamming,
         news,
         trade,
+        hacking=hacking,
+        ddos_details=ddos_details,
     )
     cross_run_diff = _extract_cross_run_diff(
         studio,
@@ -2934,6 +3142,10 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
                 "services": services,
                 "radar_outages": radar_outages,
                 "ddos_targets": ddos_targets,
+                "ddos_l7_targets": ddos_details["l7_targets"],
+                "ddos_l3_protocols": ddos_details["l3_protocols"],
+                "ddos_l3_vectors": ddos_details["l3_vectors"],
+                "hacking": hacking,
             },
             "aviation": {
                 "airports": airports,

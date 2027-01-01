@@ -62,16 +62,22 @@ Timestamps are rendered in **HKT (UTC+8)** alongside each source's own record or
 
 ---
 
-## 5. Signal-to-Noise Filters (Prediction Markets & Cyber L3 DDoS)
+## 5. Cyber, Hacking Intelligence & Signal-to-Noise Filters
 
 - **Where to find it:**
   - **Prediction Markets** → **`Contested`** sub-tab (default when contested markets exist) alongside **`All Poly`** and **`Metaculus`**.
-  - **Cyber, Cloudflare Radar & Cloud** → **`L3 DDoS`** sub-tab alongside **`CISA KEV`**, **`Outages`**, and **`Cloud`**.
+  - **Cyber, Hacks, Ransomware & DDoS** → **`Hacks`**, **`HKCERT/News`**, and **`L3/L7 DDoS`** sub-tabs alongside **`KEV`**, **`Outages`**, and **`Cloud`** (HKCERT alerts and APAC ransomware victims also surface inside **HK / APAC Corridor Threat Watch** and `⌘K` search).
 - **What it tracks:**
   - **Contested Polymarket filter (`15% ≤ Yes ≤ 85%`):** strips out high-volume novelty/extreme contracts (`<15%` or `>85%`) so genuine uncertainty surfaces first, while explicitly reporting how many contracts were filtered out (`filtered_out_count`).
-  - **Cloudflare Radar Layer-3 DDoS Top Targets:** horizontal percentage bars for Cloudflare Radar's 7-day Layer-3 target locations (`GET /radar/attacks/layer3/top/locations/target?limit=5&dateRange=7d`).
-    > **Metric note:** Cloudflare Radar's Layer-3 endpoint returns percentages normalized by **mitigated attack bytes** (`units: bytes`), not attack counts or Layer-7 HTTP requests. This matches the **Network Layer Security → Network layer attack activity → Attacks by: Target** chart on `https://radar.cloudflare.com/security/network-layer?dateRange=7d`.
-- **Backend extractors:** `_extract_prediction_markets()` and `_extract_ddos_targets()`.
+  - **Live Hacking & Ransomware Intelligence (`ListCyberThreats`):**
+    - **ransomware.live v2 (`ransomware_live`):** recent claimed ransomware victims (victim, ransomware group, country, sector, exfiltrated data size, HKT timestamp; `.onion` claim URLs are never linked).
+    - **abuse.ch Feodo Tracker (`abusech_feodo_c2`):** tracked botnet C2 endpoints (IP, port, malware family, ASN, country, online/offline status).
+    - **HKCERT Security Bulletins (`hkcert_alerts_rss`)**, **BleepingComputer (`bleepingcomputer_rss`)**, and **The Hacker News (`thehackernews_rss`)** RSS feeds.
+    - **SEC Form 8-K Item 1.05 (*Material Cybersecurity Incidents*):** automatically cross-surfaced from `ListMaterialEvents` inside **Cyber → `Hacks`**.
+  - **Cloudflare Radar Layer-3 & Layer-7 DDoS (`ListInternetDdosAttacks`):**
+    - **Layer-3 Network DDoS Targets (`radar_l3`), Protocol Split (`UDP/TCP/ICMP/GRE`, `radar_l3_protocol`), and Attack Vectors (`radar_l3_vector`)** — 7-day shares normalized by **mitigated attack bytes** (`units: bytes`), matching `https://radar.cloudflare.com/security/network-layer?dateRange=7d`.
+    - **Layer-7 HTTP DDoS Targets (`radar_l7_target`)** — 7-day shares normalized by **mitigated HTTP requests**, matching `https://radar.cloudflare.com/security/application-layer?dateRange=7d`.
+- **Backend extractors:** `_extract_prediction_markets()`, `_extract_ddos_details()`, and `_extract_hacking_intel()`.
 
 ---
 

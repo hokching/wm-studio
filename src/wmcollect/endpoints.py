@@ -278,6 +278,36 @@ def open_calls() -> dict[str, list[Call]]:
                 max_bytes=200_000,
                 note="NVD CVE 2.0, one record. No NVD API key is sent.",
             ),
+            _get(
+                "https://api.ransomware.live/v2/recentvictims",
+                "ransomware_live",
+                max_bytes=250_000,
+                note="ransomware.live v2 recent claimed ransomware victims (public API, no key).",
+            ),
+            _get(
+                "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+                "abusech_feodo_c2",
+                max_bytes=200_000,
+                note="abuse.ch Feodo Tracker botnet C2 IP blocklist (public JSON, CC0).",
+            ),
+            _get(
+                "https://www.hkcert.org/getrss/security-bulletin",
+                "hkcert_alerts_rss",
+                max_bytes=120_000,
+                note="Official Hong Kong Computer Emergency Response Team (HKCERT) security bulletins RSS.",
+            ),
+            _get(
+                "https://www.bleepingcomputer.com/feed/",
+                "bleepingcomputer_rss",
+                max_bytes=120_000,
+                note="BleepingComputer breach, ransomware, and vulnerability RSS feed.",
+            ),
+            _get(
+                "https://feeds.feedburner.com/TheHackersNews",
+                "thehackernews_rss",
+                max_bytes=150_000,
+                note="The Hacker News cybersecurity incidents and exploits RSS feed.",
+            ),
         ],
         "GetDisplacementSummary": [
             _get(
