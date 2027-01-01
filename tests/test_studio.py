@@ -157,6 +157,10 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("10 December 2026", archive["note"])
         listing = read_document(ROOT, "operation-listing")
         self.assertIn("GetWingbitsStatus", listing["text"])
+        analytics_doc = read_document(ROOT, "analytics-modules")
+        self.assertFalse(analytics_doc["missing"])
+        self.assertIn("What Changed? (Cross-Run Delta)", analytics_doc["text"])
+        self.assertIn("Corporate Filings, Earnings & Insiders", analytics_doc["text"])
 
 
 class FetchTests(unittest.TestCase):

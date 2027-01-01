@@ -1,6 +1,6 @@
 # Hosting WM Studio on Cloudflare Pages (\$0/month)
 
-WM Studio can be exported as a self-contained static web app (2D MapLibre GL map, 3D WebGL Globe, all 10 searchable map layers, all 12 intelligence panels, `⌘K` search, run switcher, Operations catalog, Stored Runs inspector, and Reference Docs) and hosted always-on for free on **Cloudflare Pages**.
+WM Studio can be exported as a self-contained static web app (2D MapLibre GL map, 3D WebGL Globe, all 12 searchable map layers, all 16 intelligence panels including the [6 built-in analytics modules](analytics-modules.md), `⌘K` search, run switcher, Operations catalog, Stored Runs inspector, and Reference Docs) and hosted always-on for free on **Cloudflare Pages**.
 
 - **Zero external Python dependencies** — built with pure Python 3.11+ stdlib (`wmcollect export-static`).
 - **Zero CDN dependencies for 2D/3D engines** — `maplibre-gl`, `globe.gl`, and the Earth textures are served directly from `/static/vendor/`.

@@ -132,6 +132,17 @@ Background pages show the original files in `reference/` (the OpenAPI bundle, op
 
 AI calls go through `wmcollect.products.ai`. Copy `config/ai.example.json` if you want a local file, or pass flags. A flag overrides an environment variable, which overrides the file. The settings are the provider, model, embedding provider, embedding model, base URL, and the environment-variable name that holds the API key (`WM_AI_PROVIDER`, `WM_AI_MODEL`, `WM_AI_EMBEDDING_PROVIDER`, `WM_AI_EMBEDDING_MODEL`, `WM_AI_BASE_URL`, `WM_AI_API_KEY_ENV`, and the embedding base URL and key-name equivalents). OpenAI-compatible hosts (OpenRouter, OpenAI, Ollama, or any other base URL), Gemini, and Anthropic chat are supported. No model name is built in. Without a provider, model, and key, AI operations return a needs-config status and do not invent text. The `fake` provider is for tests.
 
+### Built-in analytics modules
+
+WM Studio derives six offline analytical views from stored snapshot runs (detailed in [`docs/analytics-modules.md`](docs/analytics-modules.md) and readable inside the app's **Reference Docs** tab):
+
+1. **What Changed? (Cross-Run Delta):** Compares the active snapshot against both a multi-day (≥24h) and prior (≥30m) ≥100-op run across BTC, SPY/ETFs, 10Y–2Y spread, EIA Brent/Crude/NatGas, Level-4 advisories, M5.0+ earthquakes, GDACS Red alerts, CISA KEV, HK L3 DDoS share, and Polymarket ≥1.5pp movers.
+2. **CFTC COT & EIA Commodity Deltas:** Parses 10 benchmark CFTC Legacy Futures contracts (Spec Net % OI, Comm Net, Open Interest, exact `report_date`) in **Markets → CFTC COT**, plus period-over-period `Δ Prev` deltas on EIA energy series.
+3. **HK / APAC Corridor Threat Watch:** Dedicated APAC threat panel combining Cloudflare Radar 7d L3 DDoS share (with red alert badge when HK ≥ 25%), APAC maritime chokepoints, APAC earthquakes/events, Levels 2–4 advisories, USNI Fleet headlines, GPSJAM hexes, and Trade.gov CSL totals.
+4. **Macro, Tariff & Energy Regime Tracker:** Adds **Macro → Energy Mix & Ice** (NSIDC Arctic Sea Ice anomaly vs 1981–2010 DOY baseline in M km² and `σ` + 30-day sparkline; Ember US multi-year electricity demand & Clean/Wind+Solar/Fossil shares) and US Customs FYTD YoY % change.
+5. **Signal-to-Noise Filters (Polymarket & Cyber L3 DDoS):** Defaults **Prediction Markets** to **`Contested (15–85%)`** (filtering extreme/novelty contracts while reporting the filtered count) and adds **Cyber → `L3 DDoS`** horizontal bars (normalized by mitigated attack bytes, matching `radar.cloudflare.com/security/network-layer`).
+6. **Corporate Filings, Earnings & Insiders:** Dedicated panel (and `⌘K` search index) for Finnhub upcoming consensus earnings, SEC Form 4 filings paired by Accession Number (`Reporter → Issuer`), and SEC 8-K filings with prioritized high-impact `Item X.XX` disclosures.
+
 ## Optional keys
 
 No key was set for this run. Setting one and re-running calls that client. CPI operations accept `FRED_API_KEY` or `BLS_API_KEY`. `BLS_API_KEY` is the alternate and is not listed below because `FRED_API_KEY` is preferred.
