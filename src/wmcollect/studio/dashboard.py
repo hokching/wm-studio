@@ -278,9 +278,9 @@ def _epoch_to_iso(value: Any) -> str:
 def _strip_html(text: str | None) -> str:
     if not text:
         return ""
-    cleaned = _html.unescape(str(text))
+    cleaned = _html.unescape(str(text)).replace("\ufeff", "")
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
-    cleaned = _html.unescape(cleaned).replace("\xa0", " ")
+    cleaned = _html.unescape(cleaned).replace("\xa0", " ").replace("\ufeff", "")
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
@@ -2223,13 +2223,57 @@ def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None
         botnet_c2.sort(key=lambda r: 0 if r["status"] == "online" else 1)
 
     hkcert: list[dict] = []
+    hk_notices: list[dict] = []
     breach_news: list[dict] = []
     if cyber_doc:
         hk_raw, _ = _call_sample(cyber_doc, "hkcert_alerts_rss")
         hkcert = _parse_rss_or_atom(hk_raw, "HKCERT", "cyber", limit=18)
-        for label, src_name in (("bleepingcomputer_rss", "BleepingComputer"), ("thehackernews_rss", "The Hacker News")):
+
+        hk_cyber_re = re.compile(
+            r"\b(cyber|cybersecurity|data breach|data leak|ransomware|phish|phishing|scam|fraudulent|bogus|hack|hacking|malware|ddos|pcpd|privacy commissioner)\b",
+            re.I,
+        )
+        hksar_raw, _ = _call_sample(cyber_doc, "hksar_gov_press_rss")
+        for item in _parse_rss_or_atom(hksar_raw, "HKSAR Gov", "cyber", limit=50):
+            if hk_cyber_re.search(f"{item.get('title', '')} {item.get('summary', '')}"):
+                item["agency"] = "HK Gov"
+                hk_notices.append(item)
+
+        hkma_raw, _ = _call_sample(cyber_doc, "hkma_press_rss")
+        for item in _parse_rss_or_atom(hkma_raw, "HKMA", "cyber", limit=40):
+            if hk_cyber_re.search(f"{item.get('title', '')} {item.get('summary', '')}"):
+                item["agency"] = "HKMA"
+                hk_notices.append(item)
+
+        hkcert_news_raw, _ = _call_sample(cyber_doc, "hkcert_news_rss")
+        for item in _parse_rss_or_atom(hkcert_news_raw, "HKCERT News", "cyber", limit=12):
+            item["agency"] = "HKCERT"
+            hk_notices.append(item)
+
+        # Deduplicate HK notices and sort newest-first
+        seen_hk: set[str] = set()
+        dedup_hk: list[dict] = []
+        for item in hk_notices:
+            key = item["title"].strip().lower()
+            if not key or key in seen_hk:
+                continue
+            seen_hk.add(key)
+            dedup_hk.append(item)
+        dedup_hk.sort(key=lambda it: _parse_pub_timestamp(it.get("published_at")), reverse=True)
+        hk_notices = dedup_hk
+
+        promo_re = re.compile(r"^\s*\[(virtual event|webinar|sponsored|partner)\b", re.I)
+        for label, src_name in (
+            ("bleepingcomputer_rss", "BleepingComputer"),
+            ("thehackernews_rss", "The Hacker News"),
+            ("darkreading_rss", "Dark Reading"),
+            ("therecord_rss", "The Record"),
+        ):
             raw_feed, _ = _call_sample(cyber_doc, label)
-            breach_news.extend(_parse_rss_or_atom(raw_feed, src_name, "cyber", limit=15))
+            for item in _parse_rss_or_atom(raw_feed, src_name, "cyber", limit=15):
+                if promo_re.search(item.get("title", "")):
+                    continue
+                breach_news.append(item)
 
     # Deduplicate breach news by normalized title and sort newest-first so sources interleave
     seen_titles: set[str] = set()
@@ -2254,7 +2298,8 @@ def _extract_hacking_intel(cyber_doc: dict | None, corporate: dict | None = None
         "botnet_c2": botnet_c2[:30],
         "botnet_online": sum(1 for c in botnet_c2 if c["status"] == "online"),
         "hkcert": hkcert,
-        "breach_news": dedup_news[:30],
+        "hk_notices": hk_notices[:20],
+        "breach_news": dedup_news[:40],
         "sec_cyber_8k": sec_cyber_8k,
     }
 
@@ -2585,10 +2630,11 @@ def _extract_apac_watch(
     for n in news:
         src = str(n.get("source") or "").lower()
         title_low = str(n.get("title") or "").lower()
-        if "usni" in src or "hkcert" in src or any(k in title_low for k in _APAC_NEWS_KEYS):
+        if "usni" in src or "hkcert" in src or "hksar gov" in src or "hkma" in src or any(k in title_low for k in _APAC_NEWS_KEYS):
             apac_news.append(n)
 
     hkcert = ((hacking or {}).get("hkcert") or [])[:10]
+    hk_notices = ((hacking or {}).get("hk_notices") or [])[:10]
     apac_ransomware = [
         r for r in ((hacking or {}).get("ransomware") or [])
         if r.get("country") in _APAC_ISO2
@@ -2608,6 +2654,7 @@ def _extract_apac_watch(
         "flights": apac_flights[:12],
         "news": apac_news[:16],
         "hkcert": hkcert,
+        "hk_notices": hk_notices,
         "apac_ransomware": apac_ransomware,
         "gps_latest": (gps_jamming or {}).get("latest"),
         "csl_total": sanctions.get("total"),
@@ -3072,9 +3119,9 @@ def build_dashboard(studio, *, run_id: str | None = None) -> dict:
         snapshots.get("ListCompanySignals"),
     )
     hacking = _extract_hacking_intel(snapshots.get("ListCyberThreats"), corporate)
-    if hacking["hkcert"] or hacking["breach_news"]:
+    if hacking["hk_notices"] or hacking["hkcert"] or hacking["breach_news"]:
         seen_news = {n["title"].strip().lower() for n in news if n.get("title")}
-        for item in hacking["hkcert"] + hacking["breach_news"]:
+        for item in hacking["hk_notices"] + hacking["hkcert"] + hacking["breach_news"]:
             key = item["title"].strip().lower()
             if key and key not in seen_news:
                 seen_news.add(key)

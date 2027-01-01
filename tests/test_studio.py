@@ -885,6 +885,9 @@ class StaticExportTests(unittest.TestCase):
                             {"ip_address": "198.51.100.10", "port": 8080, "status": "online", "malware": "Emotet", "country": "US", "as_name": "TEST-ASN", "last_online": "2027-01-01"},
                         ]},
                         {"label": "hkcert_alerts_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>HKCERT Critical Patch Alert</title><link>https://www.hkcert.org/alert/1</link><pubDate>Fri, 01 Jan 2027 08:00:00 +0800</pubDate></item></channel></rss>"},
+                        {"label": "hksar_gov_press_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>PCPD investigates hospital data breach incident</title><link>https://www.info.gov.hk/gia/cyber1</link><pubDate>Tue, 29 Dec 2026 12:00:00 +0800</pubDate></item><item><title>Red flag hoisted at Silverstrand Beach</title><link>https://www.info.gov.hk/gia/beach1</link><pubDate>Fri, 01 Jan 2027 09:00:00 +0800</pubDate></item></channel></rss>"},
+                        {"label": "hkma_press_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Joint Task Force on A.I.-driven Cyber Risks releases public resources</title><link>https://www.hkma.gov.hk/press/1</link><pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate></item><item><title>Monetary Statistics for November 2026</title><link>https://www.hkma.gov.hk/press/2</link><pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate></item></channel></rss>"},
+                        {"label": "hkcert_news_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Phishing emails use real customer booking data</title><link>https://www.hkcert.org/news/1</link><pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate></item></channel></rss>"},
                         {"label": "bleepingcomputer_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>Major Zero-Day Exploited</title><link>https://www.bleepingcomputer.com/news/1</link><pubDate>Thu, 31 Dec 2026 20:00:00 +0000</pubDate></item></channel></rss>"},
                         {"label": "thehackernews_rss", "ok": True, "status": 200, "sample": {"lines": [
                             '<?xml version="1.0" encoding="UTF-8"?>',
@@ -892,6 +895,8 @@ class StaticExportTests(unittest.TestCase):
                             "<item><title>iOS Malware Campaign Hits Hong Kong Users</title><link>https://thehackernews.com/2027/01/hk-ios.html</link><pubDate>Fri, 01 Jan 2027 11:00:00 +0000</pubDate><description><![CDATA[<p>Stealer targets &amp; exfiltrates keys.</p>]]></description></item>",
                             "<item><title>Truncated trailing item without closing",
                         ], "line_count_in_sample": 4, "complete": False}},
+                        {"label": "darkreading_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>[VIRTUAL EVENT] Sponsored Webinar</title><link>https://www.darkreading.com/webinar</link><pubDate>Wed, 10 Feb 2027 00:00:00 +0000</pubDate></item><item><title>APAC Financial Centers Face Breach Wave</title><link>https://www.darkreading.com/apac-breach</link><pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate></item></channel></rss>"},
+                        {"label": "therecord_rss", "ok": True, "status": 200, "sample": "<rss><channel><item><title>State Websites Taken Offline After Hacks</title><link>https://therecord.media/state-hacks</link><pubDate>Fri, 01 Jan 2027 02:00:00 +0000</pubDate></item></channel></rss>"},
                     ],
                 },
                 "GetCountryEnergyProfile": {
@@ -1002,14 +1007,19 @@ class StaticExportTests(unittest.TestCase):
             self.assertEqual(hack["ransomware"][1]["url"], "")  # .onion links must never be exposed
             self.assertEqual(hack["botnet_online"], 1)
             self.assertEqual(len(hack["hkcert"]), 1)
-            self.assertEqual(len(hack["breach_news"]), 2)
-            self.assertEqual(hack["breach_news"][0]["source"], "The Hacker News")
+            self.assertEqual(len(hack["hk_notices"]), 3)
+            self.assertEqual([h["agency"] for h in hack["hk_notices"]], ["HKCERT", "HKMA", "HK Gov"])
+            self.assertEqual(len(hack["breach_news"]), 4)
+            self.assertEqual(
+                [item["source"] for item in hack["breach_news"]],
+                ["The Hacker News", "Dark Reading", "The Record", "BleepingComputer"],
+            )
             self.assertEqual(hack["breach_news"][0]["title"], "iOS Malware Campaign Hits Hong Kong Users")
             self.assertEqual(hack["breach_news"][0]["summary"], "Stealer targets & exfiltrates keys.")
-            self.assertEqual(hack["breach_news"][1]["source"], "BleepingComputer")
             self.assertEqual(panels["apac"]["hk_l7_ddos_pct"], 6.1)
             self.assertEqual(len(panels["apac"]["apac_ransomware"]), 1)
             self.assertEqual(len(panels["apac"]["hkcert"]), 1)
+            self.assertEqual(len(panels["apac"]["hk_notices"]), 3)
 
             # #6 Corporate Radar (Earnings + paired Form 4 + 8-K Item parsing)
             self.assertEqual(panels["corporate"]["earnings"][0]["symbol"], "SNX")

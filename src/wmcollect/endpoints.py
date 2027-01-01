@@ -297,6 +297,24 @@ def open_calls() -> dict[str, list[Call]]:
                 note="Official Hong Kong Computer Emergency Response Team (HKCERT) security bulletins RSS.",
             ),
             _get(
+                "https://www.hkcert.org/getrss/security-news",
+                "hkcert_news_rss",
+                max_bytes=120_000,
+                note="Official HKCERT Infosec Express security news RSS feed.",
+            ),
+            _get(
+                "https://www.info.gov.hk/gia/rss/general_en.xml",
+                "hksar_gov_press_rss",
+                max_bytes=150_000,
+                note="Official HKSAR Government (info.gov.hk) press releases RSS (filtered to cyber, data breach, scam, and phishing notices).",
+            ),
+            _get(
+                "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml",
+                "hkma_press_rss",
+                max_bytes=150_000,
+                note="Official Hong Kong Monetary Authority (HKMA) press releases RSS (filtered to cyber, scam, and fraud alerts).",
+            ),
+            _get(
                 "https://www.bleepingcomputer.com/feed/",
                 "bleepingcomputer_rss",
                 max_bytes=120_000,
@@ -307,6 +325,18 @@ def open_calls() -> dict[str, list[Call]]:
                 "thehackernews_rss",
                 max_bytes=150_000,
                 note="The Hacker News cybersecurity incidents and exploits RSS feed.",
+            ),
+            _get(
+                "https://www.darkreading.com/rss.xml",
+                "darkreading_rss",
+                max_bytes=150_000,
+                note="Dark Reading global and APAC cybersecurity / financial breach news RSS feed.",
+            ),
+            _get(
+                "https://therecord.media/feed",
+                "therecord_rss",
+                max_bytes=120_000,
+                note="The Record (Recorded Future News) ransomware, state-actor, and breach RSS feed.",
             ),
         ],
         "GetDisplacementSummary": [
