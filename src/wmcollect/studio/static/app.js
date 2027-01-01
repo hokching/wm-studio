@@ -68,6 +68,9 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key === "Escape") {
     closeSearchModal();
     closeRefreshModal();
+    if (window.WMDashboard && window.WMDashboard.getUi().focusedPanel) {
+      window.WMDashboard.setPanelFocus(null);
+    }
     const drawer = document.getElementById("panels-drawer");
     if (drawer) drawer.hidden = true;
   } else if (event.key === "Enter" && event.target && event.target.id === "refresh-password") {
@@ -140,6 +143,13 @@ document.body.addEventListener("click", (event) => {
     document.querySelectorAll("[data-map-range]").forEach((b) => {
       b.classList.toggle("is-on", b.dataset.mapRange === rangeBtn.dataset.mapRange);
     });
+    return;
+  }
+
+  // Panel grid columns switch (Auto / 1 / 2 / 3)
+  const gridColsBtn = event.target.closest("[data-grid-cols]");
+  if (gridColsBtn) {
+    window.WMDashboard.setGridCols(gridColsBtn.dataset.gridCols);
     return;
   }
 
@@ -223,13 +233,14 @@ document.body.addEventListener("click", (event) => {
   if (name === "show-map") {
     window.WMDashboard.setMapLayout("split");
   }
-  if (name === "collapse-panel") {
-    const pid = action.dataset.panelId;
-    const set = window.WMDashboard.getUi().collapsedPanels;
-    if (set.has(pid)) set.delete(pid);
-    else set.add(pid);
-    window.WMDashboard.renderPanelsOnly();
-  }
+  if (name === "collapse-panel") window.WMDashboard.toggleCollapse(action.dataset.panelId);
+  if (name === "span-panel") window.WMDashboard.toggleSpan(action.dataset.panelId);
+  if (name === "focus-panel") window.WMDashboard.setPanelFocus(action.dataset.panelId);
+  if (name === "unfocus-panel") window.WMDashboard.setPanelFocus(null);
+  if (name === "close-panel") window.WMDashboard.closePanel(action.dataset.panelId);
+  if (name === "expand-all-panels") window.WMDashboard.expandAllPanels();
+  if (name === "collapse-all-panels") window.WMDashboard.collapseAllPanels();
+  if (name === "reset-layout") window.WMDashboard.resetLayout();
 
   // Snapshot Studio actions
   if (name === "select-visible") selectVisible(true);
