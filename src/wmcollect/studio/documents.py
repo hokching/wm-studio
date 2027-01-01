@@ -153,6 +153,15 @@ _REPO_DOCS = [
         "How this repository collects and what the statuses mean.",
     ),
     (
+        "analytics-modules",
+        "analytics-modules.md",
+        "Intelligence & Market Analytics Modules",
+        "background",
+        "",
+        ["docs/analytics-modules.md"],
+        "Guide to the 6 built-in WM Studio analytics panels, sub-tabs, formulas, and upstream sources.",
+    ),
+    (
         "coverage-report",
         "COVERAGE.md",
         "Coverage report, 10 December 2026",
